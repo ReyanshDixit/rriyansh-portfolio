@@ -1,6 +1,4 @@
-import { motion } from "framer-motion";
 import { TrendingUp } from "lucide-react";
-import { ContainerScroll } from "@/components/ui/ContainerScroll";
 import { getFeaturedProjects } from "@/lib/projects";
 import { PERSONAL } from "@/lib/constants";
 
@@ -11,32 +9,19 @@ export function FeatureShowcase() {
   if (!flagship) return null;
 
   return (
-    <section className="relative w-full py-10 md:py-20">
-      <ContainerScroll
-        titleComponent={
-          <div className="flex flex-col items-center gap-4 px-4">
-            <motion.span
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass border border-accent/20 text-xs font-semibold text-accent tracking-wide"
-            >
-              <TrendingUp className="w-3.5 h-3.5" />
-              Flagship Project
-            </motion.span>
-            <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-ink-primary text-balance">
-              {flagship.name}: From business idea to{" "}
-              <span className="text-accent-gradient">actionable insights.</span>
-            </h2>
-            <p className="text-base md:text-lg text-ink-secondary max-w-2xl text-balance">
-              {flagship.tagline}
-            </p>
-          </div>
-        }
-      >
+    <section className="relative mx-auto w-full max-w-7xl px-4 py-16 md:px-6 md:py-24">
+      <div className="flex flex-col items-center gap-4 text-center">
+        <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-white/55 px-3 py-1.5 text-xs font-semibold tracking-wide text-accent">
+          <TrendingUp className="w-3.5 h-3.5" /> Flagship Project
+        </span>
+        <h2 className="font-display text-3xl font-bold tracking-tight text-ink-primary md:text-5xl">
+          {flagship.name}: From business idea to <span className="text-accent-gradient">actionable insights.</span>
+        </h2>
+        <p className="max-w-2xl text-base text-ink-secondary md:text-lg">{flagship.tagline}</p>
+      </div>
+      <div className="mt-10">
         <FlagshipShowcase projectName={flagship.name} tags={flagship.tags} />
-      </ContainerScroll>
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 md:px-6 mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
         <a

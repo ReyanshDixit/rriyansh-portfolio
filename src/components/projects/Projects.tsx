@@ -1,11 +1,16 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Github, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github, ExternalLink } from "lucide-react";
 import { projects, type Project } from "@/lib/projects";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionHeading";
-import { LiquidButton } from "@/components/ui/liquid-glass-button";
+import { ShinyBordersButton } from "@/components/ui/shiny-borders-button";
 import { cn } from "@/lib/utils";
 
 export function Projects({ onSelectProject }: { onSelectProject: (id: string) => void }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const current = projects[activeIndex];
+  const showProject = (index: number) => setActiveIndex((index + projects.length) % projects.length);
+
   return (
     <SectionWrapper id="projects">
       <SectionHeading
@@ -14,15 +19,15 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
         subtitle="Every project here is public on GitHub with actual implementations — not placeholders or tutorial copies."
       />
 
-      <div className="mt-16 grid gap-5 md:grid-cols-2">
-        {projects.map((project, i) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            index={i}
-            onSelect={() => onSelectProject(project.id)}
-          />
-        ))}
+      <div className="mt-12 flex items-center justify-end gap-2">
+        <button onClick={() => showProject(activeIndex - 1)} aria-label="Previous project" className="grid h-11 w-11 place-items-center rounded-full border border-line/50 bg-white/60 text-ink-primary transition hover:bg-[#E6ACAC]/55"><ArrowLeft size={18} /></button>
+        <span className="min-w-20 text-center text-xs font-bold tracking-widest text-ink-muted">{String(activeIndex + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
+        <button onClick={() => showProject(activeIndex + 1)} aria-label="Next project" className="grid h-11 w-11 place-items-center rounded-full border border-line/50 bg-white/60 text-ink-primary transition hover:bg-[#99C2FF]/50"><ArrowRight size={18} /></button>
+      </div>
+      <div className="mt-5 overflow-hidden">
+        <motion.div key={current.id} initial={{ opacity: 0, x: 36 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.35, ease: "easeOut" }}>
+          <ProjectCard project={current} index={activeIndex} onSelect={() => onSelectProject(current.id)} />
+        </motion.div>
       </div>
     </SectionWrapper>
   );
@@ -37,19 +42,13 @@ function ProjectCard({
   index: number;
   onSelect: () => void;
 }) {
-  const isLarge = project.featured && index < 2;
-
   return (
     <motion.article
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, delay: (index % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
+      initial={false}
       className={cn(
         "group relative p-6 md:p-7 rounded-2xl glass border border-line/40",
         "hover:border-accent/30 transition-all duration-300",
-        "flex flex-col",
-        isLarge && "md:col-span-2"
+        "flex min-h-[360px] flex-col md:min-h-[390px]"
       )}
     >
       <div className="flex items-start justify-between gap-4 mb-4">
@@ -96,7 +95,7 @@ function ProjectCard({
       </p>
 
       <div className="flex flex-wrap gap-2 mb-5 mt-auto">
-        {project.tags.slice(0, isLarge ? 6 : 4).map((tag) => (
+        {project.tags.slice(0, 6).map((tag) => (
           <span
             key={tag}
             className="text-xs font-medium px-2.5 py-1 rounded-md bg-white/5 border border-line/40 text-ink-secondary"
@@ -119,10 +118,10 @@ function ProjectCard({
         </div>
       )}
 
-      <LiquidButton onClick={onSelect} size="sm" className="self-start">
+      <ShinyBordersButton onClick={onSelect} className="self-start text-xs">
         View Case Study
         <ArrowUpRight className="w-4 h-4" />
-      </LiquidButton>
+      </ShinyBordersButton>
     </motion.article>
   );
 }

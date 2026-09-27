@@ -4,8 +4,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Manrope', 'sans-serif'],
-        rubik: ['Manrope', 'sans-serif'],
+        sans: ['Josefin Sans', 'sans-serif'],
+        rubik: ['Rubik', 'sans-serif'],
+        display: ['Anton', 'sans-serif'],
       },
       colors: {
         bg: {

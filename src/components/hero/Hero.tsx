@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, FileDown, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { PERSONAL } from "@/lib/constants";
-import { LiquidButton, MetalButton } from "@/components/ui/liquid-glass-button";
+import { ShinyBordersButton } from "@/components/ui/shiny-borders-button";
 
 const container = {
   hidden: { opacity: 0 },
@@ -64,16 +64,14 @@ export function Hero() {
           variants={item}
           className="mt-10 flex flex-col sm:flex-row items-center gap-4"
         >
-          <LiquidButton href="#projects" onClick={() => {
-            document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" });
-          }}>
+          <ShinyBordersButton onClick={() => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })}>
             View Projects
             <ArrowRight className="w-4 h-4" />
-          </LiquidButton>
-          <MetalButton variant="primary" href={PERSONAL.resumeUrl} download>
+          </ShinyBordersButton>
+          <ShinyBordersButton onClick={() => window.open(PERSONAL.resumeUrl, "_blank")}>
             <FileDown className="w-4 h-4" />
             Download Resume
-          </MetalButton>
+          </ShinyBordersButton>
         </motion.div>
 
         <motion.div

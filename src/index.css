@@ -31,7 +31,7 @@
   body {
     background-color: rgb(var(--bg));
     color: rgb(var(--text-primary));
-    font-family: "Manrope", sans-serif;
+    font-family: "Josefin Sans", sans-serif;
     font-optical-sizing: auto;
     font-weight: 500;
     line-height: 1.5;
@@ -67,7 +67,7 @@
 
 @layer components {
   .rubik {
-    font-family: "Manrope", sans-serif;
+    font-family: "Rubik", sans-serif;
     font-optical-sizing: auto;
     font-style: normal;
   }
@@ -151,7 +151,9 @@
   }
 
   .font-display {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: "Anton", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.02em;
   }
 
   .blush-panel {
