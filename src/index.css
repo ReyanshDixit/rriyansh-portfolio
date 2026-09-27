@@ -73,16 +73,16 @@
   }
 
   .glass {
-    background: rgba(255, 252, 252, 0.72);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: rgba(255, 252, 252, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(190, 124, 124, 0.38);
   }
 
   .glass-strong {
-    background: rgba(255, 246, 246, 0.9);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
+    background: rgba(255, 246, 246, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(190, 124, 124, 0.48);
   }
 
@@ -144,10 +144,6 @@
 
   .text-balance {
     text-wrap: balance;
-  }
-
-  .text-white {
-    color: rgb(var(--text-primary)) !important;
   }
 
   .font-display {

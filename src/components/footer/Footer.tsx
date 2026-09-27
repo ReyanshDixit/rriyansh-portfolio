@@ -11,7 +11,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-16">
         <div className="grid gap-8 md:grid-cols-3 items-start">
           <div className="space-y-2">
-            <h3 className="text-lg font-bold text-white">{PERSONAL.name}</h3>
+            <h3 className="text-lg font-bold text-ink-primary">{PERSONAL.name}</h3>
             <p className="text-sm text-ink-secondary">{PERSONAL.role}</p>
             <p className="text-sm text-ink-muted">{PERSONAL.location}</p>
           </div>
@@ -24,7 +24,7 @@ export function Footer() {
               <button
                 key={link.href}
                 onClick={() => handleNavClick(link.href)}
-                className="text-sm text-ink-secondary hover:text-white transition-colors text-left"
+                className="text-sm text-ink-secondary hover:text-ink-primary transition-colors text-left"
               >
                 {link.label}
               </button>
@@ -79,7 +79,7 @@ export function Footer() {
           </p>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="inline-flex items-center gap-2 text-xs font-medium text-ink-secondary hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-medium text-ink-secondary hover:text-ink-primary transition-colors"
           >
             Back to top
             <ArrowUp className="w-3.5 h-3.5" />

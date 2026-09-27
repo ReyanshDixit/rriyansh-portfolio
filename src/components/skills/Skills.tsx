@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { skillCategories } from "@/lib/skills";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -15,13 +14,13 @@ export function Skills() {
     <SectionWrapper id="skills" className="bg-bg-elevated/30">
       <SectionHeading label="Skills" title="Technologies I work with." subtitle="The tools I use to build, ship and learn." />
       <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-        {skills.map((skill, index) => (
-          <motion.div key={skill.name} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.32, delay: Math.min(index * 0.025, 0.25) }} className="group flex min-h-36 flex-col items-center justify-center gap-4 rounded-2xl border border-[#451111]/12 bg-white/60 p-4 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-accent hover:bg-[#E6ACAC]/30 hover:shadow-lg">
+        {skills.map((skill) => (
+          <div key={skill.name} className="group flex min-h-[156px] flex-col items-center justify-center gap-4 rounded-2xl border border-[#451111]/12 bg-white/60 p-4 text-center shadow-sm transition duration-200 hover:border-accent hover:bg-[#E6ACAC]/30 hover:shadow-md">
             <div className="grid h-12 w-12 place-items-center rounded-xl bg-white/80 p-2.5">
-              <img src={`https://cdn.simpleicons.org/${iconNames[skill.name] ?? "code"}/451111`} alt={`${skill.name} logo`} className="h-full w-full object-contain" />
+              <img src={`https://cdn.simpleicons.org/${iconNames[skill.name] ?? "code"}/451111`} alt={`${skill.name} logo`} loading="lazy" decoding="async" className="h-full w-full object-contain" />
             </div>
-            <span className="text-sm font-bold text-ink-primary">{skill.name}</span>
-          </motion.div>
+            <span className="min-h-10 content-center text-sm font-bold leading-tight text-ink-primary">{skill.name}</span>
+          </div>
         ))}
       </div>
     </SectionWrapper>

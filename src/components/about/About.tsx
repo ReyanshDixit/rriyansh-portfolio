@@ -62,7 +62,7 @@ export function About() {
                 <p className="text-xs font-medium text-ink-muted uppercase tracking-wider">
                   {card.label}
                 </p>
-                <p className="text-sm font-semibold text-white truncate">{card.value}</p>
+                <p className="text-sm font-semibold text-ink-primary truncate">{card.value}</p>
               </div>
             </motion.div>
           ))}

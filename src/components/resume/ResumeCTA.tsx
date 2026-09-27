@@ -38,7 +38,7 @@ export function ResumeCTA() {
 
           {!RESUME_AVAILABLE && (
             <p className="text-xs text-ink-muted mt-2">
-              Resume file will be available soon — contact me directly for a copy.
+              I’ll add soon.
             </p>
           )}
         </div>

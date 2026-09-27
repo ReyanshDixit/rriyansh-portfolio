@@ -37,7 +37,7 @@ export function GithubSection() {
             loading="lazy"
           />
           <div>
-            <h3 className="text-xl font-bold text-white">{PERSONAL.githubUsername}</h3>
+            <h3 className="text-xl font-bold text-ink-primary">{PERSONAL.githubUsername}</h3>
             <p className="text-sm text-ink-secondary">Building in public — real code, real projects.</p>
           </div>
         </div>
@@ -47,9 +47,7 @@ export function GithubSection() {
           rel="noopener noreferrer"
           size="lg"
         >
-          <Github className="w-4 h-4" />
-          Visit GitHub Profile
-          <ExternalLink className="w-3.5 h-3.5" />
+          GitHub
         </LiquidButton>
       </motion.div>
 
@@ -72,7 +70,7 @@ export function GithubSection() {
                 <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 text-accent mb-4">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h4 className="text-sm font-bold text-white mb-2">{item.title}</h4>
+                <h4 className="text-sm font-bold text-ink-primary mb-2">{item.title}</h4>
                 <p className="text-xs text-ink-secondary leading-relaxed">{item.description}</p>
               </motion.div>
             );
@@ -101,7 +99,7 @@ export function GithubSection() {
                 <Github className="w-4 h-4 text-ink-muted" />
                 <ExternalLink className="w-3.5 h-3.5 text-ink-muted opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
-              <h4 className="text-sm font-bold text-white group-hover:text-accent transition-colors mb-1">
+              <h4 className="text-sm font-bold text-ink-primary group-hover:text-accent transition-colors mb-1">
                 {project.name}
               </h4>
               <p className="text-xs text-ink-secondary leading-relaxed line-clamp-2">
