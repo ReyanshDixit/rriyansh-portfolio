@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Rubik', 'sans-serif'],
-        rubik: ['Rubik', 'sans-serif'],
+        sans: ['Manrope', 'sans-serif'],
+        rubik: ['Manrope', 'sans-serif'],
       },
       colors: {
         bg: {
@@ -14,49 +14,46 @@ export default {
           card: 'rgb(var(--bg-card))',
         },
         surface: {
-          DEFAULT: 'rgb(26 22 36)',
-          hover: 'rgb(42 36 54)',
+          DEFAULT: 'rgb(var(--bg-card) / <alpha-value>)',
+          hover: 'rgb(var(--blush) / <alpha-value>)',
         },
         line: {
-          DEFAULT: 'rgb(42 36 54)',
-          light: 'rgb(66 56 82)',
+          DEFAULT: 'rgb(var(--border) / <alpha-value>)',
+          light: 'rgb(var(--border-light) / <alpha-value>)',
         },
         ink: {
-          primary: 'rgb(245 243 250)',
-          secondary: 'rgb(167 162 185)',
-          muted: 'rgb(120 114 138)',
+          primary: 'rgb(var(--text-primary) / <alpha-value>)',
+          secondary: 'rgb(var(--text-secondary) / <alpha-value>)',
+          muted: 'rgb(var(--text-muted) / <alpha-value>)',
         },
         accent: {
-          DEFAULT: 'rgb(167 139 250)',
-          dark: 'rgb(139 92 246)',
-          glow: 'rgb(167 139 250)',
+          DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
+          dark: 'rgb(var(--accent-dark) / <alpha-value>)',
+          glow: 'rgb(var(--accent-glow) / <alpha-value>)',
+          foreground: 'rgb(var(--text-primary) / <alpha-value>)',
         },
         primary: {
-          DEFAULT: 'rgb(139 92 246)',
-          foreground: 'rgb(245 243 250)',
+          DEFAULT: 'rgb(var(--accent-dark) / <alpha-value>)',
+          foreground: 'rgb(var(--text-primary) / <alpha-value>)',
         },
         secondary: {
-          DEFAULT: 'rgb(76 63 102)',
-          foreground: 'rgb(245 243 250)',
+          DEFAULT: 'rgb(var(--blush) / <alpha-value>)',
+          foreground: 'rgb(var(--text-primary) / <alpha-value>)',
         },
         destructive: {
           DEFAULT: 'rgb(239 68 68)',
           foreground: 'rgb(245 243 250)',
         },
         muted: {
-          DEFAULT: 'rgb(42 36 54)',
-          foreground: 'rgb(167 162 185)',
-        },
-        accent: {
-          DEFAULT: 'rgb(167 139 250)',
-          foreground: 'rgb(245 243 250)',
+          DEFAULT: 'rgb(var(--blush) / <alpha-value>)',
+          foreground: 'rgb(var(--text-secondary) / <alpha-value>)',
         },
         ring: {
-          DEFAULT: 'rgb(139 92 246)',
+          DEFAULT: 'rgb(var(--accent-dark) / <alpha-value>)',
         },
         background: 'rgb(var(--bg))',
         foreground: 'rgb(var(--text-primary))',
-        input: 'rgb(66 56 82)',
+        input: 'rgb(var(--border-light) / <alpha-value>)',
       },
       borderRadius: {
         '2xl': '1rem',

@@ -46,7 +46,7 @@ export function Hero() {
 
         <motion.h1
           variants={item}
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] text-balance max-w-4xl"
+          className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] text-balance max-w-4xl"
         >
           Building ideas into{" "}
           <span className="text-accent-gradient">real software.</span>

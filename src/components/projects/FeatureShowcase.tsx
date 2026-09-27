@@ -25,7 +25,7 @@ export function FeatureShowcase() {
               <TrendingUp className="w-3.5 h-3.5" />
               Flagship Project
             </motion.span>
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white text-balance">
+            <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-ink-primary text-balance">
               {flagship.name}: From business idea to{" "}
               <span className="text-accent-gradient">actionable insights.</span>
             </h2>
@@ -43,13 +43,13 @@ export function FeatureShowcase() {
           href={flagship.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-black font-semibold text-sm hover:bg-accent-dark transition-all active:scale-95 shadow-lg shadow-accent/20"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-ink-primary font-semibold text-sm hover:bg-accent-dark transition-all active:scale-95 shadow-lg shadow-accent/20"
         >
           Explore {flagship.name} on GitHub
         </a>
         <a
           href={`mailto:${PERSONAL.email}`}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-line-light text-white font-semibold text-sm hover:border-accent/40 hover:bg-white/5 transition-all active:scale-95"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-line-light text-ink-primary font-semibold text-sm hover:border-accent/40 hover:bg-white/50 transition-all active:scale-95"
         >
           Discuss this project
         </a>
@@ -60,7 +60,7 @@ export function FeatureShowcase() {
 
 function FlagshipShowcase({ projectName, tags }: { projectName: string; tags: string[] }) {
   return (
-    <div className="h-full w-full rounded-2xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-black p-6 md:p-10 flex flex-col justify-between overflow-hidden relative">
+    <div className="h-full w-full rounded-2xl bg-gradient-to-br from-[#E6ACAC] via-[#fff8f7] to-[#99C2FF] p-6 md:p-10 flex flex-col justify-between overflow-hidden relative shadow-[0_24px_70px_rgba(69,17,17,0.18)]">
       <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none" />
       <div className="absolute top-0 right-0 w-96 h-96 rounded-full blur-[100px] opacity-25 bg-accent pointer-events-none" />
 
@@ -69,14 +69,14 @@ function FlagshipShowcase({ projectName, tags }: { projectName: string; tags: st
           {tags.slice(0, 4).map((tag) => (
             <span
               key={tag}
-              className="text-xs font-medium px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-ink-secondary"
+              className="text-xs font-medium px-2.5 py-1 rounded-md bg-white/55 border border-[#451111]/10 text-ink-secondary"
             >
               {tag}
             </span>
           ))}
         </div>
 
-        <h3 className="text-2xl md:text-4xl font-bold text-white tracking-tight">
+        <h3 className="font-display text-2xl md:text-4xl font-bold text-ink-primary tracking-tight">
           {projectName}
         </h3>
 
@@ -101,9 +101,9 @@ function FlagshipShowcase({ projectName, tags }: { projectName: string; tags: st
 
 function ShowcaseStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="p-3 md:p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
+    <div className="p-3 md:p-4 rounded-xl bg-white/55 border border-[#451111]/10 backdrop-blur-sm">
       <p className="text-xs text-ink-muted uppercase tracking-wider">{label}</p>
-      <p className="text-lg md:text-xl font-bold text-white mt-1">{value}</p>
+      <p className="text-lg md:text-xl font-bold text-ink-primary mt-1">{value}</p>
     </div>
   );
 }
@@ -114,7 +114,7 @@ function ShowcasePage({ name, active }: { name: string; active?: boolean }) {
       className={`flex items-center gap-3 px-4 py-2.5 rounded-lg border transition-colors ${
         active
           ? "bg-accent/10 border-accent/30"
-          : "bg-white/5 border-white/10"
+          : "bg-white/55 border-[#451111]/10"
       }`}
     >
       <div className={`w-2 h-2 rounded-full ${active ? "bg-accent" : "bg-ink-muted"}`} />

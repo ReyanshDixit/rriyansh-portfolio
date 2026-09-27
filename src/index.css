@@ -4,17 +4,18 @@
 
 @layer base {
   :root {
-    --bg: 12 10 18;
-    --bg-elevated: 20 17 28;
-    --bg-card: 26 22 36;
-    --border: 42 36 54;
-    --border-light: 66 56 82;
-    --text-primary: 245 243 250;
-    --text-secondary: 167 162 185;
-    --text-muted: 120 114 138;
-    --accent: 167 139 250;
-    --accent-dark: 139 92 246;
-    --accent-glow: 167 139 250;
+    --bg: 255 248 247;
+    --bg-elevated: 255 241 241;
+    --bg-card: 255 252 252;
+    --blush: 230 172 172;
+    --border: 190 124 124;
+    --border-light: 153 194 255;
+    --text-primary: 69 17 17;
+    --text-secondary: 111 55 55;
+    --text-muted: 142 85 85;
+    --accent: 153 194 255;
+    --accent-dark: 62 125 211;
+    --accent-glow: 153 194 255;
   }
 
   * {
@@ -30,7 +31,7 @@
   body {
     background-color: rgb(var(--bg));
     color: rgb(var(--text-primary));
-    font-family: "Rubik", sans-serif;
+    font-family: "Manrope", sans-serif;
     font-optical-sizing: auto;
     font-weight: 500;
     line-height: 1.5;
@@ -38,8 +39,8 @@
   }
 
   ::selection {
-    background-color: rgba(167, 139, 250, 0.3);
-    color: rgb(245 243 250);
+    background-color: rgb(var(--accent));
+    color: rgb(var(--text-primary));
   }
 
   ::-webkit-scrollbar {
@@ -50,11 +51,11 @@
     background: rgb(var(--bg));
   }
   ::-webkit-scrollbar-thumb {
-    background: rgb(66 56 82);
+    background: rgb(var(--blush));
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgb(82 70 102);
+    background: rgb(var(--accent));
   }
 
   :focus-visible {
@@ -66,34 +67,36 @@
 
 @layer components {
   .rubik {
-    font-family: "Rubik", sans-serif;
+    font-family: "Manrope", sans-serif;
     font-optical-sizing: auto;
     font-style: normal;
   }
 
   .glass {
-    background: rgba(26, 22, 36, 0.6);
+    background: rgba(255, 252, 252, 0.72);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(66, 56, 82, 0.4);
+    border: 1px solid rgba(190, 124, 124, 0.38);
   }
 
   .glass-strong {
-    background: rgba(20, 17, 28, 0.85);
+    background: rgba(255, 246, 246, 0.9);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(66, 56, 82, 0.5);
+    border: 1px solid rgba(190, 124, 124, 0.48);
   }
 
   .text-gradient {
-    background: linear-gradient(135deg, rgb(245 243 250) 0%, rgb(167 162 185) 100%);
+    background: linear-gradient(135deg, rgb(69 17 17) 0%, rgb(111 55 55) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .text-accent-gradient {
-    background: linear-gradient(135deg, rgb(167 139 250) 0%, rgb(139 92 246) 100%);
+    background: linear-gradient(120deg, rgb(69 17 17) 0%, rgb(62 125 211) 55%, rgb(153 194 255) 100%);
+    background-size: 200% auto;
+    animation: gradient-shift 5s ease infinite;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -108,7 +111,7 @@
     inset: 0;
     padding: 1px;
     border-radius: inherit;
-    background: linear-gradient(135deg, rgba(167, 139, 250, 0.5), rgba(66, 56, 82, 0.1));
+    background: linear-gradient(135deg, rgba(153, 194, 255, 0.85), rgba(230, 172, 172, 0.55));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
@@ -117,13 +120,13 @@
 
   .bg-grid {
     background-image:
-      linear-gradient(rgba(66, 56, 82, 0.15) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(66, 56, 82, 0.15) 1px, transparent 1px);
+      linear-gradient(rgba(69, 17, 17, 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(69, 17, 17, 0.09) 1px, transparent 1px);
     background-size: 48px 48px;
   }
 
   .bg-dots {
-    background-image: radial-gradient(rgba(66, 56, 82, 0.25) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(69, 17, 17, 0.22) 1px, transparent 1px);
     background-size: 24px 24px;
   }
 }
@@ -141,6 +144,24 @@
 
   .text-balance {
     text-wrap: balance;
+  }
+
+  .text-white {
+    color: rgb(var(--text-primary)) !important;
+  }
+
+  .font-display {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+
+  .blush-panel {
+    background: linear-gradient(135deg, rgba(230, 172, 172, 0.72), rgba(255, 248, 247, 0.94));
+    border: 1px solid rgba(69, 17, 17, 0.14);
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% center; }
+    50% { background-position: 100% center; }
   }
 
   @media (prefers-reduced-motion: reduce) {

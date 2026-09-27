@@ -12,7 +12,7 @@ export function ResumeCTA() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="relative p-8 md:p-16 rounded-3xl glass-strong border border-accent/20 overflow-hidden text-center"
+        className="relative p-8 md:p-16 rounded-3xl blush-panel overflow-hidden text-center shadow-[0_20px_70px_rgba(69,17,17,0.10)]"
       >
         <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none" />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full blur-[120px] opacity-20 bg-accent pointer-events-none" />
@@ -23,7 +23,7 @@ export function ResumeCTA() {
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white text-balance">
+            <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-ink-primary text-balance">
               Want the complete picture?
             </h2>
             <p className="text-base md:text-lg text-ink-secondary leading-relaxed text-balance">
