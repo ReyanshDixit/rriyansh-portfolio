@@ -5,24 +5,24 @@ export function AnimatedBackground() {
 
       <div
         className="absolute top-[10%] left-[5%] h-[320px] w-[320px] rounded-full blur-[100px] opacity-20"
-        style={{ background: "radial-gradient(circle, rgb(230 172 172), transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, rgb(var(--text-primary) / 0.08), transparent 70%)" }}
       />
 
       <div
         className="absolute bottom-[20%] right-[10%] h-[360px] w-[360px] rounded-full blur-[110px] opacity-15"
-        style={{ background: "radial-gradient(circle, rgb(153 194 255), transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, rgb(var(--text-primary) / 0.06), transparent 70%)" }}
       />
 
       <div
         className="absolute top-[40%] right-[30%] h-[240px] w-[240px] rounded-full blur-[90px] opacity-10"
-        style={{ background: "radial-gradient(circle, rgb(69 17 17), transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, rgb(var(--text-primary) / 0.05), transparent 70%)" }}
       />
 
       <div
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(to bottom, rgba(255,248,247,.15) 0%, rgb(255 248 247) 92%), linear-gradient(to top, rgba(255,248,247,.1) 0%, rgb(255 248 247) 92%)",
+            "linear-gradient(to bottom, rgb(var(--bg) / 0.15) 0%, rgb(var(--bg)) 92%), linear-gradient(to top, rgb(var(--bg) / 0.1) 0%, rgb(var(--bg)) 92%)",
         }}
       />
     </div>

@@ -109,7 +109,7 @@ export function GithubSection() {
                 <div className="flex flex-wrap gap-1.5 mt-3">
                   {project.languages.slice(0, 3).map((lang) => (
                     <span key={lang.name} className="text-[10px] text-ink-muted flex items-center gap-1">
-                      <span className="w-2 h-2 rounded-full" style={{ backgroundColor: lang.color }} />
+                      <span className="w-2 h-2 rounded-full bg-ink-primary" />
                       {lang.name}
                     </span>
                   ))}

@@ -71,14 +71,14 @@ export function Journey() {
                     </span>
                   </div>
 
-                  <h3 className="text-lg md:text-xl font-bold text-white mb-2">{step.title}</h3>
+                  <h3 className="text-lg md:text-xl font-bold text-ink-primary mb-2">{step.title}</h3>
                   <p className="text-sm text-ink-secondary leading-relaxed mb-4">{step.description}</p>
 
                   <div className="flex flex-wrap gap-2">
                     {step.items.map((item) => (
                       <span
                         key={item}
-                        className="text-xs font-medium px-2.5 py-1 rounded-md bg-white/5 border border-line/40 text-ink-secondary"
+                        className="text-xs font-medium px-2.5 py-1 rounded-md bg-bg-elevated border border-line/40 text-ink-secondary"
                       >
                         {item}
                       </span>

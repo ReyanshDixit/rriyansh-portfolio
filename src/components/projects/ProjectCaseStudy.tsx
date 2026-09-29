@@ -50,14 +50,14 @@ export function ProjectCaseStudy({
                   <span className="text-xs font-mono font-semibold text-ink-muted tracking-wider shrink-0">
                     {project.number}
                   </span>
-                  <h2 className="text-lg md:text-xl font-bold text-white truncate">
+                  <h2 className="text-lg md:text-xl font-bold text-ink-primary truncate">
                     {project.name}
                   </h2>
                 </div>
                 <button
                   onClick={onClose}
                   aria-label="Close case study"
-                  className="flex items-center justify-center w-10 h-10 rounded-lg text-ink-secondary hover:text-white hover:bg-white/5 transition-colors shrink-0"
+                  className="flex items-center justify-center w-10 h-10 rounded-lg text-ink-secondary hover:text-ink-primary hover:bg-bg-elevated transition-colors shrink-0"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -88,14 +88,14 @@ export function ProjectCaseStudy({
                         <div
                           key={lang.name}
                           className="h-full"
-                          style={{ width: `${lang.pct}%`, backgroundColor: lang.color }}
+                          style={{ width: `${lang.pct}%`, backgroundColor: "rgb(var(--text-primary))" }}
                         />
                       ))}
                     </div>
                     <div className="flex flex-wrap gap-4 mt-3">
                       {project.languages.map((lang) => (
                         <span key={lang.name} className="text-xs text-ink-muted flex items-center gap-1.5">
-                          <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: lang.color }} />
+                          <span className="w-2.5 h-2.5 rounded-full bg-ink-primary" />
                           {lang.name} {lang.pct}%
                         </span>
                       ))}
@@ -185,7 +185,7 @@ function CaseStudySection({
         <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-accent/10 border border-accent/20 text-accent text-xs font-bold">
           <Icon className="w-4 h-4" />
         </div>
-        <h3 className="text-base font-semibold text-white">{title}</h3>
+        <h3 className="text-base font-semibold text-ink-primary">{title}</h3>
       </div>
       <div className="pl-11">{children}</div>
     </motion.div>

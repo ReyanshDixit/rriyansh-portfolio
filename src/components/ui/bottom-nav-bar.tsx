@@ -30,13 +30,15 @@ export function BottomNavBar({ className }: { className?: string }) {
   }, []);
 
   return (
-    <motion.nav
-      initial={{ y: 24, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ type: "spring", stiffness: 300, damping: 26 }}
-      aria-label="Portfolio navigation"
-      className={cn("fixed inset-x-0 bottom-4 z-50 mx-auto flex h-[58px] w-fit max-w-[calc(100vw-1.5rem)] items-center gap-1 overflow-x-auto rounded-full border border-[#451111]/15 bg-[#fff8f7]/90 p-2 shadow-xl shadow-[#451111]/15 backdrop-blur-xl", className)}
-    >
+    <>
+      <motion.a initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} href="#home" aria-label="Riyansh Dixit — home" className="fixed left-5 top-5 z-50 grid h-11 w-11 place-items-center rounded-xl border border-line bg-bg-card text-xl font-black tracking-[-0.14em] text-ink-primary shadow-sm transition-transform hover:scale-105">R<span className="sr-only">iyansh Dixit</span></motion.a>
+      <motion.nav
+        initial={{ y: 24, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 300, damping: 26 }}
+        aria-label="Portfolio navigation"
+        className={cn("fixed inset-x-0 bottom-4 z-50 mx-auto flex h-[58px] w-fit max-w-[calc(100vw-1.5rem)] items-center gap-1 overflow-x-auto rounded-full border border-line bg-bg-card/90 p-2 shadow-xl shadow-black/10 backdrop-blur-xl", className)}
+      >
       {navItems.map((item, index) => {
         const Icon = item.icon;
         const active = activeIndex === index;
@@ -49,7 +51,7 @@ export function BottomNavBar({ className }: { className?: string }) {
               setActiveIndex(index);
               document.querySelector(item.href)?.scrollIntoView({ behavior: "smooth", block: "start" });
             }}
-            className={cn("flex h-10 shrink-0 items-center rounded-full px-3 text-ink-muted transition-colors", active ? "gap-2 bg-accent/45 text-ink-primary" : "hover:bg-[#E6ACAC]/35 hover:text-ink-primary")}
+            className={cn("flex h-10 shrink-0 items-center rounded-full px-3 text-ink-muted transition-colors", active ? "gap-2 bg-accent text-accent-foreground" : "hover:bg-bg-elevated hover:text-ink-primary")}
             aria-label={item.label}
           >
             <Icon size={20} strokeWidth={2.1} />
@@ -63,6 +65,7 @@ export function BottomNavBar({ className }: { className?: string }) {
           </motion.button>
         );
       })}
-    </motion.nav>
+      </motion.nav>
+    </>
   );
 }

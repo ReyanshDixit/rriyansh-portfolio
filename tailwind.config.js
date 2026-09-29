@@ -4,19 +4,19 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Josefin Sans', 'sans-serif'],
-        rubik: ['Rubik', 'sans-serif'],
-        display: ['Anton', 'sans-serif'],
+        sans: ['OpenAI Sans', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        rubik: ['OpenAI Sans', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        display: ['OpenAI Sans', 'Helvetica Neue', 'Arial', 'sans-serif'],
       },
       colors: {
         bg: {
-          DEFAULT: 'rgb(var(--bg))',
-          elevated: 'rgb(var(--bg-elevated))',
-          card: 'rgb(var(--bg-card))',
+          DEFAULT: 'rgb(var(--bg) / <alpha-value>)',
+          elevated: 'rgb(var(--bg-elevated) / <alpha-value>)',
+          card: 'rgb(var(--bg-card) / <alpha-value>)',
         },
         surface: {
           DEFAULT: 'rgb(var(--bg-card) / <alpha-value>)',
-          hover: 'rgb(var(--blush) / <alpha-value>)',
+          hover: 'rgb(var(--bg-elevated) / <alpha-value>)',
         },
         line: {
           DEFAULT: 'rgb(var(--border) / <alpha-value>)',
@@ -31,22 +31,22 @@ export default {
           DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
           dark: 'rgb(var(--accent-dark) / <alpha-value>)',
           glow: 'rgb(var(--accent-glow) / <alpha-value>)',
-          foreground: 'rgb(var(--text-primary) / <alpha-value>)',
+          foreground: 'rgb(var(--text-inverse) / <alpha-value>)',
         },
         primary: {
-          DEFAULT: 'rgb(var(--accent-dark) / <alpha-value>)',
-          foreground: 'rgb(var(--text-primary) / <alpha-value>)',
+          DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
+          foreground: 'rgb(var(--text-inverse) / <alpha-value>)',
         },
         secondary: {
-          DEFAULT: 'rgb(var(--blush) / <alpha-value>)',
+          DEFAULT: 'rgb(var(--bg-elevated) / <alpha-value>)',
           foreground: 'rgb(var(--text-primary) / <alpha-value>)',
         },
         destructive: {
-          DEFAULT: 'rgb(239 68 68)',
-          foreground: 'rgb(245 243 250)',
+          DEFAULT: 'rgb(var(--text-primary) / <alpha-value>)',
+          foreground: 'rgb(var(--text-inverse) / <alpha-value>)',
         },
         muted: {
-          DEFAULT: 'rgb(var(--blush) / <alpha-value>)',
+          DEFAULT: 'rgb(var(--bg-elevated) / <alpha-value>)',
           foreground: 'rgb(var(--text-secondary) / <alpha-value>)',
         },
         ring: {

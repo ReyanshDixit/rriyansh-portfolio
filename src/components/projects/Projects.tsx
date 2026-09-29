@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Github, ExternalLink } from "lucide-react";
+import { ArrowUpRight, Github, ExternalLink } from "lucide-react";
 import { projects, type Project } from "@/lib/projects";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionHeading";
 import { ShinyBordersButton } from "@/components/ui/shiny-borders-button";
@@ -19,14 +19,9 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
         subtitle="Every project here is public on GitHub with actual implementations — not placeholders or tutorial copies."
       />
 
-      <div className="mt-12 flex items-center justify-end gap-2">
-        <button onClick={() => showProject(activeIndex - 1)} aria-label="Previous project" className="grid h-11 w-11 place-items-center rounded-full border border-line/50 bg-white/60 text-ink-primary transition hover:bg-[#E6ACAC]/55"><ArrowLeft size={18} /></button>
-        <span className="min-w-20 text-center text-xs font-bold tracking-widest text-ink-muted">{String(activeIndex + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
-        <button onClick={() => showProject(activeIndex + 1)} aria-label="Next project" className="grid h-11 w-11 place-items-center rounded-full border border-line/50 bg-white/60 text-ink-primary transition hover:bg-[#99C2FF]/50"><ArrowRight size={18} /></button>
-      </div>
-      <div className="mt-5 overflow-hidden">
-        <motion.div key={current.id} initial={{ opacity: 0, x: 36 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.35, ease: "easeOut" }}>
-          <ProjectCard project={current} index={activeIndex} onSelect={() => onSelectProject(current.id)} />
+      <div className="mt-12 overflow-hidden cursor-grab active:cursor-grabbing" aria-label="Projects. Drag or swipe to browse.">
+        <motion.div key={current.id} drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.08} onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 48) showProject(activeIndex + (info.offset.x < 0 ? 1 : -1)); }} initial={{ opacity: 0, x: 36 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.35, ease: "easeOut" }}>
+          <ProjectCard project={current} onSelect={() => onSelectProject(current.id)} />
         </motion.div>
       </div>
     </SectionWrapper>
@@ -35,11 +30,9 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
 
 function ProjectCard({
   project,
-  index,
   onSelect,
 }: {
   project: Project;
-  index: number;
   onSelect: () => void;
 }) {
   return (
@@ -69,7 +62,7 @@ function ProjectCard({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${project.name} on GitHub`}
-            className="flex items-center justify-center w-9 h-9 rounded-lg text-ink-muted hover:text-white hover:bg-white/5 transition-colors"
+          className="flex items-center justify-center w-9 h-9 rounded-lg text-ink-muted hover:text-ink-primary hover:bg-bg-elevated transition-colors"
           >
             <Github className="w-4 h-4" />
           </a>
@@ -79,7 +72,7 @@ function ProjectCard({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${project.name} live demo`}
-              className="flex items-center justify-center w-9 h-9 rounded-lg text-ink-muted hover:text-white hover:bg-white/5 transition-colors"
+              className="flex items-center justify-center w-9 h-9 rounded-lg text-ink-muted hover:text-ink-primary hover:bg-bg-elevated transition-colors"
             >
               <ExternalLink className="w-4 h-4" />
             </a>
@@ -87,7 +80,7 @@ function ProjectCard({
         </div>
       </div>
 
-      <h3 className="text-xl md:text-2xl font-bold text-white mb-2 group-hover:text-accent transition-colors">
+      <h3 className="text-xl md:text-2xl font-bold text-ink-primary mb-2 group-hover:text-ink-primary transition-colors">
         {project.name}
       </h3>
       <p className="text-sm md:text-base text-ink-secondary leading-relaxed mb-4">
@@ -98,7 +91,7 @@ function ProjectCard({
         {project.tags.slice(0, 6).map((tag) => (
           <span
             key={tag}
-            className="text-xs font-medium px-2.5 py-1 rounded-md bg-white/5 border border-line/40 text-ink-secondary"
+            className="text-xs font-medium px-2.5 py-1 rounded-md bg-bg-elevated border border-line/40 text-ink-secondary"
           >
             {tag}
           </span>
@@ -111,7 +104,7 @@ function ProjectCard({
             <div
               key={lang.name}
               className="h-full transition-all duration-500"
-              style={{ width: `${lang.pct}%`, backgroundColor: lang.color }}
+              style={{ width: `${lang.pct}%`, backgroundColor: "rgb(var(--text-primary))" }}
               title={`${lang.name} ${lang.pct}%`}
             />
           ))}

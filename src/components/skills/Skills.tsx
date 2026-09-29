@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import { skillCategories } from "@/lib/skills";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -10,14 +11,37 @@ const iconNames: Record<string, string> = {
 
 export function Skills() {
   const skills = skillCategories.flatMap((category) => category.skills);
+  const railRef = useRef<HTMLDivElement>(null);
+  const [drag, setDrag] = useState<{ x: number; scrollLeft: number } | null>(null);
+
+  const beginDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    rail.setPointerCapture(event.pointerId);
+    setDrag({ x: event.clientX, scrollLeft: rail.scrollLeft });
+  };
+
+  const dragRail = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!drag || !railRef.current) return;
+    railRef.current.scrollLeft = drag.scrollLeft - (event.clientX - drag.x);
+  };
+
   return (
     <SectionWrapper id="skills" className="bg-bg-elevated/30">
       <SectionHeading label="Skills" title="Technologies I work with." subtitle="The tools I use to build, ship and learn." />
-      <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+      <div
+        ref={railRef}
+        className="mt-14 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-4 pr-4 cursor-grab select-none active:cursor-grabbing"
+        onPointerDown={beginDrag}
+        onPointerMove={dragRail}
+        onPointerUp={() => setDrag(null)}
+        onPointerCancel={() => setDrag(null)}
+        aria-label="Technology list. Drag or swipe to explore."
+      >
         {skills.map((skill) => (
-          <div key={skill.name} className="group flex min-h-[156px] flex-col items-center justify-center gap-4 rounded-2xl border border-[#451111]/12 bg-white/60 p-4 text-center shadow-sm transition duration-200 hover:border-accent hover:bg-[#E6ACAC]/30 hover:shadow-md">
-            <div className="grid h-12 w-12 place-items-center rounded-xl bg-white/80 p-2.5">
-              <img src={`https://cdn.simpleicons.org/${iconNames[skill.name] ?? "code"}/451111`} alt={`${skill.name} logo`} loading="lazy" decoding="async" className="h-full w-full object-contain" />
+          <div key={skill.name} className="group flex min-h-[156px] min-w-[164px] snap-start flex-col items-center justify-center gap-4 rounded-2xl border border-line/60 bg-bg-card p-4 text-center shadow-sm transition duration-200 hover:border-ink-primary hover:bg-bg-elevated hover:shadow-md">
+            <div className="grid h-12 w-12 place-items-center rounded-xl bg-bg-elevated p-2.5">
+              <img src={`https://cdn.simpleicons.org/${iconNames[skill.name] ?? "code"}/000000`} alt={`${skill.name} logo`} loading="lazy" decoding="async" draggable={false} className="skill-icon h-full w-full object-contain" />
             </div>
             <span className="min-h-10 content-center text-sm font-bold leading-tight text-ink-primary">{skill.name}</span>
           </div>

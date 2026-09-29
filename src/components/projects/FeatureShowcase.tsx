@@ -11,7 +11,7 @@ export function FeatureShowcase() {
   return (
     <section className="relative mx-auto w-full max-w-7xl px-4 py-16 md:px-6 md:py-24">
       <div className="flex flex-col items-center gap-4 text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-white/55 px-3 py-1.5 text-xs font-semibold tracking-wide text-accent">
+        <span className="inline-flex items-center gap-2 rounded-full border border-line bg-bg-card px-3 py-1.5 text-xs font-semibold tracking-wide text-ink-primary">
           <TrendingUp className="w-3.5 h-3.5" /> Flagship Project
         </span>
         <h2 className="font-display text-3xl font-bold tracking-tight text-ink-primary md:text-5xl">
@@ -28,13 +28,13 @@ export function FeatureShowcase() {
           href={flagship.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-ink-primary font-semibold text-sm hover:bg-accent-dark transition-all active:scale-95 shadow-lg shadow-accent/20"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-accent-foreground font-semibold text-sm hover:bg-accent-dark transition-all active:scale-95 shadow-lg shadow-black/10"
         >
           Explore {flagship.name} on GitHub
         </a>
         <a
           href={`mailto:${PERSONAL.email}`}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-line-light text-ink-primary font-semibold text-sm hover:border-accent/40 hover:bg-white/50 transition-all active:scale-95"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-line-light text-ink-primary font-semibold text-sm hover:border-ink-primary hover:bg-bg-elevated transition-all active:scale-95"
         >
           Discuss this project
         </a>
@@ -45,7 +45,7 @@ export function FeatureShowcase() {
 
 function FlagshipShowcase({ projectName, tags }: { projectName: string; tags: string[] }) {
   return (
-    <div className="h-full w-full rounded-2xl bg-gradient-to-br from-[#E6ACAC] via-[#fff8f7] to-[#99C2FF] p-6 md:p-10 flex flex-col justify-between overflow-hidden relative shadow-[0_24px_70px_rgba(69,17,17,0.18)]">
+    <div className="h-full w-full rounded-2xl border border-line bg-bg-elevated p-6 md:p-10 flex flex-col justify-between overflow-hidden relative shadow-[0_24px_70px_rgb(0_0_0_/_0.10)]">
       <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none" />
       <div className="absolute top-0 right-0 w-96 h-96 rounded-full blur-[100px] opacity-25 bg-accent pointer-events-none" />
 
@@ -54,7 +54,7 @@ function FlagshipShowcase({ projectName, tags }: { projectName: string; tags: st
           {tags.slice(0, 4).map((tag) => (
             <span
               key={tag}
-              className="text-xs font-medium px-2.5 py-1 rounded-md bg-white/55 border border-[#451111]/10 text-ink-secondary"
+              className="text-xs font-medium px-2.5 py-1 rounded-md bg-bg-card border border-line text-ink-secondary"
             >
               {tag}
             </span>
@@ -86,7 +86,7 @@ function FlagshipShowcase({ projectName, tags }: { projectName: string; tags: st
 
 function ShowcaseStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="p-3 md:p-4 rounded-xl bg-white/55 border border-[#451111]/10 backdrop-blur-sm">
+    <div className="p-3 md:p-4 rounded-xl bg-bg-card border border-line backdrop-blur-sm">
       <p className="text-xs text-ink-muted uppercase tracking-wider">{label}</p>
       <p className="text-lg md:text-xl font-bold text-ink-primary mt-1">{value}</p>
     </div>
@@ -98,12 +98,12 @@ function ShowcasePage({ name, active }: { name: string; active?: boolean }) {
     <div
       className={`flex items-center gap-3 px-4 py-2.5 rounded-lg border transition-colors ${
         active
-          ? "bg-accent/10 border-accent/30"
-          : "bg-white/55 border-[#451111]/10"
+          ? "bg-accent text-accent-foreground border-accent"
+          : "bg-bg-card border-line"
       }`}
     >
-      <div className={`w-2 h-2 rounded-full ${active ? "bg-accent" : "bg-ink-muted"}`} />
-      <span className={`text-sm font-medium ${active ? "text-accent" : "text-ink-secondary"}`}>
+      <div className={`w-2 h-2 rounded-full ${active ? "bg-accent-foreground" : "bg-ink-muted"}`} />
+      <span className={`text-sm font-medium ${active ? "text-accent-foreground" : "text-ink-secondary"}`}>
         {name}
       </span>
     </div>
