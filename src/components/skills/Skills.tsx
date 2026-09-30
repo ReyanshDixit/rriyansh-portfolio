@@ -29,7 +29,7 @@ export function Skills() {
         if (loopWidth > 0) {
           rail.scrollLeft = rail.scrollLeft >= loopWidth
             ? rail.scrollLeft - loopWidth
-            : rail.scrollLeft + elapsed * 0.075;
+            : rail.scrollLeft + elapsed * 0.04;
         }
       }
       frame = window.requestAnimationFrame(move);

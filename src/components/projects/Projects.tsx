@@ -19,12 +19,29 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
         subtitle="Every project here is public on GitHub with actual implementations — not placeholders or tutorial copies."
       />
 
-      <div className="mt-12">
+      <div className="mt-12 md:hidden space-y-6">
+        {projects.map((project) => (
+          <button
+            key={project.id}
+            type="button"
+            onClick={() => onSelectProject(project.id)}
+            className="flex min-h-[280px] w-full flex-col rounded-[2rem] border border-line bg-bg-elevated p-8 text-left transition-transform duration-300 active:scale-[0.98]"
+            aria-label={`View ${project.name} case study`}
+          >
+            <span className="font-display text-5xl tracking-[-0.08em] text-ink-primary">{project.number}.</span>
+            <h3 className="mt-7 text-2xl text-ink-primary">{project.name}</h3>
+            <p className="mt-4 text-base leading-relaxed text-ink-secondary">{project.tagline}</p>
+            <span className="mt-auto pt-6 text-sm text-ink-primary">View project <ArrowUpRight className="inline-block h-4 w-4" /></span>
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-12 hidden md:block">
         <motion.p key={current.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="mb-3 font-display text-6xl tracking-[-0.08em] text-ink-primary md:text-8xl">
           {current.number}
         </motion.p>
         <div className="overflow-hidden cursor-grab active:cursor-grabbing" aria-label="Projects. Drag or swipe to browse.">
-        <motion.div key={current.id} drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.08} onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 48) showProject(activeIndex + (info.offset.x < 0 ? 1 : -1)); }} initial={{ opacity: 0, x: 36 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.35, ease: "easeOut" }}>
+        <motion.div key={current.id} drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.08} onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 48) showProject(activeIndex + (info.offset.x < 0 ? 1 : -1)); }} initial={{ opacity: 0, x: 36 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.55, ease: "easeOut" }}>
           <ProjectCard project={current} onSelect={() => onSelectProject(current.id)} />
         </motion.div>
         </div>
