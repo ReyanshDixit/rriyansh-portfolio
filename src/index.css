@@ -22,12 +22,12 @@
     font-family: var(--font-sans);
     font-feature-settings: var(--font-sans--font-feature-settings);
     font-optical-sizing: auto;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.5;
     overflow-x: hidden;
   }
 
-  body * { font-weight: 400 !important; }
+  body * { font-weight: 500 !important; }
 
   ::selection {
     background-color: rgb(var(--accent));
@@ -58,7 +58,7 @@
 
 @layer components {
   .rubik { font-family: var(--font-sans); font-feature-settings: var(--font-sans--font-feature-settings); }
-  .font-display, h1, h2, h3 { font-family: var(--font-display); font-feature-settings: var(--font-sans--font-feature-settings); font-weight: 450 !important; }
+  .font-display, h1, h2, h3 { font-family: var(--font-display); font-feature-settings: var(--font-sans--font-feature-settings); font-weight: 500 !important; }
 
   .glass {
     background: rgb(var(--bg-card) / 0.88);

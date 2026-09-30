@@ -20,13 +20,4 @@ export const PERSONAL = {
   resumeUrl: "/resume.pdf",
 } as const;
 
-export const NAV_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Journey", href: "#journey" },
-  { label: "Contact", href: "#contact" },
-] as const;
-
 export const RESUME_AVAILABLE = false;

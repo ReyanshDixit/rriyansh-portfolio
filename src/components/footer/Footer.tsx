@@ -1,34 +1,15 @@
 import { Github, Linkedin, Mail, FileDown, ArrowUp } from "lucide-react";
-import { PERSONAL, NAV_LINKS } from "@/lib/constants";
+import { PERSONAL } from "@/lib/constants";
 
 export function Footer() {
-  const handleNavClick = (href: string) => {
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <footer className="relative border-t border-line/40 bg-bg-elevated/30">
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-16">
-        <div className="grid gap-8 md:grid-cols-3 items-start">
+        <div className="grid gap-8 md:grid-cols-2 items-start">
           <div className="space-y-2">
             <h3 className="text-lg font-bold text-ink-primary">{PERSONAL.name}</h3>
             <p className="text-sm text-ink-secondary">{PERSONAL.role}</p>
             <p className="text-sm text-ink-muted">{PERSONAL.location}</p>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <h4 className="text-xs font-semibold text-ink-muted uppercase tracking-wider mb-1">
-              Navigation
-            </h4>
-            {NAV_LINKS.map((link) => (
-              <button
-                key={link.href}
-                onClick={() => handleNavClick(link.href)}
-                className="text-sm text-ink-secondary hover:text-ink-primary transition-colors text-left"
-              >
-                {link.label}
-              </button>
-            ))}
           </div>
 
           <div className="flex flex-col gap-3">

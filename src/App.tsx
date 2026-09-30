@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { Navbar } from "@/components/navbar/Navbar";
 import { Hero } from "@/components/hero/Hero";
 import { About } from "@/components/about/About";
 import { Skills } from "@/components/skills/Skills";
@@ -47,8 +46,6 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-bg text-ink-primary rubik">
-      <Navbar />
-
       <main>
         <Hero />
         <About />

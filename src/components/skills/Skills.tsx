@@ -5,7 +5,7 @@ import { SectionWrapper, SectionHeading } from "@/components/ui/SectionHeading";
 const iconNames: Record<string, string> = {
   HTML: "html5", CSS: "css", JavaScript: "javascript", TypeScript: "typescript", "Tailwind CSS": "tailwindcss", Motion: "framer",
   React: "react", "Node.js": "nodedotjs", Python: "python", Supabase: "supabase", Firebase: "firebase", MongoDB: "mongodb", SQL: "postgresql",
-  AWS: "amazonwebservices", Railway: "railway", Render: "render", Netlify: "netlify", Cloudflare: "cloudflare", "Oracle Cloud": "oracle", "VPS / RDP": "linux",
+  AWS: "amazonaws", Railway: "railway", Render: "render", Netlify: "netlify", Cloudflare: "cloudflare", "Oracle Cloud": "oracle", "VPS / RDP": "linux",
   "Machine Learning": "scikitlearn", "Deep Learning": "pytorch", CNN: "tensorflow", RNN: "keras", NLP: "huggingface", "Computer Vision": "opencv", "Generative AI": "openai", "Recommendation Systems": "python",
 };
 
