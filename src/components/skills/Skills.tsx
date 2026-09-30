@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { skillCategories } from "@/lib/skills";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -12,7 +12,7 @@ const iconNames: Record<string, string> = {
 export function Skills() {
   const skills = skillCategories.flatMap((category) => category.skills);
   const railRef = useRef<HTMLDivElement>(null);
-  const [drag, setDrag] = useState<{ x: number; scrollLeft: number } | null>(null);
+  const dragRef = useRef<{ x: number; scrollLeft: number } | null>(null);
   const marqueeSkills = [...skills, ...skills];
 
   useEffect(() => {
@@ -20,27 +20,34 @@ export function Skills() {
     if (!rail || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let frame = 0;
-    const move = () => {
-      if (!drag) {
+    let previousTime = performance.now();
+    const move = (time: number) => {
+      const elapsed = Math.min(time - previousTime, 48);
+      previousTime = time;
+      if (!dragRef.current) {
         const loopWidth = rail.scrollWidth / 2;
-        rail.scrollLeft = rail.scrollLeft >= loopWidth ? rail.scrollLeft - loopWidth : rail.scrollLeft + 0.8;
+        if (loopWidth > 0) {
+          rail.scrollLeft = rail.scrollLeft >= loopWidth
+            ? rail.scrollLeft - loopWidth
+            : rail.scrollLeft + elapsed * 0.075;
+        }
       }
       frame = window.requestAnimationFrame(move);
     };
     frame = window.requestAnimationFrame(move);
     return () => window.cancelAnimationFrame(frame);
-  }, [drag]);
+  }, []);
 
   const beginDrag = (event: React.PointerEvent<HTMLDivElement>) => {
     const rail = railRef.current;
     if (!rail) return;
     rail.setPointerCapture(event.pointerId);
-    setDrag({ x: event.clientX, scrollLeft: rail.scrollLeft });
+    dragRef.current = { x: event.clientX, scrollLeft: rail.scrollLeft };
   };
 
   const dragRail = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!drag || !railRef.current) return;
-    railRef.current.scrollLeft = drag.scrollLeft - (event.clientX - drag.x);
+    if (!dragRef.current || !railRef.current) return;
+    railRef.current.scrollLeft = dragRef.current.scrollLeft - (event.clientX - dragRef.current.x);
   };
 
   return (
@@ -48,11 +55,12 @@ export function Skills() {
       <SectionHeading label="Skills" title="Technologies I work with." subtitle="The tools I use to build, ship and learn." />
       <div
         ref={railRef}
-        className="mt-14 flex gap-3 overflow-x-hidden pb-4 pr-4 cursor-grab select-none active:cursor-grabbing"
+        className="mt-14 flex touch-pan-y gap-3 overflow-x-hidden pb-4 pr-4 cursor-grab select-none active:cursor-grabbing"
         onPointerDown={beginDrag}
         onPointerMove={dragRail}
-        onPointerUp={() => setDrag(null)}
-        onPointerCancel={() => setDrag(null)}
+        onPointerUp={() => { dragRef.current = null; }}
+        onPointerCancel={() => { dragRef.current = null; }}
+        onLostPointerCapture={() => { dragRef.current = null; }}
         aria-label="Technology list. Continuously scrolling technology logos."
       >
         {marqueeSkills.map((skill, index) => (
