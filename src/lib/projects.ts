@@ -16,7 +16,7 @@ export interface Project {
   github: string;
   liveUrl?: string;
   featured: boolean;
-  languages: { name: string; pct: number; color: string }[];
+  languages: { name: string; pct: number }[];
   caseStudy: {
     problem: string;
     solution: string;
@@ -41,10 +41,10 @@ export const projects: Project[] = [
     github: "https://github.com/rriyansh/udyamai",
     featured: true,
     languages: [
-      { name: "TypeScript", pct: 89, color: "#3178c6" },
-      { name: "JavaScript", pct: 9, color: "#f1e05a" },
-      { name: "Motoko", pct: 8, color: "#f77f00" },
-      { name: "CSS", pct: 2, color: "#563d7c" },
+      { name: "TypeScript", pct: 89 },
+      { name: "JavaScript", pct: 9 },
+      { name: "Motoko", pct: 8 },
+      { name: "CSS", pct: 2 },
     ],
     caseStudy: {
       problem:
@@ -92,9 +92,9 @@ export const projects: Project[] = [
     github: "https://github.com/rriyansh/VeltoGram",
     featured: true,
     languages: [
-      { name: "TypeScript", pct: 94, color: "#3178c6" },
-      { name: "PLpgSQL", pct: 5, color: "#336790" },
-      { name: "CSS", pct: 1, color: "#563d7c" },
+      { name: "TypeScript", pct: 94 },
+      { name: "PLpgSQL", pct: 5 },
+      { name: "CSS", pct: 1 },
     ],
     caseStudy: {
       problem:
@@ -142,7 +142,7 @@ export const projects: Project[] = [
     tags: ["Python", "MediaPipe", "OpenCV", "Computer Vision"],
     github: "https://github.com/rriyansh/FaceDetection-Pro",
     featured: true,
-    languages: [{ name: "Python", pct: 100, color: "#3572A5" }],
+    languages: [{ name: "Python", pct: 100 }],
     caseStudy: {
       problem:
         "Traditional computer input relies on keyboard and mouse. For accessibility, experimentation, or hands-free scenarios, a gesture-based control system using just a webcam could open up new interaction patterns.",
@@ -185,7 +185,7 @@ export const projects: Project[] = [
     tags: ["Python", "Scikit-learn", "NLP", "Machine Learning"],
     github: "https://github.com/rriyansh/MovieRecommendationSystem",
     featured: false,
-    languages: [{ name: "Python", pct: 100, color: "#3572A5" }],
+    languages: [{ name: "Python", pct: 100 }],
     caseStudy: {
       problem:
         "With an overwhelming catalog of movies, users need a way to discover films similar to ones they already enjoy — based on content characteristics rather than collaborative filtering or user ratings.",
@@ -221,7 +221,7 @@ export const projects: Project[] = [
     tags: ["Python", "Scikit-learn", "NLP", "Naive Bayes"],
     github: "https://github.com/rriyansh/SpamDetector",
     featured: false,
-    languages: [{ name: "Python", pct: 100, color: "#3572A5" }],
+    languages: [{ name: "Python", pct: 100 }],
     caseStudy: {
       problem:
         "Spam messages clutter inboxes and can be vectors for phishing. A simple, trainable spam classifier helps understand how text classification works in practice — from raw text to prediction.",

@@ -11,7 +11,6 @@ import { GithubSection } from "@/components/github/GithubSection";
 import { ResumeCTA } from "@/components/resume/ResumeCTA";
 import { Contact } from "@/components/contact/Contact";
 import { Footer } from "@/components/footer/Footer";
-import { AnimatedBackground } from "@/components/ui/AnimatedBackground";
 import { getProjectById, type Project } from "@/lib/projects";
 
 export default function App() {
@@ -48,7 +47,6 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-bg text-ink-primary rubik">
-      <AnimatedBackground />
       <Navbar />
 
       <main>

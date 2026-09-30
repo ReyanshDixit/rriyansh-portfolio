@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { skillCategories } from "@/lib/skills";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -13,11 +13,26 @@ export function Skills() {
   const skills = skillCategories.flatMap((category) => category.skills);
   const railRef = useRef<HTMLDivElement>(null);
   const [drag, setDrag] = useState<{ x: number; scrollLeft: number } | null>(null);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail || paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const interval = window.setInterval(() => {
+      const maxScroll = rail.scrollWidth - rail.clientWidth;
+      const next = rail.scrollLeft + 177;
+      rail.scrollTo({ left: next >= maxScroll - 8 ? 0 : next, behavior: "smooth" });
+    }, 2600);
+
+    return () => window.clearInterval(interval);
+  }, [paused]);
 
   const beginDrag = (event: React.PointerEvent<HTMLDivElement>) => {
     const rail = railRef.current;
     if (!rail) return;
     rail.setPointerCapture(event.pointerId);
+    setPaused(true);
     setDrag({ x: event.clientX, scrollLeft: rail.scrollLeft });
   };
 
@@ -34,8 +49,12 @@ export function Skills() {
         className="mt-14 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-4 pr-4 cursor-grab select-none active:cursor-grabbing"
         onPointerDown={beginDrag}
         onPointerMove={dragRail}
-        onPointerUp={() => setDrag(null)}
-        onPointerCancel={() => setDrag(null)}
+        onPointerUp={() => { setDrag(null); setPaused(false); }}
+        onPointerCancel={() => { setDrag(null); setPaused(false); }}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
         aria-label="Technology list. Drag or swipe to explore."
       >
         {skills.map((skill) => (

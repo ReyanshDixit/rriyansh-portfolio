@@ -4,9 +4,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['OpenAI Sans', 'Helvetica Neue', 'Arial', 'sans-serif'],
-        rubik: ['OpenAI Sans', 'Helvetica Neue', 'Arial', 'sans-serif'],
-        display: ['OpenAI Sans', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        sans: ['var(--font-sans)'],
+        rubik: ['var(--font-sans)'],
+        display: ['var(--font-lf)'],
       },
       colors: {
         bg: {

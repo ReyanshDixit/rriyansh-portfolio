@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-  :root { color-scheme: light dark; --bg: 255 255 255; --bg-elevated: 250 250 250; --bg-card: 255 255 255; --border: 229 229 229; --border-light: 198 198 198; --text-primary: 0 0 0; --text-secondary: 64 64 64; --text-muted: 115 115 115; --accent: 0 0 0; --accent-dark: 38 38 38; --accent-glow: 0 0 0; --text-inverse: 255 255 255; }
+  :root { color-scheme: light dark; --font-sans: "OpenAI Sans", "Helvetica Neue", Arial, sans-serif; --font-sans--font-feature-settings: "liga" on, "calt" on; --font-lf: "LF Serif", serif; --font-lf--font-feature-settings: "liga" on, "calt" on; --bg: 255 255 255; --bg-elevated: 250 250 250; --bg-card: 255 255 255; --border: 229 229 229; --border-light: 198 198 198; --text-primary: 0 0 0; --text-secondary: 64 64 64; --text-muted: 115 115 115; --accent: 0 0 0; --accent-dark: 38 38 38; --accent-glow: 0 0 0; --text-inverse: 255 255 255; }
   @media (prefers-color-scheme: dark) { :root { --bg: 0 0 0; --bg-elevated: 10 10 10; --bg-card: 18 18 18; --border: 54 54 54; --border-light: 82 82 82; --text-primary: 255 255 255; --text-secondary: 212 212 212; --text-muted: 163 163 163; --accent: 255 255 255; --accent-dark: 229 229 229; --accent-glow: 255 255 255; --text-inverse: 0 0 0; } }
 
   * {
@@ -19,7 +19,8 @@
   body {
     background-color: rgb(var(--bg));
     color: rgb(var(--text-primary));
-    font-family: "OpenAI Sans", "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--font-sans);
+    font-feature-settings: var(--font-sans--font-feature-settings);
     font-optical-sizing: auto;
     font-weight: 500;
     line-height: 1.5;
@@ -54,7 +55,8 @@
 }
 
 @layer components {
-  .rubik, .font-display { font-family: "OpenAI Sans", "Helvetica Neue", Arial, sans-serif; }
+  .rubik { font-family: var(--font-sans); font-feature-settings: var(--font-sans--font-feature-settings); }
+  .font-display, h1, h2, h3 { font-family: var(--font-lf); font-feature-settings: var(--font-lf--font-feature-settings); }
 
   .glass {
     background: rgb(var(--bg-card) / 0.88);
@@ -70,29 +72,7 @@
     border: 1px solid rgb(var(--border));
   }
 
-  .text-gradient {
-    color: rgb(var(--text-primary));
-  }
-
-  .text-accent-gradient {
-    color: rgb(var(--text-primary));
-  }
-
-  .border-gradient {
-    position: relative;
-  }
-  .border-gradient::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: inherit;
-    background: rgb(var(--text-primary));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-  }
+  .text-accent-gradient { color: rgb(var(--text-primary)); }
 
   .bg-grid {
     background-image:
@@ -108,16 +88,6 @@
 }
 
 @layer utilities {
-  .animate-blob {
-    animation: blob 20s infinite ease-in-out;
-  }
-  @keyframes blob {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    25% { transform: translate(30px, -40px) scale(1.1); }
-    50% { transform: translate(-20px, 20px) scale(0.9); }
-    75% { transform: translate(20px, 40px) scale(1.05); }
-  }
-
   .text-balance {
     text-wrap: balance;
   }
@@ -129,11 +99,6 @@
 
   .skill-icon { filter: grayscale(1); }
   @media (prefers-color-scheme: dark) { .skill-icon { filter: grayscale(1) invert(1); } }
-
-  @keyframes gradient-shift {
-    0%, 100% { background-position: 0% center; }
-    50% { background-position: 100% center; }
-  }
 
   @media (prefers-reduced-motion: reduce) {
     *,
