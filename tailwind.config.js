@@ -6,7 +6,7 @@ export default {
       fontFamily: {
         sans: ['var(--font-sans)'],
         rubik: ['var(--font-sans)'],
-        display: ['var(--font-lf)'],
+        display: ['var(--font-display)'],
       },
       colors: {
         bg: {
