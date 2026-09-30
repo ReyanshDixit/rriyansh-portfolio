@@ -19,10 +19,15 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
         subtitle="Every project here is public on GitHub with actual implementations — not placeholders or tutorial copies."
       />
 
-      <div className="mt-12 overflow-hidden cursor-grab active:cursor-grabbing" aria-label="Projects. Drag or swipe to browse.">
+      <div className="mt-12">
+        <motion.p key={current.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="mb-3 font-display text-6xl tracking-[-0.08em] text-ink-primary md:text-8xl">
+          {current.number}
+        </motion.p>
+        <div className="overflow-hidden cursor-grab active:cursor-grabbing" aria-label="Projects. Drag or swipe to browse.">
         <motion.div key={current.id} drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.08} onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 48) showProject(activeIndex + (info.offset.x < 0 ? 1 : -1)); }} initial={{ opacity: 0, x: 36 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.35, ease: "easeOut" }}>
           <ProjectCard project={current} onSelect={() => onSelectProject(current.id)} />
         </motion.div>
+        </div>
       </div>
     </SectionWrapper>
   );
@@ -44,18 +49,7 @@ function ProjectCard({
         "flex min-h-[360px] flex-col md:min-h-[390px]"
       )}
     >
-      <div className="flex items-start justify-between gap-4 mb-4">
-        <div className="flex items-center gap-3">
-          <span className="text-xs font-mono font-semibold text-ink-muted tracking-wider">
-            {project.number}
-          </span>
-          {project.featured && (
-            <span className="text-xs font-medium text-accent bg-accent/10 border border-accent/20 px-2 py-0.5 rounded-full">
-              Featured
-            </span>
-          )}
-        </div>
-
+      <div className="flex items-start justify-end gap-4 mb-4">
         <div className="flex items-center gap-2">
           <a
             href={project.github}
