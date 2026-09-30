@@ -58,7 +58,7 @@
 
 @layer components {
   .rubik { font-family: var(--font-sans); font-feature-settings: var(--font-sans--font-feature-settings); }
-  .font-display, h1, h2, h3 { font-family: var(--font-display); font-feature-settings: var(--font-sans--font-feature-settings); }
+  .font-display, h1, h2, h3 { font-family: var(--font-display); font-feature-settings: var(--font-sans--font-feature-settings); font-weight: 450 !important; }
 
   .glass {
     background: rgb(var(--bg-card) / 0.88);

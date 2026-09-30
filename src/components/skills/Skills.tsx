@@ -23,7 +23,7 @@ export function Skills() {
       const maxScroll = rail.scrollWidth - rail.clientWidth;
       const next = rail.scrollLeft + 177;
       rail.scrollTo({ left: next >= maxScroll - 8 ? 0 : next, behavior: "smooth" });
-    }, 2600);
+    }, 1100);
 
     return () => window.clearInterval(interval);
   }, [paused]);

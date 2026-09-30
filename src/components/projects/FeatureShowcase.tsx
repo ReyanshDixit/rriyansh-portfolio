@@ -10,12 +10,12 @@ export function FeatureShowcase() {
 
   return (
     <section className="relative mx-auto w-full max-w-7xl px-4 py-16 md:px-6 md:py-24">
-      <div className="flex flex-col items-center gap-4 text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-line bg-bg-card px-3 py-1.5 text-xs font-semibold tracking-wide text-ink-primary">
-          <TrendingUp className="w-3.5 h-3.5" /> Flagship Project
+      <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 rounded-[2rem] border border-line bg-bg-card px-6 py-8 text-center md:px-10 md:py-12">
+        <span className="inline-flex items-center gap-2 rounded-full border border-line bg-bg-elevated px-3 py-1.5 text-xs font-semibold tracking-wide text-ink-primary">
+          <TrendingUp className="w-3.5 h-3.5" /> Flagship project
         </span>
         <h2 className="font-display text-3xl font-bold tracking-tight text-ink-primary md:text-5xl">
-          {flagship.name}: From business idea to <span className="text-accent-gradient">actionable insights.</span>
+          {flagship.name}: <span className="text-accent-gradient">from idea to useful insight.</span>
         </h2>
         <p className="max-w-2xl text-base text-ink-secondary md:text-lg">{flagship.tagline}</p>
       </div>
@@ -45,7 +45,7 @@ export function FeatureShowcase() {
 
 function FlagshipShowcase({ projectName, tags }: { projectName: string; tags: string[] }) {
   return (
-    <div className="h-full w-full rounded-2xl border border-line bg-bg-elevated p-6 md:p-10 flex flex-col justify-between overflow-hidden relative shadow-[0_24px_70px_rgb(0_0_0_/_0.10)]">
+    <div className="h-full w-full rounded-[2rem] border border-line bg-bg-elevated p-6 md:p-10 flex flex-col justify-between overflow-hidden relative shadow-[0_24px_70px_rgb(0_0_0_/_0.10)]">
       <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none" />
       <div className="absolute top-0 right-0 w-96 h-96 rounded-full blur-[100px] opacity-25 bg-accent pointer-events-none" />
 

@@ -16,8 +16,8 @@ export function Journey() {
     <SectionWrapper id="journey" className="bg-bg-elevated/30">
       <SectionHeading
         label="Journey"
-        title="Where I am, and where I'm going."
-        subtitle="These are learning goals, not claimed expertise. I'm building toward each one deliberately."
+        title="Where I am today. Where I’m headed next."
+        subtitle="A clear view of what I’m building now and the skills I’m deliberately growing next."
       />
 
       <div className="mt-16 relative">
@@ -54,11 +54,11 @@ export function Journey() {
 
                 <div
                   className={cn(
-                    "p-5 md:p-6 rounded-2xl glass border transition-colors",
+                    "p-5 md:p-6 rounded-[1.75rem] glass border transition-colors",
                     style.border
                   )}
                 >
-                  <div className="flex items-center gap-2 mb-2">
+                  <div className="flex items-center gap-2 mb-3">
                     {step.status === "exploring" ? (
                       <Compass className={cn("w-4 h-4", style.label)} />
                     ) : step.status === "active" ? (
@@ -66,7 +66,7 @@ export function Journey() {
                     ) : (
                       <ArrowRight className={cn("w-4 h-4", style.label)} />
                     )}
-                    <span className={cn("text-xs font-semibold uppercase tracking-wider", style.label)}>
+                    <span className={cn("rounded-full border px-2.5 py-1 text-xs font-semibold uppercase tracking-wider", style.border, style.label)}>
                       {step.phase}
                     </span>
                   </div>
