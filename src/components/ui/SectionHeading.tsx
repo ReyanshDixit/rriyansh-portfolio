@@ -38,7 +38,7 @@ export function SectionHeading({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="text-3xl md:text-5xl font-bold tracking-tight text-balance leading-[1.1]"
+        className="text-3xl md:text-4xl font-bold tracking-tight text-balance leading-[1.1]"
       >
         {title}
       </motion.h2>

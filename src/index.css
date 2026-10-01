@@ -17,7 +17,7 @@
   }
 
   body {
-    background-color: rgb(var(--bg));
+    background: radial-gradient(circle at 9% 14%, rgb(233 218 255 / 0.34), transparent 18rem), radial-gradient(circle at 91% 38%, rgb(216 227 255 / 0.35), transparent 20rem), rgb(var(--bg));
     color: rgb(var(--text-primary));
     font-family: var(--font-sans);
     font-feature-settings: var(--font-sans--font-feature-settings);
@@ -57,6 +57,15 @@
 }
 
 @layer components {
+  .site-atmosphere { inset: 0; overflow: hidden; pointer-events: none; position: fixed; z-index: -1; }
+  .site-orb { border-radius: 999px; filter: blur(1px); opacity: 0.36; position: absolute; }
+  .site-orb-one { animation: drift-one 15s ease-in-out infinite alternate; background: rgb(231 216 255 / 0.55); height: 12rem; left: -5rem; top: 22rem; width: 12rem; }
+  .site-orb-two { animation: drift-two 18s ease-in-out infinite alternate; background: rgb(213 223 255 / 0.5); bottom: 10rem; height: 15rem; right: -6rem; width: 15rem; }
+  .site-diamond { animation: bob 8s ease-in-out infinite; background: rgb(232 210 255 / 0.32); height: 3.25rem; position: absolute; right: 9%; top: 8rem; transform: rotate(45deg); width: 3.25rem; }
+  .site-line { bottom: 8%; color: rgb(142 119 247 / 0.45); height: 3.25rem; left: 4%; position: absolute; width: 15rem; }
+  @keyframes drift-one { to { transform: translate(2rem, -1.25rem) scale(1.08); } }
+  @keyframes drift-two { to { transform: translate(-2.5rem, 1.5rem) scale(0.94); } }
+  @keyframes bob { 50% { transform: translateY(-0.75rem) rotate(45deg); } }
   .rubik { font-family: var(--font-sans); font-feature-settings: var(--font-sans--font-feature-settings); }
   .font-display, h1, h2, h3 { font-family: var(--font-display); font-feature-settings: var(--font-sans--font-feature-settings); font-weight: 500 !important; }
 
@@ -104,6 +113,7 @@
   .project-case-link:focus-visible, .project-github-link:focus-visible { outline-color: #4d70ed; }
 
   @media (prefers-color-scheme: dark) {
+    body { background: radial-gradient(circle at 9% 14%, rgb(102 76 146 / 0.22), transparent 18rem), radial-gradient(circle at 91% 38%, rgb(74 88 150 / 0.22), transparent 20rem), rgb(var(--bg)); }
     .projects-showcase { background: radial-gradient(circle at 7% 24%, rgb(106 78 150 / 0.22), transparent 18rem), radial-gradient(circle at 94% 68%, rgb(78 95 158 / 0.2), transparent 20rem), #0b0b18; color: #f5f5ff; }
     .project-showcase-heading { color: #f5f5ff; }
     .project-subtitle, .project-description, .project-tag { color: #c7c7e0; }

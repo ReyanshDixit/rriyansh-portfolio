@@ -46,6 +46,12 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-bg text-ink-primary rubik">
+      <div className="site-atmosphere" aria-hidden="true">
+        <span className="site-orb site-orb-one" />
+        <span className="site-orb site-orb-two" />
+        <span className="site-diamond" />
+        <svg className="site-line" viewBox="0 0 240 52"><path d="M4 31C39 2 64 55 100 27s61-24 136-8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="3 8" /></svg>
+      </div>
       <main>
         <Hero />
         <About />
