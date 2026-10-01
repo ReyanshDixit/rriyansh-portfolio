@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-  :root { color-scheme: light dark; --font-sans: "Open Sans", sans-serif; --font-display: "Open Sans", sans-serif; --font-sans--font-feature-settings: "liga" on, "calt" on; --bg: 255 255 255; --bg-elevated: 250 250 250; --bg-card: 255 255 255; --border: 229 229 229; --border-light: 198 198 198; --text-primary: 0 0 0; --text-secondary: 64 64 64; --text-muted: 115 115 115; --accent: 0 0 0; --accent-dark: 38 38 38; --accent-glow: 0 0 0; --text-inverse: 255 255 255; }
+  :root { color-scheme: light dark; --font-sans: "Open Sans", sans-serif; --font-display: "Plus Jakarta Sans", system-ui, sans-serif; --font-sans--font-feature-settings: "liga" on, "calt" on; --bg: 255 255 255; --bg-elevated: 250 250 250; --bg-card: 255 255 255; --border: 229 229 229; --border-light: 198 198 198; --text-primary: 0 0 0; --text-secondary: 64 64 64; --text-muted: 115 115 115; --accent: 0 0 0; --accent-dark: 38 38 38; --accent-glow: 0 0 0; --text-inverse: 255 255 255; }
   @media (prefers-color-scheme: dark) { :root { --bg: 0 0 0; --bg-elevated: 10 10 10; --bg-card: 18 18 18; --border: 54 54 54; --border-light: 82 82 82; --text-primary: 255 255 255; --text-secondary: 212 212 212; --text-muted: 163 163 163; --accent: 255 255 255; --accent-dark: 229 229 229; --accent-glow: 255 255 255; --text-inverse: 0 0 0; } }
 
   * {
@@ -67,7 +67,7 @@
   @keyframes drift-two { to { transform: translate(-2.5rem, 1.5rem) scale(0.94); } }
   @keyframes bob { 50% { transform: translateY(-0.75rem) rotate(45deg); } }
   .rubik { font-family: var(--font-sans); font-feature-settings: var(--font-sans--font-feature-settings); }
-  .font-display, h1, h2, h3 { font-family: var(--font-display); font-feature-settings: var(--font-sans--font-feature-settings); font-weight: 500 !important; }
+  .font-display, h1, h2, h3 { font-family: var(--font-display); font-feature-settings: var(--font-sans--font-feature-settings); font-weight: 800 !important; }
 
   .glass {
     background: rgb(var(--bg-card) / 0.88);
@@ -116,7 +116,7 @@
   .project-number { color: #4f5be8; font-size: 3.25rem; font-weight: 800 !important; letter-spacing: -0.08em; line-height: 0.9; }
   .project-showcase-heading h2 { font-size: 2.125rem; font-weight: 800 !important; line-height: 1.1; }
   .project-editorial-card h3 { color: #0b0b3b; font-size: 1.1875rem; font-weight: 700 !important; }
-  .project-description { color: #3a3a55; font-size: 1rem; font-weight: 400 !important; line-height: 1.45; }
+  .project-description { color: #000; font-size: 1rem; font-weight: 400 !important; line-height: 1.45; }
   .project-tag { border: 0; border-radius: 999px; color: #3a3a55; font-size: 0.75rem; font-weight: 400 !important; padding: 0.25rem 0.55rem; }
   .project-case-link, .project-github-link { align-items: center; color: #0b0b3b; display: inline-flex; font-size: 0.875rem; font-weight: 700 !important; gap: 0.45rem; transition: transform 180ms ease, color 180ms ease; }
   .project-case-link:hover, .project-github-link:hover { color: #4d70ed; transform: translateX(3px); }
