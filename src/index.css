@@ -97,6 +97,43 @@
     background-size: 24px 24px;
   }
 
+  .flagship-section { background: #c4bbaf; color: #451111; }
+  .flagship-layout { display: grid; gap: 2rem; padding: 1.5rem; }
+  .flagship-copy { align-self: center; padding: 1rem; }
+  .flagship-kicker { align-items: center; background: rgb(255 255 255 / 0.52); border-radius: 999px; display: inline-flex; font-size: 0.75rem; gap: 0.45rem; padding: 0.45rem 0.75rem; }
+  .flagship-index { font-size: 0.7rem !important; letter-spacing: 0.16em; margin: 2rem 0 0.75rem; opacity: 0.7; }
+  .flagship-copy h2 { color: #451111; font-size: clamp(2.5rem, 6vw, 4.5rem); letter-spacing: -0.06em; line-height: 0.95; }
+  .flagship-summary { color: #451111; font-size: 1rem; line-height: 1.55; margin: 1.25rem 0; max-width: 30rem; }
+  .flagship-tag { background: rgb(255 255 255 / 0.46); border-radius: 999px; color: #451111; font-size: 0.75rem; padding: 0.35rem 0.65rem; }
+  .flagship-primary-link, .flagship-secondary-link { align-items: center; border-radius: 999px; display: inline-flex; font-size: 0.875rem; gap: 0.4rem; padding: 0.8rem 1rem; transition: transform 180ms ease, background 180ms ease; }
+  .flagship-primary-link { background: #451111; color: #fff; }
+  .flagship-secondary-link { border: 1px solid rgb(69 17 17 / 0.35); color: #451111; }
+  .flagship-primary-link:hover, .flagship-secondary-link:hover { transform: translateY(-2px); }
+  .flagship-preview { background: #acd8e6; border-radius: 1.5rem; min-height: 28rem; overflow: hidden; padding: 0.75rem; }
+  .flagship-browser-bar { align-items: center; display: flex; gap: 0.35rem; height: 2.25rem; padding: 0 0.4rem; }
+  .flagship-browser-bar > span { background: #451111; border-radius: 999px; height: 0.5rem; opacity: 0.35; width: 0.5rem; }
+  .flagship-browser-bar > div { background: rgb(255 255 255 / 0.56); border-radius: 999px; height: 0.6rem; margin-left: 0.5rem; width: 40%; }
+  .flagship-dashboard { background: rgb(255 255 255 / 0.72); border-radius: 1.1rem; display: grid; grid-template-columns: 5.25rem 1fr; height: calc(100% - 2.25rem); min-height: 23.5rem; overflow: hidden; }
+  .flagship-dashboard aside { background: rgb(69 17 17 / 0.07); display: flex; flex-direction: column; gap: 1rem; padding: 1rem 0.65rem; }
+  .flagship-dashboard aside strong { background: #451111; border-radius: 0.65rem; color: #acd8e6; display: grid; height: 2rem; place-items: center; width: 2rem; }
+  .flagship-dashboard aside span { color: #451111; font-size: 0.58rem; opacity: 0.72; }
+  .flagship-dashboard main { min-width: 0; padding: 1rem; }
+  .flagship-dashboard-heading { align-items: flex-start; display: flex; justify-content: space-between; }
+  .flagship-dashboard-heading p, .flagship-stats p { color: #451111; font-size: 0.62rem !important; margin: 0; opacity: 0.65; }
+  .flagship-dashboard-heading h3 { color: #451111; font-size: 1rem; margin: 0.2rem 0 0; }
+  .flagship-dashboard-heading > span { background: rgb(69 17 17 / 0.1); border-radius: 999px; color: #451111; font-size: 0.6rem; padding: 0.25rem 0.5rem; }
+  .flagship-stats { display: grid; gap: 0.5rem; grid-template-columns: repeat(3, 1fr); margin-top: 1rem; }
+  .flagship-stats > div { background: rgb(172 216 230 / 0.52); border-radius: 0.75rem; padding: 0.6rem; }
+  .flagship-stats strong { color: #451111; display: block; font-size: 0.9rem; margin-top: 0.25rem; }
+  .flagship-chart { background: rgb(255 255 255 / 0.62); border-radius: 0.9rem; margin-top: 1rem; padding: 0.8rem; }
+  .flagship-chart-label { color: #451111; display: flex; font-size: 0.62rem; justify-content: space-between; }
+  .flagship-chart svg { color: #451111; height: 6rem; margin-top: 0.35rem; width: 100%; }
+  .flagship-insight { background: #451111; border-radius: 0.9rem; color: #fff; margin-top: 1rem; padding: 0.75rem; }
+  .flagship-insight span { color: #acd8e6; font-size: 0.6rem; }
+  .flagship-insight p { font-size: 0.7rem !important; line-height: 1.35; margin: 0.25rem 0 0; }
+
+  @media (min-width: 900px) { .flagship-layout { grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); padding: 2.5rem; } .flagship-copy { padding: 1.5rem; } }
+
   .projects-showcase { --font-project: "Plus Jakarta Sans", system-ui, sans-serif; background: #fff; color: #0b0b3b; padding-bottom: 5rem !important; padding-top: 5rem !important; }
   .projects-showcase > .max-w-7xl { max-width: 75rem; }
   .projects-showcase, .projects-showcase * { font-family: var(--font-project); }
