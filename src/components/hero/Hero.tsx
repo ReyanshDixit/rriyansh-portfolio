@@ -56,8 +56,8 @@ export function Hero() {
           variants={item}
           className="mt-6 text-base md:text-lg text-ink-secondary leading-relaxed max-w-2xl text-balance"
         >
-          I'm Reyansh Dixit, a Computer Science Engineering student focused on building modern web
-          applications, practical software products, and exploring AI/ML.
+          Reyansh's here! Also you can call me Rey, CSE Student and Problem solver.
+          Happyily Committed. Build system with proper workflow.
         </motion.p>
 
         <motion.div
