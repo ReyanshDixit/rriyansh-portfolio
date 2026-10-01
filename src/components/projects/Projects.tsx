@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, Github, ExternalLink } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Github, ExternalLink } from "lucide-react";
 import { projects } from "@/lib/projects";
 import { SectionWrapper } from "@/components/ui/SectionHeading";
 
@@ -7,7 +7,7 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
   const showcaseProjects = projects.filter((project) => ["udyamai", "veltogram", "facedetection-pro", "movie-recommendation"].includes(project.id));
 
   return (
-    <SectionWrapper id="projects" className="projects-showcase overflow-hidden !py-14 md:!py-16">
+    <SectionWrapper id="projects" className="projects-showcase overflow-hidden">
       <div className="project-showcase-heading relative mx-auto max-w-4xl pb-8 text-center md:pb-10">
         <div className="project-dash-line absolute left-0 top-5 hidden w-[34%] md:block" aria-hidden="true" />
         <div className="project-diamond absolute right-2 top-0 hidden md:block" aria-hidden="true" />
@@ -21,7 +21,7 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
         </svg>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 md:gap-5">
+      <div className="grid gap-9 md:grid-cols-2 md:gap-8">
         {showcaseProjects.map((project, index) => (
           <motion.article
             key={project.id}
@@ -29,12 +29,12 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.45, delay: (index % 2) * 0.08 }}
-            className="project-editorial-card group relative flex min-h-[235px] flex-col overflow-hidden rounded-[1.75rem] p-6 sm:p-7"
+            className="project-editorial-card group relative flex min-h-[235px] flex-col overflow-hidden"
           >
             <span className="project-number">{project.number}.</span>
             {index === 1 && (
               <svg className="project-wave absolute right-7 top-8" viewBox="0 0 120 28" aria-hidden="true">
-                <path d="M4 14c12-19 24 19 36 0s24 19 36 0 24 19 40 0" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+                <path d="M4 14c12-19 24 19 36 0s24 19 36 0 24 19 40 0" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
               </svg>
             )}
             <h3 className="mt-5 max-w-md text-xl leading-tight sm:text-2xl">{project.name}</h3>
@@ -54,6 +54,14 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
           </motion.article>
         ))}
       </div>
+      <button
+        type="button"
+        className="project-back-to-top"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        aria-label="Back to top"
+      >
+        <ArrowUp className="h-7 w-7" />
+      </button>
     </SectionWrapper>
   );
 }
