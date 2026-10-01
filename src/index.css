@@ -67,7 +67,7 @@
   @keyframes drift-two { to { transform: translate(-2.5rem, 1.5rem) scale(0.94); } }
   @keyframes bob { 50% { transform: translateY(-0.75rem) rotate(45deg); } }
   .rubik { font-family: var(--font-sans); font-feature-settings: var(--font-sans--font-feature-settings); }
-  .font-display, h1, h2, h3 { font-family: var(--font-display); font-feature-settings: var(--font-sans--font-feature-settings); font-weight: 800 !important; }
+  .font-display, h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); font-feature-settings: var(--font-sans--font-feature-settings); font-weight: 800 !important; }
 
   .glass {
     background: rgb(var(--bg-card) / 0.88);
@@ -102,7 +102,7 @@
   .projects-showcase, .projects-showcase * { font-family: var(--font-project); }
   .project-showcase-heading { color: #0b0b3b; }
   .project-eyebrow { color: #4d70ed; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; }
-  .project-subtitle, .project-description { color: #46466b; }
+  .project-subtitle, .project-description { color: #0b0b3b; }
   .project-dash-line { border-top: 1px dashed #c9c9e0; display: block; left: 0.25rem; top: 3.55rem; width: 18%; }
   .project-diamond { background: linear-gradient(135deg, #fff 10%, #e9ddfb); display: block; height: 2.5rem; opacity: 0.82; right: 0.35rem; top: 2.8rem; width: 2.5rem; }
   .project-scribble { color: #e9ddfb; }
@@ -121,8 +121,6 @@
   .project-case-link, .project-github-link { align-items: center; color: #0b0b3b; display: inline-flex; font-size: 0.875rem; font-weight: 700 !important; gap: 0.45rem; transition: transform 180ms ease, color 180ms ease; }
   .project-case-link:hover, .project-github-link:hover { color: #4d70ed; transform: translateX(3px); }
   .project-case-link:focus-visible, .project-github-link:focus-visible { outline-color: #4d70ed; }
-  .project-back-to-top { align-items: center; background: #fff; border-radius: 999px; bottom: 1.5rem; box-shadow: 0 12px 32px rgb(11 11 59 / 0.14); color: #0b0b3b; display: flex; height: 5rem; justify-content: center; position: fixed; right: 1.5rem; transition: transform 180ms ease; width: 5rem; z-index: 40; }
-  .project-back-to-top:hover { transform: translateY(-3px); }
 
   @media (min-width: 768px) {
     .projects-showcase > div:last-of-type { gap: 2rem; }
@@ -149,8 +147,6 @@
     .project-number { font-size: 2.5rem; }
     .project-editorial-card h3 { font-size: 1rem !important; }
     .project-description { font-size: 0.875rem !important; line-height: 1.4 !important; }
-    .project-back-to-top { bottom: 1rem; height: 3.5rem; right: 1rem; width: 3.5rem; }
-    .project-back-to-top svg { height: 1.25rem; width: 1.25rem; }
     .project-diamond { height: 1.75rem; transform: rotate(45deg) scale(0.7); width: 1.75rem; }
     .project-wave { transform: scale(0.7); transform-origin: top right; }
     .project-scribble { transform: translateX(-50%) scale(0.7); transform-origin: center; }
@@ -158,13 +154,15 @@
 
   @media (prefers-color-scheme: dark) {
     body { background: radial-gradient(circle at 9% 14%, rgb(102 76 146 / 0.22), transparent 18rem), radial-gradient(circle at 91% 38%, rgb(74 88 150 / 0.22), transparent 20rem), rgb(var(--bg)); }
-    .projects-showcase { background: radial-gradient(circle at 7% 24%, rgb(106 78 150 / 0.22), transparent 18rem), radial-gradient(circle at 94% 68%, rgb(78 95 158 / 0.2), transparent 20rem), #0b0b18; color: #f5f5ff; }
-    .project-showcase-heading { color: #f5f5ff; }
-    .project-subtitle, .project-description, .project-tag { color: #c7c7e0; }
-    .project-editorial-card { background: #17172a; }
-    .project-editorial-card h3 { color: #f5f5ff; }
-    .project-back-to-top { background: #f5f5ff; }
-    .project-case-link, .project-github-link { color: #f5f5ff; }
+    .projects-showcase { background: #fff; color: #0b0b3b; }
+    .project-showcase-heading { color: #0b0b3b; }
+    .project-subtitle, .project-description, .project-tag { color: #0b0b3b; }
+    .project-editorial-card { background: #f4f5fa; }
+    .project-editorial-card:nth-child(1) { background: #ffc8dd; }
+    .project-editorial-card:nth-child(2) { background: #caf0f8; }
+    .project-editorial-card:nth-child(3) { background: #f4f1de; }
+    .project-editorial-card:nth-child(4) { background: #feeac7; }
+    .project-editorial-card h3, .project-case-link, .project-github-link { color: #0b0b3b; }
   }
 }
 

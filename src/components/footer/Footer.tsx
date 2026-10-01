@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, FileDown, ArrowUp } from "lucide-react";
+import { Github, Linkedin, Mail, FileDown } from "lucide-react";
 import { PERSONAL } from "@/lib/constants";
 
 export function Footer() {
@@ -63,7 +63,6 @@ export function Footer() {
             className="inline-flex items-center gap-2 text-xs font-medium text-ink-secondary hover:text-ink-primary transition-colors"
           >
             Back to top
-            <ArrowUp className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>

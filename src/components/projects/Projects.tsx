@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowUp, ArrowUpRight, Github, ExternalLink } from "lucide-react";
+import { ArrowUpRight, Github, ExternalLink } from "lucide-react";
 import { projects } from "@/lib/projects";
 import { SectionWrapper } from "@/components/ui/SectionHeading";
 
@@ -54,14 +54,6 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
           </motion.article>
         ))}
       </div>
-      <button
-        type="button"
-        className="project-back-to-top"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        aria-label="Back to top"
-      >
-        <ArrowUp className="h-7 w-7" />
-      </button>
     </SectionWrapper>
   );
 }
