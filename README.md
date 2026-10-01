@@ -1,3 +1,2 @@
-# rriyansh-portfolio
-
-[![Open in Bolt](https://bolt.new/static/open-in-bolt.svg)](https://bolt.new/~/sb1-hvvkamzd)
+## This is my portfolio.
+show case if my project and information about me.
