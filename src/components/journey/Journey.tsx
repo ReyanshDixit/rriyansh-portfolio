@@ -16,8 +16,7 @@ export function Journey() {
             key={step.phase}
             className={`rounded-[1.75rem] border border-line/50 p-6 ${index === 0 ? "bg-bg-card md:col-span-2" : "bg-bg-elevated"}`}
           >
-            <p className="text-xs uppercase tracking-[0.18em] text-ink-muted">{step.phase}</p>
-            <h3 className="mt-3 text-xl text-ink-primary">{step.title}</h3>
+            <h3 className="text-xl text-ink-primary">{step.title}</h3>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">{step.description}</p>
             <p className="mt-5 text-sm leading-relaxed text-ink-muted">{step.items.join(" · ")}</p>
           </article>
