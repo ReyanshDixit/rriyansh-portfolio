@@ -22,12 +22,13 @@
     font-family: var(--font-sans);
     font-feature-settings: var(--font-sans--font-feature-settings);
     font-optical-sizing: auto;
-    font-weight: 315;
+    font-weight: 645;
+    font-style: normal;
     line-height: 1.5;
     overflow-x: hidden;
   }
 
-  body * { font-weight: 315 !important; }
+  body * { font-weight: 645 !important; }
 
   ::selection {
     background-color: rgb(var(--accent));
