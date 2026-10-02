@@ -11,7 +11,6 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
       <div className="project-showcase-heading relative mx-auto max-w-4xl pb-8 text-center md:pb-10">
         <div className="project-dash-line absolute left-0 top-5 hidden w-[34%] md:block" aria-hidden="true" />
         <div className="project-diamond absolute right-2 top-0 hidden md:block" aria-hidden="true" />
-        <p className="project-eyebrow">Selected projects</p>
         <h2 className="mt-3 text-4xl leading-none md:text-[2.5rem]">Selected Projects</h2>
         <p className="project-subtitle mx-auto mt-4 max-w-2xl text-sm leading-relaxed md:text-base">
           Real products. Real code. Built, shipped, and documented.
