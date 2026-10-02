@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, FileDown, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { PERSONAL } from "@/lib/constants";
 import { ShinyBordersButton } from "@/components/ui/shiny-borders-button";
 import GlowHorizonFM from "@/components/ui/glow-horizon";
@@ -43,26 +43,34 @@ export function Hero() {
         animate="visible"
         className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center"
       >
-        <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.15] sm:leading-[1.05] text-balance max-w-4xl">
-          <TextRoll text="Building systems that" delay={0.15} />{" "}
+        <h1
+          aria-label="Building systems that remove human dependencies."
+          className="font-display text-2xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.2] sm:leading-[1.05] text-balance max-w-4xl"
+        >
+          <TextRoll text="Building systems that" className="!block sm:!inline-block" delay={0.15} />{" "}
           <TextRoll
-            text="remove\nhuman dependency."
-            className="text-accent-gradient"
+            text="remove"
+            className="!block sm:!inline-block"
             delay={0.15 + "Building systems that".length * 0.03}
+          />
+          {" "}
+          <TextRoll
+            text="human dependencies."
+            className="!block text-accent-gradient sm:!inline-block"
+            delay={0.15 + "Building systems that remove ".length * 0.03}
           />
         </h1>
 
         <motion.div
           variants={item}
-          className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto px-2 sm:px-0"
+          className="mt-8 sm:mt-10 flex items-center"
         >
-          <ShinyBordersButton onClick={() => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })}>
+          <ShinyBordersButton
+            className="[&>span]:px-4 [&>span]:py-2 [&>span]:text-xs"
+            onClick={() => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })}
+          >
             View Projects
             <ArrowRight className="w-4 h-4" />
-          </ShinyBordersButton>
-          <ShinyBordersButton onClick={() => window.open(PERSONAL.resumeUrl, "_blank")}>
-            <FileDown className="w-4 h-4" />
-            Download Resume
           </ShinyBordersButton>
         </motion.div>
 

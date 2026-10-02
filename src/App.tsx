@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Cookie } from "lucide-react";
 import { Hero } from "@/components/hero/Hero";
 import { About } from "@/components/about/About";
 import { Skills } from "@/components/skills/Skills";
@@ -15,6 +16,9 @@ import { getProjectById, type Project } from "@/lib/projects";
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [bodyLocked, setBodyLocked] = useState(false);
+  const [showCookieNotice, setShowCookieNotice] = useState(
+    () => !document.cookie.split("; ").some((cookie) => cookie.startsWith("portfolio-cookie-notice=")),
+  );
 
   useEffect(() => {
     document.body.style.overflow = bodyLocked ? "hidden" : "";
@@ -67,6 +71,28 @@ export default function App() {
       <Footer />
 
       <ProjectCaseStudy project={selectedProject} onClose={handleCloseCaseStudy} />
+
+      {showCookieNotice && (
+        <aside
+          aria-label="Cookie notice"
+          className="glass-strong fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-[100] mx-auto flex max-w-xl items-center gap-3 rounded-lg p-3 shadow-lg sm:inset-x-auto sm:bottom-5 sm:p-4"
+        >
+          <Cookie className="h-5 w-5 shrink-0 text-ink-secondary" aria-hidden="true" />
+          <p className="min-w-0 flex-1 text-xs leading-relaxed text-ink-secondary sm:text-sm">
+            This site uses a preference cookie to remember this notice. No analytics cookies are used.
+          </p>
+          <button
+            type="button"
+            className="shrink-0 rounded-md bg-ink-primary px-3 py-2 text-xs text-bg transition-opacity hover:opacity-80 sm:text-sm"
+            onClick={() => {
+              document.cookie = "portfolio-cookie-notice=dismissed; Max-Age=31536000; Path=/; SameSite=Lax";
+              setShowCookieNotice(false);
+            }}
+          >
+            Got it
+          </button>
+        </aside>
+      )}
     </div>
   );
 }
