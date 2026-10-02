@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-  :root { color-scheme: light dark; --font-sans: "Josefin Sans", sans-serif; --font-display: "Plus Jakarta Sans", system-ui, sans-serif; --font-sans--font-feature-settings: "liga" on, "calt" on; --bg: 255 255 255; --bg-elevated: 250 250 250; --bg-card: 255 255 255; --border: 229 229 229; --border-light: 198 198 198; --text-primary: 0 0 0; --text-secondary: 64 64 64; --text-muted: 115 115 115; --accent: 0 0 0; --accent-dark: 38 38 38; --accent-glow: 0 0 0; --text-inverse: 255 255 255; }
+  :root { color-scheme: light dark; --font-sans: "Outfit", sans-serif; --font-display: "Plus Jakarta Sans", system-ui, sans-serif; --font-sans--font-feature-settings: "liga" on, "calt" on; --bg: 255 255 255; --bg-elevated: 250 250 250; --bg-card: 255 255 255; --border: 229 229 229; --border-light: 198 198 198; --text-primary: 0 0 0; --text-secondary: 64 64 64; --text-muted: 115 115 115; --accent: 0 0 0; --accent-dark: 38 38 38; --accent-glow: 0 0 0; --text-inverse: 255 255 255; }
   @media (prefers-color-scheme: dark) { :root { --bg: 0 0 0; --bg-elevated: 10 10 10; --bg-card: 18 18 18; --border: 54 54 54; --border-light: 82 82 82; --text-primary: 255 255 255; --text-secondary: 212 212 212; --text-muted: 163 163 163; --accent: 255 255 255; --accent-dark: 229 229 229; --accent-glow: 255 255 255; --text-inverse: 0 0 0; } }
 
   * {
@@ -22,13 +22,13 @@
     font-family: var(--font-sans);
     font-feature-settings: var(--font-sans--font-feature-settings);
     font-optical-sizing: auto;
-    font-weight: 645;
+    font-weight: 400;
     font-style: normal;
     line-height: 1.5;
     overflow-x: hidden;
   }
 
-  body * { font-weight: 645 !important; }
+  body * { font-family: var(--font-sans); font-weight: 400 !important; }
 
   ::selection {
     background-color: rgb(var(--accent));
