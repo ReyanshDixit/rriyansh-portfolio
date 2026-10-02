@@ -44,11 +44,11 @@ export function Hero() {
         className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center"
       >
         <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.15] sm:leading-[1.05] text-balance max-w-4xl">
-          <TextRoll text="Turning ideas into" delay={0.15} />{" "}
+          <TextRoll text="Building systems that" delay={0.15} />{" "}
           <TextRoll
-            text="real software."
+            text="remove human dependency."
             className="text-accent-gradient"
-            delay={0.15 + "I like difficult problem.".length * 0.03}
+            delay={0.15 + "Building systems that".length * 0.03}
           />
         </h1>
 
