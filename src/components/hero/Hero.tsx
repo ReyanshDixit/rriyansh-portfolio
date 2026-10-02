@@ -3,6 +3,7 @@ import { ArrowRight, FileDown, Github, Linkedin, Mail, MapPin } from "lucide-rea
 import { PERSONAL } from "@/lib/constants";
 import { ShinyBordersButton } from "@/components/ui/shiny-borders-button";
 import GlowHorizonFM from "@/components/ui/glow-horizon";
+import { TextRoll } from "@/components/ui/text-roll";
 
 const container = {
   hidden: { opacity: 0 },
@@ -40,37 +41,20 @@ export function Hero() {
         variants={container}
         initial="hidden"
         animate="visible"
-        className="relative z-10 max-w-5xl mx-auto flex flex-col items-center text-center"
+        className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center"
       >
-        <motion.div
-          variants={item}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-line/50 mb-8"
-        >
-          <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-          <span className="text-xs md:text-sm font-medium text-ink-secondary tracking-wide">
-            {PERSONAL.subtitle}
-          </span>
-        </motion.div>
-
-        <motion.h1
-          variants={item}
-          className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.05] text-balance max-w-4xl"
-        >
-          Turning ideas into{" "}
-          <span className="inline-block text-accent-gradient text-[0.94em]">real software.</span>
-        </motion.h1>
-
-        <motion.p
-          variants={item}
-          className="mt-6 text-base md:text-lg text-ink-secondary leading-relaxed max-w-2xl text-balance"
-        >
-          Reyansh's here! Also you can call me Rey, CSE Student and Problem solver.
-          Happyily Committed. Build system with proper workflow.
-        </motion.p>
+        <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.15] sm:leading-[1.05] text-balance max-w-4xl">
+          <TextRoll text="Turning ideas into" delay={0.15} />{" "}
+          <TextRoll
+            text="real software."
+            className="text-accent-gradient"
+            delay={0.15 + "Turning ideas into".length * 0.03}
+          />
+        </h1>
 
         <motion.div
           variants={item}
-          className="mt-10 flex flex-col sm:flex-row items-center gap-4"
+          className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto px-2 sm:px-0"
         >
           <ShinyBordersButton onClick={() => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })}>
             View Projects
@@ -84,7 +68,7 @@ export function Hero() {
 
         <motion.div
           variants={item}
-          className="mt-10 flex items-center gap-6"
+          className="mt-8 sm:mt-10 flex items-center gap-4 sm:gap-6"
         >
           <SocialLink href={PERSONAL.github} icon={<Github className="w-5 h-5" />} label="GitHub" />
           <SocialLink
@@ -101,25 +85,10 @@ export function Hero() {
 
         <motion.div
           variants={item}
-          className="mt-10 inline-flex items-center gap-2 text-sm text-ink-muted"
+          className="mt-8 sm:mt-10 inline-flex items-center gap-2 text-sm text-ink-muted"
         >
           <MapPin className="w-4 h-4 text-accent" />
           {PERSONAL.location}
-        </motion.div>
-      </motion.div>
-
-      <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
-      >
-        <motion.div
-          className="w-6 h-10 rounded-full border-2 border-line-light flex items-start justify-center p-1.5"
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <div className="w-1 h-2 rounded-full bg-accent" />
         </motion.div>
       </motion.div>
     </section>
