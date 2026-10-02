@@ -48,7 +48,7 @@ export function Hero() {
           <TextRoll
             text="real software."
             className="text-accent-gradient"
-            delay={0.15 + "Turning ideas into".length * 0.03}
+            delay={0.15 + "I like difficult problem.".length * 0.03}
           />
         </h1>
 
