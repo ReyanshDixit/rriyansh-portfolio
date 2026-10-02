@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, FileDown, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { PERSONAL } from "@/lib/constants";
 import { ShinyBordersButton } from "@/components/ui/shiny-borders-button";
+import GlowHorizonFM from "@/components/ui/glow-horizon";
 
 const container = {
   hidden: { opacity: 0 },
@@ -27,6 +28,13 @@ export function Hero() {
       className="relative min-h-screen flex items-center justify-center px-4 md:px-6 pt-24 pb-20 overflow-hidden"
     >
       <div className="absolute inset-0 bg-dots opacity-20 pointer-events-none" />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[52%] overflow-hidden mix-blend-screen"
+      >
+        <GlowHorizonFM className="mix-blend-screen" variant="top" />
+      </div>
 
       <motion.div
         variants={container}
