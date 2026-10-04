@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { Cookie } from "lucide-react";
 import { Hero } from "@/components/hero/Hero";
 import { About } from "@/components/about/About";
@@ -12,6 +12,11 @@ import { ResumeCTA } from "@/components/resume/ResumeCTA";
 import { Contact } from "@/components/contact/Contact";
 import { Footer } from "@/components/footer/Footer";
 import { getProjectById, type Project } from "@/lib/projects";
+
+function projectFromLocation() {
+  const id = new URLSearchParams(window.location.search).get("project");
+  return id ? getProjectById(id) ?? null : null;
+}
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -27,26 +32,53 @@ export default function App() {
     };
   }, [bodyLocked]);
 
+  const applyProject = useCallback((project: Project | null) => {
+    setSelectedProject(project);
+    setBodyLocked(Boolean(project));
+  }, []);
+
   const handleSelectProject = (id: string) => {
     const project = getProjectById(id);
-    if (project) {
-      setSelectedProject(project);
-      setBodyLocked(true);
-    }
+    if (!project) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("project", id);
+    history.pushState({ portfolioProject: id }, "", `${url.pathname}${url.search}${url.hash}`);
+    applyProject(project);
   };
 
   const handleCloseCaseStudy = () => {
-    setSelectedProject(null);
-    setBodyLocked(false);
+    const state = history.state as { portfolioProject?: string } | null;
+    if (state?.portfolioProject) {
+      history.back();
+      return;
+    }
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("project")) {
+      url.searchParams.delete("project");
+      history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    }
+    applyProject(null);
   };
 
+  const closeRef = useRef(handleCloseCaseStudy);
+  closeRef.current = handleCloseCaseStudy;
+
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") handleCloseCaseStudy();
+    applyProject(projectFromLocation());
+
+    const onPop = () => {
+      applyProject(projectFromLocation());
     };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeRef.current();
+    };
+    window.addEventListener("popstate", onPop);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [applyProject]);
 
   return (
     <div className="relative min-h-screen bg-bg text-ink-primary rubik">
