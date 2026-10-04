@@ -3,8 +3,13 @@ import { ArrowUpRight, Github, ExternalLink } from "lucide-react";
 import { projects } from "@/lib/projects";
 import { SectionWrapper } from "@/components/ui/SectionHeading";
 
+const SHOWCASE_IDS = ["udyamai", "veltogram", "facedetection-pro", "movie-recommendation", "tenro"];
+
 export function Projects({ onSelectProject }: { onSelectProject: (id: string) => void }) {
-  const showcaseProjects = projects.filter((project) => ["udyamai", "veltogram", "facedetection-pro", "movie-recommendation"].includes(project.id));
+  const showcaseProjects = SHOWCASE_IDS.flatMap((id) => {
+    const project = projects.find((item) => item.id === id);
+    return project ? [project] : [];
+  });
 
   return (
     <SectionWrapper id="projects" className="projects-showcase overflow-hidden">
