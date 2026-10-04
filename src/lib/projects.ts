@@ -4,7 +4,8 @@ type ProjectId =
   | "ff-tournament"
   | "facedetection-pro"
   | "movie-recommendation"
-  | "spam-detector";
+  | "spam-detector"
+  | "tenro";
 
 export interface Project {
   id: ProjectId;
@@ -278,6 +279,54 @@ export const projects: Project[] = [
         "Tournament platforms must handle concurrent registrations, fair bracket generation, and real-time match status updates.",
       result:
         "A tournament platform project aimed at streamlining competitive gaming event management. Repository details are pending verification.",
+    },
+  },
+  {
+    id: "tenro",
+    number: "07",
+    name: "Tenro AI",
+    tagline: "Personal AI-agent workspace with private chats, projects, and settings",
+    description:
+      "A mobile-first personal AI agent. Each account keeps its own chats, projects, files, and settings, with streaming replies and sign-in that stays on the device.",
+    tags: ["TypeScript", "React", "TanStack", "Better Auth", "AI"],
+    github: "https://github.com/rriyansh/tenro",
+    featured: false,
+    languages: [
+      { name: "TypeScript", pct: 92 },
+      { name: "CSS", pct: 6 },
+      { name: "SQL", pct: 2 },
+    ],
+    caseStudy: {
+      problem:
+        "A personal agent is usually just a chat box. Chats, files, projects, and account settings live in different products, and a phone session can drop when it should stay signed in.",
+      solution:
+        "Tenro is one workspace for a personal AI agent. Chats, projects, files, and settings belong to the signed-in account. Replies stream in. Provider keys stay on the server. Sign-in is email and password, Google, or X.",
+      features: [
+        "Streaming personal agent chat",
+        "Projects, files, and saved documents",
+        "Settings for profile, theme, language, and privacy",
+        "Encrypted provider credentials",
+        "Email and password, Google, and X sign-in",
+        "Session list that keeps the current device signed in",
+        "Account export and delete",
+      ],
+      tech: [
+        "React",
+        "TypeScript",
+        "TanStack Start",
+        "Tailwind CSS",
+        "Better Auth",
+        "Postgres",
+        "Vite",
+      ],
+      architecture:
+        "TanStack Start app. Server functions check the signed-in user and scope queries to that account. Chat streams through a server-side gateway so the model key never reaches the browser. Settings and documents are stored in Postgres.",
+      development:
+        "Mobile-first layout with the existing deep-green theme. Auth is limited to email and password, Google, and X. Documents can be saved as text, markdown, CSV, JSON, code, or a simple PDF. A disconnected provider is shown as unavailable instead of a fake connection.",
+      challenges:
+        "Keeping a mobile session from signing itself out. Streaming a reply while files and settings stay scoped to the same user. Being honest when a provider or feature is not connected.",
+      result:
+        "A personal agent workspace with its own chats, projects, files, and settings, published with the source on GitHub.",
     },
   },
 ];
