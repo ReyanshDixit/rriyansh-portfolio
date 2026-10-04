@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-  :root { color-scheme: light dark; --font-sans: "Outfit", sans-serif; --font-display: "Plus Jakarta Sans", system-ui, sans-serif; --font-sans--font-feature-settings: "liga" on, "calt" on; --bg: 255 255 255; --bg-elevated: 250 250 250; --bg-card: 255 255 255; --border: 229 229 229; --border-light: 198 198 198; --text-primary: 0 0 0; --text-secondary: 64 64 64; --text-muted: 115 115 115; --accent: 0 0 0; --accent-dark: 38 38 38; --accent-glow: 0 0 0; --text-inverse: 255 255 255; }
+  :root { color-scheme: light dark; --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; --font-sans--font-feature-settings: "liga" on, "calt" on; --bg: 255 255 255; --bg-elevated: 250 250 250; --bg-card: 255 255 255; --border: 229 229 229; --border-light: 198 198 198; --text-primary: 0 0 0; --text-secondary: 64 64 64; --text-muted: 115 115 115; --accent: 0 0 0; --accent-dark: 38 38 38; --accent-glow: 0 0 0; --text-inverse: 255 255 255; }
   @media (prefers-color-scheme: dark) { :root { --bg: 0 0 0; --bg-elevated: 10 10 10; --bg-card: 18 18 18; --border: 54 54 54; --border-light: 82 82 82; --text-primary: 255 255 255; --text-secondary: 212 212 212; --text-muted: 163 163 163; --accent: 255 255 255; --accent-dark: 229 229 229; --accent-glow: 255 255 255; --text-inverse: 0 0 0; } }
 
   * {
@@ -162,7 +162,7 @@
 
   @media (min-width: 900px) { .flagship-layout { grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); padding: 2.5rem; } .flagship-copy { padding: 1.5rem; } }
 
-  .projects-showcase { --font-project: "Plus Jakarta Sans", system-ui, sans-serif; background: #fff; color: #0b0b3b; padding-bottom: 5rem !important; padding-top: 5rem !important; }
+  .projects-showcase { --font-project: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; background: #fff; color: #0b0b3b; padding-bottom: 5rem !important; padding-top: 5rem !important; }
   .projects-showcase > .max-w-7xl { max-width: 75rem; }
   .projects-showcase, .projects-showcase * { font-family: var(--font-project); }
   .project-showcase-heading { color: #0b0b3b; }
@@ -177,6 +177,7 @@
   .project-editorial-card:nth-child(2) { background: #caf0f8; }
   .project-editorial-card:nth-child(3) { background: #f4f1de; }
   .project-editorial-card:nth-child(4) { background: #feeac7; }
+  .project-editorial-card:nth-child(5) { background: #e7d6ff; }
   .project-editorial-card:hover { box-shadow: none; transform: translateY(-3px); }
   .project-number { color: #4f5be8; font-size: 3.25rem; font-weight: 800 !important; letter-spacing: -0.08em; line-height: 0.9; }
   .project-showcase-heading h2 { font-size: 2.125rem; font-weight: 800 !important; line-height: 1.1; }
@@ -234,6 +235,7 @@
     .project-editorial-card:nth-child(2) { background: #caf0f8; }
     .project-editorial-card:nth-child(3) { background: #f4f1de; }
     .project-editorial-card:nth-child(4) { background: #feeac7; }
+    .project-editorial-card:nth-child(5) { background: #e7d6ff; }
     .project-editorial-card h3, .project-case-link, .project-github-link { color: #0b0b3b; }
   }
 }
