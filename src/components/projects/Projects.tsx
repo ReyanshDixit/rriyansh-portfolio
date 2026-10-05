@@ -3,13 +3,11 @@ import { ArrowUpRight, Github, ExternalLink } from "lucide-react";
 import { projects } from "@/lib/projects";
 import { SectionWrapper } from "@/components/ui/SectionHeading";
 
-const SHOWCASE_IDS = ["udyamai", "veltogram", "facedetection-pro", "movie-recommendation", "tenro", "spam-detector", "ff-tournament", "luma"];
+const showcaseProjects = [...projects].sort((a, b) =>
+  a.number.localeCompare(b.number, undefined, { numeric: true }),
+);
 
 export function Projects({ onSelectProject }: { onSelectProject: (id: string) => void }) {
-  const showcaseProjects = SHOWCASE_IDS.flatMap((id) => {
-    const project = projects.find((item) => item.id === id);
-    return project ? [project] : [];
-  });
 
   return (
     <SectionWrapper id="projects" className="projects-showcase overflow-hidden">
@@ -26,13 +24,13 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
       </div>
 
       <div className="grid gap-9 md:grid-cols-2 md:gap-8">
-        {showcaseProjects.map((project, index) => (
+        {showcaseProjects.map((project) => (
           <motion.article
             key={project.id}
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.45, delay: (index % 2) * 0.08 }}
+            viewport={{ once: true, margin: "-24px" }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
             className="project-editorial-card group relative flex min-h-[235px] flex-col overflow-hidden"
           >
             <img src={project.logo} alt="" width="56" height="56" className="project-logo" decoding="async" />

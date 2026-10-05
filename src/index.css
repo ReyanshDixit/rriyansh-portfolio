@@ -16,6 +16,11 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .site-orb, .site-diamond { animation: none; }
+  }
+
   body {
     background: radial-gradient(circle at 9% 14%, rgb(233 218 255 / 0.34), transparent 18rem), radial-gradient(circle at 91% 38%, rgb(216 227 255 / 0.35), transparent 20rem), rgb(var(--bg));
     color: rgb(var(--text-primary));
@@ -182,7 +187,8 @@
   .project-editorial-card:nth-child(7) { background: #ffd6c9; }
   .project-editorial-card:nth-child(8) { background: #d6e4ff; }
   .project-editorial-card:hover { box-shadow: none; transform: translateY(-3px); }
-  .project-logo { position: absolute; top: 1.35rem; right: 1.35rem; width: 3.5rem; height: 3.5rem; border-radius: 1rem; background: #fff; object-fit: cover; box-shadow: 0 1px 0 rgb(255 255 255 / 80%), 0 10px 18px rgb(11 11 59 / 12%); }
+  .project-logo { position: absolute; top: 1.35rem; right: 1.35rem; width: 3.5rem; height: 3.5rem; border-radius: 1rem; background: #fff; object-fit: cover; box-shadow: 0 1px 0 rgb(255 255 255 / 80%), 0 10px 18px rgb(11 11 59 / 12%); transition: transform 180ms ease; }
+  .project-editorial-card:hover .project-logo { transform: translateY(-2px); }
   .project-logo.project-logo-case { position: static; width: 2.75rem; height: 2.75rem; border-radius: 0.75rem; flex: none; }
   .project-number { color: #4f5be8; display: block; max-width: calc(100% - 4.25rem); font-size: 3.25rem; font-weight: 800 !important; letter-spacing: -0.08em; line-height: 0.9; }
   .project-editorial-card h3,

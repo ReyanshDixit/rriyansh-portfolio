@@ -35,7 +35,7 @@ export function ProjectCaseStudy({
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-[60] overflow-y-auto"
         >
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-md" onClick={onClose} />
+          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
 
           <motion.div
             initial={{ opacity: 0, y: 40, scale: 0.98 }}
