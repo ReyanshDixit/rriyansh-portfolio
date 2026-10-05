@@ -54,7 +54,7 @@ export function Footer() {
               </a>
               <a
                 href={PERSONAL.resumeUrl}
-                download
+                download="Reyansh-Dixit-Resume.pdf"
                 aria-label="Download Resume"
                 className="flex items-center justify-center w-10 h-10 rounded-lg glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
               >

@@ -299,7 +299,7 @@ export const projects: Project[] = [
     tags: ["TypeScript", "React", "TanStack", "Better Auth", "AI"],
     github: "https://github.com/rriyansh/tenro",
     logo: "/projects/tenro.svg",
-    featured: false,
+    featured: true,
     languages: [
       { name: "TypeScript", pct: 92 },
       { name: "CSS", pct: 6 },

@@ -4,6 +4,7 @@ import { PERSONAL } from "@/lib/constants";
 import { ShinyBordersButton } from "@/components/ui/shiny-borders-button";
 import GlowHorizonFM from "@/components/ui/glow-horizon";
 import { TextRoll } from "@/components/ui/text-roll";
+import { LeetcodeIcon } from "@/components/ui/LeetcodeIcon";
 
 const container = {
   hidden: { opacity: 0 },
@@ -83,6 +84,11 @@ export function Hero() {
             href={PERSONAL.linkedin}
             icon={<Linkedin className="w-5 h-5" />}
             label="LinkedIn"
+          />
+          <SocialLink
+            href={PERSONAL.leetcode}
+            icon={<LeetcodeIcon className="h-5 w-5" />}
+            label="LeetCode"
           />
           <SocialLink
             href={`mailto:${PERSONAL.email}`}

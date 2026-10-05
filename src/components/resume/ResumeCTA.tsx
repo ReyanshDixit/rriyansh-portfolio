@@ -31,7 +31,7 @@ export function ResumeCTA() {
             </p>
           </div>
 
-          <LiquidButton href={PERSONAL.resumeUrl} download className="mt-2">
+          <LiquidButton href={PERSONAL.resumeUrl} download="Reyansh-Dixit-Resume.pdf" className="mt-2">
             <FileDown className="w-5 h-5" />
             Download Resume
           </LiquidButton>
