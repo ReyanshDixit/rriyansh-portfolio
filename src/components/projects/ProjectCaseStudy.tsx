@@ -47,6 +47,7 @@ export function ProjectCaseStudy({
             <div className="relative w-full max-w-4xl glass-strong rounded-3xl border border-line/50 overflow-hidden my-8">
               <div className="sticky top-0 z-10 flex items-center justify-between px-6 md:px-8 py-5 glass-strong border-b border-line/40">
                 <div className="flex items-center gap-3 min-w-0">
+                  <img src={project.logo} alt="" className="project-logo project-logo-case" />
                   <span className="text-xs font-mono font-semibold text-ink-muted tracking-wider shrink-0">
                     {project.number}
                   </span>

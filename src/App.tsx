@@ -25,10 +25,25 @@ export default function App() {
     () => !document.cookie.split("; ").some((cookie) => cookie.startsWith("portfolio-cookie-notice=")),
   );
 
+  const scrollY = useRef(0);
+
   useEffect(() => {
-    document.body.style.overflow = bodyLocked ? "hidden" : "";
+    if (!bodyLocked) return;
+    scrollY.current = window.scrollY;
+    const body = document.body;
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY.current}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
     return () => {
-      document.body.style.overflow = "";
+      const y = scrollY.current;
+      body.style.position = "";
+      body.style.top = "";
+      body.style.left = "";
+      body.style.right = "";
+      body.style.width = "";
+      window.scrollTo(0, y);
     };
   }, [bodyLocked]);
 

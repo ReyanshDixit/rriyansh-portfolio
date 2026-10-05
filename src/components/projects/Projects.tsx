@@ -3,7 +3,7 @@ import { ArrowUpRight, Github, ExternalLink } from "lucide-react";
 import { projects } from "@/lib/projects";
 import { SectionWrapper } from "@/components/ui/SectionHeading";
 
-const SHOWCASE_IDS = ["udyamai", "veltogram", "facedetection-pro", "movie-recommendation", "tenro"];
+const SHOWCASE_IDS = ["udyamai", "veltogram", "facedetection-pro", "movie-recommendation", "tenro", "spam-detector", "ff-tournament", "luma"];
 
 export function Projects({ onSelectProject }: { onSelectProject: (id: string) => void }) {
   const showcaseProjects = SHOWCASE_IDS.flatMap((id) => {
@@ -35,6 +35,7 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
             transition={{ duration: 0.45, delay: (index % 2) * 0.08 }}
             className="project-editorial-card group relative flex min-h-[235px] flex-col overflow-hidden"
           >
+            <img src={project.logo} alt="" className="project-logo" />
             <span className="project-number">{project.number}.</span>
             {index === 1 && (
               <svg className="project-wave absolute right-7 top-8" viewBox="0 0 120 28" aria-hidden="true">

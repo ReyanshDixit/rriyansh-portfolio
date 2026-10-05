@@ -171,14 +171,19 @@
   .project-dash-line { border-top: 1px dashed #c9c9e0; display: block; left: 0.25rem; top: 3.55rem; width: 18%; }
   .project-diamond { background: linear-gradient(135deg, #fff 10%, #e9ddfb); display: block; height: 2.5rem; opacity: 0.82; right: 0.35rem; top: 2.8rem; width: 2.5rem; }
   .project-scribble { color: #e9ddfb; }
-  .project-wave { color: #6c6cf0; right: -0.4rem; stroke-width: 6; top: 1.8rem; }
+  .project-wave { color: #6c6cf0; right: 0.2rem; stroke-width: 6; top: auto; bottom: 5.4rem; }
   .project-editorial-card { background: #f4f5fa; border: 0; border-radius: 2rem; box-shadow: none; padding: 2rem 1.875rem; transition: transform 220ms ease; }
   .project-editorial-card:nth-child(1) { background: #ffc8dd; }
   .project-editorial-card:nth-child(2) { background: #caf0f8; }
   .project-editorial-card:nth-child(3) { background: #f4f1de; }
   .project-editorial-card:nth-child(4) { background: #feeac7; }
   .project-editorial-card:nth-child(5) { background: #e7d6ff; }
+  .project-editorial-card:nth-child(6) { background: #d8f3dc; }
+  .project-editorial-card:nth-child(7) { background: #ffd6c9; }
+  .project-editorial-card:nth-child(8) { background: #d6e4ff; }
   .project-editorial-card:hover { box-shadow: none; transform: translateY(-3px); }
+  .project-logo { position: absolute; top: 1.35rem; right: 1.35rem; width: 3.5rem; height: 3.5rem; border-radius: 1rem; object-fit: cover; box-shadow: 0 8px 16px rgb(11 11 59 / 10%); }
+  .project-logo.project-logo-case { position: static; width: 2.5rem; height: 2.5rem; border-radius: 0.7rem; box-shadow: none; }
   .project-number { color: #4f5be8; font-size: 3.25rem; font-weight: 800 !important; letter-spacing: -0.08em; line-height: 0.9; }
   .project-showcase-heading h2 { font-size: 2.125rem; font-weight: 800 !important; line-height: 1.1; }
   .project-editorial-card h3 { color: #0b0b3b; font-size: 1.1875rem; font-weight: 700 !important; }
@@ -222,6 +227,8 @@
     .project-case-link svg, .project-github-link svg { height: 0.75rem; width: 0.75rem; }
     .project-diamond { height: 1.75rem; transform: rotate(45deg) scale(0.7); width: 1.75rem; }
     .project-wave { transform: scale(0.7); transform-origin: top right; }
+    .project-logo { top: 0.65rem; right: 0.65rem; width: 2.15rem; height: 2.15rem; border-radius: 0.55rem; }
+    .project-logo.project-logo-case { position: static; width: 2rem; height: 2rem; }
     .project-scribble { transform: translateX(-50%) scale(0.7); transform-origin: center; }
   }
 
@@ -236,6 +243,9 @@
     .project-editorial-card:nth-child(3) { background: #f4f1de; }
     .project-editorial-card:nth-child(4) { background: #feeac7; }
     .project-editorial-card:nth-child(5) { background: #e7d6ff; }
+    .project-editorial-card:nth-child(6) { background: #d8f3dc; }
+    .project-editorial-card:nth-child(7) { background: #ffd6c9; }
+    .project-editorial-card:nth-child(8) { background: #d6e4ff; }
     .project-editorial-card h3, .project-case-link, .project-github-link { color: #0b0b3b; }
   }
 }

@@ -5,7 +5,8 @@ type ProjectId =
   | "facedetection-pro"
   | "movie-recommendation"
   | "spam-detector"
-  | "tenro";
+  | "tenro"
+  | "luma";
 
 export interface Project {
   id: ProjectId;
@@ -15,6 +16,7 @@ export interface Project {
   description: string;
   tags: string[];
   github: string;
+  logo: string;
   liveUrl?: string;
   featured: boolean;
   languages: { name: string; pct: number }[];
@@ -40,6 +42,7 @@ export const projects: Project[] = [
       "A full-stack business decision platform for rural and semi-urban entrepreneurs — combining hyper-local market intelligence, deterministic financial planning, government scheme guidance, and plain-language AI explanations.",
     tags: ["TypeScript", "React", "Supabase", "AI", "OpenAI Proxy"],
     github: "https://github.com/rriyansh/udyamai",
+    logo: "/projects/udyamai.jpg",
     featured: true,
     languages: [
       { name: "TypeScript", pct: 89 },
@@ -91,6 +94,7 @@ export const projects: Project[] = [
       "A real-time messaging app focused on user privacy, offering chat, group conversations, ghost mode, app lock, and granular privacy controls — built with React, Supabase, and a comprehensive Radix UI component system.",
     tags: ["React", "TypeScript", "Supabase", "Realtime", "Radix UI"],
     github: "https://github.com/rriyansh/VeltoGram",
+    logo: "/projects/veltogram.jpg",
     featured: true,
     languages: [
       { name: "TypeScript", pct: 94 },
@@ -142,6 +146,7 @@ export const projects: Project[] = [
       "A real-time computer vision application that lets you control your computer using hand gestures, mouth movements, and eye states — with an air-drawing mode. Built with MediaPipe and OpenCV, running offline at 60 FPS on a standard webcam.",
     tags: ["Python", "MediaPipe", "OpenCV", "Computer Vision"],
     github: "https://github.com/rriyansh/FaceDetection-Pro",
+    logo: "/projects/facedetection-pro.jpg",
     featured: true,
     languages: [{ name: "Python", pct: 100 }],
     caseStudy: {
@@ -185,6 +190,7 @@ export const projects: Project[] = [
       "A Python-based recommendation system that suggests movies based on genre and keyword similarity. Uses content-based filtering with CountVectorizer text vectorization and cosine similarity — built as a CLI application with clean, modular code.",
     tags: ["Python", "Scikit-learn", "NLP", "Machine Learning"],
     github: "https://github.com/rriyansh/MovieRecommendationSystem",
+    logo: "/projects/movie-recommendation.jpg",
     featured: false,
     languages: [{ name: "Python", pct: 100 }],
     caseStudy: {
@@ -221,6 +227,7 @@ export const projects: Project[] = [
       "A machine learning project that classifies messages as spam or not-spam using text preprocessing, Bag of Words vectorization, and Naive Bayes classification — with model persistence and accuracy evaluation built in.",
     tags: ["Python", "Scikit-learn", "NLP", "Naive Bayes"],
     github: "https://github.com/rriyansh/SpamDetector",
+    logo: "/projects/spam-detector.jpg",
     featured: false,
     languages: [{ name: "Python", pct: 100 }],
     caseStudy: {
@@ -258,6 +265,7 @@ export const projects: Project[] = [
       "A tournament management platform for organizing competitive gaming events — handling registration, match management, and player/team coordination.",
     tags: ["Web", "Tournament", "Gaming"],
     github: "https://github.com/rriyansh/ff-tournament",
+    logo: "/projects/ff-tournament.jpg",
     featured: false,
     languages: [],
     caseStudy: {
@@ -290,6 +298,7 @@ export const projects: Project[] = [
       "A mobile-first personal AI agent. Each account keeps its own chats, projects, files, and settings, with streaming replies and sign-in that stays on the device.",
     tags: ["TypeScript", "React", "TanStack", "Better Auth", "AI"],
     github: "https://github.com/rriyansh/tenro",
+    logo: "/projects/tenro.jpg",
     featured: false,
     languages: [
       { name: "TypeScript", pct: 92 },
@@ -327,6 +336,46 @@ export const projects: Project[] = [
         "Keeping a mobile session from signing itself out. Streaming a reply while files and settings stay scoped to the same user. Being honest when a provider or feature is not connected.",
       result:
         "A personal agent workspace with its own chats, projects, files, and settings, published with the source on GitHub.",
+    },
+  },
+
+  {
+    id: "luma",
+    number: "08",
+    name: "Luma",
+    tagline: "Local-first social app with stories, messages, and Instagram sign-in",
+    description:
+      "A private social app that keeps posts, stories, and messages on the device. Professional Instagram accounts can sign in through Instagram's own login, and search can look up one professional username at a time.",
+    tags: ["TypeScript", "React", "TanStack", "IndexedDB", "Instagram"],
+    github: "https://github.com/rriyansh/luma",
+    logo: "/projects/luma.jpg",
+    featured: false,
+    languages: [
+      { name: "TypeScript", pct: 94 },
+      { name: "CSS", pct: 6 },
+    ],
+    caseStudy: {
+      problem:
+        "A social app usually sends every post, message, and login to someone else's server. People also should not type an Instagram password into a third-party form.",
+      solution:
+        "Luma stores the social graph on the device. Sign-in can be a local account or Instagram's official login for a professional account. The app secret stays on the server. Search covers people saved on the device, plus one exact professional username when Instagram is connected.",
+      features: [
+        "Home feed, stories, posts, likes, comments, and saves",
+        "Direct messages, including one shared video",
+        "Profiles, follow requests, and an account switcher",
+        "Local password, authenticator, recovery codes, and app lock",
+        "Continue with Instagram for professional accounts",
+        "Search on this device and by exact Instagram username",
+      ],
+      tech: ["React", "TypeScript", "TanStack Start", "Tailwind CSS", "IndexedDB", "Instagram API"],
+      architecture:
+        "The interface is a TanStack Start app. Posts, sessions, and media live in IndexedDB. Instagram login is Meta's official redirect. The token exchange happens on the server, and the app secret is never put in the page.",
+      development:
+        "The layout follows a familiar phone social app without copying another product's name or logo. Sample profiles are labeled as fictional. Instagram lookup says when an account is professional and when it cannot be shown.",
+      challenges:
+        "Instagram's official API does not offer a directory of every user, and personal accounts cannot use this login. The app has to stay useful on-device and be honest about that limit.",
+      result:
+        "A working local-first social app with its own accounts, plus official Instagram sign-in and username lookup for professional accounts. The source is on GitHub.",
     },
   },
 ];
