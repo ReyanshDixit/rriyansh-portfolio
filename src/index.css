@@ -182,13 +182,15 @@
   .project-editorial-card:nth-child(7) { background: #ffd6c9; }
   .project-editorial-card:nth-child(8) { background: #d6e4ff; }
   .project-editorial-card:hover { box-shadow: none; transform: translateY(-3px); }
-  .project-logo { position: absolute; top: 1.35rem; right: 1.35rem; width: 3.5rem; height: 3.5rem; border-radius: 1rem; object-fit: cover; box-shadow: 0 8px 16px rgb(11 11 59 / 10%); }
-  .project-logo.project-logo-case { position: static; width: 2.5rem; height: 2.5rem; border-radius: 0.7rem; box-shadow: none; }
-  .project-number { color: #4f5be8; font-size: 3.25rem; font-weight: 800 !important; letter-spacing: -0.08em; line-height: 0.9; }
+  .project-logo { position: absolute; top: 1.35rem; right: 1.35rem; width: 3.5rem; height: 3.5rem; border-radius: 1rem; background: #fff; object-fit: cover; box-shadow: 0 1px 0 rgb(255 255 255 / 80%), 0 10px 18px rgb(11 11 59 / 12%); }
+  .project-logo.project-logo-case { position: static; width: 2.75rem; height: 2.75rem; border-radius: 0.75rem; flex: none; }
+  .project-number { color: #4f5be8; display: block; max-width: calc(100% - 4.25rem); font-size: 3.25rem; font-weight: 800 !important; letter-spacing: -0.08em; line-height: 0.9; }
+  .project-editorial-card h3,
+  .project-editorial-card .project-description { padding-right: 0.25rem; }
   .project-showcase-heading h2 { font-size: 2.125rem; font-weight: 800 !important; line-height: 1.1; }
   .project-editorial-card h3 { color: #0b0b3b; font-size: 1.1875rem; font-weight: 700 !important; }
   .project-description { color: #000; font-size: 1rem; font-weight: 400 !important; line-height: 1.45; }
-  .project-tag { border: 0; border-radius: 999px; color: #3a3a55; font-size: 0.75rem; font-weight: 400 !important; padding: 0.25rem 0.55rem; }
+  .project-tag { background: rgb(255 255 255 / 62%); border: 0; border-radius: 999px; color: #3a3a55; font-size: 0.75rem; font-weight: 400 !important; padding: 0.25rem 0.55rem; }
   .project-case-link, .project-github-link { align-items: center; color: #0b0b3b; display: inline-flex; font-size: 0.875rem; font-weight: 700 !important; gap: 0.45rem; transition: transform 180ms ease, color 180ms ease; }
   .project-case-link:hover, .project-github-link:hover { color: #4d70ed; transform: translateX(3px); }
   .project-case-link:focus-visible, .project-github-link:focus-visible { outline-color: #4d70ed; }

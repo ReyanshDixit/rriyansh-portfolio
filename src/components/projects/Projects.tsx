@@ -35,13 +35,8 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
             transition={{ duration: 0.45, delay: (index % 2) * 0.08 }}
             className="project-editorial-card group relative flex min-h-[235px] flex-col overflow-hidden"
           >
-            <img src={project.logo} alt="" className="project-logo" />
+            <img src={project.logo} alt="" width="56" height="56" className="project-logo" decoding="async" />
             <span className="project-number">{project.number}.</span>
-            {index === 1 && (
-              <svg className="project-wave absolute right-7 top-8" viewBox="0 0 120 28" aria-hidden="true">
-                <path d="M4 14c12-19 24 19 36 0s24 19 36 0 24 19 40 0" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-              </svg>
-            )}
             <h3 className="mt-5 max-w-md text-xl leading-tight sm:text-2xl">{project.name}</h3>
             <p className="project-description mt-2 max-w-xl text-sm leading-relaxed line-clamp-2">{project.tagline}</p>
             <div className="mt-4 flex flex-wrap gap-1.5">

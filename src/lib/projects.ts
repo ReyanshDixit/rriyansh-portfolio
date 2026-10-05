@@ -42,7 +42,7 @@ export const projects: Project[] = [
       "A full-stack business decision platform for rural and semi-urban entrepreneurs — combining hyper-local market intelligence, deterministic financial planning, government scheme guidance, and plain-language AI explanations.",
     tags: ["TypeScript", "React", "Supabase", "AI", "OpenAI Proxy"],
     github: "https://github.com/rriyansh/udyamai",
-    logo: "/projects/udyamai.jpg",
+    logo: "/projects/udyamai.svg",
     featured: true,
     languages: [
       { name: "TypeScript", pct: 89 },
@@ -94,7 +94,7 @@ export const projects: Project[] = [
       "A real-time messaging app focused on user privacy, offering chat, group conversations, ghost mode, app lock, and granular privacy controls — built with React, Supabase, and a comprehensive Radix UI component system.",
     tags: ["React", "TypeScript", "Supabase", "Realtime", "Radix UI"],
     github: "https://github.com/rriyansh/VeltoGram",
-    logo: "/projects/veltogram.jpg",
+    logo: "/projects/veltogram.svg",
     featured: true,
     languages: [
       { name: "TypeScript", pct: 94 },
@@ -146,7 +146,7 @@ export const projects: Project[] = [
       "A real-time computer vision application that lets you control your computer using hand gestures, mouth movements, and eye states — with an air-drawing mode. Built with MediaPipe and OpenCV, running offline at 60 FPS on a standard webcam.",
     tags: ["Python", "MediaPipe", "OpenCV", "Computer Vision"],
     github: "https://github.com/rriyansh/FaceDetection-Pro",
-    logo: "/projects/facedetection-pro.jpg",
+    logo: "/projects/facedetection-pro.svg",
     featured: true,
     languages: [{ name: "Python", pct: 100 }],
     caseStudy: {
@@ -190,7 +190,7 @@ export const projects: Project[] = [
       "A Python-based recommendation system that suggests movies based on genre and keyword similarity. Uses content-based filtering with CountVectorizer text vectorization and cosine similarity — built as a CLI application with clean, modular code.",
     tags: ["Python", "Scikit-learn", "NLP", "Machine Learning"],
     github: "https://github.com/rriyansh/MovieRecommendationSystem",
-    logo: "/projects/movie-recommendation.jpg",
+    logo: "/projects/movie-recommendation.svg",
     featured: false,
     languages: [{ name: "Python", pct: 100 }],
     caseStudy: {
@@ -227,7 +227,7 @@ export const projects: Project[] = [
       "A machine learning project that classifies messages as spam or not-spam using text preprocessing, Bag of Words vectorization, and Naive Bayes classification — with model persistence and accuracy evaluation built in.",
     tags: ["Python", "Scikit-learn", "NLP", "Naive Bayes"],
     github: "https://github.com/rriyansh/SpamDetector",
-    logo: "/projects/spam-detector.jpg",
+    logo: "/projects/spam-detector.svg",
     featured: false,
     languages: [{ name: "Python", pct: 100 }],
     caseStudy: {
@@ -265,7 +265,7 @@ export const projects: Project[] = [
       "A tournament management platform for organizing competitive gaming events — handling registration, match management, and player/team coordination.",
     tags: ["Web", "Tournament", "Gaming"],
     github: "https://github.com/rriyansh/ff-tournament",
-    logo: "/projects/ff-tournament.jpg",
+    logo: "/projects/ff-tournament.svg",
     featured: false,
     languages: [],
     caseStudy: {
@@ -298,7 +298,7 @@ export const projects: Project[] = [
       "A mobile-first personal AI agent. Each account keeps its own chats, projects, files, and settings, with streaming replies and sign-in that stays on the device.",
     tags: ["TypeScript", "React", "TanStack", "Better Auth", "AI"],
     github: "https://github.com/rriyansh/tenro",
-    logo: "/projects/tenro.jpg",
+    logo: "/projects/tenro.svg",
     featured: false,
     languages: [
       { name: "TypeScript", pct: 92 },
@@ -348,7 +348,7 @@ export const projects: Project[] = [
       "A private social app that keeps posts, stories, and messages on the device. Professional Instagram accounts can sign in through Instagram's own login, and search can look up one professional username at a time.",
     tags: ["TypeScript", "React", "TanStack", "IndexedDB", "Instagram"],
     github: "https://github.com/rriyansh/luma",
-    logo: "/projects/luma.jpg",
+    logo: "/projects/luma.svg",
     featured: false,
     languages: [
       { name: "TypeScript", pct: 94 },
