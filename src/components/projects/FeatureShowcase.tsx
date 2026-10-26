@@ -7,7 +7,7 @@ export function FeatureShowcase() {
   if (!flagship) return null;
 
   return (
-    <section className="flagship-section mx-auto my-16 max-w-7xl overflow-hidden rounded-[2rem] md:my-24 md:rounded-[2.5rem]">
+    <section className="flagship-section mx-auto my-8 max-w-7xl overflow-hidden rounded-[2rem] md:my-12 md:rounded-[2.5rem]">
       <div className="flagship-layout">
         <div className="flagship-copy">
           <span className="flagship-kicker"><TrendingUp className="h-4 w-4" /> Flagship project</span>

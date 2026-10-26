@@ -31,12 +31,15 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-24px" }}
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="project-editorial-card group relative flex min-h-[235px] flex-col overflow-hidden"
+            className="project-editorial-card group flex min-h-0 flex-col overflow-hidden"
           >
+            <img src={project.cover} alt={`${project.name} interface`} className="project-cover" decoding="async" />
+            <div className="project-card-copy">
             <img src={project.logo} alt="" width="56" height="56" className="project-logo" decoding="async" />
             <span className="project-number">{project.number}.</span>
             <h3 className="mt-5 max-w-md text-xl leading-tight sm:text-2xl">{project.name}</h3>
             <p className="project-description mt-2 max-w-xl text-sm leading-relaxed line-clamp-2">{project.tagline}</p>
+            <p className="project-description mt-2 max-w-xl text-sm leading-relaxed line-clamp-3">{project.description}</p>
             <div className="mt-4 flex flex-wrap gap-1.5">
               {project.tags.slice(0, 3).map((tag) => <span key={tag} className="project-tag">{tag}</span>)}
             </div>
@@ -44,10 +47,22 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
               <button type="button" onClick={() => onSelectProject(project.id)} className="project-case-link">
                 View case study <ArrowUpRight className="h-4 w-4" />
               </button>
+              <a
+                href={`/?project=${project.id}`}
+                className="project-github-link"
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                  event.preventDefault();
+                  onSelectProject(project.id);
+                }}
+              >
+                Open case study
+              </a>
               <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.name} on GitHub`} className="project-github-link">
                 <Github className="h-4 w-4" /> GitHub
               </a>
               {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.name} live demo`} className="project-github-link"><ExternalLink className="h-4 w-4" /> Live demo</a>}
+            </div>
             </div>
           </motion.article>
         ))}

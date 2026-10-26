@@ -27,9 +27,13 @@ export function Skills() {
       if (!dragRef.current) {
         const loopWidth = rail.scrollWidth / 2;
         if (loopWidth > 0) {
+          const card = rail.firstElementChild as HTMLElement | null;
+          const gap = Number.parseFloat(getComputedStyle(rail).columnGap || "12") || 12;
+          const step = (card?.offsetWidth ?? 164) + gap;
+          const pxPerMs = (step * 3.5) / 1000;
           rail.scrollLeft = rail.scrollLeft >= loopWidth
             ? rail.scrollLeft - loopWidth
-            : rail.scrollLeft + elapsed * 0.04;
+            : rail.scrollLeft + elapsed * pxPerMs;
         }
       }
       frame = window.requestAnimationFrame(move);
@@ -53,6 +57,9 @@ export function Skills() {
   return (
     <SectionWrapper id="skills" className="bg-bg-elevated/30">
       <SectionHeading label="Skills" title="Technologies I work with." subtitle="The tools I use to build, ship and learn." />
+      <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-relaxed text-ink-secondary md:text-base">
+        I have proper knowledge of these languages and tools, but I am not at an advanced level.
+      </p>
       <div
         ref={railRef}
         className="mt-14 flex touch-pan-y gap-3 overflow-x-hidden pb-4 pr-4 cursor-grab select-none active:cursor-grabbing"

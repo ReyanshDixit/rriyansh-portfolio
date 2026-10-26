@@ -6,7 +6,8 @@ type ProjectId =
   | "movie-recommendation"
   | "spam-detector"
   | "tenro"
-  | "luma";
+  | "luma"
+  | "epic-agent";
 
 export interface Project {
   id: ProjectId;
@@ -17,6 +18,7 @@ export interface Project {
   tags: string[];
   github: string;
   logo: string;
+  cover: string;
   liveUrl?: string;
   featured: boolean;
   languages: { name: string; pct: number }[];
@@ -43,6 +45,7 @@ export const projects: Project[] = [
     tags: ["TypeScript", "React", "Supabase", "AI", "OpenAI Proxy"],
     github: "https://github.com/rriyansh/udyamai",
     logo: "/projects/udyamai.svg",
+    cover: "/projects/udyamai.jpg",
     featured: true,
     languages: [
       { name: "TypeScript", pct: 89 },
@@ -95,6 +98,7 @@ export const projects: Project[] = [
     tags: ["React", "TypeScript", "Supabase", "Realtime", "Radix UI"],
     github: "https://github.com/rriyansh/VeltoGram",
     logo: "/projects/veltogram.svg",
+    cover: "/projects/veltogram.jpg",
     featured: true,
     languages: [
       { name: "TypeScript", pct: 94 },
@@ -147,6 +151,7 @@ export const projects: Project[] = [
     tags: ["Python", "MediaPipe", "OpenCV", "Computer Vision"],
     github: "https://github.com/rriyansh/FaceDetection-Pro",
     logo: "/projects/facedetection-pro.svg",
+    cover: "/projects/facedetection-pro.jpg",
     featured: true,
     languages: [{ name: "Python", pct: 100 }],
     caseStudy: {
@@ -191,6 +196,7 @@ export const projects: Project[] = [
     tags: ["Python", "Scikit-learn", "NLP", "Machine Learning"],
     github: "https://github.com/rriyansh/MovieRecommendationSystem",
     logo: "/projects/movie-recommendation.svg",
+    cover: "/projects/movie-recommendation.jpg",
     featured: false,
     languages: [{ name: "Python", pct: 100 }],
     caseStudy: {
@@ -228,6 +234,7 @@ export const projects: Project[] = [
     tags: ["Python", "Scikit-learn", "NLP", "Naive Bayes"],
     github: "https://github.com/rriyansh/SpamDetector",
     logo: "/projects/spam-detector.svg",
+    cover: "/projects/spam-detector.jpg",
     featured: false,
     languages: [{ name: "Python", pct: 100 }],
     caseStudy: {
@@ -266,6 +273,7 @@ export const projects: Project[] = [
     tags: ["Web", "Tournament", "Gaming"],
     github: "https://github.com/rriyansh/ff-tournament",
     logo: "/projects/ff-tournament.svg",
+    cover: "/projects/ff-tournament.jpg",
     featured: false,
     languages: [],
     caseStudy: {
@@ -299,6 +307,7 @@ export const projects: Project[] = [
     tags: ["TypeScript", "React", "TanStack", "Better Auth", "AI"],
     github: "https://github.com/rriyansh/tenro",
     logo: "/projects/tenro.svg",
+    cover: "/projects/tenro.jpg",
     featured: true,
     languages: [
       { name: "TypeScript", pct: 92 },
@@ -349,6 +358,7 @@ export const projects: Project[] = [
     tags: ["TypeScript", "React", "TanStack", "IndexedDB", "Instagram"],
     github: "https://github.com/rriyansh/luma",
     logo: "/projects/luma.svg",
+    cover: "/projects/luma.jpg",
     featured: false,
     languages: [
       { name: "TypeScript", pct: 94 },
@@ -376,6 +386,63 @@ export const projects: Project[] = [
         "Instagram's official API does not offer a directory of every user, and personal accounts cannot use this login. The app has to stay useful on-device and be honest about that limit.",
       result:
         "A working local-first social app with its own accounts, plus official Instagram sign-in and username lookup for professional accounts. The source is on GitHub.",
+    },
+  },
+
+  {
+    id: "epic-agent",
+    number: "09",
+    name: "Epic Agent",
+    tagline: "Personal AI agent with a face, a voice, and a private chat workspace",
+    description:
+      "Epic Agent starts on a setup screen where the agent has a face and a name. After that it is a personal AI workspace: email or Google sign-in, voice in English, Hindi, or Hinglish, encrypted provider keys, and a chat that can rotate keys when one fails.",
+    tags: ["TypeScript", "React", "Node.js", "HTML"],
+    github: "https://github.com/rriyansh/EpicAgent",
+    logo: "/projects/epic-agent.svg",
+    cover: "/projects/epic-agent.jpg",
+    featured: true,
+    languages: [
+      { name: "HTML", pct: 57 },
+      { name: "TypeScript", pct: 29 },
+      { name: "CSS", pct: 11 },
+      { name: "JavaScript", pct: 3 },
+    ],
+    caseStudy: {
+      problem:
+        "A personal agent is usually a blank chat box. The name, face, voice, and API keys live in different places, keys sit in the browser, and one failed key stops the whole conversation.",
+      solution:
+        "Epic Agent opens on a setup screen: give the agent a name and a face, then choose voice, personality, and look. Sign-in is email and password or Google. Chat runs through a Node server that keeps provider keys encrypted and rotates them when one fails.",
+      features: [
+        "Starting setup screen with an agent avatar, name, and a five-step wizard",
+        "Email and password sign-in, plus Google sign-in",
+        "Voice output in English, Hindi, and Hinglish, with speed, pitch, and volume",
+        "Personality controls: length, tone, traits, and a wake word",
+        "Appearance controls: accent, light or dark mode, wallpaper, density, and font size",
+        "Chat workspace with sessions, search, and chat export",
+        "Provider keys for Gemini, OpenAI, DeepSeek, and Anthropic Claude",
+        "Encrypted key storage, enable or disable, cooldown, and automatic rotation",
+        "Desktop terminal limited to an allowlist of safe commands",
+        "Device-aware layout, rate limits, and JWT access plus refresh sessions",
+      ],
+      tech: [
+        "HTML",
+        "CSS",
+        "TypeScript",
+        "React",
+        "Vite",
+        "Node.js",
+        "Express",
+        "SQLite",
+        "JWT",
+      ],
+      architecture:
+        "The face of the product is a single-page client. The first view is the setup wizard. After setup, the same client opens the chat workspace and talks to an Express API. Accounts, profiles, messages, and encrypted API keys live in SQLite. Access and refresh tokens keep the session. The model call stays on the server: it picks an enabled key for the chosen provider, cools a key down after a failure, and tries the next one. A React and TypeScript frontend covers the same sign-in, onboarding, voice, and dashboard flow.",
+      development:
+        "The setup wizard is the first screen on purpose, so the agent has a face before the chat opens. Voice uses the device speech engine. Keys are encrypted before they are stored and are never rendered back in full. The terminal only accepts a small allowlist, with a timeout and a size cap. Auth routes are rate limited. A health check tells the client whether the server and its keys are ready.",
+      challenges:
+        "Showing a real starting interface instead of dropping people into an empty chat. Rotating keys without losing the message that was just sent. Keeping a terminal useful while refusing anything outside the allowlist. Supporting both the single-file client and the React app against one backend.",
+      result:
+        "A personal agent whose first screen shows the face, the name, and the setup steps, then opens a chat workspace with voice, encrypted keys, and automatic rotation. The source is public on GitHub.",
     },
   },
 ];
