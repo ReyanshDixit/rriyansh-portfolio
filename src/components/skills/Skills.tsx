@@ -39,9 +39,6 @@ export function Skills() {
           rail.scrollLeft = rail.scrollLeft >= loopWidth
             ? rail.scrollLeft - loopWidth
             : rail.scrollLeft + elapsed * pxPerMs;
-=======
-            : rail.scrollLeft + elapsed * pxPerMs;
->>>>>>> 24c5b07ee3e797878d9c5e0ea1146f08a2aa740a
         }
       }
       frame = window.requestAnimationFrame(move);
