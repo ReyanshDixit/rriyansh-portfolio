@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Github, ExternalLink, CheckCircle2, Lightbulb, Wrench, Layers, AlertCircle, TrendingUp } from "lucide-react";
+import { X, Github, ExternalLink, CheckCircle2, Lightbulb, Wrench, Layers, AlertCircle, TrendingUp, ArrowLeft } from "lucide-react";
 import { type Project } from "@/lib/projects";
 import { PERSONAL } from "@/lib/constants";
 import { LiquidButton } from "@/components/ui/liquid-glass-button";
@@ -35,7 +35,7 @@ export function ProjectCaseStudy({
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-[60] overflow-y-auto"
         >
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-md" onClick={onClose} />
+          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
 
           <motion.div
             initial={{ opacity: 0, y: 40, scale: 0.98 }}
@@ -47,6 +47,15 @@ export function ProjectCaseStudy({
             <div className="relative w-full max-w-4xl glass-strong rounded-3xl border border-line/50 overflow-hidden my-8">
               <div className="sticky top-0 z-10 flex items-center justify-between px-6 md:px-8 py-5 glass-strong border-b border-line/40">
                 <div className="flex items-center gap-3 min-w-0">
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-semibold text-ink-secondary hover:text-ink-primary hover:bg-bg-elevated transition-colors shrink-0"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                    Back
+                  </button>
+                  <img src={project.logo} alt="" className="project-logo project-logo-case" />
                   <span className="text-xs font-mono font-semibold text-ink-muted tracking-wider shrink-0">
                     {project.number}
                   </span>
@@ -62,6 +71,8 @@ export function ProjectCaseStudy({
                   <X className="w-5 h-5" />
                 </button>
               </div>
+
+              <img src={project.cover} alt={`${project.name} starting interface`} className="project-cover project-cover-case" />
 
               <div className="px-6 md:px-8 py-8 space-y-8">
                 <div>

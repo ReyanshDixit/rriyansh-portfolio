@@ -1,5 +1,6 @@
 import { Github, Linkedin, Mail, FileDown } from "lucide-react";
 import { PERSONAL } from "@/lib/constants";
+import { LeetcodeIcon } from "@/components/ui/LeetcodeIcon";
 
 export function Footer() {
   return (
@@ -16,7 +17,7 @@ export function Footer() {
             <h4 className="text-xs font-semibold text-ink-muted uppercase tracking-wider mb-1">
               Connect
             </h4>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <a
                 href={PERSONAL.github}
                 target="_blank"
@@ -36,6 +37,15 @@ export function Footer() {
                 <Linkedin className="w-4 h-4" />
               </a>
               <a
+                href={PERSONAL.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LeetCode"
+                className="flex items-center justify-center w-10 h-10 rounded-lg glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-colors"
+              >
+                <LeetcodeIcon className="w-4 h-4" />
+              </a>
+              <a
                 href={`mailto:${PERSONAL.email}`}
                 aria-label="Email"
                 className="flex items-center justify-center w-10 h-10 rounded-lg glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
@@ -44,7 +54,7 @@ export function Footer() {
               </a>
               <a
                 href={PERSONAL.resumeUrl}
-                download
+                download="Reyansh-Dixit-Resume.pdf"
                 aria-label="Download Resume"
                 className="flex items-center justify-center w-10 h-10 rounded-lg glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
               >

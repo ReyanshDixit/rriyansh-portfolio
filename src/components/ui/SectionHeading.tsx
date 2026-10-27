@@ -67,7 +67,7 @@ export function SectionWrapper({ id, children, className }: SectionWrapperProps)
   return (
     <section
       id={id}
-      className={`relative w-full py-20 md:py-32 px-4 md:px-6 ${className ?? ""}`}
+      className={`relative w-full py-14 md:py-20 px-4 md:px-6 ${className ?? ""}`}
     >
       <div className="max-w-7xl mx-auto">{children}</div>
     </section>

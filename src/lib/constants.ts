@@ -17,7 +17,8 @@
   github: "https://github.com/rriyansh",
   githubUsername: "rriyansh",
   githubAvatar: "https://avatars.githubusercontent.com/u/209389376?v=4",
+  leetcode: "https://leetcode.com/u/rriyansh/",
   resumeUrl: "/resume.pdf",
 } as const;
 
-export const RESUME_AVAILABLE = false;
+export const RESUME_AVAILABLE = true;

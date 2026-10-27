@@ -92,7 +92,7 @@ interface LiquidButtonProps
     VariantProps<typeof liquidbuttonVariants> {
   asChild?: boolean
   href?: string
-  download?: boolean
+  download?: boolean | string
   target?: string
   rel?: string
 }
@@ -190,7 +190,7 @@ interface MetalButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ColorVariant
   href?: string
-  download?: boolean
+  download?: boolean | string
   target?: string
   rel?: string
 }

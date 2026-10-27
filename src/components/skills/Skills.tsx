@@ -26,7 +26,7 @@ export function Skills() {
 
     let frame = 0;
     let previousTime = performance.now();
-    const move = (time: number) => {
+const move = (time: number) => {
       const elapsed = Math.min(time - previousTime, 48);
       previousTime = time;
       if (!dragRef.current) {
@@ -35,6 +35,9 @@ export function Skills() {
           rail.scrollLeft = rail.scrollLeft >= loopWidth
             ? rail.scrollLeft - loopWidth
             : rail.scrollLeft + elapsed * 0.1;
+=======
+            : rail.scrollLeft + elapsed * pxPerMs;
+>>>>>>> 24c5b07ee3e797878d9c5e0ea1146f08a2aa740a
         }
       }
       frame = window.requestAnimationFrame(move);
@@ -58,6 +61,9 @@ export function Skills() {
   return (
     <SectionWrapper id="skills" className="bg-bg-elevated/30">
       <SectionHeading label="Skills" title="Technologies I work with." subtitle="The tools I use to build, ship and learn." />
+      <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-relaxed text-ink-secondary md:text-base">
+        I have proper knowledge of these languages and tools, but I am not at an advanced level.
+      </p>
       <div
         ref={railRef}
         className="mt-14 flex touch-pan-y gap-3 overflow-x-hidden pb-4 pr-4 cursor-grab select-none active:cursor-grabbing"

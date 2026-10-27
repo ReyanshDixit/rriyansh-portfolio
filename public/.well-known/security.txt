@@ -1,0 +1,3 @@
+Contact: mailto:riyanshs@proton.me
+Preferred-Languages: en
+Canonical: https://iamreyansh.online/.well-known/security.txt

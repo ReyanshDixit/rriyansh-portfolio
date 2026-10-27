@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Code2, Brain, Cloud, Sparkles } from "lucide-react";
+import { Github, Code2, Brain, Cloud, Sparkles } from "lucide-react";
 import { PERSONAL } from "@/lib/constants";
-import { projects } from "@/lib/projects";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionHeading";
 import { highlights } from "@/lib/journey";
 import { LiquidButton } from "@/components/ui/liquid-glass-button";
@@ -51,7 +50,7 @@ export function GithubSection() {
         </LiquidButton>
       </motion.div>
 
-      <div className="mt-16">
+      <div className="mt-10">
         <h3 className="text-sm font-semibold text-ink-muted uppercase tracking-wider mb-6 text-center">
           Developer Highlights
         </h3>
@@ -75,48 +74,6 @@ export function GithubSection() {
               </motion.div>
             );
           })}
-        </div>
-      </div>
-
-      <div className="mt-16">
-        <h3 className="text-sm font-semibold text-ink-muted uppercase tracking-wider mb-6 text-center">
-          Selected Repositories
-        </h3>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, i) => (
-            <motion.a
-              key={project.id}
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="group p-5 rounded-2xl glass border border-line/40 hover:border-accent/30 transition-all duration-300"
-            >
-              <div className="flex items-center justify-between mb-3">
-                <Github className="w-4 h-4 text-ink-muted" />
-                <ExternalLink className="w-3.5 h-3.5 text-ink-muted opacity-0 group-hover:opacity-100 transition-opacity" />
-              </div>
-              <h4 className="text-sm font-bold text-ink-primary group-hover:text-accent transition-colors mb-1">
-                {project.name}
-              </h4>
-              <p className="text-xs text-ink-secondary leading-relaxed line-clamp-2">
-                {project.tagline}
-              </p>
-              {project.languages.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 mt-3">
-                  {project.languages.slice(0, 3).map((lang) => (
-                    <span key={lang.name} className="text-[10px] text-ink-muted flex items-center gap-1">
-                      <span className="w-2 h-2 rounded-full bg-ink-primary" />
-                      {lang.name}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </motion.a>
-          ))}
         </div>
       </div>
     </SectionWrapper>
