@@ -5,8 +5,13 @@ import { SectionWrapper, SectionHeading } from "@/components/ui/SectionHeading";
 const iconNames: Record<string, string> = {
   HTML: "html5", CSS: "css", JavaScript: "javascript", TypeScript: "typescript", "Tailwind CSS": "tailwindcss", Motion: "framer",
   React: "react", "Node.js": "nodedotjs", Python: "python", Supabase: "supabase", Firebase: "firebase", MongoDB: "mongodb", SQL: "postgresql",
-  AWS: "amazonaws", Railway: "railway", Render: "render", Netlify: "netlify", Cloudflare: "cloudflare", "Oracle Cloud": "oracle", "VPS / RDP": "linux",
+  Railway: "railway", Render: "render", Netlify: "netlify", Cloudflare: "cloudflare", "VPS / RDP": "linux",
   "Machine Learning": "scikitlearn", "Deep Learning": "pytorch", CNN: "tensorflow", RNN: "keras", NLP: "huggingface", "Computer Vision": "opencv", "Generative AI": "openai", "Recommendation Systems": "python",
+};
+
+const iconSources: Record<string, string> = {
+  AWS: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+  "Oracle Cloud": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg",
 };
 
 export function Skills() {
@@ -29,7 +34,7 @@ export function Skills() {
         if (loopWidth > 0) {
           rail.scrollLeft = rail.scrollLeft >= loopWidth
             ? rail.scrollLeft - loopWidth
-            : rail.scrollLeft + elapsed * 0.04;
+            : rail.scrollLeft + elapsed * 0.1;
         }
       }
       frame = window.requestAnimationFrame(move);
@@ -66,7 +71,7 @@ export function Skills() {
         {marqueeSkills.map((skill, index) => (
           <div key={`${skill.name}-${index}`} aria-hidden={index >= skills.length} className="group flex min-h-[156px] min-w-[164px] flex-col items-center justify-center gap-4 rounded-2xl border border-line/60 bg-bg-card p-4 text-center shadow-sm transition duration-200 hover:border-ink-primary hover:bg-bg-elevated hover:shadow-md">
             <div className="grid h-12 w-12 place-items-center rounded-xl bg-bg-elevated p-2.5">
-              <img src={`https://cdn.simpleicons.org/${iconNames[skill.name] ?? "code"}/000000`} alt={`${skill.name} logo`} loading="lazy" decoding="async" draggable={false} className="skill-icon h-full w-full object-contain" />
+              <img src={iconSources[skill.name] ?? `https://cdn.simpleicons.org/${iconNames[skill.name] ?? "code"}/000000`} alt={`${skill.name} logo`} loading="lazy" decoding="async" draggable={false} className="skill-icon h-full w-full object-contain" />
             </div>
             <span className="min-h-10 content-center text-sm font-bold leading-tight text-ink-primary">{skill.name}</span>
           </div>

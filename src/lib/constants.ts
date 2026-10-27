@@ -1,4 +1,4 @@
-export const PERSONAL = {
+`export const PERSONAL = {
   name: "Reyansh Dixit",
   role: "AI/ML & Full-Stack Developer",
   tagline: "Building ideas into real software.",
