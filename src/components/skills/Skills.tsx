@@ -21,20 +21,24 @@ export function Skills() {
   const marqueeSkills = [...skills, ...skills];
 
   useEffect(() => {
-    const rail = railRef.current;
+        const rail = railRef.current;
     if (!rail || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let frame = 0;
     let previousTime = performance.now();
-const move = (time: number) => {
+    const move = (time: number) => {
       const elapsed = Math.min(time - previousTime, 48);
       previousTime = time;
       if (!dragRef.current) {
         const loopWidth = rail.scrollWidth / 2;
         if (loopWidth > 0) {
+          const card = rail.firstElementChild as HTMLElement | null;
+          const gap = Number.parseFloat(getComputedStyle(rail).columnGap || "12") || 12;
+          const step = (card?.offsetWidth ?? 164) + gap;
+          const pxPerMs = (step * 3.5) / 1000;
           rail.scrollLeft = rail.scrollLeft >= loopWidth
             ? rail.scrollLeft - loopWidth
-            : rail.scrollLeft + elapsed * 0.1;
+            : rail.scrollLeft + elapsed * pxPerMs;
 =======
             : rail.scrollLeft + elapsed * pxPerMs;
 >>>>>>> 24c5b07ee3e797878d9c5e0ea1146f08a2aa740a
