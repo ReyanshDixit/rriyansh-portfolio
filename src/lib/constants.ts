@@ -1,10 +1,10 @@
-`export const PERSONAL = {
+export const PERSONAL = {
   name: "Reyansh Dixit",
   role: "AI/ML & Full-Stack Developer",
   tagline: "Building ideas into real software.",
   subtitle: "Computer Science Student • Full-Stack Explorer • AI/ML Learner",
   about:
-    "I'm Reyansh Dixit, a Computer Science student at Rawal Institutions, affiliated with J.C. Bose University of Science and Technology, YMCA. I have a passion for transforming concepts into functional software and love experimenting with modern web technologies. My journey involves building strong foundations in machine learning, deep learning, computer vision, and intelligent applications while developing practical full-stack development skills.",
+    "I'm Reyansh Dixit, a Computer Science student at Rawal Institutions, affiliated with J.C. Bose University of Science and Technology, YMCA. I have a passion for transforming concepts into functional, scalable, and impactful software experiences.",
   location: "Faridabad, India",
   email: "riyanshs@proton.me",
   linkedin:
