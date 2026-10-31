@@ -3,7 +3,7 @@ import { ArrowDown, ArrowRight, Github, Linkedin, Mail, MapPin } from "lucide-re
 import { PERSONAL } from "@/lib/constants";
 import { ShinyBordersButton } from "@/components/ui/shiny-borders-button";
 import GlowHorizonFM from "@/components/ui/glow-horizon";
-import { TextRoll } from "@/components/ui/text-roll";
+import { TextRotate } from "@/components/ui/text-rotate";
 import { LeetcodeIcon } from "@/components/ui/LeetcodeIcon";
 
 const container = {
@@ -22,6 +22,12 @@ const item = {
     transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
   },
 };
+
+const taglineTexts = [
+  "Building ideas into real software.",
+  "Curious by nature. Builder by choice.",
+  "Code that feels human.",
+];
 
 export function Hero() {
   return (
@@ -46,21 +52,71 @@ export function Hero() {
       >
         <h1
           aria-label="Big ideas. Built for real life."
-          className="hero-headline"
+          className="hero-headline magic-heading"
         >
-          <TextRoll text="Big ideas." className="!block sm:!inline-block" delay={0.15} />
-          {" "}
-          <TextRoll text="Built for" className="!block sm:!inline-block" delay={0.42} />
-          {" "}
-          <TextRoll text="real life." className="hero-headline-accent !block sm:!inline-block" delay={0.66} />
+          <span className="magic-word">
+            <span className="magic-character" style={{ "--character-index": 0 } as React.CSSProperties}>B</span>
+            <span className="magic-character" style={{ "--character-index": 1 } as React.CSSProperties}>i</span>
+            <span className="magic-character" style={{ "--character-index": 2 } as React.CSSProperties}>g</span>
+            <span className="magic-character" style={{ "--character-index": 3 } as React.CSSProperties}> </span>
+            <span className="magic-character" style={{ "--character-index": 4 } as React.CSSProperties}>i</span>
+            <span className="magic-character" style={{ "--character-index": 5 } as React.CSSProperties}>d</span>
+            <span className="magic-character" style={{ "--character-index": 6 } as React.CSSProperties}>e</span>
+            <span className="magic-character" style={{ "--character-index": 7 } as React.CSSProperties}>a</span>
+            <span className="magic-character" style={{ "--character-index": 8 } as React.CSSProperties}>s</span>
+            <span className="magic-character" style={{ "--character-index": 9 } as React.CSSProperties}>.</span>
+          </span>
+          <span className="magic-word">
+            <span className="magic-character" style={{ "--character-index": 10 } as React.CSSProperties}> </span>
+            <span className="magic-character" style={{ "--character-index": 11 } as React.CSSProperties}>B</span>
+            <span className="magic-character" style={{ "--character-index": 12 } as React.CSSProperties}>u</span>
+            <span className="magic-character" style={{ "--character-index": 13 } as React.CSSProperties}>i</span>
+            <span className="magic-character" style={{ "--character-index": 14 } as React.CSSProperties}>l</span>
+            <span className="magic-character" style={{ "--character-index": 15 } as React.CSSProperties}>t</span>
+            <span className="magic-character" style={{ "--character-index": 16 } as React.CSSProperties}> </span>
+            <span className="magic-character" style={{ "--character-index": 17 } as React.CSSProperties}>f</span>
+            <span className="magic-character" style={{ "--character-index": 18 } as React.CSSProperties}>o</span>
+            <span className="magic-character" style={{ "--character-index": 19 } as React.CSSProperties}>r</span>
+            <span className="magic-character" style={{ "--character-index": 20 } as React.CSSProperties}> </span>
+          </span>
+          <span className="magic-word hero-headline-accent">
+            <span className="magic-character" style={{ "--character-index": 21 } as React.CSSProperties}>r</span>
+            <span className="magic-character" style={{ "--character-index": 22 } as React.CSSProperties}>e</span>
+            <span className="magic-character" style={{ "--character-index": 23 } as React.CSSProperties}>a</span>
+            <span className="magic-character" style={{ "--character-index": 24 } as React.CSSProperties}>l</span>
+            <span className="magic-character" style={{ "--character-index": 25 } as React.CSSProperties}> </span>
+            <span className="magic-character" style={{ "--character-index": 26 } as React.CSSProperties}>l</span>
+            <span className="magic-character" style={{ "--character-index": 27 } as React.CSSProperties}>i</span>
+            <span className="magic-character" style={{ "--character-index": 28 } as React.CSSProperties}>f</span>
+            <span className="magic-character" style={{ "--character-index": 29 } as React.CSSProperties}>e</span>
+            <span className="magic-character" style={{ "--character-index": 30 } as React.CSSProperties}>.</span>
+          </span>
         </h1>
+
+        <div className="mt-8 sm:mt-10 flex items-center justify-center gap-3">
+          <img
+            src="/reyansh-star.jpeg"
+            alt="Reyansh Dixit logo"
+            className="w-8 h-8 rounded-full border border-line/40 object-cover"
+          />
+          <TextRotate
+            texts={taglineTexts}
+            mainClassName="text-sm sm:text-base text-ink-secondary tracking-tight"
+            splitLevelClassName="overflow-hidden"
+            elementLevelClassName="inline-block"
+            staggerDuration={0.03}
+            rotationInterval={3000}
+            loop={true}
+            auto={true}
+          />
+        </div>
 
         <motion.div
           variants={item}
-          className="mt-8 sm:mt-10 flex items-center"
+          className="mt-10 sm:mt-12 flex items-center"
         >
           <ShinyBordersButton
-            className="[&>span]:px-4 [&>span]:py-2 [&>span]:text-xs"
+            className="[&>span]:px-5 [&>span]:py-2.5 [&>span]:text-sm"
             onClick={() => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })}
           >
             View Projects
@@ -70,7 +126,7 @@ export function Hero() {
 
         <motion.div
           variants={item}
-          className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-4 sm:gap-6"
+          className="mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-4 sm:gap-6"
         >
           <SocialLink href={PERSONAL.github} icon={<Github className="w-5 h-5" />} label="GitHub" />
           <SocialLink
@@ -92,7 +148,7 @@ export function Hero() {
 
         <motion.div
           variants={item}
-          className="mt-8 sm:mt-10 inline-flex items-center gap-2 text-sm text-ink-muted"
+          className="mt-10 sm:mt-12 inline-flex items-center gap-2 text-sm text-ink-muted"
         >
           <MapPin className="w-4 h-4 text-accent" />
           {PERSONAL.location}

@@ -1,12 +1,11 @@
 import { motion } from "framer-motion";
-import { Compass, Lightbulb, Rocket } from "lucide-react";
-import { PERSONAL } from "@/lib/constants";
+import { Coffee, Music, Globe } from "lucide-react";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionHeading";
 
 const infoCards = [
-  { icon: Compass, label: "Curiosity", value: "Start with a good question" },
-  { icon: Lightbulb, label: "How I learn", value: "Build it, test it, improve it" },
-  { icon: Rocket, label: "What I value", value: "Useful ideas, shipped well" },
+  { icon: Coffee, label: "Fuel", value: "Too much chai, not enough sleep" },
+  { icon: Music, label: "Background noise", value: "Lo-fi beats or 90s Bollywood" },
+  { icon: Globe, label: "When not coding", value: "Exploring streets of Faridabad" },
 ];
 
 export function About() {
@@ -14,8 +13,8 @@ export function About() {
     <SectionWrapper id="about">
       <SectionHeading
         label="A little about me"
-        title="Curious by nature. Builder by choice."
-        subtitle="I turn the questions I can't stop thinking about into things people can actually use."
+        title="Just a human who builds things."
+        subtitle="I write code, drink chai, and try to make things that actually matter."
       />
 
       <div className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-[1.05fr_1fr] md:gap-10">
@@ -26,14 +25,21 @@ export function About() {
           transition={{ duration: 0.5 }}
           className="about-note"
         >
-          <span className="about-note-label">The short version</span>
+          <span className="about-note-label">The honest version</span>
           <p>
-            I’m Reyansh, a developer from {PERSONAL.location}. I enjoy the whole journey:
-            spotting a problem, shaping an idea, and polishing the small details until it feels right.
+            I&apos;m Reyansh. I grew up in Faridabad, studied Computer Science, and
+            fell in love with building things people can actually use. I spend most of my
+            time figuring out how to make AI and full-stack tools work together in ways
+            that feel simple, not complicated.
+          </p>
+          <p>
+            I believe good software should feel invisible — it just works, without making
+            you think about it. That&apos;s what I&apos;m chasing with every project I
+            ship.
           </p>
           <div className="about-currently">
             <span className="about-status-dot" />
-            Currently building with AI, full-stack tools, and a lot of curiosity.
+            Currently building with React, TypeScript, Supabase, and a lot of curiosity.
           </div>
         </motion.div>
 
