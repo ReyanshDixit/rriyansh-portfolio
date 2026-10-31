@@ -35,31 +35,40 @@ export function Skills() {
               <span>{category.label ?? `${category.skills.length} skills`}</span>
             </div>
             <div className="skills-grid">
-              {category.skills.map((skill) => (
-                <div key={skill.name} className="skill-card">
-                  <div className="skill-icon-wrap">
-                    {textIcons[skill.name] ? (
-                      <span className="skill-text-icon" aria-hidden="true">{textIcons[skill.name]}</span>
-                    ) : (
-                      <img
-                        src={`https://cdn.simpleicons.org/${iconNames[skill.name] ?? "code"}/334155`}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        className="skill-icon"
-                      />
-                    )}
-                  </div>
-                  <span className="skill-name">{skill.name}</span>
-                  <span className={`skill-level skill-level-${skill.level}`}>
-                    {skill.level === "working" ? "Working with" : skill.level === "familiar" ? "Familiar" : "Exploring"}
-                  </span>
+              <div className="skills-track">
+                {category.skills.map((skill) => <SkillCard key={skill.name} skill={skill} />)}
+                <div className="skills-track-duplicate" aria-hidden="true">
+                  {category.skills.map((skill) => <SkillCard key={skill.name} skill={skill} />)}
                 </div>
-              ))}
+              </div>
             </div>
           </motion.section>
         ))}
       </div>
     </SectionWrapper>
+  );
+}
+
+function SkillCard({ skill }: { skill: (typeof skillCategories)[number]["skills"][number] }) {
+  return (
+    <div className="skill-card">
+      <div className="skill-icon-wrap">
+        {textIcons[skill.name] ? (
+          <span className="skill-text-icon" aria-hidden="true">{textIcons[skill.name]}</span>
+        ) : (
+          <img
+            src={`https://cdn.simpleicons.org/${iconNames[skill.name] ?? "code"}/334155`}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="skill-icon"
+          />
+        )}
+      </div>
+      <span className="skill-name">{skill.name}</span>
+      <span className={`skill-level skill-level-${skill.level}`}>
+        {skill.level === "working" ? "Working with" : skill.level === "familiar" ? "Familiar" : "Exploring"}
+      </span>
+    </div>
   );
 }

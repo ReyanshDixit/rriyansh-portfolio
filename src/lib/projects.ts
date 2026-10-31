@@ -2,12 +2,12 @@ type ProjectId =
   | "udyamai"
   | "veltogram"
   | "ff-tournament"
-  | "facedetection-pro"
-  | "movie-recommendation"
-  | "spam-detector"
   | "tenro"
   | "luma"
-  | "epic-agent";
+  | "epic-agent"
+  | "facedetection-pro"
+  | "movie-recommendation"
+  | "spam-detector";
 
 export interface Project {
   id: ProjectId;
@@ -34,7 +34,7 @@ export interface Project {
   };
 }
 
-export const projects: Project[] = [
+const projectCatalog: Project[] = [
   {
     id: "udyamai",
     number: "01",
@@ -446,6 +446,10 @@ export const projects: Project[] = [
     },
   },
 ];
+
+export const projects = projectCatalog.filter(
+  (project) => !["facedetection-pro", "movie-recommendation", "spam-detector"].includes(project.id),
+);
 
 export const getFeaturedProjects = () => projects.filter((p) => p.featured);
 export const getProjectById = (id: string) => projects.find((p) => p.id === id);

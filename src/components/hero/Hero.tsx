@@ -44,22 +44,18 @@ export function Hero() {
         animate="visible"
         className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center"
       >
+        <motion.div variants={item} className="hero-logo-mark" aria-label="Reyansh's logo">
+          <img src="/reyansh-star.jpeg" alt="" />
+        </motion.div>
         <h1
-          aria-label="Building systems that remove human dependencies."
-          className="font-display text-2xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.2] sm:leading-[1.05] text-balance max-w-4xl"
+          aria-label="Big ideas. Built for real life."
+          className="hero-headline"
         >
-          <TextRoll text="Building systems that" className="!block sm:!inline-block" delay={0.15} />{" "}
-          <TextRoll
-            text="remove"
-            className="!block sm:!inline-block"
-            delay={0.15 + "Building systems that".length * 0.03}
-          />
+          <TextRoll text="Big ideas." className="!block sm:!inline-block" delay={0.15} />
           {" "}
-          <TextRoll
-            text="human dependencies."
-            className="!block text-accent-gradient sm:!inline-block"
-            delay={0.15 + "Building systems that remove ".length * 0.03}
-          />
+          <TextRoll text="Built for" className="!block sm:!inline-block" delay={0.42} />
+          {" "}
+          <TextRoll text="real life." className="hero-headline-accent !block sm:!inline-block" delay={0.66} />
         </h1>
 
         <motion.div

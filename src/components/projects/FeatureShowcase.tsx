@@ -11,7 +11,7 @@ export function FeatureShowcase({ onSelectProject }: { onSelectProject: (id: str
       <div className="flagship-layout">
         <div className="flagship-copy">
           <span className="flagship-kicker"><TrendingUp className="h-4 w-4" /> Project spotlight</span>
-          <p className="flagship-index">{flagship.number} / FEATURED</p>
+          <p className="flagship-index">Featured project</p>
           <h2>{flagship.name}</h2>
           <p className="flagship-summary">{flagship.tagline}</p>
           <ul className="flagship-points">

@@ -3,9 +3,7 @@ import { ArrowUpRight, Github, ExternalLink } from "lucide-react";
 import { projects } from "@/lib/projects";
 import { SectionHeading, SectionWrapper } from "@/components/ui/SectionHeading";
 
-const showcaseProjects = [...projects].sort((a, b) =>
-  a.number.localeCompare(b.number, undefined, { numeric: true }),
-);
+const showcaseProjects = projects;
 
 export function Projects({ onSelectProject }: { onSelectProject: (id: string) => void }) {
 
@@ -31,7 +29,6 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
             <img src={project.cover} alt={`${project.name} interface`} className="project-cover" decoding="async" />
             <div className="project-card-copy">
             <img src={project.logo} alt="" width="56" height="56" className="project-logo" decoding="async" />
-            <span className="project-number">{project.number}.</span>
             <h3 className="mt-5 max-w-md text-xl leading-tight sm:text-2xl">{project.name}</h3>
             <p className="project-description mt-2 max-w-xl text-sm leading-relaxed line-clamp-2">{project.tagline}</p>
             <p className="project-description mt-2 max-w-xl text-sm leading-relaxed line-clamp-3">{project.description}</p>
