@@ -66,14 +66,18 @@ export function Footer() {
 
         <div className="mt-12 pt-8 border-t border-line/30 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-ink-muted text-center sm:text-left">
-            &copy; 2030 {PERSONAL.name}. Built with curiosity and code.
+            @ 2026 {PERSONAL.name}. All right reversed
           </p>
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="inline-flex items-center gap-2 text-xs font-medium text-ink-secondary hover:text-ink-primary transition-colors"
-          >
-            Back to top
-          </button>
+          <div className="footer-legal-links">
+            <a href="/terms-of-service">Terms of Service</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+            <button
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="inline-flex items-center gap-2 text-xs font-medium text-ink-secondary hover:text-ink-primary transition-colors"
+            >
+              Back to top
+            </button>
+          </div>
         </div>
       </div>
     </footer>

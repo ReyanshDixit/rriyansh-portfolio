@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowDown, ArrowRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { PERSONAL } from "@/lib/constants";
 import { ShinyBordersButton } from "@/components/ui/shiny-borders-button";
 import GlowHorizonFM from "@/components/ui/glow-horizon";
@@ -77,7 +77,7 @@ export function Hero() {
 
         <motion.div
           variants={item}
-          className="mt-8 sm:mt-10 flex items-center gap-4 sm:gap-6"
+          className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-4 sm:gap-6"
         >
           <SocialLink href={PERSONAL.github} icon={<Github className="w-5 h-5" />} label="GitHub" />
           <SocialLink
@@ -105,6 +105,10 @@ export function Hero() {
           {PERSONAL.location}
         </motion.div>
       </motion.div>
+      <a className="hero-scroll-hint" href="#about" aria-label="Scroll down to learn about me">
+        <span>Scroll to explore</span>
+        <ArrowDown className="h-4 w-4" aria-hidden="true" />
+      </a>
     </section>
   );
 }

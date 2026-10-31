@@ -16,6 +16,22 @@ export function SectionHeading({
   align = "center",
   className,
 }: SectionHeadingProps) {
+  const titleWords = title.split(/\s+/);
+  const subtitleWords = subtitle?.split(/\s+/) ?? [];
+  const titleVariants = {
+    hidden: {},
+    visible: { transition: { staggerChildren: 0.045 } },
+  };
+  const wordVariants = {
+    hidden: { opacity: 0, y: 18, filter: "blur(8px)" },
+    visible: {
+      opacity: 1,
+      y: 0,
+      filter: "blur(0px)",
+      transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
+    },
+  };
+
   return (
     <div
       className={`flex flex-col gap-4 ${
@@ -34,23 +50,43 @@ export function SectionHeading({
         </motion.span>
       )}
       <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial="hidden"
+        whileInView="visible"
+        variants={titleVariants}
         viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        aria-label={title}
         className="text-3xl md:text-4xl font-bold tracking-tight text-balance leading-[1.1]"
       >
-        {title}
+        {titleWords.map((word, index) => (
+          <motion.span
+            key={`${word}-${index}`}
+            aria-hidden="true"
+            variants={wordVariants}
+            className="mr-[0.24em] inline-block"
+          >
+            {word}
+          </motion.span>
+        ))}
       </motion.h2>
       {subtitle && (
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial="hidden"
+          whileInView="visible"
+          variants={titleVariants}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+          aria-label={subtitle}
           className="text-base md:text-lg text-ink-secondary leading-relaxed max-w-2xl"
         >
-          {subtitle}
+          {subtitleWords.map((word, index) => (
+            <motion.span
+              key={`${word}-${index}`}
+              aria-hidden="true"
+              variants={wordVariants}
+              className="mr-[0.28em] inline-block"
+            >
+              {word}
+            </motion.span>
+          ))}
         </motion.p>
       )}
     </div>

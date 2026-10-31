@@ -1,24 +1,33 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { Cookie } from "lucide-react";
+import { Cookie, Menu, X } from "lucide-react";
 import { Hero } from "@/components/hero/Hero";
 import { About } from "@/components/about/About";
 import { Skills } from "@/components/skills/Skills";
 import { Projects } from "@/components/projects/Projects";
 import { FeatureShowcase } from "@/components/projects/FeatureShowcase";
 import { ProjectCaseStudy } from "@/components/projects/ProjectCaseStudy";
-import { Journey } from "@/components/journey/Journey";
-import { GithubSection } from "@/components/github/GithubSection";
-import { ResumeCTA } from "@/components/resume/ResumeCTA";
 import { Contact } from "@/components/contact/Contact";
 import { Footer } from "@/components/footer/Footer";
+import { LegalPage } from "@/components/legal/LegalPage";
 import { getProjectById, type Project } from "@/lib/projects";
+
+export default function App() {
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  if (path === "/terms" || path === "/terms-of-service" || path === "/tos") {
+    return <LegalPage type="terms" />;
+  }
+  if (path === "/privacy" || path === "/privacy-policy") {
+    return <LegalPage type="privacy" />;
+  }
+  return <Portfolio />;
+}
 
 function projectFromLocation() {
   const id = new URLSearchParams(window.location.search).get("project");
   return id ? getProjectById(id) ?? null : null;
 }
 
-export default function App() {
+function Portfolio() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [bodyLocked, setBodyLocked] = useState(false);
   const [showCookieNotice, setShowCookieNotice] = useState(
@@ -103,15 +112,13 @@ export default function App() {
         <span className="site-diamond" />
         <svg className="site-line" viewBox="0 0 240 52"><path d="M4 31C39 2 64 55 100 27s61-24 136-8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="3 8" /></svg>
       </div>
+      <SiteNavigation />
       <main>
         <Hero />
         <About />
         <Skills />
         <Projects onSelectProject={handleSelectProject} />
-        <FeatureShowcase />
-        <Journey />
-        <GithubSection />
-        <ResumeCTA />
+        <FeatureShowcase onSelectProject={handleSelectProject} />
         <Contact />
       </main>
 
@@ -141,5 +148,36 @@ export default function App() {
         </aside>
       )}
     </div>
+  );
+}
+
+function SiteNavigation() {
+  const [open, setOpen] = useState(false);
+  const links = [
+    { href: "#about", label: "About" },
+    { href: "#skills", label: "Skills" },
+    { href: "#projects", label: "Projects" },
+    { href: "#contact", label: "Contact" },
+  ];
+
+  return (
+    <header className="site-nav">
+      <a className="site-nav-brand" href="#home" aria-label="Reyansh Dixit, home">RD<span>.</span></a>
+      <nav id="main-navigation" className={open ? "site-nav-links is-open" : "site-nav-links"} aria-label="Main navigation">
+        {links.map((link) => (
+          <a key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</a>
+        ))}
+      </nav>
+      <button
+        type="button"
+        className="site-nav-toggle"
+        aria-label={open ? "Close menu" : "Open menu"}
+        aria-controls="main-navigation"
+        aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+      >
+        {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+      </button>
+    </header>
   );
 }

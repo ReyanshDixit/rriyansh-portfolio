@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, Github, ExternalLink } from "lucide-react";
 import { projects } from "@/lib/projects";
-import { SectionWrapper } from "@/components/ui/SectionHeading";
+import { SectionHeading, SectionWrapper } from "@/components/ui/SectionHeading";
 
 const showcaseProjects = [...projects].sort((a, b) =>
   a.number.localeCompare(b.number, undefined, { numeric: true }),
@@ -11,17 +11,12 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
 
   return (
     <SectionWrapper id="projects" className="projects-showcase overflow-hidden">
-      <div className="project-showcase-heading relative mx-auto max-w-4xl pb-8 text-center md:pb-10">
-        <div className="project-dash-line absolute left-0 top-5 hidden w-[34%] md:block" aria-hidden="true" />
-        <div className="project-diamond absolute right-2 top-0 hidden md:block" aria-hidden="true" />
-        <h2 className="mt-3 text-4xl leading-none md:text-[2.5rem]">Selected Projects</h2>
-        <p className="project-subtitle mx-auto mt-4 max-w-2xl text-sm leading-relaxed md:text-base">
-          Real products. Real code. Built, shipped, and documented.
-        </p>
-        <svg className="project-scribble absolute -bottom-3 left-1/2 hidden -translate-x-1/2 md:block" viewBox="0 0 180 24" aria-hidden="true">
-          <path d="M4 19c23-15 45 9 67-1 21-10 35-10 56 0 22 11 40-12 89-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-        </svg>
-      </div>
+      <SectionHeading
+        label="A few things I’ve made"
+        title="Selected projects."
+        subtitle="Real products, real code, and plenty of details worth exploring."
+        className="project-showcase-heading pb-8 md:pb-10"
+      />
 
       <div className="grid gap-9 md:grid-cols-2 md:gap-8">
         {showcaseProjects.map((project) => (
