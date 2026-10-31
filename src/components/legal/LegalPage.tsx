@@ -69,7 +69,9 @@ export function LegalPage({ type }: { type: LegalPageType }) {
   return (
     <main className="legal-page">
       <header className="legal-header">
-        <a href="/" className="site-nav-brand" aria-label={`${PERSONAL.name}, home`}>RD<span>.</span></a>
+        <a href="/" className="site-nav-brand" aria-label={`${PERSONAL.name}, home`}>
+          <span className="site-nav-brand-mark"><img src="/reyansh-star.jpeg" alt="" /></span>
+        </a>
         <a href="/" className="legal-back-link"><ArrowLeft className="h-4 w-4" /> Back to portfolio</a>
       </header>
       <article className="legal-content">

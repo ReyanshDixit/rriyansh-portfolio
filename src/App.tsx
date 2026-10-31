@@ -162,7 +162,9 @@ function SiteNavigation() {
 
   return (
     <header className="site-nav">
-      <a className="site-nav-brand" href="#home" aria-label="Reyansh Dixit, home">RD<span>.</span></a>
+      <a className="site-nav-brand" href="#home" aria-label="Reyansh Dixit, home">
+        <span className="site-nav-brand-mark"><img src="/reyansh-star.jpeg" alt="" /></span>
+      </a>
       <nav id="main-navigation" className={open ? "site-nav-links is-open" : "site-nav-links"} aria-label="Main navigation">
         {links.map((link) => (
           <a key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</a>

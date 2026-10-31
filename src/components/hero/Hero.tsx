@@ -48,12 +48,7 @@ export function Hero() {
           aria-label="Big ideas. Built for real life."
           className="hero-headline"
         >
-          <span className="hero-tagline-first-line">
-            <TextRoll text="Big ideas." className="!block sm:!inline-block" delay={0.15} />
-            <motion.span variants={item} className="hero-tagline-logo" aria-hidden="true">
-              <img src="/reyansh-star.jpeg" alt="" />
-            </motion.span>
-          </span>
+          <TextRoll text="Big ideas." className="!block sm:!inline-block" delay={0.15} />
           {" "}
           <TextRoll text="Built for" className="!block sm:!inline-block" delay={0.42} />
           {" "}

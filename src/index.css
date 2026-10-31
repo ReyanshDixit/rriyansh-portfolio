@@ -760,9 +760,6 @@
   }
 }
 
-.hero-tagline-first-line { align-items: center; display: inline-flex; gap: 0.12em; white-space: nowrap; }
-.hero-tagline-logo { background: #10233f; border: 1px solid rgb(255 255 255 / 0.65); border-radius: 50%; box-shadow: 0 0.12em 0.32em rgb(16 35 63 / 0.18); display: inline-flex; flex: 0 0 0.58em; height: 0.58em; margin-left: 0.08em; overflow: hidden; vertical-align: 0.06em; width: 0.58em; }
-.hero-tagline-logo img { height: 100%; mix-blend-mode: screen; object-fit: cover; width: 100%; }
 #home h1.hero-headline { color: #10233f; font-size: clamp(3.2rem, 8.5vw, 7.25rem); letter-spacing: -0.07em; line-height: 0.98; max-width: 14ch; }
 .hero-headline-accent { color: #0052cc; }
 .site-nav-brand { align-items: center; display: inline-flex; gap: 0.6rem; }
