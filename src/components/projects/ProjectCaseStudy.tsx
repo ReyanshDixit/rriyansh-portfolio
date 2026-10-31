@@ -173,7 +173,6 @@ export function ProjectCaseStudy({
           >
             <header className="project-page-nav">
               <button type="button" className="project-brand" onClick={onClose} aria-label="Back to portfolio">
-                <span className="project-brand-mark"><img src="/reyansh-star.jpeg" alt="" /></span>
                 <span>Reyansh Dixit</span>
               </button>
               <nav aria-label="Project navigation">

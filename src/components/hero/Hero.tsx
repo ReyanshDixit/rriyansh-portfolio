@@ -44,14 +44,16 @@ export function Hero() {
         animate="visible"
         className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center"
       >
-        <motion.div variants={item} className="hero-logo-mark" aria-label="Reyansh's logo">
-          <img src="/reyansh-star.jpeg" alt="" />
-        </motion.div>
         <h1
           aria-label="Big ideas. Built for real life."
           className="hero-headline"
         >
-          <TextRoll text="Big ideas." className="!block sm:!inline-block" delay={0.15} />
+          <span className="hero-tagline-first-line">
+            <TextRoll text="Big ideas." className="!block sm:!inline-block" delay={0.15} />
+            <motion.span variants={item} className="hero-tagline-logo" aria-hidden="true">
+              <img src="/reyansh-star.jpeg" alt="" />
+            </motion.span>
+          </span>
           {" "}
           <TextRoll text="Built for" className="!block sm:!inline-block" delay={0.42} />
           {" "}
