@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { PERSONAL } from "@/lib/constants";
 import { ShinyBordersButton } from "@/components/ui/shiny-borders-button";
 import GlowHorizonFM from "@/components/ui/glow-horizon";
@@ -154,10 +154,6 @@ export function Hero() {
           {PERSONAL.location}
         </motion.div>
       </motion.div>
-      <a className="hero-scroll-hint" href="#about" aria-label="Scroll down to learn about me">
-        <span>Scroll to explore</span>
-        <ArrowDown className="h-4 w-4" aria-hidden="true" />
-      </a>
     </section>
   );
 }
