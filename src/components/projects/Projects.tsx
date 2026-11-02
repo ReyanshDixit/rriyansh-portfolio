@@ -1,9 +1,45 @@
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useTransform } from "framer-motion";
 import { ArrowUpRight, Github, ExternalLink } from "lucide-react";
 import { projects } from "@/lib/projects";
 import { SectionHeading, SectionWrapper } from "@/components/ui/SectionHeading";
 
 const showcaseProjects = projects;
+
+function TiltCard({ children, className }: { children: React.ReactNode; className?: string }) {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const rotateX = useTransform(y, (val) => val * -0.1);
+  const rotateY = useTransform(x, (val) => val * 0.1);
+
+  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    x.set(((e.clientX - centerX) / rect.width) * 10);
+    y.set(((e.clientY - centerY) / rect.height) * 10);
+  };
+
+  return (
+    <motion.div
+      onMouseMove={handleMove}
+      onMouseLeave={() => {
+        x.set(0);
+        y.set(0);
+      }}
+      onMouseEnter={() => {}}
+      style={{ rotateX, rotateY }}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-24px" }}
+      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+      className={className}
+      whileHover={{ y: -6, transition: { type: "spring", damping: 18, stiffness: 200 } }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 export function Projects({ onSelectProject }: { onSelectProject: (id: string) => void }) {
 
@@ -18,12 +54,8 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
 
       <div className="grid gap-9 md:grid-cols-2 md:gap-8">
         {showcaseProjects.map((project) => (
-          <motion.article
+          <TiltCard
             key={project.id}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-24px" }}
-            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
             className="project-editorial-card group flex min-h-0 flex-col overflow-hidden"
           >
             <img src={project.cover} alt={`${project.name} interface`} className="project-cover" decoding="async" />
@@ -36,8 +68,8 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
               {project.tags.slice(0, 3).map((tag) => <span key={tag} className="project-tag">{tag}</span>)}
             </div>
             <div className="mt-auto flex flex-wrap items-center gap-4 pt-5">
-              <button type="button" onClick={() => onSelectProject(project.id)} className="project-case-link">
-                View case study <ArrowUpRight className="h-4 w-4" />
+              <button type="button" onClick={() => onSelectProject(project.id)} className="project-case-link group">
+                View case study <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </button>
               <a
                 href={`/?project=${project.id}`}
@@ -56,7 +88,7 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
               {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.name} live demo`} className="project-github-link"><ExternalLink className="h-4 w-4" /> Live demo</a>}
             </div>
             </div>
-          </motion.article>
+          </TiltCard>
         ))}
       </div>
     </SectionWrapper>

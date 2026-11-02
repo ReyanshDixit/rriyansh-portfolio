@@ -1,9 +1,9 @@
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { ArrowRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { PERSONAL } from "@/lib/constants";
 import { ShinyBordersButton } from "@/components/ui/shiny-borders-button";
 import GlowHorizonFM from "@/components/ui/glow-horizon";
-import { TextRotate } from "@/components/ui/text-rotate";
 import { LeetcodeIcon } from "@/components/ui/LeetcodeIcon";
 
 const container = {
@@ -23,11 +23,22 @@ const item = {
   },
 };
 
-const taglineTexts = [
-  "Building ideas into real software.",
-  "Curious by nature. Builder by choice.",
-  "Code that feels human.",
-];
+const wordVariants = {
+  hidden: { opacity: 0, y: 28, filter: "blur(8px)" },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const },
+  },
+};
+
+const headingContainer = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.09, delayChildren: 0.2 },
+  },
+};
 
 export function Hero() {
   return (
@@ -50,48 +61,29 @@ export function Hero() {
         animate="visible"
         className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center"
       >
-        <h1
+        <motion.h1
+          variants={headingContainer}
+          initial="hidden"
+          animate="visible"
           aria-label="Big ideas. Built for real life."
-          className="hero-headline magic-heading"
+          className="hero-headline font-display-heading text-center"
         >
-          <span className="magic-word">
-            <span className="magic-character" style={{ "--character-index": 0 } as React.CSSProperties}>B</span>
-            <span className="magic-character" style={{ "--character-index": 1 } as React.CSSProperties}>i</span>
-            <span className="magic-character" style={{ "--character-index": 2 } as React.CSSProperties}>g</span>
-            <span className="magic-character" style={{ "--character-index": 3 } as React.CSSProperties}> </span>
-            <span className="magic-character" style={{ "--character-index": 4 } as React.CSSProperties}>i</span>
-            <span className="magic-character" style={{ "--character-index": 5 } as React.CSSProperties}>d</span>
-            <span className="magic-character" style={{ "--character-index": 6 } as React.CSSProperties}>e</span>
-            <span className="magic-character" style={{ "--character-index": 7 } as React.CSSProperties}>a</span>
-            <span className="magic-character" style={{ "--character-index": 8 } as React.CSSProperties}>s</span>
-            <span className="magic-character" style={{ "--character-index": 9 } as React.CSSProperties}>.</span>
-          </span>
-          <span className="magic-word">
-            <span className="magic-character" style={{ "--character-index": 10 } as React.CSSProperties}> </span>
-            <span className="magic-character" style={{ "--character-index": 11 } as React.CSSProperties}>B</span>
-            <span className="magic-character" style={{ "--character-index": 12 } as React.CSSProperties}>u</span>
-            <span className="magic-character" style={{ "--character-index": 13 } as React.CSSProperties}>i</span>
-            <span className="magic-character" style={{ "--character-index": 14 } as React.CSSProperties}>l</span>
-            <span className="magic-character" style={{ "--character-index": 15 } as React.CSSProperties}>t</span>
-            <span className="magic-character" style={{ "--character-index": 16 } as React.CSSProperties}> </span>
-            <span className="magic-character" style={{ "--character-index": 17 } as React.CSSProperties}>f</span>
-            <span className="magic-character" style={{ "--character-index": 18 } as React.CSSProperties}>o</span>
-            <span className="magic-character" style={{ "--character-index": 19 } as React.CSSProperties}>r</span>
-            <span className="magic-character" style={{ "--character-index": 20 } as React.CSSProperties}> </span>
-          </span>
-          <span className="magic-word hero-headline-accent">
-            <span className="magic-character" style={{ "--character-index": 21 } as React.CSSProperties}>r</span>
-            <span className="magic-character" style={{ "--character-index": 22 } as React.CSSProperties}>e</span>
-            <span className="magic-character" style={{ "--character-index": 23 } as React.CSSProperties}>a</span>
-            <span className="magic-character" style={{ "--character-index": 24 } as React.CSSProperties}>l</span>
-            <span className="magic-character" style={{ "--character-index": 25 } as React.CSSProperties}> </span>
-            <span className="magic-character" style={{ "--character-index": 26 } as React.CSSProperties}>l</span>
-            <span className="magic-character" style={{ "--character-index": 27 } as React.CSSProperties}>i</span>
-            <span className="magic-character" style={{ "--character-index": 28 } as React.CSSProperties}>f</span>
-            <span className="magic-character" style={{ "--character-index": 29 } as React.CSSProperties}>e</span>
-            <span className="magic-character" style={{ "--character-index": 30 } as React.CSSProperties}>.</span>
-          </span>
-        </h1>
+          <motion.span variants={wordVariants} className="inline-block mr-[0.24em]">
+            Big
+          </motion.span>
+          <motion.span variants={wordVariants} className="inline-block mr-[0.24em]">
+            ideas.
+          </motion.span>
+          <motion.span variants={wordVariants} className="inline-block mr-[0.24em]">
+            Built
+          </motion.span>
+          <motion.span variants={wordVariants} className="inline-block mr-[0.24em]">
+            for
+          </motion.span>
+          <motion.span variants={wordVariants} className="inline-block hero-headline-accent">
+            real life.
+          </motion.span>
+        </motion.h1>
 
         <div className="mt-8 sm:mt-10 flex items-center justify-center gap-3">
           <img
@@ -99,16 +91,7 @@ export function Hero() {
             alt="Reyansh Dixit logo"
             className="w-8 h-8 rounded-full border border-line/40 object-cover"
           />
-          <TextRotate
-            texts={taglineTexts}
-            mainClassName="text-sm sm:text-base text-ink-secondary tracking-tight"
-            splitLevelClassName="overflow-hidden"
-            elementLevelClassName="inline-block"
-            staggerDuration={0.03}
-            rotationInterval={3000}
-            loop={true}
-            auto={true}
-          />
+          <Tagline />
         </div>
 
         <motion.div
@@ -116,11 +99,11 @@ export function Hero() {
           className="mt-10 sm:mt-12 flex items-center"
         >
           <ShinyBordersButton
-            className="[&>span]:px-5 [&>span]:py-2.5 [&>span]:text-sm"
+            className="[&>span]:px-5 [&>span]:py-2.5 [&>span]:text-sm group"
             onClick={() => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })}
           >
             View Projects
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </ShinyBordersButton>
         </motion.div>
 
@@ -177,5 +160,83 @@ function SocialLink({
     >
       {icon}
     </a>
+  );
+}
+
+const taglinePhrases = [
+  { words: ["Building", "ideas", "into", "real", "software."], highlight: "real" },
+  { words: ["Curious", "by", "nature.", "Builder", "by", "choice."], highlight: "Builder" },
+  { words: ["Code", "that", "feels", "human."], highlight: "human." },
+];
+
+const taglineWordVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
+  },
+  exit: {
+    opacity: 0,
+    y: -20,
+    transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] as const },
+  },
+};
+
+const taglineContainerVariants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.07 },
+  },
+};
+
+function Tagline() {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setIndex((i: number) => (i + 1) % taglinePhrases.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const phrase = taglinePhrases[index];
+
+  return (
+    <motion.div
+      key={index}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.3 }}
+      className="flex items-center gap-2 text-sm sm:text-base text-ink-secondary tracking-tight font-ui"
+    >
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={index}
+          variants={taglineContainerVariants}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+          className="flex items-center gap-1 whitespace-nowrap"
+        >
+          {phrase.words.map((word, wordIndex) => {
+            const isHighlight = word === phrase.highlight;
+            return (
+              <motion.span
+                key={wordIndex}
+                variants={taglineWordVariants}
+                viewport={{ once: true, margin: "-20px" }}
+                transition={{ delay: wordIndex * 0.07 }}
+                className={`inline-block ${isHighlight ? "text-accent font-semibold" : "font-medium"}`}
+              >
+                {word}
+                {wordIndex < phrase.words.length - 1 ? " " : ""}
+              </motion.span>
+            );
+          })}
+        </motion.div>
+      </AnimatePresence>
+    </motion.div>
   );
 }

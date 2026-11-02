@@ -1,6 +1,28 @@
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useTransform } from "framer-motion";
 import { Coffee, Music, Globe } from "lucide-react";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionHeading";
+
+function LogoMonogram() {
+  const x = useMotionValue(0);
+  const rotate = useTransform(x, (val) => val * 0.5);
+
+  return (
+    <motion.div
+      onMouseMove={(e: React.MouseEvent<HTMLDivElement>) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        x.set(((e.clientX - rect.left - rect.width / 2) / rect.width) * 20);
+      }}
+      onMouseLeave={() => x.set(0)}
+      style={{ rotate }}
+      className="inline-block transform-style preserve-3d"
+      whileHover={{ rotate: 5, transition: { type: "spring", damping: 18, stiffness: 200 } }}
+    >
+      <div className="w-12 h-12 rounded-2xl flex items-center justify-center border border-accent/30 bg-accent/5 text-accent font-display-heading font-bold text-xl tracking-tighter shadow-sm">
+        RD
+      </div>
+    </motion.div>
+  );
+}
 
 const infoCards = [
   { icon: Coffee, label: "Fuel", value: "Too much chai, not enough sleep" },
@@ -11,6 +33,15 @@ const infoCards = [
 export function About() {
   return (
     <SectionWrapper id="about">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="mb-6 flex justify-center"
+      >
+        <LogoMonogram />
+      </motion.div>
       <SectionHeading
         label="A little about me"
         title="Just a human who builds things."
