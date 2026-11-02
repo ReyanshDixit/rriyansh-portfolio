@@ -79,6 +79,11 @@
     letter-spacing: -0.02em;
   }
 
+  .font-display-heading {
+    font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+  }
+
   button, .site-nav-links a, input, select, textarea, label, .btn, [role="button"] {
     font-family: var(--font-ui);
   }
