@@ -44,7 +44,7 @@ export function SectionHeading({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-xs font-semibold tracking-[0.2em] uppercase text-accent"
+          className="font-ui text-label text-accent"
         >
           {label}
         </motion.span>
@@ -55,7 +55,7 @@ export function SectionHeading({
         variants={titleVariants}
         viewport={{ once: true, margin: "-60px" }}
         aria-label={title}
-        className="text-3xl md:text-4xl font-bold tracking-tight text-balance leading-[1.1]"
+        className="font-display text-h2 tracking-tight text-balance"
       >
         {titleWords.map((word, index) => (
           <motion.span
@@ -75,7 +75,7 @@ export function SectionHeading({
           variants={titleVariants}
           viewport={{ once: true, margin: "-60px" }}
           aria-label={subtitle}
-          className="text-base md:text-lg text-ink-secondary leading-relaxed max-w-2xl"
+          className="font-body text-body text-ink-secondary max-w-2xl"
         >
           {subtitleWords.map((word, index) => (
             <motion.span
@@ -103,9 +103,9 @@ export function SectionWrapper({ id, children, className }: SectionWrapperProps)
   return (
     <section
       id={id}
-      className={`relative w-full py-14 md:py-20 px-4 md:px-6 ${className ?? ""}`}
+      className={`relative w-full py-10 md:py-14 lg:py-20 px-4 md:px-5 lg:px-6 ${className ?? ""}`}
     >
-      <div className="max-w-7xl mx-auto">{children}</div>
+      <div className="max-w-site mx-auto">{children}</div>
     </section>
   );
 }
