@@ -24,6 +24,7 @@ function TiltSkillCard({ children, className }: { children: React.ReactNode; cla
 
   return (
     <motion.div
+      role="listitem"
       onMouseMove={(e: React.MouseEvent<HTMLDivElement>) => {
         const rect = e.currentTarget.getBoundingClientRect();
         const centerX = rect.left + rect.width / 2;
@@ -45,34 +46,20 @@ function TiltSkillCard({ children, className }: { children: React.ReactNode; cla
 }
 
 export function Skills() {
+  const skills = skillCategories.flatMap((category) => category.skills);
+
   return (
     <SectionWrapper id="skills" className="bg-bg-elevated/30">
       <SectionHeading label="Skills" title="Tools I reach for." subtitle="Every skill in one place. I’m always learning, testing, and adding to the toolkit." />
-      <div className="skills-categories">
-        {skillCategories.map((category, categoryIndex) => (
-          <motion.section
-            key={category.title}
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.45, delay: categoryIndex * 0.06 }}
-            className="skills-category"
-            aria-label={category.title}
-          >
-            <div className="skills-category-heading">
-              <h3 className="text-h3">{category.title}</h3>
-              <span>{category.label ?? `${category.skills.length} skills`}</span>
-            </div>
-            <div className="skills-grid overflow-hidden">
-              <div className="skills-track">
-                {category.skills.map((skill) => <SkillCard key={skill.name} skill={skill} />)}
-                <div className="skills-track-duplicate" aria-hidden="true">
-                  {category.skills.map((skill) => <SkillCard key={skill.name} skill={skill} />)}
-                </div>
-              </div>
-            </div>
-          </motion.section>
-        ))}
+      <div className="skills-grid" role="region" aria-label="Technical skills">
+        <div className="skills-track">
+          <div className="skills-track-group" role="list">
+            {skills.map((skill) => <SkillCard key={skill.name} skill={skill} />)}
+          </div>
+          <div className="skills-track-group" aria-hidden="true">
+            {skills.map((skill) => <SkillCard key={skill.name} skill={skill} />)}
+          </div>
+        </div>
       </div>
     </SectionWrapper>
   );

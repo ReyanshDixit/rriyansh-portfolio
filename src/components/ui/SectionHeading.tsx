@@ -35,7 +35,7 @@ export function SectionHeading({
   return (
     <div
       className={`flex flex-col gap-4 ${
-        align === "center" ? "items-center text-center mx-auto max-w-3xl" : "items-start text-left"
+        align === "center" ? "items-center text-center mx-auto max-readable" : "items-start text-left"
       } ${className ?? ""}`}
     >
       {label && (
@@ -103,7 +103,7 @@ export function SectionWrapper({ id, children, className }: SectionWrapperProps)
   return (
     <section
       id={id}
-      className={`relative w-full py-10 md:py-14 lg:py-20 px-4 md:px-5 lg:px-6 ${className ?? ""}`}
+      className={`site-section relative w-full ${className ?? ""}`}
     >
       <div className="max-w-site mx-auto">{children}</div>
     </section>

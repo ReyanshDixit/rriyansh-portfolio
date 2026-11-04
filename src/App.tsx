@@ -105,7 +105,7 @@ function Portfolio() {
   }, [applyProject]);
 
   return (
-    <div className="relative min-h-screen bg-bg text-ink-primary rubik">
+    <div className="relative min-h-screen bg-transparent text-ink-primary rubik">
       <div className="site-atmosphere" aria-hidden="true">
         <span className="site-orb site-orb-one" />
         <span className="site-orb site-orb-two" />

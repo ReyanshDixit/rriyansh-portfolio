@@ -1,64 +1,68 @@
 import { Button } from "@/components/ui/button";
 import { projects } from "@/lib/projects";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
-const LIGHT_SKY_BLUE = "bg-[#87cefa]";
+const featuredProjects = projects.filter((project) => project.featured);
 
-export default function BlockPortfolio9() {
-  const featured = projects.filter((p) => p.featured);
-
+export default function BlockPortfolio9({
+  onSelectProject,
+}: {
+  onSelectProject: (id: string) => void;
+}) {
   return (
-    <section className="relative bg-[#f0f7ff] py-24 sm:py-32 overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Section */}
-        <div className="mb-16 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <h2 className="text-3xl text-foreground sm:text-4xl lg:text-5xl font-bold tracking-tight">
-              Creative Solutions To <br className="hidden sm:inline" />
-              Improve Your Business
-            </h2>
-            <p className="mt-4 text-base text-secondary sm:text-lg">
-              Only those who risk going too far can possibly find out how far
-              one can go.
+    <section id="projects" className="projects-showcase relative overflow-hidden">
+      <div className="container-site">
+        <div className="project-showcase-header">
+          <div>
+            <span className="project-eyebrow font-ui text-label">Selected work</span>
+            <h2 className="project-showcase-title text-h2">Projects I’ve built.</h2>
+            <p className="project-subtitle text-body">
+              A selection of products, experiments, and ideas brought to life.
             </p>
           </div>
-          <Button
-            size="lg"
-            className="rounded-full hover:translate-y-1 hover:opacity-90 bg-accent text-accent-foreground"
-          >
-            View Portfolio
+          <Button asChild size="lg" className="shrink-0">
+            <a href="#contact">
+              Let’s connect <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
+            </a>
           </Button>
         </div>
 
-        {/* Portfolio Grid */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-12 lg:gap-8">
-          {featured.map((project, idx) => (
-            <div
+        <div className="project-showcase-grid">
+          {featuredProjects.map((project, index) => (
+            <article
               key={project.id}
-              className={`group relative flex flex-col justify-between overflow-hidden rounded-[2rem] ${LIGHT_SKY_BLUE} ${
-                idx % 2 === 0 ? "md:col-span-7" : "md:col-span-5"
-              } h-[380px] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:h-[450px] lg:h-[480px]`}
+              className={`project-editorial-card group ${index % 2 === 0 ? "project-card-wide" : ""}`}
             >
-              {/* Text Content */}
-              <div className="absolute top-8 right-8 left-8 z-20 flex flex-col gap-2 sm:top-10 sm:right-10 sm:left-10">
-                <h3 className="text-2xl font-bold text-[#0f172a] sm:text-3xl">
-                  {project.name}
-                </h3>
-                <p className="max-w-md text-sm leading-relaxed text-[#0f172a]/90 sm:text-base">
-                  {project.tagline}
-                </p>
+              <div className="project-card-copy">
+                <span className="project-card-index font-ui text-label">
+                  Project {project.number}
+                </span>
+                <h3 className="project-card-title">{project.name}</h3>
+                <p className="project-description">{project.tagline}</p>
+                <span className="project-card-tags" aria-label="Technologies">
+                  {project.tags.slice(0, 3).map((tag) => (
+                    <span key={tag} className="project-tag">{tag}</span>
+                  ))}
+                </span>
+                <button
+                  type="button"
+                  className="project-card-action"
+                  onClick={() => onSelectProject(project.id)}
+                  aria-label={`View ${project.name} case study`}
+                >
+                  View case study <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                </button>
               </div>
-
-              {/* Project Image */}
-              <div className="mt-auto flex w-full justify-center overflow-hidden">
+              <span className="project-image-wrap">
                 <img
                   src={project.cover}
-                  alt={project.name}
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  alt=""
+                  className="project-preview"
                   loading="lazy"
                   decoding="async"
                 />
-              </div>
-            </div>
+              </span>
+            </article>
           ))}
         </div>
       </div>

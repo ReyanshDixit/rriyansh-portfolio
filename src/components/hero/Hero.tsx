@@ -59,7 +59,7 @@ export function Hero() {
         variants={container}
         initial="hidden"
         animate="visible"
-        className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center"
+        className="relative z-10 w-full max-w-hero mx-auto flex flex-col items-center text-center"
       >
         <motion.h1
           variants={headingContainer}
