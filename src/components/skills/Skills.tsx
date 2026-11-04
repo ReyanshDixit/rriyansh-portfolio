@@ -63,7 +63,7 @@ export function Skills() {
               <h3 className="text-h3">{category.title}</h3>
               <span>{category.label ?? `${category.skills.length} skills`}</span>
             </div>
-            <div className="skills-grid">
+            <div className="skills-grid overflow-hidden">
               <div className="skills-track">
                 {category.skills.map((skill) => <SkillCard key={skill.name} skill={skill} />)}
                 <div className="skills-track-duplicate" aria-hidden="true">
