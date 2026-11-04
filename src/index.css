@@ -71,17 +71,11 @@
     overflow-x: hidden;
   }
 
-  body * { font-family: var(--font-body); }
-
   .font-display, h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
+    font-feature-settings: var(--font-sans--font-feature-settings);
     font-weight: 700;
     letter-spacing: -0.02em;
-  }
-
-  .font-display-heading {
-    font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
-    font-weight: 700;
   }
 
   button, .site-nav-links a, input, select, textarea, label, .btn, [role="button"] {
@@ -121,8 +115,6 @@
   @keyframes drift-two { to { transform: translate(-2.5rem, 1.5rem) scale(0.94); } }
   @keyframes bob { 50% { transform: translateY(-0.75rem) rotate(45deg); } }
   .rubik { font-family: var(--font-body); font-feature-settings: var(--font-sans--font-feature-settings); }
-  .font-display, h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); font-feature-settings: var(--font-sans--font-feature-settings); font-weight: 700; }
-  .font-ui, button, .site-nav-links a, input, label, .badge { font-family: var(--font-ui); }
 
   .glass {
     background: rgb(var(--bg-card) / 0.88);
@@ -202,23 +194,7 @@
   }
   .site-nav-toggle svg { height: 1.2rem; width: 1.2rem; }
 
-  .hero-headline {
-    color: #10233f;
-    font-family: var(--font-display);
-    font-size: clamp(2.125rem, 5.5vw, 3.5rem);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1.1;
-    max-width: min(14ch, var(--hero-text-max));
-  }
   .hero-headline-accent { color: #0052cc; }
-  #home h1 {
-    font-size: clamp(2.125rem, 5.5vw, 3.5rem);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1.1;
-    max-width: min(14ch, var(--hero-text-max));
-  }
   #home .bg-dots {
     background-image: radial-gradient(rgb(var(--text-primary) / 0.13) 1px, transparent 1px);
     opacity: 0.15;
@@ -248,7 +224,7 @@
   .project-editorial-card:nth-child(9) { background: #d7f3df; }
   .project-editorial-card:hover { box-shadow: none; transform: translateY(-3px); }
   .project-cover { aspect-ratio: 16 / 10; background: #fff; display: block; object-fit: cover; object-position: center top; width: 100%; }
-  .project-card-copy { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 1.6rem 1.75rem 1.7rem; position: relative; }
+  .project-card-copy { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 1.5rem; position: relative; }
   .project-number { color: #4f5be8; display: block; max-width: calc(100% - 4.25rem); font-size: 3.25rem; font-weight: 700; letter-spacing: -0.08em; line-height: 0.9; }
   .project-showcase-heading h2 { font-size: clamp(1.625rem, 4vw, 2.25rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
   .project-editorial-card h3 { color: #0b0b3b; font-size: 1.1875rem; font-weight: 600; }
@@ -259,8 +235,8 @@
 
   @media (min-width: 1024px) {
     .project-showcase-heading h2 { font-size: 2.25rem; }
-    .project-editorial-card h3 { font-size: 1.5rem; }
-    .project-description { font-size: 1.125rem; }
+    .project-editorial-card h3 { font-size: 1.25rem; }
+    .project-description { font-size: 1rem; }
   }
 
   @media (max-width: 768px) {
@@ -273,16 +249,16 @@
     main h1 { font-size: clamp(2rem, 7vw, 2.5rem) !important; line-height: 1.15 !important; letter-spacing: -0.03em; }
     #home h1 { font-size: clamp(2.125rem, 8vw, 2.5rem) !important; line-height: 1.1 !important; }
     main h2 { font-size: clamp(1.625rem, 5vw, 1.75rem) !important; line-height: 1.2 !important; letter-spacing: -0.02em; }
-    main h3 { font-size: 1.125rem !important; line-height: 1.3 !important; }
-    main p { font-size: 0.9375rem !important; line-height: 1.55 !important; }
-    main button, main a { font-size: 0.875rem; }
+    main h3 { font-size: 1.3125rem !important; line-height: 1.3 !important; }
+    main p { font-size: 0.9375rem !important; line-height: 1.6 !important; }
+    main button, main a { font-size: 0.9375rem; font-weight: 600; }
     .projects-showcase { padding-bottom: 1.75rem !important; padding-top: 1.75rem !important; }
     .project-showcase-heading h2 { font-size: 1.625rem !important; margin-top: 0.5rem; }
     .project-editorial-card { border-radius: 1rem; min-height: 0 !important; }
-    .project-card-copy { padding: 0.875rem; }
+    .project-card-copy { padding: 1.125rem; }
     .project-number { font-size: 1.75rem; }
-    .project-card-copy > h3 { font-size: 0.9rem !important; margin-top: 0.5rem; }
-    .project-card-copy > .project-description { font-size: 0.75rem !important; line-height: 1.25 !important; margin-top: 0.35rem; }
+    .project-card-copy > h3 { font-size: 1.125rem !important; font-weight: 600; margin-top: 0.5rem; }
+    .project-card-copy > .project-description { font-size: 0.9375rem !important; line-height: 1.6 !important; margin-top: 0.35rem; }
   }
 }
 

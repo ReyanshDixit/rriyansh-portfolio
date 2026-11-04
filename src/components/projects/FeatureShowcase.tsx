@@ -10,23 +10,23 @@ export function FeatureShowcase({ onSelectProject }: { onSelectProject: (id: str
     <section className="flagship-section mx-auto my-8 max-w-7xl overflow-hidden rounded-[2rem] md:my-12 md:rounded-[2.5rem]">
       <div className="flagship-layout">
         <div className="flagship-copy">
-          <span className="flagship-kicker"><TrendingUp className="h-4 w-4" /> Project spotlight</span>
-          <p className="flagship-index">Featured project</p>
-          <h2>{flagship.name}</h2>
-          <p className="flagship-summary">{flagship.tagline}</p>
+          <span className="flagship-kicker font-ui text-label"><TrendingUp className="h-4 w-4" /> Project spotlight</span>
+          <p className="flagship-index font-ui font-semibold text-sm">Featured project</p>
+          <h2 className="text-h2">{flagship.name}</h2>
+          <p className="flagship-summary text-body text-ink-secondary">{flagship.tagline}</p>
           <ul className="flagship-points">
             {flagship.caseStudy.features.slice(0, 3).map((feature) => (
               <li key={feature}><span aria-hidden="true">↗</span>{feature}</li>
             ))}
           </ul>
           <div className="flex flex-wrap gap-2">
-            {flagship.tags.slice(0, 4).map((tag) => <span key={tag} className="flagship-tag">{tag}</span>)}
+            {flagship.tags.slice(0, 4).map((tag) => <span key={tag} className="flagship-tag font-ui text-xs font-medium">{tag}</span>)}
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <button type="button" onClick={() => onSelectProject(flagship.id)} className="flagship-primary-link">
+            <button type="button" onClick={() => onSelectProject(flagship.id)} className="flagship-primary-link text-btn">
               View case study <ArrowUpRight className="h-4 w-4" />
             </button>
-            <a href={`mailto:${PERSONAL.email}`} className="flagship-secondary-link">Discuss this project</a>
+            <a href={`mailto:${PERSONAL.email}`} className="flagship-secondary-link font-ui text-sm">Discuss this project</a>
           </div>
         </div>
 

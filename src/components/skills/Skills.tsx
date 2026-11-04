@@ -60,7 +60,7 @@ export function Skills() {
             aria-label={category.title}
           >
             <div className="skills-category-heading">
-              <h3>{category.title}</h3>
+              <h3 className="text-h3">{category.title}</h3>
               <span>{category.label ?? `${category.skills.length} skills`}</span>
             </div>
             <div className="skills-grid">
@@ -94,8 +94,8 @@ function SkillCard({ skill }: { skill: (typeof skillCategories)[number]["skills"
           />
         )}
       </div>
-      <span className="skill-name">{skill.name}</span>
-      <span className={`skill-level skill-level-${skill.level}`}>
+      <span className="skill-name font-ui font-semibold text-sm">{skill.name}</span>
+      <span className={`skill-level skill-level-${skill.level} font-ui text-xs font-medium`}>
         {skill.level === "working" ? "Working with" : skill.level === "familiar" ? "Familiar" : "Exploring"}
       </span>
     </TiltSkillCard>

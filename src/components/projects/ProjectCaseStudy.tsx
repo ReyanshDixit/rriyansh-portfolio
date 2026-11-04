@@ -186,38 +186,38 @@ export function ProjectCaseStudy({
 
             <section className="project-page-hero" aria-labelledby="project-title">
               <div className="project-page-title-row">
-                <MagicHeading as="h1" text={project.name} className="project-page-title" />
-                <p className="project-page-kicker">{project.tagline}</p>
+                <MagicHeading as="h1" text={project.name} className="project-page-title text-h1" />
+                <p className="project-page-kicker font-ui text-xs font-medium text-ink-secondary">{project.tagline}</p>
               </div>
               <ProjectDevices project={project} />
             </section>
 
             <section id="project-overview" className="project-overview">
               <div className="project-overview-divider" />
-              <span className="project-overview-label">The Overview</span>
+              <span className="project-overview-label font-ui text-label">The Overview</span>
               <div className="project-overview-grid">
                 <MagicHeading
                   as="h2"
                   text={overviewHeadlines[project.id] ?? "Thoughtful ideas, made real."}
-                  className="project-overview-title"
+                  className="project-overview-title text-h2"
                 />
                 <div className="project-overview-copy">
-                  <p>{project.description}</p>
+                  <p className="text-body">{project.description}</p>
                   <dl className="project-metadata">
-                    <div><dt>Role</dt><dd>Product design &amp; engineering</dd></div>
-                    <div><dt>Scope</dt><dd>{project.tags.slice(0, 4).join(" · ")}</dd></div>
-                    <div><dt>Project Type</dt><dd>{project.featured ? "Featured independent project" : "Independent project"}</dd></div>
+                    <div><dt className="font-ui text-xs font-medium">Role</dt><dd className="text-secondary">Product design &amp; engineering</dd></div>
+                    <div><dt className="font-ui text-xs font-medium">Scope</dt><dd className="text-secondary">{project.tags.slice(0, 4).join(" · ")}</dd></div>
+                    <div><dt className="font-ui text-xs font-medium">Project Type</dt><dd className="text-secondary">{project.featured ? "Featured independent project" : "Independent project"}</dd></div>
                   </dl>
                 </div>
               </div>
             </section>
 
             <footer className="project-page-cta">
-              <a href={`mailto:${PERSONAL.email}`} className="project-cta-link">
+              <a href={`mailto:${PERSONAL.email}`} className="project-cta-link text-btn">
                 <span>Have something in mind?</span>
                 <span className="project-cta-arrow" aria-hidden="true"><ArrowUpRight /></span>
               </a>
-              <a className="project-back-link" href="#home" onClick={(event) => { event.preventDefault(); onClose(); }}>
+              <a className="project-back-link font-ui text-sm font-medium" href="#home" onClick={(event) => { event.preventDefault(); onClose(); }}>
                 Back to portfolio
               </a>
             </footer>

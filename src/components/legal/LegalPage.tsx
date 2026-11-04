@@ -45,7 +45,7 @@ const pageContent = {
       },
       {
         title: "Third-party content",
-        text: "Some skill and social icons load from Simple Icons, the profile image loads from GitHub, and the Google Sans font loads from Google Fonts. Those providers may receive standard connection data such as your IP address when your browser requests those assets.",
+        text: "Some skill and social icons load from Simple Icons, the profile image loads from GitHub, and fonts load from Google Fonts. Those providers may receive standard connection data such as your IP address when your browser requests those assets.",
       },
       {
         title: "Your choices",
@@ -75,13 +75,13 @@ export function LegalPage({ type }: { type: LegalPageType }) {
         <a href="/" className="legal-back-link"><ArrowLeft className="h-4 w-4" /> Back to portfolio</a>
       </header>
       <article className="legal-content">
-        <span className="legal-eyebrow">REYANSH DIXIT · UPDATED NOVEMBER 1, 2026</span>
-        <h1>{content.title}</h1>
+        <span className="legal-eyebrow font-ui text-label">REYANSH DIXIT · UPDATED NOVEMBER 1, 2026</span>
+        <h1 className="text-h1">{content.title}</h1>
         <p className="legal-intro">{content.intro}</p>
         <div className="legal-sections">
           {content.sections.map((section) => (
             <section key={section.title}>
-              <h2>{section.title}</h2>
+              <h2 className="text-h2">{section.title}</h2>
               <p>{section.text}</p>
             </section>
           ))}

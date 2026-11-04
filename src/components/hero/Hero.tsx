@@ -66,7 +66,7 @@ export function Hero() {
           initial="hidden"
           animate="visible"
           aria-label="Big ideas. Built for real life."
-          className="hero-headline font-display-heading text-center"
+          className="text-hero text-center"
         >
           <motion.span variants={wordVariants} className="inline-block mr-[0.24em]">
             Big
@@ -99,7 +99,7 @@ export function Hero() {
           className="mt-10 sm:mt-12 flex items-center"
         >
           <ShinyBordersButton
-            className="[&>span]:px-5 [&>span]:py-2.5 [&>span]:text-sm group"
+            className="[&>span]:px-5 group"
             onClick={() => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })}
           >
             View Projects

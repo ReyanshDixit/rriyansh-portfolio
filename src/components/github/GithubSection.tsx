@@ -36,7 +36,7 @@ export function GithubSection() {
             loading="lazy"
           />
           <div>
-            <h3 className="text-xl font-bold text-ink-primary">{PERSONAL.githubUsername}</h3>
+            <h3 className="font-display text-xl font-bold text-ink-primary">{PERSONAL.githubUsername}</h3>
             <p className="text-sm text-ink-secondary">Building in public — real code, real projects.</p>
           </div>
         </div>
@@ -51,7 +51,7 @@ export function GithubSection() {
       </motion.div>
 
       <div className="mt-10">
-        <h3 className="text-sm font-semibold text-ink-muted uppercase tracking-wider mb-6 text-center">
+        <h3 className="font-ui text-label mb-6 text-center">
           Developer Highlights
         </h3>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -64,13 +64,13 @@ export function GithubSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="p-5 rounded-2xl glass border border-line/40 hover:border-accent/20 transition-colors"
+                className="p-4.5 md:p-6 rounded-2xl glass border border-line/40 hover:border-accent/20 transition-colors"
               >
                 <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 text-accent mb-4">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h4 className="text-sm font-bold text-ink-primary mb-2">{item.title}</h4>
-                <p className="text-xs text-ink-secondary leading-relaxed">{item.description}</p>
+                <h4 className="text-card-title text-ink-primary mb-2">{item.title}</h4>
+                <p className="text-secondary text-ink-secondary">{item.description}</p>
               </motion.div>
             );
           })}

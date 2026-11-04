@@ -61,19 +61,19 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
             <img src={project.cover} alt={`${project.name} interface`} className="project-cover" decoding="async" />
             <div className="project-card-copy">
             <img src={project.logo} alt="" width="56" height="56" className="project-logo" decoding="async" />
-            <h3 className="mt-5 max-w-md text-xl leading-tight sm:text-2xl">{project.name}</h3>
-            <p className="project-description mt-2 max-w-xl text-sm leading-relaxed line-clamp-2">{project.tagline}</p>
-            <p className="project-description mt-2 max-w-xl text-sm leading-relaxed line-clamp-3">{project.description}</p>
+            <h3 className="mt-5 max-w-md text-card-title">{project.name}</h3>
+            <p className="project-description mt-2 max-w-xl text-body line-clamp-2">{project.tagline}</p>
+            <p className="project-description mt-2 max-w-xl text-body line-clamp-3">{project.description}</p>
             <div className="mt-4 flex flex-wrap gap-1.5">
-              {project.tags.slice(0, 3).map((tag) => <span key={tag} className="project-tag">{tag}</span>)}
+              {project.tags.slice(0, 3).map((tag) => <span key={tag} className="project-tag font-ui text-xs font-medium">{tag}</span>)}
             </div>
             <div className="mt-auto flex flex-wrap items-center gap-4 pt-5">
-              <button type="button" onClick={() => onSelectProject(project.id)} className="project-case-link group">
+              <button type="button" onClick={() => onSelectProject(project.id)} className="project-case-link group text-btn">
                 View case study <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </button>
               <a
                 href={`/?project=${project.id}`}
-                className="project-github-link"
+                className="project-github-link text-btn"
                 onClick={(event) => {
                   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
                   event.preventDefault();
@@ -82,10 +82,10 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
               >
                 Open case study
               </a>
-              <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.name} on GitHub`} className="project-github-link">
+                <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.name} on GitHub`} className="project-github-link text-btn">
                 <Github className="h-4 w-4" /> GitHub
               </a>
-              {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.name} live demo`} className="project-github-link"><ExternalLink className="h-4 w-4" /> Live demo</a>}
+              {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.name} live demo`} className="project-github-link text-btn"><ExternalLink className="h-4 w-4" /> Live demo</a>}
             </div>
             </div>
           </TiltCard>

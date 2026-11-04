@@ -17,7 +17,7 @@ function LogoMonogram() {
       className="inline-block transform-style preserve-3d"
       whileHover={{ rotate: 5, transition: { type: "spring", damping: 18, stiffness: 200 } }}
     >
-      <div className="w-12 h-12 rounded-2xl flex items-center justify-center border border-accent/30 bg-accent/5 text-accent font-display-heading font-bold text-xl tracking-tighter shadow-sm">
+      <div className="w-12 h-12 rounded-2xl flex items-center justify-center border border-accent/30 bg-accent/5 text-accent font-display font-bold text-xl tracking-tighter shadow-sm">
         RD
       </div>
     </motion.div>
@@ -56,7 +56,7 @@ export function About() {
           transition={{ duration: 0.5 }}
           className="about-note"
         >
-          <span className="about-note-label">The honest version</span>
+          <span className="about-note-label font-ui text-label">The honest version</span>
           <p>
             I&apos;m Reyansh. I grew up in Faridabad, studied Computer Science, and
             fell in love with building things people can actually use. I spend most of my
@@ -68,7 +68,7 @@ export function About() {
             you think about it. That&apos;s what I&apos;m chasing with every project I
             ship.
           </p>
-          <div className="about-currently">
+          <div className="about-currently font-ui text-xs font-medium text-ink-secondary flex items-center gap-1.5">
             <span className="about-status-dot" />
             Currently building with React, TypeScript, Supabase, and a lot of curiosity.
           </div>
@@ -88,8 +88,8 @@ export function About() {
                 <card.icon className="h-5 w-5" aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <p className="about-fact-label">{card.label}</p>
-                <p className="about-fact-value">{card.value}</p>
+                <p className="about-fact-label font-ui text-label">{card.label}</p>
+                <p className="about-fact-value text-body">{card.value}</p>
               </div>
             </motion.div>
           ))}

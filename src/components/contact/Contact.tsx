@@ -19,7 +19,7 @@ export function Contact() {
         {contacts.map(({ label, href, icon: Icon }) => (
           <a key={label} href={href} target={href.startsWith("mailto:") ? undefined : "_blank"} rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"} className="contact-card">
             <Icon className="contact-icon" aria-hidden="true" />
-            <span>{label}</span>
+            <span className="font-ui text-label">{label}</span>
           </a>
         ))}
       </motion.div>

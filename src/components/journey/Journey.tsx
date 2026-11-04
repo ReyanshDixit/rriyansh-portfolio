@@ -14,11 +14,11 @@ export function Journey() {
         {journeySteps.map((step, index) => (
           <article
             key={step.phase}
-            className={`rounded-[1.75rem] border border-line/50 p-6 ${index === 0 ? "bg-bg-card md:col-span-2" : "bg-bg-elevated"}`}
+            className={`rounded-[1.75rem] border border-line/50 p-4.5 md:p-6 ${index === 0 ? "bg-bg-card md:col-span-2" : "bg-bg-elevated"}`}
           >
-            <h3 className="text-xl text-ink-primary">{step.title}</h3>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">{step.description}</p>
-            <p className="mt-5 text-sm leading-relaxed text-ink-muted">{step.items.join(" · ")}</p>
+            <h3 className="text-h3 text-ink-primary">{step.title}</h3>
+            <p className="mt-3 max-w-2xl text-body text-ink-secondary">{step.description}</p>
+            <p className="mt-5 text-secondary text-ink-muted">{step.items.join(" · ")}</p>
           </article>
         ))}
       </div>
