@@ -1,4 +1,3 @@
-import { motion, useMotionValue, useTransform } from "framer-motion";
 import { skillCategories } from "@/lib/skills";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -14,36 +13,6 @@ const textIcons: Record<string, string> = {
   "Oracle Cloud": "OCI",
   "Generative AI": "AI",
 };
-
-function TiltSkillCard({ children, className }: { children: React.ReactNode; className?: string }) {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  const rotateX = useTransform(y, (val) => val * -0.08);
-  const rotateY = useTransform(x, (val) => val * 0.08);
-
-  return (
-    <motion.div
-      role="listitem"
-      onMouseMove={(e: React.MouseEvent<HTMLDivElement>) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        x.set(((e.clientX - centerX) / rect.width) * 8);
-        y.set(((e.clientY - centerY) / rect.height) * 8);
-      }}
-      onMouseLeave={() => {
-        x.set(0);
-        y.set(0);
-      }}
-      style={{ rotateX, rotateY }}
-      className={className}
-      whileHover={{ y: -4, transition: { type: "spring", damping: 18, stiffness: 200 } }}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 export function Skills() {
   const skills = skillCategories.flatMap((category) => category.skills);
@@ -66,8 +35,10 @@ export function Skills() {
 }
 
 function SkillCard({ skill }: { skill: (typeof skillCategories)[number]["skills"][number] }) {
+  const isPrimary = skill.level === "working";
+
   return (
-    <TiltSkillCard className="skill-card">
+    <div className={`skill-card ${isPrimary ? "skill-card-primary" : "skill-card-subtle"}`}>
       <div className="skill-icon-wrap">
         {textIcons[skill.name] ? (
           <span className="skill-text-icon" aria-hidden="true">{textIcons[skill.name]}</span>
@@ -81,10 +52,12 @@ function SkillCard({ skill }: { skill: (typeof skillCategories)[number]["skills"
           />
         )}
       </div>
-      <span className="skill-name font-display font-bold text-lg">{skill.name}</span>
-      <span className={`skill-level skill-level-${skill.level} font-ui text-xs font-medium`}>
+      <span className={`skill-name ${isPrimary ? "skill-name-primary" : "skill-name-subtle"}`}>
+        {skill.name}
+      </span>
+      <span className={`skill-level font-ui text-xs font-medium`}>
         {skill.level === "working" ? "Working with" : skill.level === "familiar" ? "Familiar" : "Exploring"}
       </span>
-    </TiltSkillCard>
+    </div>
   );
 }
