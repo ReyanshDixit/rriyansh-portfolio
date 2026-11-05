@@ -12,6 +12,8 @@ const overviewHeadlines: Record<string, string> = {
   luma: "A social space that stays in your hands.",
   "epic-agent": "Less overwhelmed. More ready to learn.",
   "secure-doc-ai": "Reliable answers from trusted documents.",
+  "llm-forge": "Fine-tune faster. Serve at scale.",
+  "agent-flow": "Agents that coordinate and recover.",
   "stream-search": "Find the moment that matters.",
   "ml-sentinel": "Keep production models in check.",
   "scale-rec": "Relevant recommendations, at scale.",
@@ -236,6 +238,12 @@ export function ProjectCaseStudy({
                 <span>Have something in mind?</span>
                 <span className="project-cta-arrow" aria-hidden="true"><ArrowUpRight /></span>
               </a>
+              {project.github && (
+                <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-cta-link text-btn">
+                  <span>View source code</span>
+                  <span className="project-cta-arrow" aria-hidden="true"><ArrowUpRight /></span>
+                </a>
+              )}
               <a className="project-back-link font-ui text-sm font-medium" href="#home" onClick={(event) => { event.preventDefault(); onClose(); }}>
                 Back to portfolio
               </a>

@@ -153,6 +153,15 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
                 >
                   View case study <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                 </button>
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-source-link font-ui text-xs font-medium"
+                  aria-label={`View ${project.name} source code`}
+                >
+                  Source code <ArrowUpRight aria-hidden="true" className="h-3 w-3 ml-1" />
+                </a>
               </article>
             ))}
           </div>
