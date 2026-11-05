@@ -227,8 +227,20 @@
     transition: filter 0.2s ease;
   }
 
+  @media (prefers-color-scheme: dark) {
+    .skill-icon {
+      filter: invert(1) grayscale(0);
+    }
+  }
+
   .skill-card:hover .skill-icon {
     filter: grayscale(0);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .skill-card:hover .skill-icon {
+      filter: invert(1) grayscale(0);
+    }
   }
 
   .skill-name-primary {
@@ -258,6 +270,27 @@
     font-weight: 500;
     font-size: 0.75rem;
     color: rgb(var(--text-secondary));
+  }
+
+  .brand-logo {
+    filter: grayscale(0.4);
+    transition: filter 0.2s ease;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .brand-logo {
+      filter: invert(1) grayscale(0);
+    }
+  }
+
+  .brand-logo:hover {
+    filter: grayscale(0);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .brand-logo:hover {
+      filter: invert(1) grayscale(0);
+    }
   }
 
   .rubik { font-family: var(--font-body); font-feature-settings: var(--font-sans--font-feature-settings); }

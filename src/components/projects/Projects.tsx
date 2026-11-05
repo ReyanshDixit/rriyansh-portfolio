@@ -26,7 +26,7 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
       if (!frame) frame = requestAnimationFrame(updateActive);
     };
     const observer = new IntersectionObserver(schedule, {
-      rootMargin: "-35% 0px -40% 0px",
+      rootMargin: "-30% 0px -35% 0px",
       threshold: [0, 0.25, 0.5, 0.75, 1],
     });
     items.forEach((item) => observer.observe(item));
@@ -42,7 +42,7 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
   return (
     <section id="projects" className="projects-showcase">
       <div className="container-site">
-        <header className="project-showcase-header mb-12">
+        <header className="project-showcase-header mb-10">
           <span className="project-eyebrow font-ui text-label">Selected work</span>
           <h2 className="project-showcase-title text-h2 font-display text-ink-primary">
             Projects I’ve built.
@@ -57,38 +57,39 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
             <article
               key={project.id}
               data-project-id={project.id}
-              className={`project-card relative overflow-hidden rounded-2xl border border-line group ${activeProjectId === project.id ? "ring-0 shadow-[0_10px_25px_rgb(22_46_73_/_0.08)]" : "shadow-[0_10px_25px_rgb(22_46_73_/_0.08)]"}`}
+              className={`project-card relative overflow-hidden rounded-[1.25rem] border border-line group transition-all duration-300 ${activeProjectId === project.id ? "ring-0 shadow-[0_20px_40px_rgb(0_0_0_/_0.15)]" : "shadow-[0_8px_24px_rgb(0_0_0_/_0.08)]"}`}
             >
               <div className="project-card-inner grid md:grid-cols-2 gap-0">
-                <div className="project-card-media relative h-[180px] md:h-full">
+                <div className="project-card-media relative h-[220px] md:h-full">
                   {project.cover && (
                     <img
                       src={project.cover}
                       alt={`${project.name} project preview`}
-                      className="w-full h-full object-cover object-position-top group-hover:scale-[1.02] transition-transform duration-500"
+                      className="w-full h-full object-cover object-position-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                       loading="lazy"
                       decoding="async"
+                      fetchPriority="high"
                     />
                   )}
                 </div>
-                <div className="project-card-body p-2 md:p-5 flex flex-col justify-between min-h-[200px] md:min-h-full bg-transparent">
+                <div className="project-card-body p-5 md:p-7 flex flex-col justify-between min-h-[220px] md:min-h-full bg-transparent">
                   <div>
-                    <h3 className="project-scroll-title text-lg md:text-xl font-display text-ink-primary mb-2">
+                    <h3 className="project-scroll-title text-xl md:text-2xl font-display text-ink-primary mb-2">
                       {project.name}
                     </h3>
-                    <p className="project-scroll-tagline text-sm md:text-base font-body font-semibold text-accent mb-3">
+                    <p className="project-scroll-tagline text-base font-body font-semibold text-accent mb-4">
                       {project.tagline}
                     </p>
-                    <p className="project-scroll-description text-sm md:text-base font-body text-ink-secondary leading-relaxed mb-5">
+                    <p className="project-scroll-description text-base font-body text-ink-secondary leading-relaxed mb-5">
                       {project.description}
                     </p>
-                    <div className="project-card-tags flex flex-wrap gap-2 mb-5">
+                    <div className="project-card-tags flex flex-wrap gap-2.5 mb-6">
                       {project.tags.slice(0, 5).map((tag) => (
                         <span key={tag} className="project-tag">{tag}</span>
                       ))}
                     </div>
                   </div>
-                  <div className="flex flex-col sm:flex-row gap-3 border-t border-line pt-5">
+                  <div className="flex flex-col sm:flex-row gap-3 border-t border-line pt-6">
                     <button
                       type="button"
                       onClick={() => onSelectProject(project.id)}
@@ -111,11 +112,11 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
           ))}
         </div>
 
-        <div className="project-preview-pagination mt-10 flex gap-1 justify-center">
+        <div className="project-preview-pagination mt-10 flex gap-1.5 justify-center">
           {projects.map((project) => (
             <span
               key={project.id}
-              className={`h-1 w-1.5 rounded-full transition-all duration-200 ${project.id === activeProjectId ? "bg-ink-primary w-4" : "bg-ink-muted/40 w-1.5"}`}
+              className={`h-1 w-1.5 rounded-full transition-all duration-300 ${project.id === activeProjectId ? "bg-ink-primary w-4" : "bg-ink-muted/40 w-1.5"}`}
             />
           ))}
         </div>

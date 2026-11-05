@@ -1,9 +1,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PERSONAL } from "@/lib/constants";
 import { ShinyBordersButton } from "@/components/ui/shiny-borders-button";
-import { LeetcodeIcon } from "@/components/ui/LeetcodeIcon";
 
 const container = {
   hidden: { opacity: 0 },
@@ -101,22 +100,10 @@ export function Hero() {
           variants={item}
           className="mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-4 sm:gap-6"
         >
-          <SocialLink href={PERSONAL.github} icon={<Github className="w-5 h-5" />} label="Github" />
-          <SocialLink
-            href={PERSONAL.linkedin}
-            icon={<Linkedin className="w-5 h-5" />}
-            label="Linkedin"
-          />
-          <SocialLink
-            href={PERSONAL.leetcode}
-            icon={<LeetcodeIcon className="h-5 h-5" />}
-            label="Leetcode"
-          />
-          <SocialLink
-            href={`mailto:${PERSONAL.email}`}
-            icon={<Mail className="w-5 h-5" />}
-            label="Email"
-          />
+          <SocialLink href={PERSONAL.github} brand="github" label="Github" />
+          <SocialLink href={PERSONAL.linkedin} brand="linkedin" label="Linkedin" />
+          <SocialLink href={PERSONAL.leetcode} brand="leetcode" label="Leetcode" />
+          <SocialLink href={`mailto:${PERSONAL.email}`} brand="protonmail" label="Email" />
         </motion.div>
 
         <motion.div
@@ -131,11 +118,11 @@ export function Hero() {
 
 function SocialLink({
   href,
-  icon,
+  brand,
   label,
 }: {
   href: string;
-  icon: React.ReactNode;
+  brand: string;
   label: string;
 }) {
   return (
@@ -146,7 +133,13 @@ function SocialLink({
       aria-label={label}
       className="flex items-center justify-center w-11 h-11 rounded-xl glass border border-line/50 font-ui text-ink-secondary hover:text-accent hover:border-accent/30 transition-all duration-200 hover:scale-105"
     >
-      {icon}
+      <img
+        src={`https://cdn.simpleicons.org/${brand}/334155`}
+        alt={`${label} logo`}
+        className="w-5 h-5"
+        loading="lazy"
+        decoding="async"
+      />
     </a>
   );
 }
