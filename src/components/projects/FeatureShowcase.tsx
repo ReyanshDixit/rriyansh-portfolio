@@ -5,7 +5,7 @@ export function FeatureShowcase({ onSelectProject }: { onSelectProject: (id: str
   if (!flagship) return null;
 
   return (
-    <section className="flagship-section mx-auto my-8 max-w-7xl overflow-hidden rounded-[2rem] md:my-12 md:rounded-[2.5rem]">
+    <section className="flagship-section mx-auto my-6 max-w-6xl overflow-hidden rounded-xl md:my-8 md:rounded-2xl">
       <div className="flagship-layout">
         <div className="flagship-copy">
           <span className="flagship-kicker font-display text-label">Featured project</span>
@@ -23,10 +23,10 @@ export function FeatureShowcase({ onSelectProject }: { onSelectProject: (id: str
             ))}
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <button type="button" onClick={() => onSelectProject(flagship.id)} className="flagship-primary-link text-btn">
+            <button type="button" onClick={() => onSelectProject(flagship.id)} className="project-source-link text-btn">
               View case study
             </button>
-            <a href={flagship.github} target="_blank" rel="noopener noreferrer" className="flagship-secondary-link font-ui text-sm">
+            <a href={flagship.github} target="_blank" rel="noopener noreferrer" className="project-source-link font-ui text-sm">
               View source code
             </a>
           </div>

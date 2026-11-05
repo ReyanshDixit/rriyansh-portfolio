@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
 import { PERSONAL } from "@/lib/constants";
 import { ShinyBordersButton } from "@/components/ui/shiny-borders-button";
-import GlowHorizonFM from "@/components/ui/glow-horizon";
 import { LeetcodeIcon } from "@/components/ui/LeetcodeIcon";
 
 const container = {
@@ -46,13 +45,6 @@ export function Hero() {
       id="home"
       className="relative min-h-screen flex items-center justify-center px-4 md:px-6 pt-24 pb-20 overflow-hidden"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[52%] overflow-hidden mix-blend-screen"
-      >
-        <GlowHorizonFM className="mix-blend-screen" variant="top" />
-      </div>
-
       <motion.div
         variants={container}
         initial="hidden"

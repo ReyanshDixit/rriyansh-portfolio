@@ -44,7 +44,9 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
       <div className="container-site">
         <header className="project-showcase-header mb-12">
           <span className="project-eyebrow font-ui text-label">Selected work</span>
-          <h2 className="project-showcase-title text-h2 font-display text-ink-primary">Projects I’ve built.</h2>
+          <h2 className="project-showcase-title text-h2 font-display text-ink-primary">
+            Projects I’ve built.
+          </h2>
           <p className="project-subtitle text-body text-ink-secondary">
             AI systems and products, designed to solve practical problems.
           </p>
@@ -58,7 +60,7 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
               className={`project-card relative overflow-hidden rounded-2xl border border-line group ${activeProjectId === project.id ? "ring-2 ring-accent/60 shadow-[0_20px_40px_rgb(22_46_73_/_0.12)]" : "shadow-[0_10px_25px_rgb(22_46_73_/_0.08)]"}`}
             >
               <div className="project-card-inner grid md:grid-cols-2 gap-0">
-                <div className="project-card-media relative h-[380px] md:h-full">
+                <div className="project-card-media relative h-[200px] md:h-full">
                   {project.cover && (
                     <img
                       src={project.cover}
@@ -69,15 +71,15 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
                     />
                   )}
                 </div>
-                <div className="project-card-body p-6 md:p-8 flex flex-col justify-between min-h-[380px] md:min-h-full bg-transparent">
+                <div className="project-card-body p-3 md:p-5 flex flex-col justify-between min-h-[200px] md:min-h-full bg-transparent">
                   <div>
-                    <h3 className="project-scroll-title text-xl md:text-2xl font-display text-ink-primary mb-2">
+                    <h3 className="project-scroll-title text-lg md:text-xl font-display text-ink-primary mb-2">
                       {project.name}
                     </h3>
-                    <p className="project-scroll-tagline text-base font-body font-semibold text-accent mb-3">
+                    <p className="project-scroll-tagline text-sm md:text-base font-body font-semibold text-accent mb-3">
                       {project.tagline}
                     </p>
-                    <p className="project-scroll-description text-base font-body text-ink-secondary leading-relaxed mb-5">
+                    <p className="project-scroll-description text-sm md:text-base font-body text-ink-secondary leading-relaxed mb-5">
                       {project.description}
                     </p>
                     <div className="project-card-tags flex flex-wrap gap-2 mb-5">
@@ -90,7 +92,7 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
                     <button
                       type="button"
                       onClick={() => onSelectProject(project.id)}
-                      className="project-card-action w-full sm:w-auto text-center sm:text-left"
+                      className="project-card-action w-full sm:w-auto text-center sm:text-left project-source-link"
                     >
                       View case study
                     </button>
