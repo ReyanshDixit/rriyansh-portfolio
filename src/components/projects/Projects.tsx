@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
+import { useDeviceType } from "@/hooks/useDeviceType";
 import { projects } from "@/lib/projects";
+import { motion } from "framer-motion";
 
 export function Projects({ onSelectProject }: { onSelectProject: (id: string) => void }) {
   const [activeProjectId, setActiveProjectId] = useState<string>(projects[0]?.id ?? "");
+  const { device } = useDeviceType();
 
   useEffect(() => {
     const items = document.querySelectorAll<HTMLElement>("[data-project-id]");
@@ -54,9 +57,13 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
 
         <div className="project-card-grid">
           {projects.map((project) => (
-            <article
+            <motion.article
               key={project.id}
               data-project-id={project.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className={`project-card relative overflow-hidden rounded-[1.25rem] border border-line group transition-all duration-300 ${activeProjectId === project.id ? "ring-0 shadow-[0_20px_40px_rgb(0_0_0_/_0.15)]" : "shadow-[0_8px_24px_rgb(0_0_0_/_0.08)]"}`}
             >
               <div className="project-card-inner grid md:grid-cols-2 gap-0">
@@ -108,7 +115,7 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
                   </div>
                 </div>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
 
@@ -120,6 +127,12 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
             />
           ))}
         </div>
+
+        {device === "mobile" && (
+          <div className="mt-6 text-center text-sm text-ink-muted">
+            Optimized for mobile view • Rotate to landscape for desktop experience
+          </div>
+        )}
       </div>
     </section>
   );
