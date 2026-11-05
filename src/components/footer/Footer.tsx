@@ -10,7 +10,6 @@ export function Footer() {
           <div className="space-y-2">
             <h3 className="font-display text-lg font-bold text-ink-primary">{PERSONAL.name}</h3>
             <p className="text-sm text-ink-secondary">{PERSONAL.role}</p>
-            <p className="text-sm text-ink-muted">{PERSONAL.location}</p>
           </div>
 
           <div className="flex flex-col gap-3">

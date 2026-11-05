@@ -81,7 +81,7 @@ function SkillCard({ skill }: { skill: (typeof skillCategories)[number]["skills"
           />
         )}
       </div>
-      <span className="skill-name font-ui font-bold text-base">{skill.name}</span>
+      <span className="skill-name font-display font-bold text-lg">{skill.name}</span>
       <span className={`skill-level skill-level-${skill.level} font-ui text-xs font-medium`}>
         {skill.level === "working" ? "Working with" : skill.level === "familiar" ? "Familiar" : "Exploring"}
       </span>

@@ -1,12 +1,5 @@
 import { motion } from "framer-motion";
-import { BriefcaseBusiness, Code2, MapPin } from "lucide-react";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionHeading";
-
-const infoCards = [
-  { icon: BriefcaseBusiness, label: "Focus", value: "AI/ML and full-stack product development" },
-  { icon: Code2, label: "Current stack", value: "React, TypeScript, Python, and modern AI tools" },
-  { icon: MapPin, label: "Based in", value: "Faridabad, India" },
-];
 
 export function About() {
   return (
@@ -16,10 +9,10 @@ export function About() {
         title="Building software with purpose."
         subtitle=""
         align="center"
-        className="mb-10"
+        className="mb-12"
       />
 
-      <div className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-[1.05fr_1fr] md:gap-10">
+      <div className="mx-auto mt-12 max-w-3xl space-y-6 text-center">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -27,44 +20,21 @@ export function About() {
           transition={{ duration: 0.5 }}
           className="about-note"
         >
-          <span className="about-note-label font-ui text-label">The honest version</span>
-          <p>
-            I&apos;m Reyansh. I grew up in Faridabad, studied Computer Science, and
-            fell in love with building things people can actually use. I spend most of my
-            time figuring out how to make AI and full-stack tools work together in ways
-            that feel simple, not complicated.
+          <p className="text-lg font-body font-semibold leading-relaxed">
+            I&apos;m Reyansh, a Computer Science student with a strong interest in technology, AI,
+            and software development. I enjoy learning how things work, exploring new technologies,
+            and building projects that solve real-world problems.
           </p>
-          <p>
-            I believe good software should feel invisible — it just works, without making
-            you think about it. That&apos;s what I&apos;m chasing with every project I
-            ship.
+          <p className="text-lg font-body font-semibold leading-relaxed">
+            I&apos;m particularly interested in AI/ML and full-stack development, where I can combine
+            problem-solving with creativity to build useful applications. I believe there&apos;s always
+            something new to learn, and I enjoy turning what I learn into something practical.
           </p>
-          <div className="about-currently font-ui text-xs font-medium text-ink-secondary flex items-center gap-1.5 mt-4">
-            <span className="about-status-dot" />
-            Currently building with React, TypeScript, Supabase, and a lot of curiosity.
-          </div>
+          <p className="text-lg font-body font-semibold leading-relaxed">
+            Currently, I&apos;m exploring modern technologies, improving my development skills, and
+            working on ideas that bring technology and everyday problems together.
+          </p>
         </motion.div>
-
-        <div className="grid gap-3">
-          {infoCards.map((card, index) => (
-            <motion.div
-              key={card.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="about-fact"
-            >
-              <div className="about-fact-icon">
-                <card.icon className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <p className="about-fact-label font-ui text-label font-bold">{card.label}</p>
-                <p className="about-fact-value text-body font-bold">{card.value}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
       </div>
     </SectionWrapper>
   );

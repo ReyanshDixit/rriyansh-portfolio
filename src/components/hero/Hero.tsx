@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { ArrowRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
 import { PERSONAL } from "@/lib/constants";
 import { ShinyBordersButton } from "@/components/ui/shiny-borders-button";
 import GlowHorizonFM from "@/components/ui/glow-horizon";
@@ -131,8 +131,6 @@ export function Hero() {
           variants={item}
           className="mt-10 sm:mt-12 inline-flex items-center gap-2 text-sm text-ink-muted"
         >
-          <MapPin className="w-4 h-4 text-accent" />
-          {PERSONAL.location}
         </motion.div>
       </motion.div>
     </section>

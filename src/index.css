@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    color-scheme: light;
+    color-scheme: dark;
     --font-display: "Google Sans", ui-sans-serif, system-ui, sans-serif;
     --font-ui: "DM Sans", ui-sans-serif, system-ui, sans-serif;
     --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
@@ -25,31 +25,32 @@
     --card-radius: 14px;
     --btn-radius: 10px;
     --btn-height: 48px;
-    --bg: 255 255 255;
-    --bg-elevated: 245 245 245;
-    --bg-card: 255 255 255;
-    --border: 200 200 200;
-    --border-light: 170 170 170;
-    --text-primary: 0 0 0;
-    --text-secondary: 60 60 60;
-    --text-muted: 100 100 100;
+    --bg: 0 0 0;
+    --bg-elevated: 12 12 12;
+    --bg-card: 16 16 16;
+    --border: 40 40 40;
+    --border-light: 60 60 60;
+    --text-primary: 255 255 255;
+    --text-secondary: 200 200 200;
+    --text-muted: 130 130 130;
     --accent: 131 190 255;
     --accent-dark: 0 82 204;
     --accent-glow: 131 190 255;
-    --text-inverse: 255 255 255;
+    --text-inverse: 0 0 0;
   }
 
-  @media (prefers-color-scheme: dark) {
+  @media (prefers-color-scheme: light) {
     :root {
-      color-scheme: dark;
-      --bg: 0 0 0;
-      --bg-elevated: 12 12 12;
-      --bg-card: 16 16 16;
-      --border: 40 40 40;
-      --border-light: 60 60 60;
-      --text-primary: 255 255 255;
-      --text-secondary: 200 200 200;
-      --text-muted: 130 130 130;
+      color-scheme: light;
+      --bg: 255 255 255;
+      --bg-elevated: 245 245 245;
+      --bg-card: 255 255 255;
+      --border: 200 200 200;
+      --border-light: 170 170 170;
+      --text-primary: 0 0 0;
+      --text-secondary: 60 60 60;
+      --text-muted: 100 100 100;
+      --text-inverse: 255 255 255;
     }
   }
 
@@ -274,7 +275,7 @@
   .site-nav {
     align-items: center;
     backdrop-filter: blur(18px);
-    background: rgb(255 255 255 / 0.78);
+    background: rgb(var(--bg-card) / 0.9);
     border: 1px solid rgb(var(--border) / 0.75);
     border-radius: 999px;
     box-shadow: 0 10px 30px rgb(49 67 85 / 0.07);
@@ -406,8 +407,8 @@
   }
   .project-concept-preview {
     background:
-      radial-gradient(ellipse at 82% 18%, rgb(131 190 255 / 0.3), transparent 38%),
-      linear-gradient(145deg, #f8fbff, #eaf3ff);
+      radial-gradient(ellipse at 82% 18%, rgb(131 190 255 / 0.2), transparent 38%),
+      linear-gradient(145deg, rgb(var(--bg-elevated)), rgb(var(--bg-card)));
     display: flex;
     flex-direction: column;
     min-height: 340px;
@@ -434,7 +435,7 @@
   .project-concept-status-dot { background: #16a36a; border-radius: 50%; height: 0.45rem; width: 0.45rem; }
   .project-concept-metrics {
     align-items: end;
-    background: rgb(255 255 255 / 0.72);
+    background: rgb(var(--bg-card) / 0.8);
     border: 1px solid rgb(var(--border) / 0.7);
     border-radius: 0.75rem;
     display: flex;
@@ -455,7 +456,7 @@
   .project-concept-metrics span:nth-child(3n + 2) { height: 84%; }
   .project-concept-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
   .project-concept-tags span {
-    background: rgb(255 255 255 / 0.72);
+    background: rgb(var(--bg-card) / 0.72);
     border: 1px solid rgb(var(--border));
     border-radius: 999px;
     color: rgb(var(--text-secondary));
@@ -502,7 +503,7 @@
   .project-scroll-tagline { color: rgb(var(--accent-dark)); font: 600 1rem/1.5 var(--font-ui); margin-top: 0.65rem; }
   .project-scroll-description { color: rgb(var(--text-primary)); font-size: 1rem; line-height: 1.75; margin-top: 1.25rem; }
   .project-concept-screen {
-    background: linear-gradient(145deg, #f8fbff, #eaf3ff);
+    background: linear-gradient(145deg, rgb(var(--bg-elevated)), rgb(var(--bg-card)));
     color: rgb(var(--text-primary));
     display: flex;
     flex-direction: column;
@@ -586,8 +587,8 @@
     margin-top: 0.75rem;
   }
   .project-tag {
-    background: rgb(255 255 255 / 0.44);
-    border: 1px solid rgb(255 255 255 / 0.3);
+    background: rgb(var(--bg-card) / 0.5);
+    border: 1px solid rgb(var(--border) / 0.5);
     border-radius: 999px;
     color: rgb(var(--text-primary) / 0.84);
     font-family: var(--font-ui);
@@ -685,6 +686,9 @@
   @media (min-width: 768px) {
     .project-card-media { border-radius: 1.5rem 0 0 1.5rem; }
   }
+  @media (max-width: 767px) {
+    .project-card-media { height: 300px; }
+  }
   .project-card-media img {
     display: block;
     width: 100%;
@@ -724,7 +728,7 @@
   .project-editorial-card:hover .project-preview { transform: scale(1.025); }
 
   .flagship-section {
-    background: rgb(255 255 255 / 0.72);
+    background: rgb(var(--bg-card) / 0.85);
     border: 1px solid rgb(var(--border) / 0.72);
     border-radius: 1.5rem;
     box-shadow: 0 18px 56px rgb(34 65 96 / 0.08);
@@ -787,7 +791,7 @@
     position: relative;
   }
   .flagship-desktop {
-    background: white;
+    background: rgb(var(--bg-card));
     border: 1px solid rgb(var(--border));
     border-radius: 0.9rem;
     box-shadow: 0 18px 44px rgb(22 46 73 / 0.16);
@@ -803,7 +807,7 @@
     padding: 0 0.75rem;
   }
   .flagship-browser-bar > span { background: rgb(var(--border-light)); border-radius: 50%; height: 0.4rem; width: 0.4rem; }
-  .flagship-browser-bar > div { background: white; border-radius: 999px; height: 0.75rem; margin-left: 0.45rem; width: 55%; }
+  .flagship-browser-bar > div { background: rgb(var(--bg-card)); border-radius: 999px; height: 0.75rem; margin-left: 0.45rem; width: 55%; }
   .flagship-desktop img { aspect-ratio: 16 / 10; display: block; object-fit: cover; object-position: top; width: 100%; }
   .flagship-phone {
     background: #10233f;
@@ -886,7 +890,7 @@
     position: relative;
     width: 34%;
   }
-  .project-phone-screen { background: white; border-radius: 1.95rem; height: 100%; overflow: hidden; position: relative; }
+  .project-phone-screen { background: rgb(var(--bg-card)); border-radius: 1.95rem; height: 100%; overflow: hidden; position: relative; }
   .project-phone-island { background: #10233f; border-radius: 999px; height: 0.8rem; left: 50%; position: absolute; top: 0.55rem; transform: translateX(-50%); width: 4rem; z-index: 2; }
   .project-image-screen,
   .project-image-screen img { height: 100%; width: 100%; }
@@ -1072,7 +1076,7 @@
     }
     .project-mobile-preview > img { aspect-ratio: 16 / 10; display: block; object-fit: cover; width: 100%; }
     .project-mobile-concept {
-      background: linear-gradient(145deg, #f8fbff, #eaf3ff);
+      background: linear-gradient(145deg, rgb(var(--bg-elevated)), rgb(var(--bg-card)));
       min-height: 180px;
       padding: 1rem;
     }

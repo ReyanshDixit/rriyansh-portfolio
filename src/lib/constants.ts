@@ -5,7 +5,6 @@ export const PERSONAL = {
   subtitle: "Computer Science Student • Full-Stack Explorer • AI/ML Learner",
   about:
     "I'm Reyansh Dixit, a Computer Science student at Rawal Institutions, affiliated with J.C. Bose University of Science and Technology, YMCA. I have a passion for transforming concepts into functional, scalable, and impactful software experiences.",
-  location: "Faridabad, India",
   email: "riyanshs@proton.me",
   linkedin:
     "https://www.linkedin.com/in/rriyansh?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
