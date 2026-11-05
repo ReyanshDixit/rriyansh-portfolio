@@ -1,5 +1,5 @@
 import { motion, useMotionValue, useTransform } from "framer-motion";
-import { Coffee, Music, Globe } from "lucide-react";
+import { BriefcaseBusiness, Code2, MapPin } from "lucide-react";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionHeading";
 
 function LogoMonogram() {
@@ -25,9 +25,9 @@ function LogoMonogram() {
 }
 
 const infoCards = [
-  { icon: Coffee, label: "Fuel", value: "Too much chai, not enough sleep" },
-  { icon: Music, label: "Background noise", value: "Lo-fi beats or 90s Bollywood" },
-  { icon: Globe, label: "When not coding", value: "Exploring streets of Faridabad" },
+  { icon: BriefcaseBusiness, label: "Focus", value: "AI/ML and full-stack product development" },
+  { icon: Code2, label: "Current stack", value: "React, TypeScript, Python, and modern AI tools" },
+  { icon: MapPin, label: "Based in", value: "Faridabad, India" },
 ];
 
 export function About() {
@@ -44,8 +44,8 @@ export function About() {
       </motion.div>
       <SectionHeading
         label="A little about me"
-        title="Just a human who builds things."
-        subtitle="I write code, drink chai, and try to make things that actually matter."
+        title="Building software with purpose."
+        subtitle="I develop thoughtful AI and full-stack products that solve practical problems."
       />
 
       <div className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-[1.05fr_1fr] md:gap-10">

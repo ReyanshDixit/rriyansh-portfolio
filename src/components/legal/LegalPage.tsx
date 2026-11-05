@@ -88,7 +88,7 @@ export function LegalPage({ type }: { type: LegalPageType }) {
         </div>
       </article>
       <footer className="legal-footer">
-        <span>@ 2026 {PERSONAL.name}. All right reversed</span>
+        <span>© 2026 {PERSONAL.name}. All rights reserved.</span>
         <a href={type === "terms" ? "/privacy-policy" : "/terms-of-service"}>
           {type === "terms" ? "Privacy Policy" : "Terms of Service"}
         </a>

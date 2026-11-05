@@ -3,7 +3,7 @@ import { projects } from "@/lib/projects";
 import { PERSONAL } from "@/lib/constants";
 
 export function FeatureShowcase({ onSelectProject }: { onSelectProject: (id: string) => void }) {
-  const flagship = projects.find((project) => project.id === "tenro");
+  const flagship = projects.find((project) => project.id === "epic-agent");
   if (!flagship) return null;
 
   return (

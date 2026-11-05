@@ -66,17 +66,11 @@ export function Footer() {
 
         <div className="mt-12 pt-8 border-t border-line/30 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-ink-muted text-center sm:text-left">
-            @ 2026 {PERSONAL.name}. All right reversed
+            © 2026 {PERSONAL.name}. All rights reserved.
           </p>
             <div className="footer-legal-links">
               <a href="/terms-of-service" className="font-ui text-nav">Terms of Service</a>
               <a href="/privacy-policy" className="font-ui text-nav">Privacy Policy</a>
-              <button
-                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                className="font-ui font-semibold text-base inline-flex items-center gap-2 text-ink-secondary hover:text-ink-primary transition-colors"
-              >
-                Back to top
-              </button>
             </div>
         </div>
       </div>

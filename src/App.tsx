@@ -8,6 +8,7 @@ import { FeatureShowcase } from "@/components/projects/FeatureShowcase";
 import { ProjectCaseStudy } from "@/components/projects/ProjectCaseStudy";
 import { Contact } from "@/components/contact/Contact";
 import { Footer } from "@/components/footer/Footer";
+import { FAQSection } from "@/components/faq/FAQSection";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { getProjectById, type Project } from "@/lib/projects";
 
@@ -110,7 +111,6 @@ function Portfolio() {
         <span className="site-orb site-orb-one" />
         <span className="site-orb site-orb-two" />
         <span className="site-diamond" />
-        <svg className="site-line" viewBox="0 0 240 52"><path d="M4 31C39 2 64 55 100 27s61-24 136-8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="3 8" /></svg>
       </div>
       <SiteNavigation />
       <main>
@@ -119,6 +119,7 @@ function Portfolio() {
         <Skills />
         <Projects onSelectProject={handleSelectProject} />
         <FeatureShowcase onSelectProject={handleSelectProject} />
+        <FAQSection />
         <Contact />
       </main>
 
@@ -157,6 +158,7 @@ function SiteNavigation() {
     { href: "#about", label: "About" },
     { href: "#skills", label: "Skills" },
     { href: "#projects", label: "Projects" },
+    { href: "#faq", label: "FAQ" },
     { href: "#contact", label: "Contact" },
   ];
 

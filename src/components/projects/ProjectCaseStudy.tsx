@@ -11,6 +11,11 @@ const overviewHeadlines: Record<string, string> = {
   tenro: "An agent workspace that feels like yours.",
   luma: "A social space that stays in your hands.",
   "epic-agent": "Less overwhelmed. More ready to learn.",
+  "secure-doc-ai": "Reliable answers from trusted documents.",
+  "stream-search": "Find the moment that matters.",
+  "ml-sentinel": "Keep production models in check.",
+  "scale-rec": "Relevant recommendations, at scale.",
+  "domain-tune": "Language models tailored to your domain.",
 };
 
 function MagicHeading({
@@ -129,6 +134,20 @@ function StudyRoomScreen() {
 }
 
 function ProjectImageScreen({ project }: { project: Project }) {
+  if (!project.cover) {
+    return (
+      <div className="project-concept-screen">
+        <span className="project-concept-label">PROJECT PREVIEW</span>
+        <strong>{project.name}</strong>
+        <span>{project.tagline}</span>
+        <div className="project-concept-metrics" aria-hidden="true">
+          <span /><span /><span /><span /><span /><span /><span /><span /><span />
+          <span /><span /><span /><span /><span /><span /><span /><span /><span />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="project-image-screen">
       <img src={project.cover} alt={`${project.name} application preview`} />

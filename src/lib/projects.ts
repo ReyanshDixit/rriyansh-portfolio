@@ -5,6 +5,11 @@ type ProjectId =
   | "tenro"
   | "luma"
   | "epic-agent"
+  | "secure-doc-ai"
+  | "stream-search"
+  | "ml-sentinel"
+  | "scale-rec"
+  | "domain-tune"
   | "facedetection-pro"
   | "movie-recommendation"
   | "spam-detector";
@@ -391,7 +396,7 @@ const projectCatalog: Project[] = [
 
   {
     id: "epic-agent",
-    number: "09",
+    number: "01",
     name: "Epic Agent",
     tagline: "Personal AI agent with a face, a voice, and a private chat workspace",
     description:
@@ -447,9 +452,193 @@ const projectCatalog: Project[] = [
   },
 ];
 
-export const projects = projectCatalog.filter(
-  (project) => !["facedetection-pro", "movie-recommendation", "spam-detector"].includes(project.id),
-);
+const requestedProjects: Project[] = [
+  {
+    id: "secure-doc-ai",
+    number: "02",
+    name: "SecureDoc AI",
+    tagline: "Enterprise RAG system with guardrails",
+    description:
+      "Developed an advanced Retrieval-Augmented Generation pipeline for enterprise document querying. It combines semantic and hierarchical chunking with hybrid vector and BM25 search, NeMo Guardrails to reduce prompt-injection and data-leakage risks, and a RAGAS evaluation framework for faithfulness, context precision, and answer relevance.",
+    tags: ["RAG", "Milvus", "Pinecone", "NeMo Guardrails", "RAGAS"],
+    github: "https://github.com/rriyansh",
+    logo: "",
+    cover: "",
+    featured: true,
+    languages: [],
+    caseStudy: {
+      problem:
+        "Enterprise document assistants need to retrieve useful evidence while limiting unsafe instructions and unsupported answers.",
+      solution:
+        "A retrieval-augmented pipeline that pairs semantic and hierarchical chunking with hybrid vector and BM25 search, guarded generation, and automated evaluation.",
+      features: [
+        "Semantic and hierarchical document chunking",
+        "Hybrid vector and BM25 retrieval",
+        "Milvus or Pinecone vector storage",
+        "NeMo Guardrails for prompt-injection and data-leakage protection",
+        "RAGAS evaluation for faithfulness, context precision, and relevance",
+      ],
+      tech: ["RAG", "Milvus", "Pinecone", "BM25", "NeMo Guardrails", "RAGAS"],
+      architecture:
+        "Documents are chunked into retrieval-ready passages, indexed for vector and lexical search, and retrieved together before guarded answer generation.",
+      development:
+        "The pipeline combines semantic and hierarchical chunking, hybrid retrieval, NeMo Guardrails, and automated RAGAS evaluation.",
+      challenges:
+        "Balancing retrieval recall with grounded answers, while preventing unsafe instructions and measuring answer quality consistently.",
+      result:
+        "An enterprise document-querying system designed around hybrid retrieval, guarded generation, and measurable answer quality.",
+    },
+  },
+  {
+    id: "stream-search",
+    number: "03",
+    name: "StreamSearch",
+    tagline: "Real-time multimodal video search",
+    description:
+      "Engineered a low-latency system for searching live video feeds with natural-language queries. CLIP and BLIP-2 create joint text-video embeddings, Apache Kafka streams events, TensorRT/ONNX optimizes model inference, and Qdrant retrieves matching video timestamps.",
+    tags: ["CLIP", "BLIP-2", "Kafka", "TensorRT", "Qdrant"],
+    github: "https://github.com/rriyansh",
+    logo: "",
+    cover: "",
+    featured: true,
+    languages: [],
+    caseStudy: {
+      problem:
+        "Finding a specific moment in live or recorded video is difficult when feeds cannot be searched with ordinary language.",
+      solution:
+        "A streaming search pipeline that embeds video and text, indexes those vectors, and retrieves matching timestamps for natural-language queries.",
+      features: [
+        "Joint text-video embeddings with CLIP and BLIP-2",
+        "Real-time event streaming with Apache Kafka",
+        "Optimized inference using TensorRT or ONNX",
+        "Qdrant vector storage and retrieval",
+        "Search results linked to specific video timestamps",
+      ],
+      tech: ["CLIP", "BLIP-2", "Apache Kafka", "TensorRT", "ONNX", "Qdrant"],
+      architecture:
+        "A Kafka-based video-event stream feeds an optimized vision inference pipeline. Joint embeddings are indexed in Qdrant and matched against query embeddings.",
+      development:
+        "The system combines multimodal embedding generation, streaming infrastructure, optimized model inference, and vector search.",
+      challenges:
+        "Keeping video ingestion and inference low-latency while making timestamp-level results searchable through natural language.",
+      result:
+        "A multimodal video-search system designed to locate relevant moments in live feeds with low-latency retrieval.",
+    },
+  },
+  {
+    id: "ml-sentinel",
+    number: "04",
+    name: "ML-Sentinel",
+    tagline: "MLOps pipeline with automated drift detection",
+    description:
+      "Architected an end-to-end MLOps pipeline for model training, deployment, and monitoring. Feast provides a consistent feature store, Evidently AI monitors production data for statistical and concept drift, and Kubeflow/Airflow orchestration can trigger retraining and redeployment when performance degrades.",
+    tags: ["MLOps", "Feast", "Evidently AI", "Kubeflow", "Airflow"],
+    github: "https://github.com/rriyansh",
+    logo: "",
+    cover: "",
+    featured: true,
+    languages: [],
+    caseStudy: {
+      problem:
+        "Production models can degrade as data changes, and manual detection and retraining can delay a reliable response.",
+      solution:
+        "An MLOps workflow that standardizes features, monitors model inputs and performance, and orchestrates retraining and redeployment when needed.",
+      features: [
+        "End-to-end training and deployment workflow",
+        "Feature consistency with Feast",
+        "Statistical and concept drift monitoring with Evidently AI",
+        "Kubeflow or Airflow workflow orchestration",
+        "Automated retraining and redeployment triggers",
+      ],
+      tech: ["Feast", "Evidently AI", "Kubeflow", "Airflow", "MLOps"],
+      architecture:
+        "A feature store supplies consistent training and inference data. Monitoring evaluates production data and model behavior, while an orchestrator manages retraining and deployment workflows.",
+      development:
+        "The pipeline connects feature management, drift evaluation, workflow orchestration, and model lifecycle operations.",
+      challenges:
+        "Detecting meaningful data and concept drift without triggering unnecessary retraining, and coordinating safe model updates.",
+      result:
+        "An automated MLOps workflow for monitoring production models and responding to performance degradation.",
+    },
+  },
+  {
+    id: "scale-rec",
+    number: "05",
+    name: "ScaleRec",
+    tagline: "Two-tower neural recommender system",
+    description:
+      "Designed a scalable, two-stage recommendation engine for e-commerce. A Two-Tower network creates user and item embeddings for FAISS approximate-nearest-neighbor candidate retrieval; an XGBoost model re-ranks candidates by click-through rate, with TorchServe and Redis supporting real-time responses.",
+    tags: ["Two-Tower", "FAISS", "XGBoost", "TorchServe", "Redis"],
+    github: "https://github.com/rriyansh",
+    logo: "",
+    cover: "",
+    featured: true,
+    languages: [],
+    caseStudy: {
+      problem:
+        "Large catalogs need relevant recommendations with fast candidate retrieval and enough ranking quality for real-time use.",
+      solution:
+        "A two-stage recommender: neural user and item embeddings retrieve candidates, then an XGBoost model re-ranks them by predicted click-through rate.",
+      features: [
+        "Two-Tower user and item embedding models",
+        "FAISS approximate-nearest-neighbor candidate retrieval",
+        "XGBoost click-through-rate re-ranking",
+        "TorchServe model serving",
+        "Redis caching for real-time API responses",
+      ],
+      tech: ["Two-Tower neural network", "FAISS", "XGBoost", "TorchServe", "Redis"],
+      architecture:
+        "A retrieval stage embeds users and items and searches a FAISS index. A ranking stage scores retrieved candidates before serving recommendations through TorchServe with Redis caching.",
+      development:
+        "The design separates high-recall candidate generation from a secondary ranking model to balance throughput and relevance.",
+      challenges:
+        "Scaling nearest-neighbor retrieval and ranking while keeping recommendation responses suitable for real-time applications.",
+      result:
+        "A scalable two-stage recommendation architecture combining neural retrieval with feature-based re-ranking.",
+    },
+  },
+  {
+    id: "domain-tune",
+    number: "06",
+    name: "DomainTune",
+    tagline: "Custom LLM fine-tuning and inference pipeline",
+    description:
+      "Developed a domain-specific LLM fine-tuning and inference workflow using open models such as Llama 3 8B or Mistral 7B. QLoRA supports parameter-efficient training, a curated instruction dataset guides tuning, W&B tracks experiments, and vLLM serves high-throughput inference.",
+    tags: ["Llama 3", "Mistral", "QLoRA", "W&B", "vLLM"],
+    github: "https://github.com/rriyansh",
+    logo: "",
+    cover: "",
+    featured: true,
+    languages: [],
+    caseStudy: {
+      problem:
+        "Domain-specific language tasks can require specialized behavior while training and serving large models efficiently.",
+      solution:
+        "A fine-tuning workflow that curates instruction data, uses QLoRA to adapt an open model, tracks experiments, and serves the result with vLLM.",
+      features: [
+        "Fine-tuning open Llama 3 8B or Mistral 7B models",
+        "QLoRA parameter-efficient training",
+        "Curated instruction-tuning dataset",
+        "Experiment tracking with Weights & Biases",
+        "High-throughput inference using vLLM",
+      ],
+      tech: ["Llama 3", "Mistral", "PEFT", "QLoRA", "Weights & Biases", "vLLM"],
+      architecture:
+        "A curated instruction dataset feeds a PEFT/QLoRA fine-tuning process. Experiment metrics are tracked in W&B, and the resulting model is served through vLLM.",
+      development:
+        "The pipeline covers dataset preparation, parameter-efficient model adaptation, experiment tracking, and optimized inference serving.",
+      challenges:
+        "Adapting a capable model with limited GPU memory while maintaining a reliable evaluation and deployment workflow.",
+      result:
+        "A reusable domain-adaptation and inference workflow for open-source language models.",
+    },
+  },
+];
+
+export const projects = [
+  ...projectCatalog.filter((project) => project.id === "epic-agent"),
+  ...requestedProjects,
+];
 
 export const getFeaturedProjects = () => projects.filter((p) => p.featured);
 export const getProjectById = (id: string) => projects.find((p) => p.id === id);
