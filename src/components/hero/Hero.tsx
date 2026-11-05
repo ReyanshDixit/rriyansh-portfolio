@@ -46,8 +46,6 @@ export function Hero() {
       id="home"
       className="relative min-h-screen flex items-center justify-center px-4 md:px-6 pt-24 pb-20 overflow-hidden"
     >
-      <div className="absolute inset-0 bg-dots opacity-20 pointer-events-none" />
-
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[52%] overflow-hidden mix-blend-screen"

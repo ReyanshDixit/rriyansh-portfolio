@@ -1,28 +1,6 @@
-import { motion, useMotionValue, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { BriefcaseBusiness, Code2, MapPin } from "lucide-react";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionHeading";
-
-function LogoMonogram() {
-  const x = useMotionValue(0);
-  const rotate = useTransform(x, (val) => val * 0.5);
-
-  return (
-    <motion.div
-      onMouseMove={(e: React.MouseEvent<HTMLDivElement>) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        x.set(((e.clientX - rect.left - rect.width / 2) / rect.width) * 20);
-      }}
-      onMouseLeave={() => x.set(0)}
-      style={{ rotate }}
-      className="inline-block transform-style preserve-3d"
-      whileHover={{ rotate: 5, transition: { type: "spring", damping: 18, stiffness: 200 } }}
-    >
-      <div className="w-12 h-12 rounded-2xl flex items-center justify-center border border-accent/30 bg-accent/5 text-accent font-display font-bold text-xl tracking-tighter shadow-sm">
-        RD
-      </div>
-    </motion.div>
-  );
-}
 
 const infoCards = [
   { icon: BriefcaseBusiness, label: "Focus", value: "AI/ML and full-stack product development" },
@@ -33,19 +11,12 @@ const infoCards = [
 export function About() {
   return (
     <SectionWrapper id="about">
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="mb-6 flex justify-center"
-      >
-        <LogoMonogram />
-      </motion.div>
       <SectionHeading
-        label="A little about me"
+        label=""
         title="Building software with purpose."
-        subtitle="I develop thoughtful AI and full-stack products that solve practical problems."
+        subtitle=""
+        align="left"
+        className="mb-8"
       />
 
       <div className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-[1.05fr_1fr] md:gap-10">
@@ -68,7 +39,7 @@ export function About() {
             you think about it. That&apos;s what I&apos;m chasing with every project I
             ship.
           </p>
-          <div className="about-currently font-ui text-xs font-medium text-ink-secondary flex items-center gap-1.5">
+          <div className="about-currently font-ui text-xs font-medium text-ink-secondary flex items-center gap-1.5 mt-4">
             <span className="about-status-dot" />
             Currently building with React, TypeScript, Supabase, and a lot of curiosity.
           </div>
@@ -88,8 +59,8 @@ export function About() {
                 <card.icon className="h-5 w-5" aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <p className="about-fact-label font-ui text-label">{card.label}</p>
-                <p className="about-fact-value text-body">{card.value}</p>
+                <p className="about-fact-label font-ui text-label font-semibold">{card.label}</p>
+                <p className="about-fact-value text-body font-semibold">{card.value}</p>
               </div>
             </motion.div>
           ))}

@@ -7,15 +7,19 @@ type LegalPageType = "terms" | "privacy";
 const pageContent = {
   terms: {
     title: "Terms of Service",
-    intro: "A few clear ground rules for using this personal portfolio.",
+    intro: "These terms govern your use of this personal portfolio website. Please read them carefully.",
     sections: [
       {
-        title: "Using this website",
-        text: "You may browse this site and follow links to projects, profiles, and other resources. Please do not misuse the site, interfere with its operation, or present my work as your own.",
+        title: "Acceptance of terms",
+        text: "By accessing or using this website, you agree to be bound by these Terms of Service. If you do not agree, you may not use this site.",
+      },
+      {
+        title: "Use of the site",
+        text: "You may browse this site and follow links to projects, profiles, and other resources. You may not misuse the site, interfere with its operation, or present any work displayed here as your own.",
       },
       {
         title: "Project information",
-        text: "Project descriptions and screenshots are provided for portfolio and demonstration purposes. Features, availability, and third-party services may change. Check each project's own page or repository for current details.",
+        text: "Project descriptions, screenshots, and case studies are provided for portfolio and demonstration purposes only. Features, availability, and third-party services referenced may change. Refer to each project's own repository for current details.",
       },
       {
         title: "External services",
@@ -26,6 +30,14 @@ const pageContent = {
         text: "This personal website is provided as available, without guarantees that it will always be uninterrupted, error-free, or suitable for a particular purpose.",
       },
       {
+        title: "Limitation of liability",
+        text: "To the fullest extent permitted by law, the site owner is not liable for any indirect, incidental, or consequential damages arising out of your use of or inability to use this site.",
+      },
+      {
+        title: "Governing law",
+        text: "These terms are governed by and construed in accordance with the laws applicable in India, without regard to conflict-of-law principles.",
+      },
+      {
         title: "Contact",
         text: `Questions about these terms? Email ${PERSONAL.email}.`,
       },
@@ -33,7 +45,7 @@ const pageContent = {
   },
   privacy: {
     title: "Privacy Policy",
-    intro: "Your privacy matters. This portfolio collects very little information.",
+    intro: "Your privacy matters. This portfolio collects very little information about you.",
     sections: [
       {
         title: "Information this site stores",
@@ -41,15 +53,19 @@ const pageContent = {
       },
       {
         title: "Messages and contact links",
-        text: "Contact links open your email application or an external profile. This website does not operate a contact form or collect messages directly.",
+        text: "Contact links open your email application or an external profile. This website does not operate a contact form and does not collect messages directly.",
       },
       {
         title: "Third-party content",
-        text: "Some skill and social icons load from Simple Icons, the profile image loads from GitHub, and fonts load from Google Fonts. Those providers may receive standard connection data such as your IP address when your browser requests those assets.",
+        text: "Some social icons and assets load from third-party providers such as GitHub and Google Fonts. Those providers may receive standard connection data such as your IP address when your browser requests those assets.",
       },
       {
         title: "Your choices",
         text: "You can block or clear cookies in your browser. The site remains usable if you do. External links are optional.",
+      },
+      {
+        title: "Data retention",
+        text: "No personal data is stored by this website beyond the preference cookie described above.",
       },
       {
         title: "Contact",
@@ -75,7 +91,7 @@ export function LegalPage({ type }: { type: LegalPageType }) {
         <a href="/" className="legal-back-link"><ArrowLeft className="h-4 w-4" /> Back to portfolio</a>
       </header>
       <article className="legal-content">
-        <span className="legal-eyebrow font-ui text-label">REYANSH DIXIT · UPDATED NOVEMBER 1, 2026</span>
+        <span className="legal-eyebrow font-ui text-label">REYANSH DIXIT · PORTFOLIO</span>
         <h1 className="text-h1">{content.title}</h1>
         <p className="legal-intro">{content.intro}</p>
         <div className="legal-sections">

@@ -1035,3 +1035,84 @@
     }
   }
 }
+
+@layer components {
+  .project-hero-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 1rem;
+    border: 1px solid rgb(var(--border));
+    background: rgb(var(--bg-elevated));
+    margin-top: 1rem;
+  }
+  .case-study-content {
+    color: rgb(var(--text-primary));
+    line-height: 1.75;
+  }
+  .case-study-content h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    margin: 2rem 0 0.75rem;
+    letter-spacing: -0.01em;
+  }
+  .case-study-content h4,
+  .case-study-content h5 {
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2vw, 1.25rem);
+    font-weight: 600;
+    margin: 1.75rem 0 0.6rem;
+    color: rgb(var(--accent-dark));
+  }
+  .case-study-content p {
+    color: rgb(var(--text-secondary));
+    margin: 0 0 1rem;
+    max-width: none;
+  }
+  .case-study-content ul,
+  .case-study-content ol {
+    color: rgb(var(--text-secondary));
+    margin: 0.5rem 0 1.25rem;
+    padding-left: 1.5rem;
+  }
+  .case-study-content li {
+    margin: 0.4rem 0;
+  }
+  .case-study-content strong {
+    color: rgb(var(--text-primary));
+  }
+  .case-study-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0 1.5rem;
+    font-size: 0.95rem;
+  }
+  .case-study-content th,
+  .case-study-content td {
+    border: 1px solid rgb(var(--border));
+    padding: 0.6rem 0.9rem;
+    text-align: left;
+    color: rgb(var(--text-secondary));
+  }
+  .case-study-content th {
+    background: rgb(var(--bg-elevated));
+    color: rgb(var(--text-primary));
+    font-weight: 600;
+    font-family: var(--font-ui);
+  }
+  .project-scroll-track {
+    scrollbar-width: thin;
+  }
+  .project-scroll-track::-webkit-scrollbar {
+    width: 8px;
+  }
+  .project-scroll-track::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .project-scroll-track::-webkit-scrollbar-thumb {
+    background: rgb(var(--text-muted) / 0.4);
+    border-radius: 4px;
+  }
+}

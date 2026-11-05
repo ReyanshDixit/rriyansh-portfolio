@@ -1,26 +1,25 @@
-import { Plus } from "lucide-react";
 import { SectionHeading, SectionWrapper } from "@/components/ui/SectionHeading";
 
 const questions = [
   {
-    question: "What kind of projects do you work on?",
+    question: "What kind of work do you do?",
     answer:
-      "I build AI/ML systems and full-stack applications, from retrieval and recommendation pipelines to polished user-facing products.",
+      "I design and build AI/ML systems and full-stack products — from retrieval and recommendation pipelines to production-grade LLM serving and multi-agent orchestration — focused on solving practical problems.",
   },
   {
-    question: "Which technologies do you use?",
+    question: "What is your current tech stack?",
     answer:
-      "My current toolkit includes TypeScript, React, Python, modern machine-learning frameworks, and cloud-native tools. I choose technologies based on the problem and its constraints.",
+      "React, TypeScript, Python, and modern AI/ML tooling. I choose technologies based on the problem and its constraints, whether that is vector search, fine-tuning, or real-time streaming infrastructure.",
   },
   {
-    question: "Can you collaborate on a project?",
+    question: "Are you open to collaboration?",
     answer:
-      "Yes. I’m open to discussing software, AI/ML, and product engineering collaborations. Send a short overview through the contact links below.",
+      "Yes. I am open to discussing software engineering, AI/ML, and product collaborations. Reach out through the contact links with a short overview of what you are building.",
   },
   {
     question: "How can I get in touch?",
     answer:
-      "Email is the most direct option. You can also connect with me on LinkedIn or explore my work on GitHub.",
+      "Email is the most direct option. You can also explore my work on GitHub or connect on LinkedIn.",
   },
 ];
 
@@ -29,15 +28,15 @@ export function FAQSection() {
     <SectionWrapper id="faq" className="faq-section">
       <SectionHeading
         label="FAQ"
-        title="A few useful answers."
+        title="Frequently asked questions."
         subtitle="More about my work, tools, and how to get in touch."
+        align="left"
       />
       <div className="faq-list">
         {questions.map(({ question, answer }) => (
           <details className="faq-item" key={question}>
             <summary>
               <span>{question}</span>
-              <Plus aria-hidden="true" />
             </summary>
             <p>{answer}</p>
           </details>
