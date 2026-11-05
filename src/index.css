@@ -343,7 +343,7 @@
 
   .projects-showcase {
     --portfolio-sky: 135 206 250;
-    background: rgb(240 249 255 / 0.92);
+    background: rgb(var(--bg));
     color: rgb(var(--text-primary));
     padding-block: var(--section-pad-desktop);
   }
@@ -371,7 +371,7 @@
   .project-preview-column { min-width: 0; }
   .project-preview-sticky { position: sticky; top: 6rem; }
   .project-preview-panel {
-    background: white;
+    background: transparent;
     border: 1px solid rgb(var(--border));
     border-radius: 1.25rem;
     box-shadow: 0 24px 60px rgb(22 46 73 / 0.13);
@@ -536,7 +536,7 @@
   .footer-legal-links a:hover { color: rgb(var(--accent-dark)); }
   .project-editorial-card {
     align-items: stretch;
-    background: rgb(var(--portfolio-sky));
+    background: rgb(var(--bg-card));
     border: 1px solid rgb(91 171 224 / 0.28);
     border-radius: var(--card-radius);
     color: rgb(var(--text-primary));
@@ -696,7 +696,7 @@
     background: transparent;
   }
   .project-tag {
-    background: rgb(255 255 255 / 0.5);
+    background: rgb(var(--bg-card) / 0.5);
     border: 1px solid rgb(var(--border) / 0.5);
     border-radius: 999px;
     color: rgb(var(--text-secondary));
