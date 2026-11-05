@@ -15,7 +15,12 @@ const textIcons: Record<string, string> = {
 };
 
 export function Skills() {
-  const skills = skillCategories.flatMap((category) => category.skills);
+  const skills = skillCategories
+    .flatMap((category) => category.skills)
+    .sort((a, b) => {
+      const levelOrder = { working: 0, familiar: 1, learning: 2 };
+      return levelOrder[a.level] - levelOrder[b.level];
+    });
 
   return (
     <SectionWrapper id="skills" className="bg-bg-elevated/30">
@@ -38,7 +43,7 @@ function SkillCard({ skill }: { skill: (typeof skillCategories)[number]["skills"
   const isPrimary = skill.level === "working";
 
   return (
-    <div className={`skill-card ${isPrimary ? "skill-card-primary" : "skill-card-subtle"}`}>
+    <div className={`skill-card border-b border-line ${isPrimary ? "skill-card-primary" : "skill-card-subtle"}`}>
       <div className="skill-icon-wrap">
         {textIcons[skill.name] ? (
           <span className="skill-text-icon" aria-hidden="true">{textIcons[skill.name]}</span>

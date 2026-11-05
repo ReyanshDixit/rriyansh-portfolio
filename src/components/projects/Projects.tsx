@@ -57,10 +57,10 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
             <article
               key={project.id}
               data-project-id={project.id}
-              className={`project-card relative overflow-hidden rounded-2xl border border-line group ${activeProjectId === project.id ? "ring-2 ring-accent/60 shadow-[0_20px_40px_rgb(22_46_73_/_0.12)]" : "shadow-[0_10px_25px_rgb(22_46_73_/_0.08)]"}`}
+              className={`project-card relative overflow-hidden rounded-2xl border border-line group ${activeProjectId === project.id ? "ring-0 shadow-[0_10px_25px_rgb(22_46_73_/_0.08)]" : "shadow-[0_10px_25px_rgb(22_46_73_/_0.08)]"}`}
             >
               <div className="project-card-inner grid md:grid-cols-2 gap-0">
-                <div className="project-card-media relative h-[200px] md:h-full">
+                <div className="project-card-media relative h-[180px] md:h-full">
                   {project.cover && (
                     <img
                       src={project.cover}
@@ -71,7 +71,7 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
                     />
                   )}
                 </div>
-                <div className="project-card-body p-3 md:p-5 flex flex-col justify-between min-h-[200px] md:min-h-full bg-transparent">
+                <div className="project-card-body p-2 md:p-5 flex flex-col justify-between min-h-[200px] md:min-h-full bg-transparent">
                   <div>
                     <h3 className="project-scroll-title text-lg md:text-xl font-display text-ink-primary mb-2">
                       {project.name}

@@ -94,6 +94,14 @@
 
   button, .site-nav-links a, input, select, textarea, label, .btn, [role="button"] {
     font-family: var(--font-ui);
+    border-radius: var(--btn-radius);
+  }
+
+  button:focus-visible,
+  [role="button"]:focus-visible,
+  .project-card-action:focus-visible {
+    outline: none;
+    box-shadow: none;
   }
 
   input:not([type="checkbox"]):not([type="radio"]),

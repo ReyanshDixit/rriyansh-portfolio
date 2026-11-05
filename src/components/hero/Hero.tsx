@@ -101,16 +101,16 @@ export function Hero() {
           variants={item}
           className="mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-4 sm:gap-6"
         >
-          <SocialLink href={PERSONAL.github} icon={<Github className="w-5 h-5" />} label="GitHub" />
+          <SocialLink href={PERSONAL.github} icon={<Github className="w-5 h-5" />} label="Github" />
           <SocialLink
             href={PERSONAL.linkedin}
             icon={<Linkedin className="w-5 h-5" />}
-            label="LinkedIn"
+            label="Linkedin"
           />
           <SocialLink
             href={PERSONAL.leetcode}
-            icon={<LeetcodeIcon className="h-5 w-5" />}
-            label="LeetCode"
+            icon={<LeetcodeIcon className="h-5 h-5" />}
+            label="Leetcode"
           />
           <SocialLink
             href={`mailto:${PERSONAL.email}`}
@@ -144,7 +144,7 @@ function SocialLink({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="flex items-center justify-center w-11 h-11 rounded-xl glass border border-line/50 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all duration-200 hover:scale-105"
+      className="flex items-center justify-center w-11 h-11 rounded-xl glass border border-line/50 font-ui text-ink-secondary hover:text-accent hover:border-accent/30 transition-all duration-200 hover:scale-105"
     >
       {icon}
     </a>

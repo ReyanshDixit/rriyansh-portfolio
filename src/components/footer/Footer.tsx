@@ -22,7 +22,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="flex items-center justify-center w-10 h-10 rounded-lg glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
+                className="flex items-center justify-center w-10 h-10 rounded-lg font-ui glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
               >
                 <Github className="w-4 h-4" />
               </a>
@@ -31,7 +31,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="flex items-center justify-center w-10 h-10 rounded-lg glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
+                className="flex items-center justify-center w-10 h-10 rounded-lg font-ui glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
               >
                 <Linkedin className="w-4 h-4" />
               </a>
@@ -47,7 +47,7 @@ export function Footer() {
               <a
                 href={`mailto:${PERSONAL.email}`}
                 aria-label="Email"
-                className="flex items-center justify-center w-10 h-10 rounded-lg glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
+                className="flex items-center justify-center w-10 h-10 rounded-lg font-ui glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
               >
                 <Mail className="w-4 h-4" />
               </a>
@@ -55,7 +55,7 @@ export function Footer() {
                 href={PERSONAL.resumeUrl}
                 download="Reyansh-Dixit-Resume.pdf"
                 aria-label="Download Resume"
-                className="flex items-center justify-center w-10 h-10 rounded-lg glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
+                className="flex items-center justify-center w-10 h-10 rounded-lg font-ui glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
               >
                 <FileDown className="w-4 h-4" />
               </a>
