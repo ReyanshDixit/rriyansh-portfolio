@@ -26,7 +26,7 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
       if (!frame) frame = requestAnimationFrame(updateActive);
     };
     const observer = new IntersectionObserver(schedule, {
-      rootMargin: "-40% 0px -45% 0px",
+      rootMargin: "-35% 0px -40% 0px",
       threshold: [0, 0.25, 0.5, 0.75, 1],
     });
     items.forEach((item) => observer.observe(item));
@@ -39,12 +39,10 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
     };
   }, []);
 
-  const activeProject = projects.find((project) => project.id === activeProjectId) ?? projects[0];
-
   return (
     <section id="projects" className="projects-showcase">
       <div className="container-site">
-        <header className="project-showcase-header mb-10">
+        <header className="project-showcase-header mb-12">
           <span className="project-eyebrow font-ui text-label">Selected work</span>
           <h2 className="project-showcase-title text-h2 font-display">Projects I’ve built.</h2>
           <p className="project-subtitle text-body">
@@ -52,101 +50,66 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
           </p>
         </header>
 
-        {/* Desktop: preview side-by-side with info */}
-        <div className="project-desktop-grid hidden md:grid md:grid-cols-2 md:gap-10 items-start mb-12">
-          <div className="project-preview-col">
-            {activeProject.cover && (
-              <img
-                src={activeProject.cover}
-                alt={`${activeProject.name} project preview`}
-                className="w-full h-[400px] object-cover object-position-top rounded-xl shadow-lg"
-                loading="lazy"
-                decoding="async"
-              />
-            )}
-          </div>
-          <div className="project-info-col flex flex-col justify-center min-h-[400px]">
-            <span className="project-card-index font-ui text-label font-medium block mb-2">
-              Project {activeProject.number}
-            </span>
-            <h2 className="project-scroll-title text-2xl font-display text-ink-primary mb-3">
-              {activeProject.name}
-            </h2>
-            <p className="project-scroll-tagline text-base font-body text-ink-secondary mb-4">
-              {activeProject.tagline}
-            </p>
-            <p className="project-scroll-description text-base font-body text-ink-primary leading-relaxed mb-6">
-              {activeProject.description}
-            </p>
-            <div className="project-card-tags mt-4 mb-6">
-              {activeProject.tags.slice(0, 5).map((tag) => (
-                <span key={tag} className="project-tag">{tag}</span>
-              ))}
-            </div>
-            <div className="flex flex-col sm:flex-row gap-3 mt-auto">
-              <button type="button" onClick={() => onSelectProject(activeProject.id)} className="project-card-action w-full sm:w-auto">
-                View case study
-              </button>
-              <a
-                href={activeProject.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-source-link w-full sm:w-auto text-center sm:text-left"
-              >
-                Source code
-              </a>
-            </div>
-          </div>
+        <div className="project-card-grid">
+          {projects.map((project) => (
+            <article
+              key={project.id}
+              data-project-id={project.id}
+              className={`project-card relative overflow-hidden rounded-2xl border border-line light group ${activeProjectId === project.id ? "ring-2 ring-accent/60 shadow-[0_20px_40px_rgb(22_46_73_/_0.12)]" : "shadow-[0_10px_25px_rgb(22_46_73_/_0.08)]"}`}
+            >
+              <div className="project-card-inner grid md:grid-cols-2 gap-0">
+                <div className="project-card-media relative h-[340px] md:h-full">
+                  {project.cover && (
+                    <img
+                      src={project.cover}
+                      alt={`${project.name} project preview`}
+                      className="w-full h-full object-cover object-position-top group-hover:scale-[1.02] transition-transform duration-500"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                </div>
+                <div className="project-card-body p-6 md:p-8 flex flex-col justify-between min-h-[340px] md:min-h-full">
+                  <div>
+                    <h3 className="project-scroll-title text-xl md:text-2xl font-display text-ink-primary mb-2">
+                      {project.name}
+                    </h3>
+                    <p className="project-scroll-tagline text-base font-body font-semibold text-accent-dark mb-3">
+                      {project.tagline}
+                    </p>
+                    <p className="project-scroll-description text-base font-body text-ink-primary leading-relaxed mb-5">
+                      {project.description}
+                    </p>
+                    <div className="project-card-tags flex flex-wrap gap-2 mb-5">
+                      {project.tags.slice(0, 5).map((tag) => (
+                        <span key={tag} className="project-tag">{tag}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="flex flex-col sm:flex-row gap-3 border-t border-line pt-5">
+                    <button
+                      type="button"
+                      onClick={() => onSelectProject(project.id)}
+                      className="project-card-action w-full sm:w-auto text-center sm:text-left"
+                    >
+                      View case study
+                    </button>
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-source-link w-full sm:w-auto text-center sm:text-left"
+                    >
+                      Source code
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
 
-        {/* Mobile: preview first, then information below */}
-        <div className="project-mobile-stack md:hidden">
-          {activeProject.cover && (
-            <div className="mb-6">
-              <img
-                src={activeProject.cover}
-                alt={`${activeProject.name} project preview`}
-                className="w-full h-[300px] object-cover object-position-top rounded-xl shadow-lg"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          )}
-          <div className="space-y-4">
-            <span className="project-card-index font-ui text-label font-medium block">
-              Project {activeProject.number}
-            </span>
-            <h2 className="project-scroll-title text-xl font-display text-ink-primary">
-              {activeProject.name}
-            </h2>
-            <p className="project-scroll-tagline text-base font-body text-ink-secondary">
-              {activeProject.tagline}
-            </p>
-            <p className="project-scroll-description text-base font-body text-ink-primary leading-relaxed">
-              {activeProject.description}
-            </p>
-            <div className="project-card-tags mt-3">
-              {activeProject.tags.slice(0, 5).map((tag) => (
-                <span key={tag} className="project-tag">{tag}</span>
-              ))}
-            </div>
-            <div className="flex flex-col sm:flex-row gap-3 mt-6">
-              <button type="button" onClick={() => onSelectProject(activeProject.id)} className="project-card-action w-full sm:w-auto">
-                View case study
-              </button>
-              <a
-                href={activeProject.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-source-link w-full sm:w-auto text-center sm:text-left"
-              >
-                Source code
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="project-preview-pagination mt-8 flex gap-1 justify-center">
+        <div className="project-preview-pagination mt-10 flex gap-1 justify-center">
           {projects.map((project) => (
             <span
               key={project.id}

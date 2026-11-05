@@ -15,8 +15,8 @@ export function About() {
         label=""
         title="Building software with purpose."
         subtitle=""
-        align="left"
-        className="mb-8"
+        align="center"
+        className="mb-10"
       />
 
       <div className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-[1.05fr_1fr] md:gap-10">
@@ -59,8 +59,8 @@ export function About() {
                 <card.icon className="h-5 w-5" aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <p className="about-fact-label font-ui text-label font-semibold">{card.label}</p>
-                <p className="about-fact-value text-body font-semibold">{card.value}</p>
+                <p className="about-fact-label font-ui text-label font-bold">{card.label}</p>
+                <p className="about-fact-value text-body font-bold">{card.value}</p>
               </div>
             </motion.div>
           ))}
