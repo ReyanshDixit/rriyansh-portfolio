@@ -1,6 +1,21 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { projects, type Project } from "@/lib/projects";
 import { SkeletonProjectCard } from "@/components/ui/SkeletonLoader";
+import StackingCards, { type ProjectData } from "@/components/ui/stacking-card";
+import { PROJECT_ACCENTS, skillsForTags } from "@/lib/project-skills";
+
+const WATCH_KEY = "portfolio-watched-projects";
+
+function readWatched() {
+  if (typeof window === "undefined") return [] as string[];
+  try {
+    const raw = sessionStorage.getItem(WATCH_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.filter((id) => typeof id === "string") : [];
+  } catch {
+    return [] as string[];
+  }
+}
 
 function useDesktopProjects() {
   const [isDesktop, setIsDesktop] = useState(
@@ -18,6 +33,21 @@ function useDesktopProjects() {
   return isDesktop;
 }
 
+function useWatchedProjects() {
+  const [watched, setWatched] = useState<string[]>(readWatched);
+
+  const markWatched = useCallback((id: string) => {
+    setWatched((prev) => {
+      if (prev.includes(id)) return prev;
+      const next = [...prev, id];
+      sessionStorage.setItem(WATCH_KEY, JSON.stringify(next));
+      return next;
+    });
+  }, []);
+
+  return { watched, markWatched };
+}
+
 function ProjectCover({ project }: { project: Project }) {
   if (!project.cover) {
     return (
@@ -27,14 +57,7 @@ function ProjectCover({ project }: { project: Project }) {
     );
   }
 
-  return (
-    <img
-      src={project.cover}
-      alt={`${project.name} project preview`}
-      loading="lazy"
-      decoding="async"
-    />
-  );
+  return <img src={project.cover} alt={`${project.name} project preview`} loading="lazy" decoding="async" />;
 }
 
 function ProjectActions({
@@ -56,50 +79,88 @@ function ProjectActions({
   );
 }
 
-function ProjectCopy({ project }: { project: Project }) {
+function ProjectCopy({ project, watched }: { project: Project; watched?: boolean }) {
+  const skills = skillsForTags(project.tags);
+
   return (
     <>
-      <span className="project-card-index font-ui text-label">Project {project.number}</span>
+      <div className="flex items-center justify-between gap-3">
+        <span className="project-card-index font-ui text-label">Project {project.number}</span>
+        {watched ? <span className="project-watched-pill">Watched</span> : null}
+      </div>
       <h3 className="project-present-name">{project.name}</h3>
       <p className="project-present-tagline">{project.tagline}</p>
       <p className="project-present-description">{project.description}</p>
-      <div className="project-card-tags">
-        {project.tags.slice(0, 5).map((tag) => (
-          <span key={tag} className="project-tag">
-            {tag}
-          </span>
+      <div className="project-skill-list">
+        <p className="project-skill-label">Skills</p>
+        {skills.map((skill) => (
+          <p key={skill.name} className="project-skill-row">
+            <strong>{skill.name}</strong>
+            <span>{skill.detail}</span>
+          </p>
         ))}
       </div>
     </>
   );
 }
 
-export function Projects({ onSelectProject }: { onSelectProject: (id: string) => void }) {
-  const isDesktop = useDesktopProjects();
-  const [activeProjectId, setActiveProjectId] = useState<string>(projects[0]?.id ?? "");
-  const scrollRef = useRef<HTMLDivElement>(null);
+function MobileProjectCard({
+  project,
+  watched,
+  onWatch,
+  onSelectProject,
+}: {
+  project: Project;
+  watched: boolean;
+  onWatch: (id: string) => void;
+  onSelectProject: (id: string) => void;
+}) {
+  const cardRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const el = scrollRef.current;
-    if (!el || !isDesktop) return;
-
-    const updateActive = () => {
-      const height = el.clientHeight || 1;
-      const index = Math.min(Math.max(Math.round(el.scrollTop / height), 0), projects.length - 1);
-      const id = projects[index]?.id;
-      if (id) setActiveProjectId(id);
-    };
-
-    el.addEventListener("scroll", updateActive, { passive: true });
-    updateActive();
-    return () => el.removeEventListener("scroll", updateActive);
-  }, [isDesktop]);
-
-  const goToProject = (index: number) => {
-    const el = scrollRef.current;
+    const el = cardRef.current;
     if (!el) return;
-    el.scrollTo({ top: index * el.clientHeight, behavior: "smooth" });
-  };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.6) onWatch(project.id);
+      },
+      { threshold: [0.6] },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [onWatch, project.id]);
+
+  return (
+    <article ref={cardRef} className="project-mobile-card">
+      <div className="project-mobile-card-media">
+        <ProjectCover project={project} />
+      </div>
+      <div className="project-mobile-card-body">
+        <ProjectCopy project={project} watched={watched} />
+        <ProjectActions project={project} onSelectProject={onSelectProject} />
+      </div>
+    </article>
+  );
+}
+
+export function Projects({ onSelectProject }: { onSelectProject: (id: string) => void }) {
+  const isDesktop = useDesktopProjects();
+  const { watched, markWatched } = useWatchedProjects();
+
+  const stack: ProjectData[] = projects.map((project, index) => ({
+    id: project.id,
+    title: project.name,
+    description: project.description,
+    link: project.cover,
+    color: PROJECT_ACCENTS[index % PROJECT_ACCENTS.length],
+    tagline: project.tagline,
+    number: project.number,
+    skills: skillsForTags(project.tags),
+    sourceUrl: project.github,
+    watched: watched.includes(project.id),
+    onWatch: () => markWatched(project.id),
+    onOpen: () => onSelectProject(project.id),
+  }));
 
   return (
     <section id="projects" className="projects-showcase">
@@ -112,52 +173,25 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
             </p>
           </div>
         </header>
+      </div>
 
-        {isDesktop ? (
-          <>
-            <div ref={scrollRef} className="project-desktop-track">
-              {projects.map((project) => (
-                <article key={project.id} data-project-id={project.id} className="project-spotlight">
-                  <div className="project-spotlight-media">
-                    <ProjectCover project={project} />
-                  </div>
-                  <div className="project-spotlight-body">
-                    <ProjectCopy project={project} />
-                    <ProjectActions project={project} onSelectProject={onSelectProject} />
-                  </div>
-                </article>
-              ))}
-            </div>
-            <div className="project-spotlight-dots" role="tablist" aria-label="Projects">
-              {projects.map((project, index) => (
-                <button
-                  key={project.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeProjectId === project.id}
-                  aria-label={`Show ${project.name}`}
-                  className={activeProjectId === project.id ? "is-active" : undefined}
-                  onClick={() => goToProject(index)}
-                />
-              ))}
-            </div>
-          </>
-        ) : (
+      {isDesktop ? (
+        <StackingCards projects={stack} />
+      ) : (
+        <div className="container-site">
           <div className="project-mobile-grid">
             {projects.map((project) => (
-              <article key={project.id} className="project-mobile-card">
-                <div className="project-mobile-card-media">
-                  <ProjectCover project={project} />
-                </div>
-                <div className="project-mobile-card-body">
-                  <ProjectCopy project={project} />
-                  <ProjectActions project={project} onSelectProject={onSelectProject} />
-                </div>
-              </article>
+              <MobileProjectCard
+                key={project.id}
+                project={project}
+                watched={watched.includes(project.id)}
+                onWatch={markWatched}
+                onSelectProject={onSelectProject}
+              />
             ))}
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </section>
   );
 }
