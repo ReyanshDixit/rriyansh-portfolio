@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { PERSONAL } from "@/lib/constants";
 import { ShinyBordersButton } from "@/components/ui/shiny-borders-button";
+import { LinkedInLogo } from "@/components/ui/LinkedInLogo";
 
 const container = {
   hidden: { opacity: 0 },
@@ -133,13 +134,17 @@ function SocialLink({
       aria-label={label}
       className="flex items-center justify-center w-11 h-11 rounded-xl glass border border-line/50 font-ui text-ink-secondary hover:text-accent hover:border-accent/30 transition-all duration-200 hover:scale-105"
     >
-      <img
-        src={`https://cdn.simpleicons.org/${brand}/334155`}
-        alt={`${label} logo`}
-        className="w-5 h-5"
-        loading="lazy"
-        decoding="async"
-      />
+      {brand === "linkedin" ? (
+        <LinkedInLogo className="h-5 w-5" />
+      ) : (
+        <img
+          src={`https://cdn.simpleicons.org/${brand}/334155`}
+          alt={`${label} logo`}
+          className="w-5 h-5"
+          loading="lazy"
+          decoding="async"
+        />
+      )}
     </a>
   );
 }

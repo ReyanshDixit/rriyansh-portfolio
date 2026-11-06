@@ -1,7 +1,7 @@
 import { ReactLenis } from "lenis/react";
 import "lenis/dist/lenis.css";
-import { ArrowRight, Check } from "lucide-react";
-import { motion, useScroll, useTransform, useMotionValueEvent, type MotionValue } from "motion/react";
+import { ArrowRight } from "lucide-react";
+import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef } from "react";
 import { cn } from "@/lib/utils";
 
@@ -15,8 +15,6 @@ export interface ProjectData {
   number?: string;
   skills?: { name: string; detail: string }[];
   sourceUrl?: string;
-  watched?: boolean;
-  onWatch?: () => void;
   onOpen?: () => void;
 }
 
@@ -33,8 +31,6 @@ interface CardProps {
   number?: string;
   skills?: { name: string; detail: string }[];
   sourceUrl?: string;
-  watched?: boolean;
-  onWatch?: () => void;
   onOpen?: () => void;
 }
 
@@ -48,11 +44,8 @@ export const Card = ({
   range,
   targetScale,
   tagline,
-  number,
   skills = [],
   sourceUrl,
-  watched = false,
-  onWatch,
   onOpen,
 }: CardProps) => {
   const container = useRef<HTMLDivElement>(null);
@@ -64,10 +57,6 @@ export const Card = ({
   const imageY = useTransform(scrollYProgress, [0, 1], [24, 0]);
   const scale = useTransform(progress, range, [1, targetScale]);
 
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (latest > 0.82) onWatch?.();
-  });
-
   return (
     <div ref={container} className="sticky top-0 flex h-screen items-center justify-center">
       <motion.article
@@ -78,20 +67,6 @@ export const Card = ({
         }}
         className="relative -top-[8%] flex h-[min(560px,76vh)] w-[min(1080px,92%)] origin-top flex-col overflow-hidden rounded-[1.25rem] border border-line bg-bg-card p-6 text-ink-primary shadow-[0_24px_70px_rgb(0_0_0_/_0.18)] md:p-8"
       >
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <span className="font-ui text-label uppercase tracking-[0.14em] text-ink-muted">
-            {number ? `Project ${number}` : "Project"}
-          </span>
-          <motion.span
-            animate={{ opacity: watched ? 1 : 0, y: watched ? 0 : 4 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-            aria-hidden={!watched}
-            className="pointer-events-none inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-1 font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-secondary"
-          >
-            <Check size={12} strokeWidth={2.5} />
-            Watched
-          </motion.span>
-        </div>
         <div className="flex min-h-0 flex-1 gap-8">
           <div className="relative flex w-[42%] min-w-0 flex-col">
             <h3 className="font-display text-[1.7rem] font-bold leading-tight tracking-[-0.03em]">{title}</h3>
@@ -175,11 +150,8 @@ function Component({ projects, className }: ComponentRootProps) {
               range={[rangeStart, 1]}
               targetScale={targetScale}
               tagline={project.tagline}
-              number={project.number}
               skills={project.skills}
               sourceUrl={project.sourceUrl}
-              watched={project.watched}
-              onWatch={project.onWatch}
               onOpen={project.onOpen}
             />
           );

@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { PERSONAL } from "@/lib/constants";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionHeading";
+import { LinkedInLogo } from "@/components/ui/LinkedInLogo";
 
 const contacts = [
   { label: "Linkedin", href: PERSONAL.linkedin, brand: "linkedin" },
@@ -29,13 +30,17 @@ export function Contact() {
             aria-label={label}
             className="contact-card flex items-center justify-center w-11 h-11 rounded-xl glass border border-line/50 font-ui text-ink-secondary hover:text-accent hover:border-accent/30 transition-all duration-200 hover:scale-105"
           >
-            <img
-              src={`https://cdn.simpleicons.org/${brand}/334155`}
-              alt={`${label} logo`}
-              className="brand-logo w-5 h-5"
-              loading="lazy"
-              decoding="async"
-            />
+            {brand === "linkedin" ? (
+              <LinkedInLogo className="h-5 w-5" />
+            ) : (
+              <img
+                src={`https://cdn.simpleicons.org/${brand}/334155`}
+                alt={`${label} logo`}
+                className="brand-logo w-5 h-5"
+                loading="lazy"
+                decoding="async"
+              />
+            )}
           </a>
         ))}
       </motion.div>

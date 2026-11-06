@@ -1,5 +1,6 @@
 import { FileDown } from "lucide-react";
 import { PERSONAL } from "@/lib/constants";
+import { LinkedInLogo } from "@/components/ui/LinkedInLogo";
 
 export function Footer() {
   return (
@@ -32,7 +33,7 @@ export function Footer() {
                 aria-label="Linkedin"
                 className="flex items-center justify-center w-10 h-10 rounded-lg font-ui glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
               >
-                <img src="https://cdn.simpleicons.org/linkedin/334155" alt="Linkedin" className="w-4 h-4" loading="lazy" decoding="async" />
+                <LinkedInLogo className="h-4 w-4" />
               </a>
               <a
                 href={PERSONAL.leetcode}

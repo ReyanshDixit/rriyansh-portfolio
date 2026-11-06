@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { skillCategories } from "@/lib/skills";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -14,7 +15,7 @@ const textIcons: Record<string, string> = {
   "Generative AI": "openai",
 };
 
-export function Skills({ onSelectSkill }: { onSelectSkill: (id: string) => void }) {
+export function Skills({ onOpenSkills }: { onOpenSkills: (name?: string) => void }) {
   const skills = skillCategories
     .flatMap((category) => category.skills)
     .sort((a, b) => {
@@ -29,24 +30,19 @@ export function Skills({ onSelectSkill }: { onSelectSkill: (id: string) => void 
         <div className="skills-track">
           <div className="skills-track-group" role="list">
             {skills.map((skill) => (
-              <SkillCard key={skill.name} skill={skill} onClick={() => onSelectSkill(skill.name)} />
+              <SkillCard key={skill.name} skill={skill} onClick={() => onOpenSkills(skill.name)} />
             ))}
           </div>
           <div className="skills-track-group" aria-hidden="true">
             {skills.map((skill) => (
-              <SkillCard key={skill.name} skill={skill} onClick={() => onSelectSkill(skill.name)} />
+              <SkillCard key={skill.name} skill={skill} onClick={() => onOpenSkills(skill.name)} />
             ))}
           </div>
         </div>
         <div className="mt-8 flex justify-center">
-          <button
-            className="skill-watch-button px-6 py-3 rounded-full font-ui font-bold text-sm uppercase tracking-wider text-ink-primary border border-line hover:bg-accent hover:text-white transition-all"
-            onClick={() => {
-              const firstSkill = skills[0];
-              if (firstSkill) onSelectSkill(firstSkill.name);
-            }}
-          >
+          <button type="button" className="skill-watch-button" onClick={() => onOpenSkills()}>
             Watch
+            <ArrowUpRight aria-hidden="true" size={18} />
           </button>
         </div>
       </div>

@@ -1,21 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { projects, type Project } from "@/lib/projects";
 import { SkeletonProjectCard } from "@/components/ui/SkeletonLoader";
 import StackingCards, { type ProjectData } from "@/components/ui/stacking-card";
 import { PROJECT_ACCENTS, skillsForTags } from "@/lib/project-skills";
-
-const WATCH_KEY = "portfolio-watched-projects";
-
-function readWatched() {
-  if (typeof window === "undefined") return [] as string[];
-  try {
-    const raw = sessionStorage.getItem(WATCH_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed.filter((id) => typeof id === "string") : [];
-  } catch {
-    return [] as string[];
-  }
-}
+import { PERSONAL } from "@/lib/constants";
+import { LinkedInLogo } from "@/components/ui/LinkedInLogo";
 
 function useDesktopProjects() {
   const [isDesktop, setIsDesktop] = useState(
@@ -31,21 +20,6 @@ function useDesktopProjects() {
   }, []);
 
   return isDesktop;
-}
-
-function useWatchedProjects() {
-  const [watched, setWatched] = useState<string[]>(readWatched);
-
-  const markWatched = useCallback((id: string) => {
-    setWatched((prev) => {
-      if (prev.includes(id)) return prev;
-      const next = [...prev, id];
-      sessionStorage.setItem(WATCH_KEY, JSON.stringify(next));
-      return next;
-    });
-  }, []);
-
-  return { watched, markWatched };
 }
 
 function ProjectCover({ project }: { project: Project }) {
@@ -79,15 +53,11 @@ function ProjectActions({
   );
 }
 
-function ProjectCopy({ project, watched }: { project: Project; watched?: boolean }) {
+function ProjectCopy({ project }: { project: Project }) {
   const skills = skillsForTags(project.tags);
 
   return (
     <>
-      <div className="flex items-center justify-between gap-3">
-        <span className="project-card-index font-ui text-label">Project {project.number}</span>
-        {watched ? <span className="project-watched-pill">Watched</span> : null}
-      </div>
       <h3 className="project-present-name">{project.name}</h3>
       <p className="project-present-tagline">{project.tagline}</p>
       <p className="project-present-description">{project.description}</p>
@@ -106,37 +76,18 @@ function ProjectCopy({ project, watched }: { project: Project; watched?: boolean
 
 function MobileProjectCard({
   project,
-  watched,
-  onWatch,
   onSelectProject,
 }: {
   project: Project;
-  watched: boolean;
-  onWatch: (id: string) => void;
   onSelectProject: (id: string) => void;
 }) {
-  const cardRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = cardRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.6) onWatch(project.id);
-      },
-      { threshold: [0.6] },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [onWatch, project.id]);
-
   return (
-    <article ref={cardRef} className="project-mobile-card">
+    <article className="project-mobile-card">
       <div className="project-mobile-card-media">
         <ProjectCover project={project} />
       </div>
       <div className="project-mobile-card-body">
-        <ProjectCopy project={project} watched={watched} />
+        <ProjectCopy project={project} />
         <ProjectActions project={project} onSelectProject={onSelectProject} />
       </div>
     </article>
@@ -145,7 +96,6 @@ function MobileProjectCard({
 
 export function Projects({ onSelectProject }: { onSelectProject: (id: string) => void }) {
   const isDesktop = useDesktopProjects();
-  const { watched, markWatched } = useWatchedProjects();
 
   const stack: ProjectData[] = projects.map((project, index) => ({
     id: project.id,
@@ -154,11 +104,8 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
     link: project.cover,
     color: PROJECT_ACCENTS[index % PROJECT_ACCENTS.length],
     tagline: project.tagline,
-    number: project.number,
     skills: skillsForTags(project.tags),
     sourceUrl: project.github,
-    watched: watched.includes(project.id),
-    onWatch: () => markWatched(project.id),
     onOpen: () => onSelectProject(project.id),
   }));
 
@@ -172,6 +119,15 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
               AI systems and products, designed to solve practical problems.
             </p>
           </div>
+          <a
+            className="project-linkedin"
+            href={PERSONAL.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
+            <LinkedInLogo className="h-6 w-6" />
+          </a>
         </header>
       </div>
 
@@ -184,8 +140,6 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
               <MobileProjectCard
                 key={project.id}
                 project={project}
-                watched={watched.includes(project.id)}
-                onWatch={markWatched}
                 onSelectProject={onSelectProject}
               />
             ))}

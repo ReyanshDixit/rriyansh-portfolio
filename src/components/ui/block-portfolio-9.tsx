@@ -34,9 +34,6 @@ export default function BlockPortfolio9({
               className={`project-editorial-card group ${index % 2 === 0 ? "project-card-wide" : ""}`}
             >
               <div className="project-card-copy">
-                <span className="project-card-index font-ui text-label">
-                  Project {project.number}
-                </span>
                 <h3 className="project-card-title">{project.name}</h3>
                 <p className="project-description">{project.tagline}</p>
                 <span className="project-card-tags" aria-label="Technologies">

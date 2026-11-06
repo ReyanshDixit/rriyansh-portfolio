@@ -11,8 +11,7 @@ import { Footer } from "@/components/footer/Footer";
 import { FAQSection } from "@/components/faq/FAQSection";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { getProjectById, type Project } from "@/lib/projects";
-import { SkillDetail } from "@/components/skills/SkillDetail";
-import { skillCategories } from "@/lib/skills";
+import { SkillsCatalog } from "@/components/skills/SkillsCatalog";
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
@@ -30,15 +29,29 @@ function projectFromLocation() {
   return id ? getProjectById(id) ?? null : null;
 }
 
+function isSkillsPath(path = window.location.pathname) {
+  const clean = path.replace(/\/+$/, "") || "/";
+  return clean === "/skills" || clean.startsWith("/skills/");
+}
+
+function focusFromPath(path = window.location.pathname) {
+  const match = path.replace(/\/+$/, "").match(/^\/skills\/([^/]+)$/);
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
 function Portfolio() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
+  const [skillsOpen, setSkillsOpen] = useState(() => isSkillsPath());
+  const [skillFocus, setSkillFocus] = useState<string | null>(() => focusFromPath());
   const [bodyLocked, setBodyLocked] = useState(false);
   const [showCookieNotice, setShowCookieNotice] = useState(
     () => !document.cookie.split("; ").some((cookie) => cookie.startsWith("portfolio-cookie-notice=")),
   );
 
   const scrollY = useRef(0);
+  const skillsReturnY = useRef(0);
+  const skillsOpenRef = useRef(skillsOpen);
+  skillsOpenRef.current = skillsOpen;
 
   useEffect(() => {
     if (!bodyLocked) return;
@@ -91,17 +104,54 @@ function Portfolio() {
   const closeRef = useRef(handleCloseCaseStudy);
   closeRef.current = handleCloseCaseStudy;
 
+  const restoreSkillsScroll = () => {
+    const y = skillsReturnY.current || Number(sessionStorage.getItem("portfolio-skills-return-y") || 0);
+    setSkillsOpen(false);
+    setSkillFocus(null);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => window.scrollTo(0, y));
+    });
+  };
+
+  const openSkills = (name?: string) => {
+    const y = window.scrollY;
+    skillsReturnY.current = y;
+    sessionStorage.setItem("portfolio-skills-return-y", String(y));
+    const path = name ? `/skills/${encodeURIComponent(name)}` : "/skills";
+    history.pushState({ portfolioSkills: true }, "", path);
+    setSkillFocus(name ?? null);
+    setSkillsOpen(true);
+    window.scrollTo(0, 0);
+  };
+
+  const closeSkills = () => {
+    const state = history.state as { portfolioSkills?: boolean } | null;
+    if (state?.portfolioSkills) {
+      history.back();
+      return;
+    }
+    if (isSkillsPath()) {
+      history.pushState(null, "", "/");
+    }
+    restoreSkillsScroll();
+  };
+
   useEffect(() => {
     applyProject(projectFromLocation());
 
     const onPop = () => {
       applyProject(projectFromLocation());
+      if (isSkillsPath()) {
+        setSkillFocus(focusFromPath());
+        setSkillsOpen(true);
+        return;
+      }
+      if (skillsOpenRef.current) restoreSkillsScroll();
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        if (selectedSkill) {
-          setSelectedSkill(null);
-          history.pushState(null, "", "/");
+        if (skillsOpenRef.current) {
+          closeSkills();
         } else {
           closeRef.current();
         }
@@ -113,7 +163,7 @@ function Portfolio() {
       window.removeEventListener("popstate", onPop);
       window.removeEventListener("keydown", onKey);
     };
-  }, [applyProject, selectedSkill]);
+  }, [applyProject]);
 
   return (
     <div className="relative min-h-screen bg-transparent text-ink-primary rubik">
@@ -122,9 +172,9 @@ function Portfolio() {
         <span className="site-orb site-orb-two" />
         <span className="site-diamond" />
       </div>
-      {selectedSkill ? (
+      {skillsOpen ? (
         <main className="skill-detail-view">
-          <SkillDetailPage />
+          <SkillsCatalog focus={skillFocus} onBack={closeSkills} />
         </main>
       ) : (
         <>
@@ -132,7 +182,7 @@ function Portfolio() {
           <main>
             <Hero />
             <About />
-            <Skills onSelectSkill={setSelectedSkill} />
+            <Skills onOpenSkills={openSkills} />
             <Projects onSelectProject={handleSelectProject} />
             <FeatureShowcase onSelectProject={handleSelectProject} />
             <FAQSection />
@@ -202,31 +252,4 @@ function SiteNavigation() {
       </nav>
     </header>
   );
-}
-
-function SkillDetailPage() {
-  const path = window.location.pathname;
-  const match = path.match(/^\/skills\/([^/]+)$/);
-  const skillName = match ? decodeURIComponent(match[1]) : null;
-  const allSkills = skillCategories.flatMap((cat) => cat.skills);
-  const skill = skillName ? allSkills.find((s) => s.name === skillName) : null;
-
-  if (!skill) {
-    return (
-      <div className="container-site mx-auto py-20 text-center">
-        <h1 className="font-display text-h2">Skill not found</h1>
-        <button
-          onClick={() => {
-            window.history.pushState(null, "", "/");
-            window.location.reload();
-          }}
-          className="font-ui text-accent-dark hover:text-accent"
-        >
-          Go back to home
-        </button>
-      </div>
-    );
-  }
-
-  return <SkillDetail skill={skill} onBack={() => { window.history.pushState(null, "", "/"); window.location.reload(); }} />;
 }
