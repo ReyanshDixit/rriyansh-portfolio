@@ -1,6 +1,7 @@
 {
     "recommendations": [
         "sumfish.longcat-v2-for-copilot",
-        "unitychina.codely"
+        "unitychina.codely",
+        "lirobi.phone-preview"
     ]
 }

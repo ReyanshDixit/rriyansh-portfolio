@@ -164,17 +164,9 @@ function SiteNavigation() {
 
   return (
     <header className="site-nav">
-      <a className="site-nav-brand" href="#home" aria-label="Reyansh Dixit, home">
-        <span className="site-nav-brand-mark"><img src="/reyansh-star.jpeg" alt="" /></span>
-      </a>
-      <nav id="main-navigation" className={open ? "site-nav-links is-open" : "site-nav-links"} aria-label="Main navigation">
-        {links.map((link) => (
-          <a key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</a>
-        ))}
-      </nav>
       <button
         type="button"
-        className="site-nav-toggle"
+        className="site-nav-toggle site-nav-toggle-left"
         aria-label={open ? "Close menu" : "Open menu"}
         aria-controls="main-navigation"
         aria-expanded={open}
@@ -182,6 +174,14 @@ function SiteNavigation() {
       >
         {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
       </button>
+      <a className="site-nav-brand dock-logo" href="#home" aria-label="Reyansh Dixit, home">
+        <span className="site-nav-brand-mark"><img src="/reyansh-star.jpeg" alt="" /></span>
+      </a>
+      <nav id="main-navigation" className={open ? "site-nav-links is-open" : "site-nav-links"} aria-label="Main navigation">
+        {links.map((link) => (
+          <a key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</a>
+        ))}
+      </nav>
     </header>
   );
 }
