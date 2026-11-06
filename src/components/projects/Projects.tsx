@@ -26,9 +26,8 @@ export function Projects({ onSelectProject }: { onSelectProject: (id: string) =>
     <section id="projects" className="projects-showcase">
       <div className="container-site">
         <header className="project-showcase-header mb-10">
-          <span className="project-eyebrow font-ui text-label">Selected work</span>
           <h2 className="project-showcase-title text-h2 font-display text-ink-primary">
-            Projects I\u2019ve built.
+            Recent Project
           </h2>
           <p className="project-subtitle text-body text-ink-secondary">
             AI systems and products, designed to solve practical problems.

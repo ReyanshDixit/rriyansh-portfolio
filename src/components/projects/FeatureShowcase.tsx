@@ -8,7 +8,9 @@ export function FeatureShowcase({ onSelectProject }: { onSelectProject: (id: str
     <section className="flagship-section mx-auto my-6 max-w-6xl overflow-hidden rounded-xl md:my-8 md:rounded-2xl">
       <div className="flagship-layout">
         <div className="flagship-copy">
-          <span className="flagship-kicker font-display font-bold text-label uppercase">Featured project</span>
+          <span className="flagship-kicker font-display font-bold text-label uppercase text-accent-dark">
+            Recent Project
+          </span>
           <p className="flagship-index font-ui font-semibold text-sm">LLM-Forge</p>
           <h2 className="text-h2">{flagship.name}</h2>
           <p className="flagship-summary text-body text-ink-secondary">{flagship.tagline}</p>

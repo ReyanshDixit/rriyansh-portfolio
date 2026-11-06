@@ -11,6 +11,8 @@ import { Footer } from "@/components/footer/Footer";
 import { FAQSection } from "@/components/faq/FAQSection";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { getProjectById, type Project } from "@/lib/projects";
+import { SkillDetail } from "@/components/skills/SkillDetail";
+import { skillCategories } from "@/lib/skills";
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
@@ -30,6 +32,7 @@ function projectFromLocation() {
 
 function Portfolio() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
   const [bodyLocked, setBodyLocked] = useState(false);
   const [showCookieNotice, setShowCookieNotice] = useState(
     () => !document.cookie.split("; ").some((cookie) => cookie.startsWith("portfolio-cookie-notice=")),
@@ -95,7 +98,14 @@ function Portfolio() {
       applyProject(projectFromLocation());
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeRef.current();
+      if (e.key === "Escape") {
+        if (selectedSkill) {
+          setSelectedSkill(null);
+          history.pushState(null, "", "/");
+        } else {
+          closeRef.current();
+        }
+      }
     };
     window.addEventListener("popstate", onPop);
     window.addEventListener("keydown", onKey);
@@ -103,7 +113,7 @@ function Portfolio() {
       window.removeEventListener("popstate", onPop);
       window.removeEventListener("keydown", onKey);
     };
-  }, [applyProject]);
+  }, [applyProject, selectedSkill]);
 
   return (
     <div className="relative min-h-screen bg-transparent text-ink-primary rubik">
@@ -112,18 +122,26 @@ function Portfolio() {
         <span className="site-orb site-orb-two" />
         <span className="site-diamond" />
       </div>
-      <SiteNavigation />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects onSelectProject={handleSelectProject} />
-        <FeatureShowcase onSelectProject={handleSelectProject} />
-        <FAQSection />
-        <Contact />
-      </main>
+      {selectedSkill ? (
+        <main className="skill-detail-view">
+          <SkillDetailPage />
+        </main>
+      ) : (
+        <>
+          <SiteNavigation />
+          <main>
+            <Hero />
+            <About />
+            <Skills onSelectSkill={setSelectedSkill} />
+            <Projects onSelectProject={handleSelectProject} />
+            <FeatureShowcase onSelectProject={handleSelectProject} />
+            <FAQSection />
+            <Contact />
+          </main>
 
-      <Footer />
+          <Footer />
+        </>
+      )}
 
       <ProjectCaseStudy project={selectedProject} onClose={handleCloseCaseStudy} />
 
@@ -184,4 +202,31 @@ function SiteNavigation() {
       </nav>
     </header>
   );
+}
+
+function SkillDetailPage() {
+  const path = window.location.pathname;
+  const match = path.match(/^\/skills\/([^/]+)$/);
+  const skillName = match ? decodeURIComponent(match[1]) : null;
+  const allSkills = skillCategories.flatMap((cat) => cat.skills);
+  const skill = skillName ? allSkills.find((s) => s.name === skillName) : null;
+
+  if (!skill) {
+    return (
+      <div className="container-site mx-auto py-20 text-center">
+        <h1 className="font-display text-h2">Skill not found</h1>
+        <button
+          onClick={() => {
+            window.history.pushState(null, "", "/");
+            window.location.reload();
+          }}
+          className="font-ui text-accent-dark hover:text-accent"
+        >
+          Go back to home
+        </button>
+      </div>
+    );
+  }
+
+  return <SkillDetail skill={skill} onBack={() => { window.history.pushState(null, "", "/"); window.location.reload(); }} />;
 }

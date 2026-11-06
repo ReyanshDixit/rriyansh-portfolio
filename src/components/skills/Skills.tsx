@@ -14,7 +14,7 @@ const textIcons: Record<string, string> = {
   "Generative AI": "openai",
 };
 
-export function Skills() {
+export function Skills({ onSelectSkill }: { onSelectSkill: (id: string) => void }) {
   const skills = skillCategories
     .flatMap((category) => category.skills)
     .sort((a, b) => {
@@ -28,22 +28,43 @@ export function Skills() {
       <div className="skills-grid" role="region" aria-label="Technical skills">
         <div className="skills-track">
           <div className="skills-track-group" role="list">
-            {skills.map((skill) => <SkillCard key={skill.name} skill={skill} />)}
+            {skills.map((skill) => (
+              <SkillCard key={skill.name} skill={skill} onClick={() => onSelectSkill(skill.name)} />
+            ))}
           </div>
           <div className="skills-track-group" aria-hidden="true">
-            {skills.map((skill) => <SkillCard key={skill.name} skill={skill} />)}
+            {skills.map((skill) => (
+              <SkillCard key={skill.name} skill={skill} onClick={() => onSelectSkill(skill.name)} />
+            ))}
           </div>
+        </div>
+        <div className="mt-8 flex justify-center">
+          <button
+            className="skill-watch-button px-6 py-3 rounded-full font-ui font-bold text-sm uppercase tracking-wider text-ink-primary border border-line hover:bg-accent hover:text-white transition-all"
+            onClick={() => {
+              const firstSkill = skills[0];
+              if (firstSkill) onSelectSkill(firstSkill.name);
+            }}
+          >
+            Watch karke
+          </button>
         </div>
       </div>
     </SectionWrapper>
   );
 }
 
-function SkillCard({ skill }: { skill: (typeof skillCategories)[number]["skills"][number] }) {
+function SkillCard({ skill, onClick }: { skill: (typeof skillCategories)[number]["skills"][number]; onClick: (id: string) => void }) {
   const isPrimary = skill.level === "working";
 
   return (
-    <div className={`skill-card border-b border-line ${isPrimary ? "skill-card-primary" : "skill-card-subtle"}`}>
+    <div
+      onClick={() => onClick(skill.name)}
+      className={`skill-card cursor-pointer border-b border-line ${isPrimary ? "skill-card-primary" : "skill-card-subtle"} hover:border-accent/50 transition-all`}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => { if (e.key === "Enter") onClick(skill.name); }}
+    >
       <div className="skill-icon-wrap">
         {textIcons[skill.name] ? (
           <img
