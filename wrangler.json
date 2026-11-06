@@ -1,39 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "rriyansh-portfolio",
-  "compatibility_date": "2026-11-06",
+  "compatibility_date": "2024-01-01",
   "assets": {
-    "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  },
-  "rules": [
-    {
-      "globs": ["robots.txt"],
-      "headers": {
-        "Cache-Control": "public, max-age=86400"
-      }
-    },
-    {
-      "globs": ["sitemap.xml"],
-      "headers": {
-        "Cache-Control": "public, max-age=86400"
-      }
-    },
-    {
-      "globs": ["404.html"],
-      "headers": {
-        "Cache-Control": "public, max-age=3600"
-      }
-    },
-    {
-      "globs": ["*"],
-      "headers": {
-        "X-Content-Type-Options": "nosniff",
-        "X-Frame-Options": "DENY",
-        "Referrer-Policy": "strict-origin-when-cross-origin",
-        "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
-        "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://avatars.githubusercontent.com https://cdn.simpleicons.org; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
-      }
-    }
-  ]
+    "directory": "./dist"
+  }
 }
