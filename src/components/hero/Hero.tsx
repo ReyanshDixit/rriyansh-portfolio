@@ -199,7 +199,7 @@ function Tagline() {
           initial="hidden"
           animate="visible"
           exit="exit"
-          className="flex items-center gap-1 whitespace-nowrap"
+          className="flex max-w-full flex-wrap items-center justify-center gap-x-1 gap-y-0.5 text-center"
         >
           {phrase.words.map((word, wordIndex) => {
             const isHighlight = word === phrase.highlight;

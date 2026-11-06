@@ -19,11 +19,11 @@ function readWatched() {
 
 function useDesktopProjects() {
   const [isDesktop, setIsDesktop] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches,
+    () => typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches,
   );
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
+    const mq = window.matchMedia("(min-width: 1024px)");
     const apply = () => setIsDesktop(mq.matches);
     apply();
     mq.addEventListener("change", apply);
