@@ -1,4 +1,40 @@
+# Social apps read these tags before showing a link card.
+# Keep preview crawlers allowed so Instagram, Facebook, X, WhatsApp,
+# LinkedIn, iMessage, Discord, and Telegram can fetch the page and image.
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Facebot
+Allow: /
+
+User-agent: meta-externalfetcher
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Slackbot
+Allow: /
+
+User-agent: Slackbot-LinkExpanding
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: Discordbot
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 User-agent: *
 Allow: /
 
-Sitemap: https://rriyansh.github.io/rriyansh-portfolio/sitemap.xml
+Sitemap: https://iamreyansh.online/sitemap.xml
