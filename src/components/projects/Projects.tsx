@@ -1,122 +1,162 @@
 import { useEffect, useRef, useState } from "react";
-import { projects } from "@/lib/projects";
+import { projects, type Project } from "@/lib/projects";
 import { SkeletonProjectCard } from "@/components/ui/SkeletonLoader";
 
+function useDesktopProjects() {
+  const [isDesktop, setIsDesktop] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches,
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const apply = () => setIsDesktop(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+
+  return isDesktop;
+}
+
+function ProjectCover({ project }: { project: Project }) {
+  if (!project.cover) {
+    return (
+      <div className="project-cover-fallback">
+        <SkeletonProjectCard />
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={project.cover}
+      alt={`${project.name} project preview`}
+      loading="lazy"
+      decoding="async"
+    />
+  );
+}
+
+function ProjectActions({
+  project,
+  onSelectProject,
+}: {
+  project: Project;
+  onSelectProject: (id: string) => void;
+}) {
+  return (
+    <div className="project-action-row">
+      <button type="button" onClick={() => onSelectProject(project.id)} className="project-card-action">
+        View case study
+      </button>
+      <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-source-link">
+        Source code
+      </a>
+    </div>
+  );
+}
+
+function ProjectCopy({ project }: { project: Project }) {
+  return (
+    <>
+      <span className="project-card-index font-ui text-label">Project {project.number}</span>
+      <h3 className="project-present-name">{project.name}</h3>
+      <p className="project-present-tagline">{project.tagline}</p>
+      <p className="project-present-description">{project.description}</p>
+      <div className="project-card-tags">
+        {project.tags.slice(0, 5).map((tag) => (
+          <span key={tag} className="project-tag">
+            {tag}
+          </span>
+        ))}
+      </div>
+    </>
+  );
+}
+
 export function Projects({ onSelectProject }: { onSelectProject: (id: string) => void }) {
+  const isDesktop = useDesktopProjects();
   const [activeProjectId, setActiveProjectId] = useState<string>(projects[0]?.id ?? "");
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = scrollRef.current;
-    if (!el) return;
+    if (!el || !isDesktop) return;
+
     const updateActive = () => {
-      const viewport = window.innerHeight;
-      const index = Math.min(Math.floor(el.scrollTop / viewport), projects.length - 1);
+      const height = el.clientHeight || 1;
+      const index = Math.min(Math.max(Math.round(el.scrollTop / height), 0), projects.length - 1);
       const id = projects[index]?.id;
-      if (id && id !== activeProjectId) {
-        setActiveProjectId(id);
-      }
+      if (id) setActiveProjectId(id);
     };
+
     el.addEventListener("scroll", updateActive, { passive: true });
     updateActive();
     return () => el.removeEventListener("scroll", updateActive);
-  }, [activeProjectId]);
+  }, [isDesktop]);
+
+  const goToProject = (index: number) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    el.scrollTo({ top: index * el.clientHeight, behavior: "smooth" });
+  };
 
   return (
     <section id="projects" className="projects-showcase">
       <div className="container-site">
-        <header className="project-showcase-header mb-10">
-          <h2 className="project-showcase-title text-h2 font-display text-ink-primary">
-            Recent Project
-          </h2>
-          <p className="project-subtitle text-body text-ink-secondary">
-            AI systems and products, designed to solve practical problems.
-          </p>
+        <header className="project-showcase-header">
+          <div>
+            <h2 className="project-showcase-title text-h2 font-display text-ink-primary">Recent Project</h2>
+            <p className="project-subtitle text-body text-ink-secondary">
+              AI systems and products, designed to solve practical problems.
+            </p>
+          </div>
         </header>
 
-        {/* Desktop & Mobile: Single project at a time (spotlight/slider) */}
-        <div
-          ref={scrollRef}
-          className="project-scroll-track overflow-y-auto snap-y snap-mandatory"
-          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-        >
-          <div className="flex flex-col min-h-[100dvh]">
-            {projects.map((project) => (
-              <article
-                key={project.id}
-                data-project-id={project.id}
-                className="project-scroll-item snap-start h-screen min-h-[100dvh] flex items-center justify-center px-4"
-              >
-                <article className="w-full max-w-6xl">
-                  <div className="relative overflow-hidden rounded-[1.5rem] border border-line shadow-[0_24px_60px_rgb(0_0_0_/_0.12)] group">
-                    {project.cover ? (
-                      <img
-                        src={project.cover}
-                        alt={`${project.name} project preview`}
-                        className="w-full h-[500px] md:h-[560px] object-cover object-position-top group-hover:scale-[1.02] transition-transform duration-700 ease-out"
-                        loading="lazy"
-                        decoding="async"
-                        fetchPriority="high"
-                      />
-                    ) : (
-                      <div className="aspect-[16/9] md:aspect-[3/2] bg-bg-elevated flex items-center justify-center">
-                        <SkeletonProjectCard />
-                      </div>
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+        {isDesktop ? (
+          <>
+            <div ref={scrollRef} className="project-desktop-track">
+              {projects.map((project) => (
+                <article key={project.id} data-project-id={project.id} className="project-spotlight">
+                  <div className="project-spotlight-media">
+                    <ProjectCover project={project} />
                   </div>
-                  <div className="p-8 md:p-12 flex flex-col justify-between min-h-[500px] md:h-[560px] bg-transparent">
-                    <div>
-                      <span className="project-card-index font-ui text-label font-bold tracking-wider uppercase mb-3 block">
-                        Project {project.number}
-                      </span>
-                      <h3 className="project-scroll-title text-3xl md:text-4xl font-display text-ink-primary mb-4 leading-tight">
-                        {project.name}
-                      </h3>
-                      <p className="project-scroll-tagline text-lg font-body font-semibold text-accent mb-6">
-                        {project.tagline}
-                      </p>
-                      <p className="project-scroll-description text-base font-body text-ink-secondary leading-relaxed mb-8">
-                        {project.description}
-                      </p>
-                      <div className="project-card-tags flex flex-wrap gap-3 mb-8">
-                        {project.tags.slice(0, 5).map((tag) => (
-                          <span key={tag} className="project-tag">{tag}</span>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="flex flex-col sm:flex-row gap-4 border-t border-line pt-8">
-                      <button
-                        type="button"
-                        onClick={() => onSelectProject(project.id)}
-                        className="project-card-action w-full sm:w-auto text-center sm:text-left project-source-link"
-                      >
-                        View case study
-                      </button>
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-source-link w-full sm:w-auto text-center sm:text-left"
-                      >
-                        Source code
-                      </a>
-                    </div>
+                  <div className="project-spotlight-body">
+                    <ProjectCopy project={project} />
+                    <ProjectActions project={project} onSelectProject={onSelectProject} />
                   </div>
                 </article>
+              ))}
+            </div>
+            <div className="project-spotlight-dots" role="tablist" aria-label="Projects">
+              {projects.map((project, index) => (
+                <button
+                  key={project.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeProjectId === project.id}
+                  aria-label={`Show ${project.name}`}
+                  className={activeProjectId === project.id ? "is-active" : undefined}
+                  onClick={() => goToProject(index)}
+                />
+              ))}
+            </div>
+          </>
+        ) : (
+          <div className="project-mobile-grid">
+            {projects.map((project) => (
+              <article key={project.id} className="project-mobile-card">
+                <div className="project-mobile-card-media">
+                  <ProjectCover project={project} />
+                </div>
+                <div className="project-mobile-card-body">
+                  <ProjectCopy project={project} />
+                  <ProjectActions project={project} onSelectProject={onSelectProject} />
+                </div>
               </article>
             ))}
           </div>
-        </div>
-
-        <div className="mt-8 flex gap-2.5 justify-center">
-          {projects.map((_, idx) => (
-            <span
-              key={idx}
-              className={`h-1.5 rounded-full transition-all duration-300 ${activeProjectId === projects[idx].id ? "bg-ink-primary w-5" : "bg-ink-muted/40 w-2"}`}
-            />
-          ))}
-        </div>
+        )}
       </div>
     </section>
   );
