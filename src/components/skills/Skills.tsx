@@ -46,7 +46,7 @@ export function Skills({ onSelectSkill }: { onSelectSkill: (id: string) => void 
               if (firstSkill) onSelectSkill(firstSkill.name);
             }}
           >
-            Watch karke
+            Watch
           </button>
         </div>
       </div>

@@ -223,23 +223,23 @@
   .skill-icon {
     width: 1.25rem;
     height: 1.25rem;
-    filter: grayscale(0.4);
+    filter: none;
     transition: filter 0.2s ease;
   }
 
   @media (prefers-color-scheme: dark) {
     .skill-icon {
-      filter: invert(1) grayscale(0);
+      filter: none;
     }
   }
 
   .skill-card:hover .skill-icon {
-    filter: grayscale(0);
+    filter: grayscale(0.2);
   }
 
   @media (prefers-color-scheme: dark) {
     .skill-card:hover .skill-icon {
-      filter: invert(1) grayscale(0);
+      filter: grayscale(0.2);
     }
   }
 
