@@ -1343,16 +1343,55 @@
     font-family: var(--font-ui);
   }
   .project-scroll-track {
-    scrollbar-width: thin;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
   .project-scroll-track::-webkit-scrollbar {
-    width: 8px;
+    display: none;
+    width: 0;
+    height: 0;
   }
-  .project-scroll-track::-webkit-scrollbar-track {
-    background: transparent;
+  .project-scroll-item {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
   }
-  .project-scroll-track::-webkit-scrollbar-thumb {
-    background: rgb(var(--text-muted) / 0.4);
-    border-radius: 4px;
-  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.skeleton-text {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  border-radius: 0.375rem;
+  background-color: rgb(var(--bg-elevated));
+}
+
+.skeleton-headline {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  height: 2rem;
+  border-radius: 0.375rem;
+  background-color: rgb(var(--bg-elevated));
+  width: 75%;
+}
+
+.skeleton-paragraph {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  height: 1.25rem;
+  border-radius: 0.375rem;
+  background-color: rgb(var(--bg-elevated));
+  width: 100%;
+}
+
+.skeleton-button {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  height: 2.5rem;
+  border-radius: 0.375rem;
+  background-color: rgb(var(--bg-elevated));
+  width: 33%;
 }

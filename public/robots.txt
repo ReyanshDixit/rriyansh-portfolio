@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rriyansh.github.io/rriyansh-portfolio/sitemap.xml
