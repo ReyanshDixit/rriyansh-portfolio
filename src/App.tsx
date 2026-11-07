@@ -9,17 +9,20 @@ import { ProjectCaseStudy } from "@/components/projects/ProjectCaseStudy";
 import { Contact } from "@/components/contact/Contact";
 import { Footer } from "@/components/footer/Footer";
 import { FAQSection } from "@/components/faq/FAQSection";
-import { LegalPage } from "@/components/legal/LegalPage";
 import { getProjectById, type Project } from "@/lib/projects";
 import { SkillsCatalog } from "@/components/skills/SkillsCatalog";
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
-  if (path === "/terms" || path === "/terms-of-service" || path === "/tos") {
-    return <LegalPage type="terms" />;
-  }
-  if (path === "/privacy" || path === "/privacy-policy") {
-    return <LegalPage type="privacy" />;
+  if (
+    path === "/terms" ||
+    path === "/terms-of-service" ||
+    path === "/tos" ||
+    path === "/privacy" ||
+    path === "/privacy-policy"
+  ) {
+    window.location.replace("/");
+    return null;
   }
   return <Portfolio />;
 }
@@ -198,9 +201,9 @@ function Portfolio() {
           <Cookie className="h-5 w-5 shrink-0 text-ink-secondary" aria-hidden="true" />
           <p className="min-w-0 flex-1 text-xs leading-relaxed text-ink-secondary sm:text-sm">
             This site uses a preference cookie to remember this notice. No analytics cookies are used.{" "}
-            <a href="/privacy-policy">Privacy</a>
+            <a href="/">Privacy</a>
             {" · "}
-            <a href="/terms-of-service">Terms</a>
+            <a href="/">Terms</a>
           </p>
           <button
             type="button"

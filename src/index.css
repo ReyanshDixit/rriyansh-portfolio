@@ -2061,6 +2061,22 @@
 }
 
 @media (min-width: 1024px) {
+  .project-stack-card {
+    width: min(1320px, 96%);
+    height: min(760px, 86vh);
+    gap: 1.5rem;
+    padding: 1.15rem 1.25rem 1.15rem 1.4rem;
+  }
+
+  .project-stack-media {
+    width: 68%;
+    height: 100%;
+    aspect-ratio: auto;
+    max-height: none;
+  }
+
+  .project-stack-copy { width: 32%; }
+
   .project-hero-image {
     width: min(46vw, 520px);
     max-height: none;
