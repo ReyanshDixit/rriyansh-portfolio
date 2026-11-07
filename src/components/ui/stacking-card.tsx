@@ -69,8 +69,8 @@ export const Card = ({
     target: container,
     offset: ["start end", "start start"],
   });
-  const imageScale = useTransform(scrollYProgress, [0, 1], [1.35, 1]);
-  const imageY = useTransform(scrollYProgress, [0, 1], [24, 0]);
+  const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1]);
+  const imageY = useTransform(scrollYProgress, [0, 1], [0, 0]);
   const scale = useTransform(progress, range, [1, targetScale]);
 
   return (

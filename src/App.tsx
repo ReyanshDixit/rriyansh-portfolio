@@ -226,8 +226,6 @@ function SiteNavigation() {
     { href: "#projects", label: "Projects" },
     { href: "#faq", label: "FAQ" },
     { href: "#contact", label: "Contact" },
-    { href: "/terms-of-service", label: "Terms" },
-    { href: "/privacy-policy", label: "Privacy" },
   ];
 
   return (

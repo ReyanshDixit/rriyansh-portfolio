@@ -1383,13 +1383,12 @@
   .project-hero-image {
     width: 100%;
     height: auto;
-    aspect-ratio: 16 / 9;
-    max-height: 70vw;
+    max-height: none;
     object-fit: contain;
     object-position: center;
-    border-radius: 1rem;
-    border: 1px solid rgb(var(--border));
-    background: #0b1220;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
     margin-top: 1rem;
   }
   .case-study-content {
@@ -1874,13 +1873,14 @@
 .project-stack-media {
   position: relative;
   order: -1;
-  height: 48%;
+  height: 46%;
   min-height: 11rem;
   flex: 0 0 auto;
   overflow: hidden;
-  border: 1px solid rgb(var(--border));
-  border-radius: 0.8rem;
-  background: #0b1220;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .project-stack-media-motion,
@@ -1895,7 +1895,9 @@
 .project-stack-media img {
   object-fit: contain;
   object-position: center center;
-  background: #0b1220;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
 }
 
 .project-stack-media-empty { background: rgb(var(--bg-elevated)); }
@@ -2031,7 +2033,10 @@
     align-self: center;
     max-height: 100%;
     min-height: 0;
-    border-radius: 0.85rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
   }
 
   .project-stack-copy { width: 42%; }
@@ -2057,10 +2062,13 @@
 
 @media (min-width: 1024px) {
   .project-hero-image {
-    width: min(42vw, 460px);
-    max-height: 280px;
+    width: min(46vw, 520px);
+    max-height: none;
     flex: 0 0 auto;
     margin-top: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
   }
 }
 

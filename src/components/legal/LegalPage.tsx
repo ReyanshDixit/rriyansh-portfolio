@@ -143,17 +143,9 @@ export function LegalPage({ type }: { type: LegalPageType }) {
           <img src="/reyansh-star.jpeg" alt="" />
           <span>{PERSONAL.name}</span>
         </a>
-        <nav className="legal-doc-switch" aria-label="Legal pages">
-          <a href="/terms-of-service" className={type === "terms" ? "is-current" : undefined} aria-current={type === "terms" ? "page" : undefined}>
-            Terms of Service
-          </a>
-          <a href="/privacy-policy" className={type === "privacy" ? "is-current" : undefined} aria-current={type === "privacy" ? "page" : undefined}>
-            Privacy Policy
-          </a>
-        </nav>
         <a href="/" className="legal-doc-back">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Portfolio
+          Back
         </a>
       </header>
 
@@ -173,7 +165,6 @@ export function LegalPage({ type }: { type: LegalPageType }) {
         </aside>
 
         <article className="legal-doc-article">
-          <p className="legal-doc-kicker">{content.kicker}</p>
           <h1>{content.title}</h1>
           <p className="legal-doc-meta">Effective {EFFECTIVE}</p>
           <p className="legal-doc-intro">{content.intro}</p>
