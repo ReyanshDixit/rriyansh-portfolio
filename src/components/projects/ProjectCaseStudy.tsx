@@ -35,6 +35,9 @@ export function ProjectCaseStudy({
       {project && (
         <motion.div
           className="project-page-overlay"
+          data-lenis-prevent
+          data-lenis-prevent-wheel
+          data-lenis-prevent-touch
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -68,7 +71,7 @@ export function ProjectCaseStudy({
                   <p className="project-page-kicker font-ui text-xs font-medium text-ink-secondary">{project.tagline}</p>
                 </div>
                 {project.cover && (
-                  <img className="project-hero-image hidden md:block" src={project.cover} alt={`${project.name} application screenshot`} loading="lazy" decoding="async" />
+                  <img className="project-hero-image" src={project.cover} alt={`${project.name} application screenshot`} />
                 )}
               </div>
             </section>

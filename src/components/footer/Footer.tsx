@@ -1,6 +1,6 @@
 import { FileDown } from "lucide-react";
 import { PERSONAL } from "@/lib/constants";
-import { LinkedInLogo } from "@/components/ui/LinkedInLogo";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function Footer() {
   return (
@@ -21,35 +21,35 @@ export function Footer() {
                 href={PERSONAL.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Github"
+                aria-label="GitHub"
                 className="flex items-center justify-center w-10 h-10 rounded-lg font-ui glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
               >
-                <img src="https://cdn.simpleicons.org/github/334155" alt="Github" className="w-4 h-4" loading="lazy" decoding="async" />
+                <BrandLogo brand="github" className="h-4 w-4" />
               </a>
               <a
                 href={PERSONAL.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Linkedin"
+                aria-label="LinkedIn"
                 className="flex items-center justify-center w-10 h-10 rounded-lg font-ui glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
               >
-                <LinkedInLogo className="h-4 w-4" />
+                <BrandLogo brand="linkedin" className="h-4 w-4" />
               </a>
               <a
                 href={PERSONAL.leetcode}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Leetcode"
+                aria-label="LeetCode"
                 className="flex items-center justify-center w-10 h-10 rounded-lg glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-colors"
               >
-                <img src="https://cdn.simpleicons.org/leetcode/334155" alt="Leetcode" className="w-4 h-4" loading="lazy" decoding="async" />
+                <BrandLogo brand="leetcode" className="h-4 w-4" />
               </a>
               <a
                 href={`mailto:${PERSONAL.email}`}
                 aria-label="Email"
                 className="flex items-center justify-center w-10 h-10 rounded-lg font-ui glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
               >
-                <img src="https://cdn.simpleicons.org/protonmail/334155" alt="Email" className="w-4 h-4" loading="lazy" decoding="async" />
+                <BrandLogo brand="gmail" className="h-4 w-4" />
               </a>
               <a
                 href={PERSONAL.resumeUrl}

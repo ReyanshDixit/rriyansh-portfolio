@@ -1,13 +1,13 @@
 import { motion } from "framer-motion";
 import { PERSONAL } from "@/lib/constants";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionHeading";
-import { LinkedInLogo } from "@/components/ui/LinkedInLogo";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 const contacts = [
-  { label: "Linkedin", href: PERSONAL.linkedin, brand: "linkedin" },
-  { label: "Email", href: `mailto:${PERSONAL.email}`, brand: "protonmail" },
-  { label: "Github", href: PERSONAL.github, brand: "github" },
-  { label: "Leetcode", href: PERSONAL.leetcode, brand: "leetcode" },
+  { label: "LinkedIn", href: PERSONAL.linkedin, brand: "linkedin" as const },
+  { label: "Email", href: `mailto:${PERSONAL.email}`, brand: "gmail" as const },
+  { label: "GitHub", href: PERSONAL.github, brand: "github" as const },
+  { label: "LeetCode", href: PERSONAL.leetcode, brand: "leetcode" as const },
 ];
 
 export function Contact() {
@@ -30,17 +30,7 @@ export function Contact() {
             aria-label={label}
             className="contact-card flex items-center justify-center w-11 h-11 rounded-xl glass border border-line/50 font-ui text-ink-secondary hover:text-accent hover:border-accent/30 transition-all duration-200 hover:scale-105"
           >
-            {brand === "linkedin" ? (
-              <LinkedInLogo className="h-5 w-5" />
-            ) : (
-              <img
-                src={`https://cdn.simpleicons.org/${brand}/334155`}
-                alt={`${label} logo`}
-                className="brand-logo w-5 h-5"
-                loading="lazy"
-                decoding="async"
-              />
-            )}
+            <BrandLogo brand={brand} className="h-5 w-5" />
           </a>
         ))}
       </motion.div>

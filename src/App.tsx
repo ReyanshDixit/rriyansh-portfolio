@@ -56,20 +56,15 @@ function Portfolio() {
   useEffect(() => {
     if (!bodyLocked) return;
     scrollY.current = window.scrollY;
-    const body = document.body;
-    body.style.position = "fixed";
-    body.style.top = `-${scrollY.current}px`;
-    body.style.left = "0";
-    body.style.right = "0";
-    body.style.width = "100%";
+    const html = document.documentElement;
+    const previousHtml = html.style.overflow;
+    const previousBody = document.body.style.overflow;
+    html.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
     return () => {
-      const y = scrollY.current;
-      body.style.position = "";
-      body.style.top = "";
-      body.style.left = "";
-      body.style.right = "";
-      body.style.width = "";
-      window.scrollTo(0, y);
+      html.style.overflow = previousHtml;
+      document.body.style.overflow = previousBody;
+      window.scrollTo(0, scrollY.current);
     };
   }, [bodyLocked]);
 
@@ -202,7 +197,10 @@ function Portfolio() {
         >
           <Cookie className="h-5 w-5 shrink-0 text-ink-secondary" aria-hidden="true" />
           <p className="min-w-0 flex-1 text-xs leading-relaxed text-ink-secondary sm:text-sm">
-            This site uses a preference cookie to remember this notice. No analytics cookies are used.
+            This site uses a preference cookie to remember this notice. No analytics cookies are used.{" "}
+            <a href="/privacy-policy">Privacy</a>
+            {" · "}
+            <a href="/terms-of-service">Terms</a>
           </p>
           <button
             type="button"
@@ -228,6 +226,8 @@ function SiteNavigation() {
     { href: "#projects", label: "Projects" },
     { href: "#faq", label: "FAQ" },
     { href: "#contact", label: "Contact" },
+    { href: "/terms-of-service", label: "Terms" },
+    { href: "/privacy-policy", label: "Privacy" },
   ];
 
   return (
