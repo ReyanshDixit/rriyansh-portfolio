@@ -3,16 +3,17 @@ import { skillCategories } from "@/lib/skills";
 import { SectionWrapper, SectionHeading } from "@/components/ui/SectionHeading";
 
 const iconNames: Record<string, string> = {
-  HTML: "html5", CSS: "css3", JavaScript: "javascript", TypeScript: "typescript", "Tailwind CSS": "tailwindcss", Motion: "framer",
+  HTML: "html5", CSS: "css", JavaScript: "javascript", TypeScript: "typescript", "Tailwind CSS": "tailwindcss", Motion: "framer",
   React: "react", "Node.js": "nodedotjs", Python: "python", Supabase: "supabase", Firebase: "firebase", MongoDB: "mongodb", SQL: "postgresql",
   Railway: "railway", Render: "render", Netlify: "netlify", Cloudflare: "cloudflare", "VPS / RDP": "linux",
   "Machine Learning": "scikitlearn", "Deep Learning": "pytorch", CNN: "tensorflow", RNN: "keras", NLP: "huggingface", "Computer Vision": "opencv", "Recommendation Systems": "python",
 };
 
-const textIcons: Record<string, string> = {
-  AWS: "AmazonWebServices",
-  "Oracle Cloud": "oraclecloud",
-  "Generative AI": "openai",
+const localLogos: Record<string, string> = {
+  CSS: "/logos/css.svg",
+  AWS: "/logos/aws.svg",
+  "Oracle Cloud": "/logos/oracle.svg",
+  "Generative AI": "/logos/generative-ai.svg",
 };
 
 export function Skills({ onOpenSkills }: { onOpenSkills: (name?: string) => void }) {
@@ -62,9 +63,9 @@ function SkillCard({ skill, onClick }: { skill: (typeof skillCategories)[number]
       onKeyDown={(e) => { if (e.key === "Enter") onClick(skill.name); }}
     >
       <div className="skill-icon-wrap">
-        {textIcons[skill.name] ? (
+        {localLogos[skill.name] ? (
           <img
-            src={`https://cdn.simpleicons.org/${textIcons[skill.name]}/334155`}
+            src={localLogos[skill.name]}
             alt={`${skill.name} logo`}
             loading="lazy"
             decoding="async"

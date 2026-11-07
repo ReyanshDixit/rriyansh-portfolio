@@ -68,8 +68,8 @@ export function Footer() {
             © 2026 {PERSONAL.name}. All rights reserved.
           </p>
             <div className="footer-legal-links">
-              <a href="/" className="font-ui text-nav">Terms of Service</a>
-              <a href="/" className="font-ui text-nav">Privacy Policy</a>
+              <a href="/terms-of-service" className="font-ui text-nav">Terms of Service</a>
+              <a href="/privacy-policy" className="font-ui text-nav">Privacy Policy</a>
             </div>
         </div>
       </div>

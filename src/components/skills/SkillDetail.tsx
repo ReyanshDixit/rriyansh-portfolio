@@ -5,26 +5,28 @@ interface SkillDetailProps {
 
 export function SkillDetail({ skill, onBack }: SkillDetailProps) {
   const iconNames: Record<string, string> = {
-    HTML: "html5", CSS: "css3", JavaScript: "javascript", TypeScript: "typescript", "Tailwind CSS": "tailwindcss", Motion: "framer",
+    HTML: "html5", CSS: "css", JavaScript: "javascript", TypeScript: "typescript", "Tailwind CSS": "tailwindcss", Motion: "framer",
     React: "react", "Node.js": "nodedotjs", Python: "python", Supabase: "supabase", Firebase: "firebase", MongoDB: "mongodb", SQL: "postgresql",
     Railway: "railway", Render: "render", Netlify: "netlify", Cloudflare: "cloudflare", "VPS / RDP": "linux",
     "Machine Learning": "scikitlearn", "Deep Learning": "pytorch", CNN: "tensorflow", RNN: "keras", NLP: "huggingface", "Computer Vision": "opencv", "Recommendation Systems": "python",
   };
 
-  const textIcons: Record<string, string> = {
-    AWS: "AmazonWebServices",
-    "Oracle Cloud": "oraclecloud",
-    "Generative AI": "openai",
+  const localLogos: Record<string, string> = {
+    CSS: "/logos/css.svg",
+    AWS: "/logos/aws.svg",
+    "Oracle Cloud": "/logos/oracle.svg",
+    "Generative AI": "/logos/generative-ai.svg",
   };
 
-  const iconName = textIcons[skill.name] ?? iconNames[skill.name] ?? "code";
+  const iconName = iconNames[skill.name] ?? "code";
+  const iconSrc = localLogos[skill.name] ?? `https://cdn.simpleicons.org/${iconName}/334155`;
 
   return (
     <div className="skill-detail-container max-w-2xl mx-auto">
       <div className="skill-detail-header flex flex-col items-center text-center mb-8">
         <div className="skill-detail-icon-wrap w-24 h-24 rounded-2xl bg-bg-elevated border border-line flex items-center justify-center mb-4">
           <img
-            src={`https://cdn.simpleicons.org/${iconName}/334155`}
+            src={iconSrc}
             alt={`${skill.name} logo`}
             className="w-12 h-12"
             loading="lazy"

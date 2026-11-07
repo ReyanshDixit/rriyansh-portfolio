@@ -4,7 +4,7 @@ import { skillCategories, type Skill } from "@/lib/skills";
 
 const iconNames: Record<string, string> = {
   HTML: "html5",
-  CSS: "css3",
+  CSS: "css",
   JavaScript: "javascript",
   TypeScript: "typescript",
   "Tailwind CSS": "tailwindcss",
@@ -30,10 +30,11 @@ const iconNames: Record<string, string> = {
   "Recommendation Systems": "python",
 };
 
-const textIcons: Record<string, string> = {
-  AWS: "AmazonWebServices",
-  "Oracle Cloud": "oraclecloud",
-  "Generative AI": "openai",
+const localLogos: Record<string, string> = {
+  CSS: "/logos/css.svg",
+  AWS: "/logos/aws.svg",
+  "Oracle Cloud": "/logos/oracle.svg",
+  "Generative AI": "/logos/generative-ai.svg",
 };
 
 function skillId(name: string) {
@@ -41,13 +42,13 @@ function skillId(name: string) {
 }
 
 function SkillRow({ skill, active }: { skill: Skill; active: boolean }) {
-  const icon = textIcons[skill.name] ?? iconNames[skill.name] ?? "code";
+  const icon = localLogos[skill.name] ?? `https://cdn.simpleicons.org/${iconNames[skill.name] ?? "code"}/0f172a`;
 
   return (
     <article id={skillId(skill.name)} className={active ? "skill-use-row is-active" : "skill-use-row"}>
       <img
         className="skill-use-logo"
-        src={`https://cdn.simpleicons.org/${icon}/0f172a`}
+        src={icon}
         alt=""
         width={36}
         height={36}
