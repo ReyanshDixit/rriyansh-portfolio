@@ -74,8 +74,8 @@ export const Card = ({
   const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1]);
   const imageY = useTransform(scrollYProgress, [0, 1], [0, 0]);
   const scale = useTransform(progress, range, [1, targetScale]);
-  const fadeAt = total <= 1 ? 1 : (i + 0.62) / total;
-  const fadeDone = total <= 1 ? 1 : Math.min((i + 0.9) / total, 0.995);
+  const fadeAt = total <= 1 ? 1 : Math.min((i + 1) / total, 0.99);
+  const fadeDone = total <= 1 ? 1 : Math.min((i + 1.85) / total, 0.998);
   const opacity = useTransform(progress, [0, fadeAt, fadeDone], [1, 1, i === total - 1 ? 1 : 0]);
 
   return (
