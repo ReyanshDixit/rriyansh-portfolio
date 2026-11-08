@@ -27,6 +27,7 @@ interface CardProps {
   progress: MotionValue<number>;
   range: [number, number];
   targetScale: number;
+  total: number;
   tagline?: string;
   number?: string;
   skills?: { name: string; detail: string }[];
@@ -59,6 +60,7 @@ export const Card = ({
   progress,
   range,
   targetScale,
+  total,
   tagline,
   skills = [],
   sourceUrl,
@@ -72,14 +74,17 @@ export const Card = ({
   const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1]);
   const imageY = useTransform(scrollYProgress, [0, 1], [0, 0]);
   const scale = useTransform(progress, range, [1, targetScale]);
+  const fadeAt = total <= 1 ? 1 : (i + 0.62) / total;
+  const fadeDone = total <= 1 ? 1 : Math.min((i + 0.9) / total, 0.995);
+  const opacity = useTransform(progress, [0, fadeAt, fadeDone], [1, 1, i === total - 1 ? 1 : 0]);
 
   return (
     <div ref={container} className="project-stack-pin">
       <motion.article
         style={{
           scale,
+          opacity,
           top: `calc(var(--stack-nudge) + ${i} * var(--stack-step))`,
-          borderColor: color,
         }}
         className="project-stack-card"
       >
@@ -93,7 +98,7 @@ export const Card = ({
               <ul>
                 {skills.map((skill) => (
                   <li key={skill.name}>
-                    <span style={{ backgroundColor: color }} />
+                    <span className="project-stack-dot" />
                     <span>
                       <strong>{skill.name}</strong>
                       {" — "}
@@ -164,6 +169,7 @@ function StackSection({
             progress={scrollYProgress}
             range={[rangeStart, 1]}
             targetScale={targetScale}
+            total={projects.length}
             tagline={project.tagline}
             skills={project.skills}
             sourceUrl={project.sourceUrl}
