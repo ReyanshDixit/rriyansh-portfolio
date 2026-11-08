@@ -1240,6 +1240,15 @@
     .project-editorial-card { grid-column: span 5; height: 480px; }
     .project-card-wide { grid-column: span 7; }
     .text-hero { font-size: 70px; }
+    .text-h1 { font-size: 56px; }
+    .text-h2 { font-size: 40px; }
+    .text-h3 { font-size: 32px; }
+    .text-card-title { font-size: 28px; }
+    .text-body { font-size: 22px; }
+    .text-secondary { font-size: 20px; }
+    .text-nav { font-size: 18px; }
+    .text-btn { font-size: 18px; }
+    .text-label { font-size: 15px; }
   }
   @media (max-width: 767px) {
     .projects-showcase { padding-block: var(--section-pad-mobile); }
@@ -1878,8 +1887,8 @@
   flex: 0 0 auto;
   overflow: hidden;
   border: 0;
-  border-radius: 0;
-  background: transparent;
+  border-radius: 0.75rem;
+  background: #eef3f8;
   box-shadow: none;
 }
 
@@ -2007,7 +2016,7 @@
 }
 
 @media (max-width: 759px) and (max-height: 740px) {
-  .project-stack-media { height: 28%; min-height: 5.5rem; }
+  .project-stack-media { height: 40%; min-height: 9.5rem; }
   .project-stack-skills li:nth-child(n + 4) { display: none; }
 }
 
@@ -2112,6 +2121,19 @@
     object-position: center;
     background: transparent;
   }
+
+  .project-stack-title { font-size: 2.5rem; }
+  .project-stack-tagline { margin-top: 0.55rem; font-size: 1.35rem; }
+  .project-stack-desc {
+    margin-top: 0.85rem;
+    font-size: 1.2rem;
+    line-height: 1.55;
+    -webkit-line-clamp: 4;
+  }
+  .project-stack-skills > p { font-size: 0.9rem; }
+  .project-stack-skills li { margin-top: 0.45rem; font-size: 1.12rem; line-height: 1.45; }
+  .project-stack-actions .project-card-action,
+  .project-stack-actions .project-source-link { font-size: 1.05rem; }
 
   .project-hero-image {
     width: min(46vw, 520px);
