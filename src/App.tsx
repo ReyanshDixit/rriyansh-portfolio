@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { Cookie, Menu, X } from "lucide-react";
 import { Hero } from "@/components/hero/Hero";
 import { About } from "@/components/about/About";
+import { Certificates } from "@/components/certificates/Certificates";
 import { Skills } from "@/components/skills/Skills";
 import { Projects } from "@/components/projects/Projects";
 import { FeatureShowcase } from "@/components/projects/FeatureShowcase";
@@ -177,6 +178,7 @@ function Portfolio() {
           <main>
             <Hero />
             <About />
+            <Certificates />
             <Skills onOpenSkills={openSkills} />
             <Projects onSelectProject={handleSelectProject} />
             <FeatureShowcase onSelectProject={handleSelectProject} />
