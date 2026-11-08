@@ -83,7 +83,7 @@ export function Certificates() {
           width: max-content;
           gap: 1.25rem;
           padding-inline: 1.25rem;
-          animation: cert-reel 36s linear infinite;
+          animation: cert-reel 20s linear infinite;
         }
         .cert-reel:hover .cert-reel-track { animation-play-state: paused; }
         .cert-card {
@@ -98,9 +98,8 @@ export function Certificates() {
           display: block;
           width: 100%;
           height: auto;
-          aspect-ratio: 4 / 3;
-          object-fit: contain;
-          background: #f8fafc;
+          display: block;
+          background: #fff;
         }
         @media (min-width: 760px) {
           .cert-card { width: 420px; }
