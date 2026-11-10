@@ -74,7 +74,7 @@ const pageContent = {
     title: "Privacy Policy",
     kicker: "Privacy",
     intro:
-      "This policy explains what this personal portfolio does with information. The site is built to collect as little as possible. It does not run analytics and it does not sell data.",
+      "This policy explains what this personal portfolio does with information. A visit can send your IP address, approximate location, and connection type to the site owner on Telegram. It is not sold and it is not used for advertising.",
     sections: [
       {
         id: "controller",
@@ -84,12 +84,12 @@ const pageContent = {
       {
         id: "collect",
         title: "What this site stores",
-        text: "The only data stored in your browser by this site is a preference cookie named portfolio-cookie-notice. It remembers that you dismissed the cookie notice. It does not identify you, and it is not used for advertising.",
+        text: "A cookie named rd_vid identifies the browser for up to one year. A short-lived rd_ping cookie stops repeat alerts. The notice cookie only remembers that you closed this message. None of these are advertising cookies.",
       },
       {
         id: "no-account",
         title: "No accounts or forms",
-        text: "There is no account system and no contact form on this website. Nothing you type is sent to a portfolio server. The email, GitHub, LinkedIn, and LeetCode buttons only open those services.",
+        text: "On a visit, the site reads the IP address, approximate place, network provider, and whether the connection looks like mobile data, Wi-Fi, or a wired office network. That note is sent only to the site owner's Telegram chat. Link-preview bots are ignored.",
       },
       {
         id: "third",
@@ -99,17 +99,17 @@ const pageContent = {
       {
         id: "cookies",
         title: "Cookies",
-        text: "The preference cookie lasts up to one year. You can refuse it by leaving the notice in place, or delete it in your browser settings. The rest of the site still works.",
+        text: "The visit cookie lasts up to one year. The alert cookie lasts about six hours. You can delete both in your browser settings. The rest of the site still works.",
       },
       {
         id: "retention",
         title: "How long data is kept",
-        text: "This website does not keep a database of visitors. The preference cookie stays on your device until it expires or you delete it.",
+        text: "Visit notes are delivered to Telegram and are not stored in a portfolio database. The cookies stay on your device until they expire or you delete them.",
       },
       {
         id: "rights",
         title: "Your choices",
-        text: "You may request an explanation of this policy, ask what data this site holds about you (none, beyond the cookie on your own device), or ask for the cookie notice text to be clarified. Email the address above.",
+        text: "You may email the address above to ask what a visit sends (IP address, approximate place, and connection type) or to ask for this notice to be clarified.",
       },
       {
         id: "changes",

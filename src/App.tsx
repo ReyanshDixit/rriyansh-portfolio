@@ -12,9 +12,13 @@ import { Footer } from "@/components/footer/Footer";
 import { FAQSection } from "@/components/faq/FAQSection";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { getProjectById, type Project } from "@/lib/projects";
+import { reportVisit } from "@/lib/visit";
 import { SkillsCatalog } from "@/components/skills/SkillsCatalog";
 
 export default function App() {
+  useEffect(() => {
+    reportVisit();
+  }, []);
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
   if (path === "/terms" || path === "/terms-of-service" || path === "/tos") {
     return <LegalPage type="terms" />;
@@ -199,7 +203,7 @@ function Portfolio() {
         >
           <Cookie className="h-5 w-5 shrink-0 text-ink-secondary" aria-hidden="true" />
           <p className="min-w-0 flex-1 text-xs leading-relaxed text-ink-secondary sm:text-sm">
-            This site uses a preference cookie to remember this notice. No analytics cookies are used.{" "}
+            This site stores a visit cookie in your browser and sends the visit, including IP address and connection type, to the site owner. It is not used for advertising.{" "}
             <a href="/privacy-policy">Privacy</a>
             {" · "}
             <a href="/terms-of-service">Terms</a>
