@@ -1,6 +1,3 @@
-const CHAT_ID = "7526047020";
-const BOT_TOKEN = "8009067390:AAFvC-vYPP-sw-T3EbLoDZc8uj4Eyb_xhJ0";
-
 const BOT_UA = /bot|crawl|spider|slurp|preview|facebookexternalhit|facebot|whatsapp|telegrambot|slackbot|discordbot|linkedinbot|embedly|quora|pinterest|vkshare|bingpreview|applebot/i;
 
 function cookieValue(header, name) {
@@ -34,13 +31,14 @@ async function handleVisit(request, env) {
     return new Response("Method not allowed", { status: 405 });
   }
 
-  const userAgent = request.headers.get("user-agent") || "";
-  if (BOT_UA.test(userAgent)) {
+  const token = env.TELEGRAM_BOT_TOKEN;
+  const chat = env.TELEGRAM_CHAT_ID;
+  if (!token || !chat) {
     return new Response(null, { status: 204 });
   }
 
-  const existing = cookieValue(request.headers.get("cookie"), "rd_ping");
-  if (existing === "1") {
+  const userAgent = request.headers.get("user-agent") || "";
+  if (BOT_UA.test(userAgent)) {
     return new Response(null, { status: 204 });
   }
 
@@ -65,14 +63,12 @@ async function handleVisit(request, env) {
     cf.asOrganization ? `Provider: ${cf.asOrganization}` : "",
     `Page: ${String(body.path || "/").slice(0, 180)}`,
     body.referrer ? `From: ${String(body.referrer).slice(0, 180)}` : "From: direct",
+    `Device: ${String(body.screen || "").slice(0, 20)} ${body.mobile ? "mobile" : "desktop"}`.trim(),
     `Language: ${String(body.language || "").slice(0, 40)}`,
     `Timezone: ${String(body.timezone || cf.timezone || "").slice(0, 60)}`,
-    body.screen ? `Screen: ${String(body.screen).slice(0, 20)}` : "",
     `Visitor: ${visitor}`,
   ].filter(Boolean);
 
-  const token = env.TELEGRAM_BOT_TOKEN || BOT_TOKEN;
-  const chat = env.TELEGRAM_CHAT_ID || CHAT_ID;
   try {
     await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: "POST",
@@ -88,10 +84,6 @@ async function handleVisit(request, env) {
   }
 
   const headers = new Headers({ "cache-control": "no-store" });
-  headers.append(
-    "set-cookie",
-    "rd_ping=1; Max-Age=21600; Path=/; SameSite=Lax; Secure",
-  );
   if (!cookieValue(request.headers.get("cookie"), "rd_vid")) {
     headers.append(
       "set-cookie",

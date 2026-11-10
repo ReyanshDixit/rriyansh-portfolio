@@ -84,7 +84,7 @@ const pageContent = {
       {
         id: "collect",
         title: "What this site stores",
-        text: "A cookie named rd_vid identifies the browser for up to one year. A short-lived rd_ping cookie stops repeat alerts. The notice cookie only remembers that you closed this message. None of these are advertising cookies.",
+        text: "A cookie named rd_vid identifies the browser for up to one year. The notice cookie only remembers that you closed this message. Neither cookie is used for advertising.",
       },
       {
         id: "no-account",
@@ -99,7 +99,7 @@ const pageContent = {
       {
         id: "cookies",
         title: "Cookies",
-        text: "The visit cookie lasts up to one year. The alert cookie lasts about six hours. You can delete both in your browser settings. The rest of the site still works.",
+        text: "The visit cookie lasts up to one year. Every visit from any device sends one note. You can delete the cookie in your browser settings. The rest of the site still works.",
       },
       {
         id: "retention",
