@@ -93,9 +93,6 @@ export function SkillParticles() {
           <canvas style={{ opacity: drawing ? 1 : 0 }} ref={canvas} width="256" height="256" aria-hidden="true" />
         </div>
       </div>
-      <div className="particle-progress" aria-hidden="true">
-        {forms.map((item, itemIndex) => <span key={item.slug} className={itemIndex === index ? "is-active" : ""} />)}
-      </div>
       <h2 aria-live="polite">{form.name}</h2>
       <p className="particle-caption">{form.label} · cycling through the tools I use to build.</p>
     </section>

@@ -1,5 +1,4 @@
 import { PERSONAL } from "@/lib/constants";
-import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function Footer() {
   return (
@@ -21,34 +20,30 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="flex items-center justify-center w-10 h-10 rounded-lg font-ui glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
-              >
-                <BrandLogo brand="github" className="h-4 w-4" />
+                className="flex items-center justify-center min-h-10 px-3 rounded-lg font-ui text-sm glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
+              >GitHub
               </a>
               <a
                 href={PERSONAL.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="flex items-center justify-center w-10 h-10 rounded-lg font-ui glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
-              >
-                <BrandLogo brand="linkedin" className="h-4 w-4" />
+                className="flex items-center justify-center min-h-10 px-3 rounded-lg font-ui text-sm glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
+              >LinkedIn
               </a>
               <a
                 href={PERSONAL.leetcode}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LeetCode"
-                className="flex items-center justify-center w-10 h-10 rounded-lg glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-colors"
-              >
-                <BrandLogo brand="leetcode" className="h-4 w-4" />
+                className="flex items-center justify-center min-h-10 px-3 rounded-lg font-ui text-sm glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-colors"
+              >LeetCode
               </a>
               <a
                 href={`mailto:${PERSONAL.email}`}
                 aria-label="Email"
-                className="flex items-center justify-center w-10 h-10 rounded-lg font-ui glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
-              >
-                <BrandLogo brand="gmail" className="h-4 w-4" />
+                className="flex items-center justify-center min-h-10 px-3 rounded-lg font-ui text-sm glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
+              >Email
               </a>
             </div>
           </div>

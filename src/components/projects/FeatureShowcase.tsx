@@ -26,7 +26,7 @@ export function FeatureShowcase({ onSelectProject }: { onSelectProject: (id: str
           <p className="flagship-summary text-body text-ink-secondary">{flagship.tagline}</p>
           <ul className="flagship-points">
             {flagship.features.map((feature) => (
-              <li key={feature}><span aria-hidden="true">↗</span>{feature}</li>
+              <li key={feature}>{feature}</li>
             ))}
           </ul>
           <div className="flex flex-wrap gap-2">

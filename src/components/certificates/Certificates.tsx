@@ -47,7 +47,7 @@ export function Certificates() {
           {certificates.map(item => (
             <li key={item.href}><a href={item.href} target="_blank" rel="noopener noreferrer">
               <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
-              <div><h3>{item.title}</h3><p>{item.detail}</p><span>Verify credential ↗</span></div>
+              <div><h3>{item.title}</h3><p>{item.detail}</p><span>Verify credential</span></div>
             </a></li>
           ))}
         </ul>

@@ -2376,7 +2376,7 @@ body { font-weight: 250; background: linear-gradient(160deg,#FFFFFF 0%,#D9D9D9);
 .credential-grid span { display: block; margin-top: .8rem; font: 550 .85rem var(--font-ui); }
 .credential-grid p { color: #333333; }
 .skills-catalog, .legal-doc { background: linear-gradient(145deg,#FFFFFF,#D9D9D9); }
-.particle-panel { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0,1fr) 44px; align-items: center; gap: .75rem; padding: clamp(.8rem,3vw,2rem); margin: 1.5rem 0; border-radius: 22px; background: radial-gradient(ellipse at 35% 10%,#333333,#1A1A1A 52%,#0B0B0B); color: #FFFFFF; }
+.particle-panel { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0,1fr); align-items: center; gap: .75rem; padding: clamp(.8rem,3vw,2rem); margin: 1.5rem 0; border-radius: 22px; background: radial-gradient(ellipse at 35% 10%,#333333,#1A1A1A 52%,#0B0B0B); color: #FFFFFF; }
 .skills-grid { width: 100%; max-width: 820px; margin-inline: auto; overflow: visible; -webkit-mask-image: none; mask-image: none; }
 .particle-panel { width: 100%; max-width: 760px; margin: 1.5rem auto; justify-items: center; }
 .particle-stage { min-width: 0; height: clamp(225px,46vw,335px); display: grid; place-items: center; }
@@ -2389,9 +2389,6 @@ body { font-weight: 250; background: linear-gradient(160deg,#FFFFFF 0%,#D9D9D9);
 .particle-controls button[aria-pressed=true] { background: #FFFFFF; color: #0B0B0B; }
 .particle-controls button[aria-pressed=true] img { filter: none; }
 .particle-panel h2 { grid-column: 1 / -1; text-align: center; overflow-wrap: anywhere; font: 450 clamp(1.2rem,5vw,2rem)/1.15 var(--font-ui); }
-.particle-progress { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .45rem; }
-.particle-progress span { width: .45rem; height: .45rem; border-radius: 999px; background: #6B6B6B; transition: transform .25s ease, background .25s ease; }
-.particle-progress span.is-active { background: #FFFFFF; transform: scale(1.55); }
 .particle-caption { grid-column: 1 / -1; margin: -.45rem auto 0; max-width: 28rem; color: #D9D9D9; text-align: center; font: 300 .9rem/1.45 var(--font-body); }
 body { color: #0B0B0B; }
 .hero-role { color: #1A1A1A; font-weight: 450; }
@@ -2403,9 +2400,7 @@ body { color: #0B0B0B; }
   .hero-name { max-width: 96vw; font-size: clamp(1.35rem, 7.2vw, 4rem); line-height: 1; }
   .rubik-fade-title { font-size: clamp(.92rem, 4.9vw, 1.55rem); letter-spacing: -.035em; }
   .hero-role { max-width: 19rem; text-wrap: balance; }
-  .particle-panel { grid-template-columns: minmax(0,1fr) 24px; padding: 1rem .7rem; }
+  .particle-panel { grid-template-columns: minmax(0,1fr); padding: 1rem .7rem; }
   .particle-stage { height: min(66vw, 280px); }
-  .particle-progress { gap: .34rem; }
-  .particle-progress span { width: .34rem; height: .34rem; }
 }
 .skill-explorer-link { display: inline-block; margin-top: .7rem; text-decoration: underline; text-underline-offset: .22em; font-family: var(--font-ui); }

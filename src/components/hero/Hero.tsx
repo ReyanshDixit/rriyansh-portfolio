@@ -1,9 +1,7 @@
 import { GlassReveal21st } from "@/components/ui/liquid-glass-logo-reveal";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import { PERSONAL } from "@/lib/constants";
 import { ShinyBordersButton } from "@/components/ui/shiny-borders-button";
-import { BrandLogo } from "@/components/ui/BrandLogo";
 
 const container = {
   hidden: { opacity: 0 },
@@ -67,7 +65,6 @@ export function Hero() {
             onClick={() => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })}
           >
             View Projects
-            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </ShinyBordersButton>
         </motion.div>
 
@@ -75,10 +72,10 @@ export function Hero() {
           variants={item}
           className="mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-4 sm:gap-6"
         >
-          <SocialLink href={PERSONAL.github} brand="github" label="GitHub" />
-          <SocialLink href={PERSONAL.linkedin} brand="linkedin" label="LinkedIn" />
-          <SocialLink href={PERSONAL.leetcode} brand="leetcode" label="LeetCode" />
-          <SocialLink href={`mailto:${PERSONAL.email}`} brand="gmail" label="Email" />
+          <SocialLink href={PERSONAL.github} label="GitHub" />
+          <SocialLink href={PERSONAL.linkedin} label="LinkedIn" />
+          <SocialLink href={PERSONAL.leetcode} label="LeetCode" />
+          <SocialLink href={`mailto:${PERSONAL.email}`} label="Email" />
         </motion.div>
 
         <motion.div
@@ -93,11 +90,9 @@ export function Hero() {
 
 function SocialLink({
   href,
-  brand,
   label,
 }: {
   href: string;
-  brand: "github" | "linkedin" | "leetcode" | "gmail";
   label: string;
 }) {
   return (
@@ -106,9 +101,9 @@ function SocialLink({
       target={href.startsWith("mailto:") ? undefined : "_blank"}
       rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
       aria-label={label}
-      className="flex items-center justify-center w-11 h-11 rounded-xl glass border border-line/50 font-ui text-ink-secondary hover:text-accent hover:border-accent/30 transition-all duration-200 hover:scale-105"
+      className="flex items-center justify-center min-h-11 px-3 rounded-xl glass border border-line/50 font-ui text-sm text-ink-secondary hover:text-accent hover:border-accent/30 transition-all duration-200 hover:scale-105"
     >
-      <BrandLogo brand={brand} className="h-5 w-5" />
+      {label}
     </a>
   );
 }
