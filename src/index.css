@@ -2370,10 +2370,43 @@ body { font-weight: 250; background: linear-gradient(160deg,#FFFFFF 0%,#D9D9D9);
 .hero-project-button { border: none; outline: 1px dotted #252525; outline-offset: -4px; cursor: pointer; background: hsl(0 0% 75%); box-shadow: inset -1px -1px #292929, inset 1px 1px #fff, inset -2px -2px #9e9e9e, inset 2px 2px #fff; padding: 7px 20px; color: #0B0B0B; font: 500 12px/1.3 var(--font-ui); letter-spacing: 1.5px; text-transform: uppercase; transition: background-color 160ms ease; }
 .hero-project-button:hover { background: #D9D9D9; }
 .hero-project-button:active { box-shadow: inset -1px -1px #fff, inset 1px 1px #292929, inset -2px -2px #fff, inset 2px 2px #9e9e9e; }
-.social-action-button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 10px 15px; gap: 10px; border: 0; border-radius: 5px; outline: 3px #007ACC solid; outline-offset: -3px; background: #007ACC; color: #fff; cursor: pointer; font: inherit; transition: background-color 250ms ease, color 250ms ease; }
-.social-action-button .text { color: #fff; font-weight: 700; font-size: .9rem; transition: color 250ms ease; }
-.social-action-button:hover { background: transparent; }
-.social-action-button:hover, .social-action-button:hover .text { color: #007ACC; }
+.social-action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 16px;
+  gap: 10px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: #1A1A1A;
+  box-shadow: 0 3px 0 #6B6B6B, 0 7px 14px rgb(11 11 11 / 0.12);
+  cursor: pointer;
+  font-family: "Roboto Serif", serif;
+  font-size: 0.9rem;
+  font-optical-sizing: auto;
+  font-weight: 200;
+  font-style: normal;
+  font-variation-settings: "wdth" 150, "GRAD" 72;
+  letter-spacing: 0.01em;
+  transition: color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.social-action-button .text {
+  color: currentColor;
+  font: inherit;
+  transition: color 180ms ease;
+}
+.social-action-button:hover {
+  background: transparent;
+  color: #0B0B0B;
+  box-shadow: 0 4px 0 #333333, 0 9px 18px rgb(11 11 11 / 0.16);
+  transform: translateY(-1px);
+}
+.social-action-button:active {
+  box-shadow: 0 1px 0 #6B6B6B, 0 3px 8px rgb(11 11 11 / 0.12);
+  transform: translateY(2px);
+}
 .credential-grid { margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,250px),1fr)); gap: 1rem; }
 .credential-grid a { display: block; height: 100%; background: #FFFFFF; border: 1px solid #D9D9D9; border-radius: 16px; overflow: hidden; color: #1A1A1A; }
 .credential-grid img { width: 100%; aspect-ratio: 1.5; object-fit: contain; background: #FFFFFF; padding: .75rem; }
