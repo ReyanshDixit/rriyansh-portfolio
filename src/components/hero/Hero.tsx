@@ -48,7 +48,8 @@ export function Hero() {
         className="relative z-10 w-full max-w-hero mx-auto flex flex-col items-center text-center"
       >
         <GlassReveal21st />
-        <p className="hero-role">Full-stack AI agents and automation</p>
+        <h1 className="hero-headline">Building intelligent systems.</h1>
+        <p className="hero-role">I build polished web experiences, AI agents, and automation tools that turn ideas into useful products.</p>
 
         <motion.div
           variants={item}
