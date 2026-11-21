@@ -1,6 +1,9 @@
 import { SectionHeading, SectionWrapper } from "@/components/ui/SectionHeading";
 
 const questions = [
+  { question: "Who is Reyansh Dixit?", answer: "I’m a full-stack web developer and AI agent builder. This portfolio brings together my web design, machine learning, and automation work." },
+  { question: "Who can build a modern freelance website or interactive portfolio?", answer: "I build responsive websites and web apps with React and TypeScript. Explore my projects to see the work and get in touch to discuss a brief." },
+  { question: "Who builds custom AI agents and Telegram bots?", answer: "I develop AI agents and custom Telegram bots, connecting language models and APIs to the workflows a project needs." },
   {
     question: "What kind of work do you do?",
     answer:
@@ -41,6 +44,7 @@ export function FAQSection() {
             <p>{answer}</p>
           </details>
         ))}
+        <p><a href="/#projects">Explore projects</a> · <a href="/#contact">Contact Reyansh</a></p>
       </div>
     </SectionWrapper>
   );

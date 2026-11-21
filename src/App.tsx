@@ -46,17 +46,14 @@ function focusFromPath(path = window.location.pathname) {
 
 function Portfolio() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [skillsOpen, setSkillsOpen] = useState(() => isSkillsPath());
-  const [skillFocus, setSkillFocus] = useState<string | null>(() => focusFromPath());
+  const skillsOpen = isSkillsPath();
+  const skillFocus = focusFromPath() ?? new URLSearchParams(window.location.search).get("focus");
   const [bodyLocked, setBodyLocked] = useState(false);
   const [showCookieNotice, setShowCookieNotice] = useState(
     () => !document.cookie.split("; ").some((cookie) => cookie.startsWith("portfolio-cookie-notice=")),
   );
 
   const scrollY = useRef(0);
-  const skillsReturnY = useRef(0);
-  const skillsOpenRef = useRef(skillsOpen);
-  skillsOpenRef.current = skillsOpen;
 
   useEffect(() => {
     if (!bodyLocked) return;
@@ -104,54 +101,17 @@ function Portfolio() {
   const closeRef = useRef(handleCloseCaseStudy);
   closeRef.current = handleCloseCaseStudy;
 
-  const restoreSkillsScroll = () => {
-    const y = skillsReturnY.current || Number(sessionStorage.getItem("portfolio-skills-return-y") || 0);
-    setSkillsOpen(false);
-    setSkillFocus(null);
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => window.scrollTo(0, y));
-    });
-  };
-
-  const openSkills = (name?: string) => {
-    const y = window.scrollY;
-    skillsReturnY.current = y;
-    sessionStorage.setItem("portfolio-skills-return-y", String(y));
-    const path = name ? `/skills/${encodeURIComponent(name)}` : "/skills";
-    history.pushState({ portfolioSkills: true }, "", path);
-    setSkillFocus(name ?? null);
-    setSkillsOpen(true);
-    window.scrollTo(0, 0);
-  };
-
-  const closeSkills = () => {
-    const state = history.state as { portfolioSkills?: boolean } | null;
-    if (state?.portfolioSkills) {
-      history.back();
-      return;
-    }
-    if (isSkillsPath()) {
-      history.pushState(null, "", "/");
-    }
-    restoreSkillsScroll();
-  };
-
   useEffect(() => {
     applyProject(projectFromLocation());
 
     const onPop = () => {
       applyProject(projectFromLocation());
-      if (isSkillsPath()) {
-        setSkillFocus(focusFromPath());
-        setSkillsOpen(true);
-        return;
-      }
-      if (skillsOpenRef.current) restoreSkillsScroll();
+
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        if (skillsOpenRef.current) {
-          closeSkills();
+        if (skillsOpen) {
+          window.location.assign("/#skills");
         } else {
           closeRef.current();
         }
@@ -163,7 +123,7 @@ function Portfolio() {
       window.removeEventListener("popstate", onPop);
       window.removeEventListener("keydown", onKey);
     };
-  }, [applyProject]);
+  }, [applyProject, skillsOpen]);
 
   return (
     <div className="relative min-h-screen bg-transparent text-ink-primary rubik">
@@ -174,7 +134,7 @@ function Portfolio() {
       </div>
       {skillsOpen ? (
         <main className="skill-detail-view">
-          <SkillsCatalog focus={skillFocus} onBack={closeSkills} />
+          <SkillsCatalog focus={skillFocus} />
         </main>
       ) : (
         <>
@@ -183,7 +143,7 @@ function Portfolio() {
             <Hero />
             <About />
             <Certificates />
-            <Skills onOpenSkills={openSkills} />
+            <Skills />
             <Projects onSelectProject={handleSelectProject} />
             <FeatureShowcase onSelectProject={handleSelectProject} />
             <FAQSection />
@@ -227,11 +187,11 @@ function Portfolio() {
 function SiteNavigation() {
   const [open, setOpen] = useState(false);
   const links = [
-    { href: "#about", label: "About" },
-    { href: "#skills", label: "Skills" },
-    { href: "#projects", label: "Projects" },
-    { href: "#faq", label: "FAQ" },
-    { href: "#contact", label: "Contact" },
+    { href: "/#about", label: "About" },
+    { href: "/#skills", label: "Skills" },
+    { href: "/#projects", label: "Projects" },
+    { href: "/#faq", label: "FAQ" },
+    { href: "/#contact", label: "Contact" },
   ];
 
   return (
@@ -247,7 +207,7 @@ function SiteNavigation() {
         {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
       </button>
       <a className="site-nav-brand dock-logo" href="#home" aria-label="Reyansh Dixit, home">
-        <span className="site-nav-brand-mark"><img src="/reyansh-star.jpeg" alt="" /></span>
+        <span className="site-nav-brand-mark"><img src="/reyansh-r.webp" alt="" /></span>
       </a>
       <nav id="main-navigation" className={open ? "site-nav-links is-open" : "site-nav-links"} aria-label="Main navigation">
         {links.map((link) => (

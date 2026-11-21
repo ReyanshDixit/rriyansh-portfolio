@@ -1,4 +1,3 @@
-import { FileDown } from "lucide-react";
 import { PERSONAL } from "@/lib/constants";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 
@@ -50,14 +49,6 @@ export function Footer() {
                 className="flex items-center justify-center w-10 h-10 rounded-lg font-ui glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
               >
                 <BrandLogo brand="gmail" className="h-4 w-4" />
-              </a>
-              <a
-                href={PERSONAL.resumeUrl}
-                download="Reyansh-Dixit-Resume.pdf"
-                aria-label="Download Resume"
-                className="flex items-center justify-center w-10 h-10 rounded-lg font-ui glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
-              >
-                <FileDown className="w-4 h-4" />
               </a>
             </div>
           </div>

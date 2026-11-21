@@ -39,80 +39,19 @@ const certificates = [
 ];
 
 export function Certificates() {
-  const loop = [...certificates, ...certificates];
-
   return (
-    <section id="certificates" className="site-section relative w-full">
+    <section id="certificates" className="site-section">
       <div className="max-w-site mx-auto">
-        <SectionHeading
-          label="Certificates"
-          title="Credentials behind the work."
-          subtitle="Each certificate moves through on its own. Tap one to open it."
-        />
-      </div>
-      <div className="cert-reel mt-8">
-        <div className="cert-reel-track">
-          {loop.map((item, index) => (
-            <a
-              key={`${item.title}-${index}`}
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cert-card"
-              aria-label={item.alt}
-            >
-              <img src={item.src} alt="" draggable={false} />
-            </a>
+        <SectionHeading label="Certificates" title="Credentials behind the work." />
+        <ul className="credential-grid">
+          {certificates.map(item => (
+            <li key={item.href}><a href={item.href} target="_blank" rel="noopener noreferrer">
+              <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
+              <div><h3>{item.title}</h3><p>{item.detail}</p><span>Verify credential ↗</span></div>
+            </a></li>
           ))}
-        </div>
+        </ul>
       </div>
-      <ul className="max-w-site mx-auto mt-6 grid gap-3 px-4 sm:grid-cols-2">
-        {certificates.map((item) => (
-          <li key={item.title} className="rounded-xl border border-slate-200 bg-white/80 px-4 py-3">
-            <a href={item.href} target="_blank" rel="noopener noreferrer" className="block">
-              <strong className="block font-display text-lg text-slate-900">{item.title}</strong>
-              <span className="mt-1 block font-body text-base text-slate-600">{item.detail}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <style>{`
-        .cert-reel { overflow: hidden; width: 100%; }
-        .cert-reel-track {
-          display: flex;
-          width: max-content;
-          gap: 1.25rem;
-          padding-inline: 1.25rem;
-          animation: cert-reel 20s linear infinite;
-        }
-        .cert-reel:hover .cert-reel-track { animation-play-state: paused; }
-        .cert-card {
-          flex: 0 0 auto;
-          width: min(78vw, 280px);
-          border-radius: 0.9rem;
-          background: #fff;
-          box-shadow: 0 10px 28px rgb(15 23 42 / 0.08);
-          overflow: hidden;
-        }
-        .cert-card img {
-          display: block;
-          width: 100%;
-          height: auto;
-          display: block;
-          background: #fff;
-        }
-        @media (min-width: 760px) {
-          .cert-card { width: 420px; }
-          .cert-reel-track { gap: 1.75rem; }
-        }
-        @keyframes cert-reel {
-          from { transform: translateX(0); }
-          to { transform: translateX(-50%); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .cert-reel-track { animation: none; }
-        }
-      `}</style>
     </section>
   );
 }

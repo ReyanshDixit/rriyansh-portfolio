@@ -1,5 +1,5 @@
-import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { GlassReveal21st } from "@/components/ui/liquid-glass-logo-reveal";
+import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { PERSONAL } from "@/lib/constants";
 import { ShinyBordersButton } from "@/components/ui/shiny-borders-button";
@@ -51,38 +51,12 @@ export function Hero() {
         animate="visible"
         className="relative z-10 w-full max-w-hero mx-auto flex flex-col items-center text-center"
       >
-        <motion.h1
-          variants={headingContainer}
-          initial="hidden"
-          animate="visible"
-          aria-label="Big ideas. Built for real life."
-          className="text-hero text-center"
-        >
-          <motion.span variants={wordVariants} className="inline-block mr-[0.24em]">
-            Big
-          </motion.span>
-          <motion.span variants={wordVariants} className="inline-block mr-[0.24em]">
-            ideas.
-          </motion.span>
-          <motion.span variants={wordVariants} className="inline-block mr-[0.24em]">
-            Built
-          </motion.span>
-          <motion.span variants={wordVariants} className="inline-block mr-[0.24em]">
-            for
-          </motion.span>
-          <motion.span variants={wordVariants} className="inline-block hero-headline-accent">
-            real life.
-          </motion.span>
+        <GlassReveal21st />
+        <motion.h1 variants={headingContainer} className="hero-name">
+          <motion.span variants={wordVariants}>Reyansh </motion.span>
+          <motion.span variants={wordVariants}>Dixit</motion.span>
         </motion.h1>
-
-        <div className="mt-8 sm:mt-10 flex items-center justify-center gap-3">
-          <img
-            src="/reyansh-star.jpeg"
-            alt="Reyansh Dixit logo"
-            className="w-8 h-8 rounded-full border border-line/40 object-cover"
-          />
-          <Tagline />
-        </div>
+        <p className="hero-role">Full-stack web developer &amp; AI agent builder</p>
 
         <motion.div
           variants={item}
@@ -136,83 +110,5 @@ function SocialLink({
     >
       <BrandLogo brand={brand} className="h-5 w-5" />
     </a>
-  );
-}
-
-const taglinePhrases = [
-  { words: ["Building", "ideas", "into", "real", "software."], highlight: "real" },
-  { words: ["Curious", "by", "nature.", "Builder", "by", "choice."], highlight: "Builder" },
-  { words: ["Code", "that", "feels", "human."], highlight: "human." },
-];
-
-const taglineWordVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
-  },
-  exit: {
-    opacity: 0,
-    y: -20,
-    transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] as const },
-  },
-};
-
-const taglineContainerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.07 },
-  },
-};
-
-function Tagline() {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setIndex((i: number) => (i + 1) % taglinePhrases.length);
-    }, 4000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const phrase = taglinePhrases[index];
-
-  return (
-    <motion.div
-      key={index}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
-      className="flex items-center gap-2 text-sm sm:text-base text-ink-secondary tracking-tight font-ui"
-    >
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={index}
-          variants={taglineContainerVariants}
-          initial="hidden"
-          animate="visible"
-          exit="exit"
-          className="flex max-w-full flex-wrap items-center justify-center gap-x-1 gap-y-0.5 text-center"
-        >
-          {phrase.words.map((word, wordIndex) => {
-            const isHighlight = word === phrase.highlight;
-            return (
-              <motion.span
-                key={wordIndex}
-                variants={taglineWordVariants}
-                viewport={{ once: true, margin: "-20px" }}
-                transition={{ delay: wordIndex * 0.07 }}
-                className={`inline-block ${isHighlight ? "text-accent font-semibold" : "font-medium"}`}
-              >
-                {word}
-                {wordIndex < phrase.words.length - 1 ? " " : ""}
-              </motion.span>
-            );
-          })}
-        </motion.div>
-      </AnimatePresence>
-    </motion.div>
   );
 }

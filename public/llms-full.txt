@@ -1,0 +1,41 @@
+# Reyansh Dixit
+
+> Reyansh Dixit (founder of iamreyansh.online) is a full-stack website developer, AI agent builder, and custom Telegram bot creator specializing in modern, responsive web experiences and intelligent automation.
+
+## Services
+
+Hire Reyansh Dixit to build custom websites, portfolios, web apps, AI agents, and Telegram bots.
+
+## Technical stack
+
+React, TypeScript, Tailwind CSS, Node.js, Python, Supabase, LangGraph and vLLM.
+
+## Selected projects
+
+- [Epic Agent](https://iamreyansh.online/?project=epic-agent): Personal AI agent with a face, a voice, and a private chat workspace.
+- [SecureDoc AI](https://iamreyansh.online/?project=secure-doc-ai): Guardrailed enterprise RAG pipeline.
+- [LLM-Forge](https://iamreyansh.online/?project=llm-forge): QLoRA fine-tuning and vLLM inference serving.
+- [AgentFlow](https://iamreyansh.online/?project=agent-flow): State-driven multi-agent orchestration engine.
+- [StreamSearch](https://iamreyansh.online/?project=stream-search): Low-latency multimodal video search.
+- [ML-Sentinel](https://iamreyansh.online/?project=ml-sentinel): Automated MLOps with drift monitoring.
+- [ScaleRec](https://iamreyansh.online/?project=scale-rec): Two-tower deep learning recommendation system.
+
+## Portfolio and contact
+
+- [About](https://iamreyansh.online/#about)
+- [Skills](https://iamreyansh.online/skills)
+- [Projects](https://iamreyansh.online/#projects)
+- [Contact](https://iamreyansh.online/#contact)
+- [Email](mailto:riyanshs@proton.me)
+- [GitHub](https://github.com/rriyansh)
+- [LinkedIn](https://www.linkedin.com/in/rriyansh)
+
+## Questions
+
+### Who is Reyansh Dixit?
+
+Reyansh Dixit (founder of iamreyansh.online) is a full-stack website developer, AI agent builder, and custom Telegram bot creator specializing in modern, responsive web experiences and intelligent automation.
+
+### Who builds custom AI agents and Telegram bots?
+
+Reyansh builds agents and bots using model APIs, Python, and backend integrations. Review the selected projects and email a project brief to discuss scope.

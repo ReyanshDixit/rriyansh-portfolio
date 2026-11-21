@@ -16,7 +16,7 @@ const localLogos: Record<string, string> = {
   "Generative AI": "/logos/generative-ai.svg",
 };
 
-export function Skills({ onOpenSkills }: { onOpenSkills: (name?: string) => void }) {
+export function Skills() {
   const skills = skillCategories
     .flatMap((category) => category.skills)
     .sort((a, b) => {
@@ -31,36 +31,34 @@ export function Skills({ onOpenSkills }: { onOpenSkills: (name?: string) => void
         <div className="skills-track">
           <div className="skills-track-group" role="list">
             {skills.map((skill) => (
-              <SkillCard key={skill.name} skill={skill} onClick={() => onOpenSkills(skill.name)} />
+              <SkillCard key={skill.name} skill={skill} />
             ))}
           </div>
           <div className="skills-track-group" aria-hidden="true">
             {skills.map((skill) => (
-              <SkillCard key={skill.name} skill={skill} onClick={() => onOpenSkills(skill.name)} />
+              <SkillCard key={skill.name} skill={skill} duplicate />
             ))}
           </div>
         </div>
         <div className="mt-8 flex justify-center">
-          <button type="button" className="skill-watch-button" onClick={() => onOpenSkills()}>
-            Watch
+          <a className="skill-watch-button" href="/skills">
+            Explore skills
             <ArrowUpRight aria-hidden="true" size={18} />
-          </button>
+          </a>
         </div>
       </div>
     </SectionWrapper>
   );
 }
 
-function SkillCard({ skill, onClick }: { skill: (typeof skillCategories)[number]["skills"][number]; onClick: (id: string) => void }) {
+function SkillCard({ skill, duplicate = false }: { skill: (typeof skillCategories)[number]["skills"][number]; duplicate?: boolean }) {
   const isPrimary = skill.level === "working";
 
   return (
-    <div
-      onClick={() => onClick(skill.name)}
+    <a
+      href={`/skills?focus=${encodeURIComponent(skill.name)}`}
       className={`skill-card cursor-pointer border-b border-line ${isPrimary ? "skill-card-primary" : "skill-card-subtle"} hover:border-accent/50 transition-all`}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => { if (e.key === "Enter") onClick(skill.name); }}
+      tabIndex={duplicate ? -1 : undefined}
     >
       <div className="skill-icon-wrap">
         {localLogos[skill.name] ? (
@@ -73,7 +71,7 @@ function SkillCard({ skill, onClick }: { skill: (typeof skillCategories)[number]
           />
         ) : (
           <img
-            src={`https://cdn.simpleicons.org/${iconNames[skill.name] ?? "code"}/334155`}
+            src={`/logos/${iconNames[skill.name]}.svg`}
             alt={`${skill.name} logo`}
             loading="lazy"
             decoding="async"
@@ -87,6 +85,6 @@ function SkillCard({ skill, onClick }: { skill: (typeof skillCategories)[number]
       <span className={`skill-level font-ui text-xs font-medium`}>
         {skill.level === "working" ? "Working with" : skill.level === "familiar" ? "Familiar" : "Exploring"}
       </span>
-    </div>
+    </a>
   );
 }

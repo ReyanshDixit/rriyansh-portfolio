@@ -56,7 +56,6 @@ export const Card = ({
   title,
   description,
   url,
-  color,
   progress,
   range,
   targetScale,

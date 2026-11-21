@@ -1,10 +1,4 @@
-/terms-of-service /index.html 200
-/terms-of-service/ /index.html 200
-/privacy-policy /index.html 200
-/privacy-policy/ /index.html 200
-/terms /index.html 200
-/terms/ /index.html 200
-/privacy /index.html 200
-/privacy/ /index.html 200
-/tos /index.html 200
-/tos/ /index.html 200
+/skills/* /skills/index.html 200
+/terms /terms-of-service 301
+/tos /terms-of-service 301
+/privacy /privacy-policy 301

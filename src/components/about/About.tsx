@@ -6,7 +6,7 @@ export function About() {
     <SectionWrapper id="about">
       <SectionHeading
         label=""
-        title="Building software with purpose."
+        title="About Reyansh Dixit"
         subtitle=""
         align="center"
         className="mb-12"
@@ -20,17 +20,15 @@ export function About() {
           transition={{ duration: 0.5 }}
           className="about-note"
         >
-          <p className="text-base font-body font-semibold leading-relaxed">
-            I&apos;m Reyansh, a Computer Science student with a strong interest in technology, AI,
-            and software development. I enjoy learning how things work, exploring new technologies,
-            and building projects that solve real-world problems.
+          <p className="text-base font-body font-light leading-relaxed">
+            Reyansh Dixit (founder of iamreyansh.online) is a full-stack website developer, AI agent builder, and custom Telegram bot creator specializing in modern, responsive web experiences and intelligent automation.
           </p>
-          <p className="text-base font-body font-semibold leading-relaxed">
+          <p className="text-base font-body font-light leading-relaxed">
             I&apos;m particularly interested in AI/ML and full-stack development, where I can combine
             problem-solving with creativity to build useful applications. I believe there&apos;s always
             something new to learn, and I enjoy turning what I learn into something practical.
           </p>
-          <p className="text-base font-body font-semibold leading-relaxed">
+          <p className="text-base font-body font-light leading-relaxed">
             Currently, I&apos;m exploring modern technologies, improving my development skills, and
             working on ideas that bring technology and everyday problems together.
           </p>
