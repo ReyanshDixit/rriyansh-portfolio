@@ -53,10 +53,10 @@ export function Hero() {
       >
         <GlassReveal21st />
         <motion.h1 variants={headingContainer} className="hero-name">
-          <motion.span variants={wordVariants}>Reyansh </motion.span>
-          <motion.span variants={wordVariants}>Dixit</motion.span>
+          <motion.span variants={wordVariants}>Building </motion.span>
+          <motion.span variants={wordVariants}>intelligent systems.</motion.span>
         </motion.h1>
-        <p className="hero-role">Full-stack web developer &amp; AI agent builder</p>
+        <p className="hero-role">Full-stack interfaces, AI agents, and thoughtful automation.</p>
 
         <motion.div
           variants={item}

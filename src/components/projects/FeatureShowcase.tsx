@@ -1,7 +1,7 @@
 import { projects } from "@/lib/projects";
 
 export function FeatureShowcase({ onSelectProject }: { onSelectProject: (id: string) => void }) {
-  const flagship = projects.find((project) => project.id === "llm-forge");
+  const flagship = projects.find((project) => project.id === "rag-assistant");
   if (!flagship) return null;
 
   return (
@@ -9,9 +9,9 @@ export function FeatureShowcase({ onSelectProject }: { onSelectProject: (id: str
       <div className="flagship-layout">
         <div className="flagship-copy">
           <span className="flagship-kicker font-display font-bold text-label uppercase text-accent-dark">
-            Recent Project
+            Flagship Project
           </span>
-          <p className="flagship-index font-ui font-semibold text-sm">LLM-Forge</p>
+          <p className="flagship-index font-ui font-semibold text-sm">RAG Assistant</p>
           <h2 className="text-h2">{flagship.name}</h2>
           <p className="flagship-summary text-body text-ink-secondary">{flagship.tagline}</p>
           <ul className="flagship-points">

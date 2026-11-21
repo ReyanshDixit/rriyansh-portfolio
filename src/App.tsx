@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { Cookie, Menu, X } from "lucide-react";
+import { Cookie } from "lucide-react";
 import { Hero } from "@/components/hero/Hero";
 import { About } from "@/components/about/About";
 import { Certificates } from "@/components/certificates/Certificates";
@@ -28,7 +28,6 @@ export default function App() {
   }
   return <Portfolio />;
 }
-
 function projectFromLocation() {
   const id = new URLSearchParams(window.location.search).get("project");
   return id ? getProjectById(id) ?? null : null;
@@ -138,7 +137,6 @@ function Portfolio() {
         </main>
       ) : (
         <>
-          <SiteNavigation />
           <main>
             <Hero />
             <About />
@@ -184,36 +182,3 @@ function Portfolio() {
   );
 }
 
-function SiteNavigation() {
-  const [open, setOpen] = useState(false);
-  const links = [
-    { href: "/#about", label: "About" },
-    { href: "/#skills", label: "Skills" },
-    { href: "/#projects", label: "Projects" },
-    { href: "/#faq", label: "FAQ" },
-    { href: "/#contact", label: "Contact" },
-  ];
-
-  return (
-    <header className="site-nav">
-      <button
-        type="button"
-        className="site-nav-toggle site-nav-toggle-left"
-        aria-label={open ? "Close menu" : "Open menu"}
-        aria-controls="main-navigation"
-        aria-expanded={open}
-        onClick={() => setOpen((value) => !value)}
-      >
-        {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-      </button>
-      <a className="site-nav-brand dock-logo" href="#home" aria-label="Reyansh Dixit, home">
-        <span className="site-nav-brand-mark"><img src="/reyansh-r.webp" alt="" /></span>
-      </a>
-      <nav id="main-navigation" className={open ? "site-nav-links is-open" : "site-nav-links"} aria-label="Main navigation">
-        {links.map((link) => (
-          <a key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</a>
-        ))}
-      </nav>
-    </header>
-  );
-}

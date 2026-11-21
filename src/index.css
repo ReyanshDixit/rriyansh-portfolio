@@ -2384,5 +2384,22 @@ body { font-weight: 250; background: linear-gradient(160deg,#FFFFFF 0%,#D9D9D9);
 .particle-controls button[aria-pressed=true] { background: #FFFFFF; color: #0B0B0B; }
 .particle-controls button[aria-pressed=true] img { filter: none; }
 .particle-panel h2 { grid-column: 1 / -1; text-align: center; overflow-wrap: anywhere; font: 450 clamp(1.2rem,5vw,2rem)/1.15 var(--font-ui); }
+.particle-progress { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .45rem; }
+.particle-progress span { width: .45rem; height: .45rem; border-radius: 999px; background: #6B6B6B; transition: transform .25s ease, background .25s ease; }
+.particle-progress span.is-active { background: #FFFFFF; transform: scale(1.55); }
+.particle-caption { grid-column: 1 / -1; margin: -.45rem auto 0; max-width: 28rem; color: #D9D9D9; text-align: center; font: 300 .9rem/1.45 var(--font-body); }
+body { color: #0B0B0B; }
+.hero-role { color: #1A1A1A; font-weight: 450; }
+.skill-watch-button { background: #0B0B0B; color: #FFFFFF; box-shadow: 0 12px 26px rgb(11 11 11 / .28); }
+.skill-watch-button:hover { background: #333333; }
+.flagship-section { border: 1px solid #333333; box-shadow: 0 18px 42px rgb(11 11 11 / .18); }
 :where(a,button,summary,[role=button]):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .hero-name { max-width: 94vw; font-size: clamp(2.25rem, 12vw, 4rem); line-height: 1.02; text-wrap: balance; }
+  .hero-role { max-width: 19rem; text-wrap: balance; }
+  .particle-panel { grid-template-columns: minmax(0,1fr) 24px; padding: 1rem .7rem; }
+  .particle-stage { height: min(66vw, 280px); }
+  .particle-progress { gap: .34rem; }
+  .particle-progress span { width: .34rem; height: .34rem; }
+}
 .skill-explorer-link { display: inline-block; margin-top: .7rem; text-decoration: underline; text-underline-offset: .22em; font-family: var(--font-ui); }
