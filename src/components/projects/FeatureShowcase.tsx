@@ -1,8 +1,18 @@
-import { projects } from "@/lib/projects";
-
 export function FeatureShowcase({ onSelectProject }: { onSelectProject: (id: string) => void }) {
-  const flagship = projects.find((project) => project.id === "rag-assistant");
-  if (!flagship) return null;
+  void onSelectProject;
+  const flagship = {
+    id: "rag-assistant",
+    name: "RAG Assistant",
+    tagline: "A document-aware AI workspace with chat, agent tools, and connected apps.",
+    github: "https://github.com/rriyansh/RAG-Assistant",
+    cover: "/projects/rag-assistant.jpg",
+    tags: ["Next.js", "Python", "FastAPI", "Chroma"],
+    features: [
+      "Grounded answers over indexed PDFs and URLs",
+      "Chat and Agent modes in one workspace",
+      "Connector actions with reviewed GitHub changes",
+    ],
+  };
 
   return (
     <section className="flagship-section mx-auto my-6 max-w-6xl overflow-hidden rounded-xl md:my-8 md:rounded-2xl">
@@ -15,7 +25,7 @@ export function FeatureShowcase({ onSelectProject }: { onSelectProject: (id: str
           <h2 className="text-h2">{flagship.name}</h2>
           <p className="flagship-summary text-body text-ink-secondary">{flagship.tagline}</p>
           <ul className="flagship-points">
-            {flagship.caseStudy.features.slice(0, 3).map((feature) => (
+            {flagship.features.map((feature) => (
               <li key={feature}><span aria-hidden="true">↗</span>{feature}</li>
             ))}
           </ul>
@@ -25,9 +35,9 @@ export function FeatureShowcase({ onSelectProject }: { onSelectProject: (id: str
             ))}
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <button type="button" onClick={() => onSelectProject(flagship.id)} className="project-source-link text-btn">
-              View case study
-            </button>
+            <a href={flagship.github} target="_blank" rel="noopener noreferrer" className="project-source-link text-btn">
+              Read project
+            </a>
             <a href={flagship.github} target="_blank" rel="noopener noreferrer" className="project-source-link font-ui text-sm">
               View source code
             </a>
