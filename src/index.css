@@ -2376,6 +2376,8 @@ body { font-weight: 250; background: linear-gradient(160deg,#FFFFFF 0%,#D9D9D9);
 .credential-grid p { color: #333333; }
 .skills-catalog, .legal-doc { background: linear-gradient(145deg,#FFFFFF,#D9D9D9); }
 .particle-panel { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0,1fr) 44px; align-items: center; gap: .75rem; padding: clamp(.8rem,3vw,2rem); margin: 1.5rem 0; border-radius: 22px; background: radial-gradient(ellipse at 35% 10%,#333333,#1A1A1A 52%,#0B0B0B); color: #FFFFFF; }
+.skills-grid { width: 100%; max-width: 820px; margin-inline: auto; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.particle-panel { width: 100%; max-width: 760px; margin: 1.5rem auto; justify-items: center; }
 .particle-stage { min-width: 0; height: clamp(225px,46vw,335px); display: grid; place-items: center; }
 .particle-square { position: relative; display: grid; place-items: center; width: min(100%,265px); aspect-ratio: 1; }
 .particle-square img { width: 71.875%; filter: invert(1); }

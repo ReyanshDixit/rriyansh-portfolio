@@ -17,7 +17,7 @@ export function SkillParticles() {
   const form = forms[index];
 
   useEffect(() => {
-    const timer = window.setInterval(() => setIndex((value) => (value + 1) % forms.length), 3200);
+    const timer = window.setInterval(() => setIndex((value) => (value + 1) % forms.length), 2400);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -36,7 +36,7 @@ export function SkillParticles() {
 
     const draw = (now: number) => {
       if (closed || !visible || !points.length) return;
-      progress += previous ? Math.min(50, now - previous) / 1050 : 0;
+      progress += previous ? Math.min(50, now - previous) / 650 : 0;
       previous = now;
       const t = Math.min(1, progress);
       const ease = 1 - (1 - t) ** 3;
