@@ -2440,3 +2440,31 @@ body { color: #0B0B0B; }
   .particle-stage { height: min(66vw, 280px); }
 }
 .skill-explorer-link { display: inline-block; margin-top: .7rem; text-decoration: underline; text-underline-offset: .22em; font-family: var(--font-ui); }
+
+/* Use the landing headline typography for section and project headings. */
+#root :is(h1, h2, h3, h4, h5, h6) {
+  font-family: "Roboto Serif", serif;
+  font-optical-sizing: auto;
+  font-weight: 200;
+  font-style: normal;
+  font-variation-settings: "wdth" 150, "GRAD" 72;
+  overflow-wrap: anywhere;
+}
+
+/* Project summaries and long-form case study copy. */
+#root :is(
+  .project-subtitle,
+  .project-stack-tagline,
+  .project-stack-desc,
+  .flagship-summary,
+  .project-page-kicker,
+  .project-overview-copy > p,
+  .case-study-content :is(p, li, blockquote)
+) {
+  font-family: "DM Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-size: 18px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.5;
+}
