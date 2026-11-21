@@ -12,23 +12,23 @@ export function About() {
         className="mb-12"
       />
 
-      <div className="mx-auto mt-12 max-w-3xl space-y-6 text-center">
+      <div className="mx-auto mt-8 w-full max-w-3xl text-center">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.5 }}
-          className="about-note"
+          className="space-y-5 text-ink-primary [font-family:'Roboto_Serif',serif] font-extralight [font-optical-sizing:auto] [font-variation-settings:'wdth'_150,'GRAD'_72] [&>p]:max-w-none [&>p]:[font-family:inherit] [&>p]:text-base [&>p]:leading-[1.75] lg:[&>p]:text-lg"
         >
-          <p className="text-base font-body font-light leading-relaxed">
+          <p>
             Reyansh Dixit (founder of iamreyansh.online) is a full-stack website developer, AI agent builder, and custom Telegram bot creator specializing in modern, responsive web experiences and intelligent automation.
           </p>
-          <p className="text-base font-body font-light leading-relaxed">
+          <p>
             I&apos;m particularly interested in AI/ML and full-stack development, where I can combine
             problem-solving with creativity to build useful applications. I believe there&apos;s always
             something new to learn, and I enjoy turning what I learn into something practical.
           </p>
-          <p className="text-base font-body font-light leading-relaxed">
+          <p>
             Currently, I&apos;m exploring modern technologies, improving my development skills, and
             working on ideas that bring technology and everyday problems together.
           </p>
