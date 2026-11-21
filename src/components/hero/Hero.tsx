@@ -1,4 +1,3 @@
-import { GlassReveal21st } from "@/components/ui/liquid-glass-logo-reveal";
 import { motion } from "framer-motion";
 
 const container = {
@@ -18,36 +17,26 @@ const item = {
   },
 };
 
-const wordVariants = {
-  hidden: { opacity: 0, y: 28, filter: "blur(8px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const },
-  },
-};
-
-const headingContainer = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.09, delayChildren: 0.2 },
-  },
-};
-
 export function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center px-4 md:px-6 pt-24 pb-20 overflow-hidden"
+      className="relative flex min-h-svh flex-col items-center overflow-hidden px-4 pb-12 pt-4 sm:px-6 sm:pb-16 sm:pt-6"
     >
+      <img
+        src="/hero-banner.jpg"
+        alt="Metallic R monogram with a violet glow"
+        width={1536}
+        height={512}
+        fetchPriority="high"
+        className="mb-4 block aspect-[1.85/1] h-auto w-full max-w-[1440px] rounded-2xl object-cover shadow-[0_14px_40px_rgba(11,11,11,0.18)] sm:mb-6 sm:aspect-[3/1] sm:rounded-3xl"
+      />
       <motion.div
         variants={container}
         initial="hidden"
         animate="visible"
         className="relative z-10 w-full max-w-hero mx-auto flex flex-col items-center text-center"
       >
-        <GlassReveal21st />
         <h1 className="hero-headline">Building intelligent systems.</h1>
         <p className="hero-role">I build polished web experiences, AI agents, and automation tools that turn ideas into useful products.</p>
 
