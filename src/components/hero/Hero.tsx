@@ -52,9 +52,9 @@ export function Hero() {
         className="relative z-10 w-full max-w-hero mx-auto flex flex-col items-center text-center"
       >
         <GlassReveal21st />
-        <motion.h1 variants={headingContainer} className="hero-name">
+        <motion.h1 variants={headingContainer} className="hero-name rubik-fade-title">
           <motion.span variants={wordVariants}>Building </motion.span>
-          <motion.span variants={wordVariants}>intelligent systems.</motion.span>
+          <motion.span variants={wordVariants} className="hero-name-highlight">intelligent systems.</motion.span>
         </motion.h1>
         <p className="hero-role">Full-stack interfaces, AI agents, and thoughtful automation.</p>
 
