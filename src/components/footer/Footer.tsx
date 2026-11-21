@@ -20,7 +20,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="flex items-center justify-center min-h-10 px-3 rounded-lg font-ui text-sm glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
+                className="social-action-button"
               >GitHub
               </a>
               <a
@@ -28,7 +28,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="flex items-center justify-center min-h-10 px-3 rounded-lg font-ui text-sm glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
+                className="social-action-button"
               >LinkedIn
               </a>
               <a
@@ -36,13 +36,13 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LeetCode"
-                className="flex items-center justify-center min-h-10 px-3 rounded-lg font-ui text-sm glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-colors"
+                className="social-action-button"
               >LeetCode
               </a>
               <a
                 href={`mailto:${PERSONAL.email}`}
                 aria-label="Email"
-                className="flex items-center justify-center min-h-10 px-3 rounded-lg font-ui text-sm glass border border-line/40 text-ink-secondary hover:text-accent hover:border-accent/30 transition-all"
+                className="social-action-button"
               >Email
               </a>
             </div>

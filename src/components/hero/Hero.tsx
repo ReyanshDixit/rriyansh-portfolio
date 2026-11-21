@@ -1,7 +1,5 @@
 import { GlassReveal21st } from "@/components/ui/liquid-glass-logo-reveal";
 import { motion } from "framer-motion";
-import { PERSONAL } from "@/lib/constants";
-import { ShinyBordersButton } from "@/components/ui/shiny-borders-button";
 
 const container = {
   hidden: { opacity: 0 },
@@ -50,56 +48,22 @@ export function Hero() {
         className="relative z-10 w-full max-w-hero mx-auto flex flex-col items-center text-center"
       >
         <GlassReveal21st />
-        <p className="hero-role">Full-stack AI agent</p>
+        <p className="hero-role">Full-stack AI agents and automation</p>
 
         <motion.div
           variants={item}
           className="mt-10 sm:mt-12 flex items-center"
         >
-          <ShinyBordersButton
-            className="[&>span]:px-5 group"
+          <button
+            type="button"
+            className="hero-project-button"
             onClick={() => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })}
           >
             View Projects
-          </ShinyBordersButton>
+          </button>
         </motion.div>
 
-        <motion.div
-          variants={item}
-          className="mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-4 sm:gap-6"
-        >
-          <SocialLink href={PERSONAL.github} label="GitHub" />
-          <SocialLink href={PERSONAL.linkedin} label="LinkedIn" />
-          <SocialLink href={PERSONAL.leetcode} label="LeetCode" />
-          <SocialLink href={`mailto:${PERSONAL.email}`} label="Email" />
-        </motion.div>
-
-        <motion.div
-          variants={item}
-          className="mt-10 sm:mt-12 inline-flex items-center gap-2 text-sm text-ink-muted"
-        >
-        </motion.div>
       </motion.div>
     </section>
-  );
-}
-
-function SocialLink({
-  href,
-  label,
-}: {
-  href: string;
-  label: string;
-}) {
-  return (
-    <a
-      href={href}
-      target={href.startsWith("mailto:") ? undefined : "_blank"}
-      rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-      aria-label={label}
-      className="flex items-center justify-center min-h-11 px-3 rounded-xl glass border border-line/50 font-ui text-sm text-ink-secondary hover:text-accent hover:border-accent/30 transition-all duration-200 hover:scale-105"
-    >
-      {label}
-    </a>
   );
 }
