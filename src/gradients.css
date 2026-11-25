@@ -1,0 +1,41 @@
+/* Reusable multi-stop gradient bars. Apply .gradient-bar plus one palette class. */
+.gradient-bar {
+  width: 100%;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.ephemeral-sky {
+  background-image:
+    linear-gradient(to right, #FFFFFF 0%, #E0F7FA 25%, #80DEEA 50%, #00E5FF 75%, #00E5FF 100%),
+    radial-gradient(ellipse at 50% 120%, rgb(0 229 255 / 0.32), transparent 70%);
+  background-blend-mode: normal, screen;
+}
+
+.warm-citrus-coral {
+  background-image:
+    linear-gradient(to right, #FFFDE7 0%, #FFECB3 25%, #FFAB91 50%, #FF8A80 75%, #FF8A80 100%),
+    radial-gradient(ellipse at 50% 120%, rgb(255 138 128 / 0.3), transparent 70%);
+  background-blend-mode: normal, screen;
+}
+
+.deep-ocean {
+  background-image:
+    linear-gradient(to right, #E1F5FE 0%, #81D4FA 25%, #1E88E5 50%, #7C4DFF 75%, #7C4DFF 100%),
+    radial-gradient(ellipse at 50% 120%, rgb(124 77 255 / 0.35), transparent 70%);
+  background-blend-mode: normal, screen;
+}
+
+.earthy-green {
+  background-image:
+    linear-gradient(to right, #F9FBE7 0%, #DCEDC8 25%, #A5D6A7 50%, #4CAF50 75%, #4CAF50 100%),
+    radial-gradient(ellipse at 50% 120%, rgb(76 175 80 / 0.3), transparent 70%);
+  background-blend-mode: normal, screen;
+}
+
+.dusk-night {
+  background-image:
+    linear-gradient(to right, #F3E5F5 0%, #CE93D8 25%, #4FC3F7 50%, #3949AB 75%, #3949AB 100%),
+    radial-gradient(ellipse at 50% 120%, rgb(57 73 171 / 0.35), transparent 70%);
+  background-blend-mode: normal, screen;
+}
