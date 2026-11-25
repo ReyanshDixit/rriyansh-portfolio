@@ -27,127 +27,123 @@
   line-gap-override: 0%;
 }
 
-@layer base {
-  :root {
-    --font-ui: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-body: var(--font-ui);
-    --font-display: var(--font-ui);
-    --font-editorial: 'Playfair Display', 'Playfair Display Fallback', Georgia, serif;
+:root {
+  --font-ui: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: var(--font-ui);
+  --font-display: var(--font-ui);
+  --font-editorial: 'Playfair Display', 'Playfair Display Fallback', Georgia, serif;
 
-    /* Responsive type tokens; clamp keeps the requested ranges fluid. */
-    --type-header-size: clamp(18px, 1.1rem + 0.1vw, 20px);
-    --type-editorial-size: clamp(22px, 1.3rem + 0.1vw, 24px);
-    --type-card-title-size: clamp(15px, 0.9rem + 0.1vw, 16px);
-    --type-body-size: clamp(14px, 0.85rem + 0.1vw, 15px);
-    --type-promo-size: clamp(13px, 0.8rem + 0.1vw, 14px);
-    --type-subtitle-size: clamp(12px, 0.75rem + 0.1vw, 13px);
-    --type-bottom-nav-size: clamp(10px, 0.625rem + 0.1vw, 11px);
-  }
-
-  body {
-    font-family: var(--font-body);
-    font-size: var(--type-body-size);
-    font-stretch: 100%;
-    line-height: 1.4;
-  }
-
-  button,
-  input,
-  select,
-  textarea,
-  label {
-    font-family: var(--font-ui);
-    font-stretch: 100%;
-  }
+  /* Responsive type tokens; clamp keeps the requested ranges fluid. */
+  --type-header-size: clamp(18px, 1.1rem + 0.1vw, 20px);
+  --type-editorial-size: clamp(22px, 1.3rem + 0.1vw, 24px);
+  --type-card-title-size: clamp(15px, 0.9rem + 0.1vw, 16px);
+  --type-body-size: clamp(14px, 0.85rem + 0.1vw, 15px);
+  --type-promo-size: clamp(13px, 0.8rem + 0.1vw, 14px);
+  --type-subtitle-size: clamp(12px, 0.75rem + 0.1vw, 13px);
+  --type-bottom-nav-size: clamp(10px, 0.625rem + 0.1vw, 11px);
 }
 
-@layer components {
-  .type-header {
-    font-family: var(--font-ui);
-    font-size: var(--type-header-size);
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-  }
+body {
+  font-family: var(--font-body);
+  font-size: var(--type-body-size);
+  font-stretch: 100%;
+  line-height: 1.4;
+}
 
-  .type-editorial-heading {
-    font-family: var(--font-editorial);
-    font-size: var(--type-editorial-size);
-    font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-  }
+button,
+input,
+select,
+textarea,
+label {
+  font-family: var(--font-ui);
+  font-stretch: 100%;
+}
 
-  .type-product-title {
-    font-family: var(--font-ui);
-    font-size: var(--type-card-title-size);
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-  }
+.type-header {
+  font-family: var(--font-ui);
+  font-size: var(--type-header-size);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
 
-  .type-body {
-    font-family: var(--font-ui);
-    font-size: var(--type-body-size);
-    font-weight: 400;
-    line-height: 1.4;
-    letter-spacing: 0;
-  }
+.type-editorial-heading {
+  font-family: var(--font-editorial);
+  font-size: var(--type-editorial-size);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
 
-  .type-promo {
-    font-family: var(--font-ui);
-    font-size: var(--type-promo-size);
-    font-weight: 600;
-    line-height: 1.3;
-  }
+.type-product-title {
+  font-family: var(--font-ui);
+  font-size: var(--type-card-title-size);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
 
-  .type-promo strong,
-  .type-promo b {
-    font-weight: 700;
-  }
+.type-body {
+  font-family: var(--font-ui);
+  font-size: var(--type-body-size);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
 
-  .type-subtitle {
-    font-family: var(--font-ui);
-    font-size: var(--type-subtitle-size);
-    font-weight: 500;
-    line-height: 1.3;
-  }
+.type-promo {
+  font-family: var(--font-ui);
+  font-size: var(--type-promo-size);
+  font-weight: 600;
+  line-height: 1.3;
+}
 
-  .type-bottom-nav {
-    font-family: var(--font-ui);
-    font-size: var(--type-bottom-nav-size);
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: 0.01em;
-  }
+.type-promo strong,
+.type-promo b {
+  font-weight: 700;
+}
 
-  .type-bottom-nav[aria-current='page'],
-  .type-bottom-nav.is-active {
-    font-weight: 600;
-  }
+.type-subtitle {
+  font-family: var(--font-ui);
+  font-size: var(--type-subtitle-size);
+  font-weight: 500;
+  line-height: 1.3;
+}
 
-  /* Existing project cards use the editorial display style; keep the rest of
-     the portfolio's headings and navigation on the primary UI family. */
-  .project-editorial-card .project-card-title {
-    font-family: var(--font-editorial);
-    font-size: var(--type-editorial-size);
-    font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-  }
+.type-bottom-nav {
+  font-family: var(--font-ui);
+  font-size: var(--type-bottom-nav-size);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
 
-  .project-card-title:not(.project-editorial-card .project-card-title) {
-    font-family: var(--font-ui);
-    font-size: var(--type-card-title-size);
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-  }
+.type-bottom-nav[aria-current='page'],
+.type-bottom-nav.is-active {
+  font-weight: 600;
+}
 
-  .project-tag {
-    font-family: var(--font-ui);
-    font-size: var(--type-subtitle-size);
-    font-weight: 500;
-    line-height: 1.3;
-  }
+/* Standard product-card title styling. */
+.project-card-title {
+  font-family: var(--font-ui);
+  font-size: var(--type-card-title-size);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* Existing editorial project cards retain their distinct display treatment. */
+.project-editorial-card .project-card-title {
+  font-family: var(--font-editorial);
+  font-size: var(--type-editorial-size);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.project-tag {
+  font-family: var(--font-ui);
+  font-size: var(--type-subtitle-size);
+  font-weight: 500;
+  line-height: 1.3;
 }
