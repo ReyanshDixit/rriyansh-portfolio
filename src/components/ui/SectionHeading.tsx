@@ -75,7 +75,7 @@ export function SectionHeading({
           variants={titleVariants}
           viewport={{ once: true, margin: "-60px" }}
           aria-label={subtitle}
-          className="font-body text-body text-ink-secondary max-w-2xl"
+          className="type-subhead max-w-2xl"
         >
           {subtitleWords.map((word, index) => (
             <motion.span

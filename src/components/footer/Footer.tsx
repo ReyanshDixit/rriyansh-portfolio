@@ -2,7 +2,7 @@ import { PERSONAL } from "@/lib/constants";
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-line/40 bg-bg-elevated/30">
+    <footer className="relative border-t border-white/15 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-16">
         <div className="space-y-2">
           <h3 className="font-display text-lg font-bold text-ink-primary">{PERSONAL.name}</h3>

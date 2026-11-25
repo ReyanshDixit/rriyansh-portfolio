@@ -18,7 +18,7 @@ export function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.5 }}
-          className="space-y-5 text-ink-primary [font-family:'Roboto_Serif',serif] font-extralight [font-optical-sizing:auto] [font-variation-settings:'wdth'_150,'GRAD'_72] [&>p]:max-w-none [&>p]:[font-family:inherit] [&>p]:text-base [&>p]:leading-[1.75] lg:[&>p]:text-lg"
+          className="space-y-5 [&>p]:max-w-none"
         >
           <p>
             Reyansh Dixit (founder of iamreyansh.online) is a full-stack website developer, AI agent builder, and custom Telegram bot creator specializing in modern, responsive web experiences and intelligent automation.

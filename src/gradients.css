@@ -40,13 +40,20 @@
   background-blend-mode: normal, screen;
 }
 
-/*
- * Page atmosphere: a fixed, isolated background that cross-fades through the
- * three palette stages without competing with foreground content. The orbs
- * are deliberately oversized and diffuse so their color reads as ambient light.
- */
-body {
-  background: #FFFFFF;
+/* Sampled from the supplied sky gradient: navy at the top, pale blue at the bottom. */
+html {
+  background-color: #000d32;
+}
+
+body,
+#home,
+#root {
+  background-image: none;
+  background-color: transparent;
+}
+
+body::before {
+  display: none;
 }
 
 .site-atmosphere {
@@ -55,106 +62,51 @@ body {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background: #FFFFFF;
+  background-color: #000d32;
+  background-image: linear-gradient(
+    180deg,
+    #000d32 0%,
+    #00153a 8%,
+    #072144 16%,
+    #163054 25%,
+    #284469 35%,
+    #3e5d83 45%,
+    #54769b 55%,
+    #6b90b4 65%,
+    #81a9c8 75%,
+    #94bed7 85%,
+    #a0cae2 93%,
+    #a9d3e9 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 118%;
+  background-position: center calc(var(--scroll, 0) * -9%);
 }
 
-.site-atmosphere::before,
-.site-atmosphere::after,
-.site-orb,
-.site-diamond {
-  position: absolute;
-  display: block;
-  width: 72vmax;
-  height: 72vmax;
-  border-radius: 50%;
-  filter: blur(110px);
-  transform: translate3d(0, 0, 0);
-  will-change: opacity, transform;
-}
-
-/* Stage 1 — Ephemeral Sky */
-.site-atmosphere::before {
-  top: -32vmax;
-  left: -22vmax;
-  content: "";
-  background: radial-gradient(circle, #FFFFFF 0%, #E0F7FA 36%, #80DEEA 64%, #00E5FF 100%);
-  animation: atmosphere-sky 30s ease-in-out infinite;
-}
-
-/* Stage 2 — Deep Ocean */
 .site-atmosphere::after {
-  right: -26vmax;
-  bottom: -34vmax;
   content: "";
-  background: radial-gradient(circle, #E1F5FE 0%, #81D4FA 38%, #1E88E5 70%, #7C4DFF 100%);
-  animation: atmosphere-ocean 30s ease-in-out infinite;
+  position: absolute;
+  inset: -18%;
+  background: radial-gradient(
+    46% 34% at calc(48% + (var(--scroll, 0) * 6%)) calc(16% + (var(--scroll, 0) * 48%)),
+    rgb(255 255 255 / 0.14),
+    transparent 68%
+  );
 }
 
-/* Stage 3 — Dusk to Night */
-.site-orb-one {
-  right: -22vmax;
-  top: -30vmax;
-  background: radial-gradient(circle, #F3E5F5 0%, #CE93D8 38%, #4FC3F7 68%, #3949AB 100%);
-  animation: atmosphere-dusk 30s ease-in-out infinite;
+.project-page-overlay {
+  background: transparent;
 }
 
-/* A secondary sky light preserves soft depth between cross-fades. */
-.site-orb-two {
-  bottom: -46vmax;
-  left: 8%;
-  width: 58vmax;
-  height: 58vmax;
-  background: radial-gradient(circle, #FFFFFF 0%, #E0F7FA 48%, #80DEEA 100%);
-  animation: atmosphere-sky-detail 30s ease-in-out infinite;
-}
-
-.site-diamond {
-  top: 34%;
-  left: 37%;
-  width: 34vmax;
-  height: 34vmax;
-  background: radial-gradient(circle, rgb(255 255 255 / 0.84) 0%, rgb(224 247 250 / 0.54) 55%, transparent 78%);
-  filter: blur(96px);
-  animation: atmosphere-light 30s ease-in-out infinite;
-}
-
-@keyframes atmosphere-sky {
-  0%, 14%, 100% { opacity: 0.30; transform: translate3d(0, 0, 0) scale(1); }
-  36%, 78% { opacity: 0.04; transform: translate3d(5%, 4%, 0) scale(1.08); }
-}
-
-@keyframes atmosphere-ocean {
-  0%, 16%, 100% { opacity: 0.03; transform: translate3d(0, 2%, 0) scale(1); }
-  42%, 55% { opacity: 0.25; transform: translate3d(-4%, -3%, 0) scale(1.05); }
-  76% { opacity: 0.07; transform: translate3d(-7%, -1%, 0) scale(1.08); }
-}
-
-@keyframes atmosphere-dusk {
-  0%, 48%, 100% { opacity: 0.03; transform: translate3d(0, 0, 0) scale(1); }
-  74%, 86% { opacity: 0.22; transform: translate3d(-5%, 4%, 0) scale(1.06); }
-}
-
-@keyframes atmosphere-sky-detail {
-  0%, 22%, 100% { opacity: 0.18; transform: translate3d(0, 0, 0) scale(1); }
-  48%, 78% { opacity: 0.05; transform: translate3d(4%, -5%, 0) scale(1.1); }
-}
-
-@keyframes atmosphere-light {
-  0%, 100% { opacity: 0.18; transform: translate3d(0, 0, 0) scale(1); }
-  50% { opacity: 0.06; transform: translate3d(4%, -4%, 0) scale(1.12); }
+footer {
+  background: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-atmosphere::before,
-  .site-atmosphere::after,
-  .site-orb,
-  .site-diamond {
-    animation: none;
+  .site-atmosphere {
+    background-position: center top;
   }
-
-  .site-atmosphere::before { opacity: 0.30; }
-  .site-atmosphere::after,
-  .site-orb-one { opacity: 0.03; }
-  .site-orb-two { opacity: 0.18; }
-  .site-diamond { opacity: 0.18; }
+  .site-atmosphere::after {
+    display: none;
+  }
 }

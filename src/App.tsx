@@ -15,6 +15,60 @@ import { getProjectById, type Project } from "@/lib/projects";
 import { reportVisit } from "@/lib/visit";
 import { SkillsCatalog } from "@/components/skills/SkillsCatalog";
 
+const INK_SKIP = ".glass, .glass-strong, .particle-panel, .credential-grid, .faq-item, .project-stack-card, .skills-catalog, .legal-doc, .flagship-section, button, .hero-project-button";
+
+function useGradientInk() {
+  useEffect(() => {
+    const root = document.documentElement;
+    const bright = "#f7fbff";
+    const deep = "#07111c";
+    let frame = 0;
+
+    const paint = () => {
+      frame = 0;
+      const overlay = document.querySelector<HTMLElement>(".project-page-overlay");
+      const scrollingOverlay = overlay && overlay.scrollHeight > overlay.clientHeight + 8;
+      const max = scrollingOverlay
+        ? overlay.scrollHeight - overlay.clientHeight
+        : document.documentElement.scrollHeight - window.innerHeight;
+      const current = scrollingOverlay ? overlay.scrollTop : window.scrollY;
+      const progress = max > 0 ? Math.min(1, Math.max(0, current / max)) : 0;
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        root.style.setProperty("--scroll", progress.toFixed(4));
+      }
+
+      const height = window.innerHeight || 1;
+      document.querySelectorAll<HTMLElement>("h1, h2, h3, h4, h5, h6, p, li, .type-subhead, .hero-role, .text-label").forEach((el) => {
+        if (el.closest(INK_SKIP)) {
+          el.style.removeProperty("color");
+          return;
+        }
+        const rect = el.getBoundingClientRect();
+        if (rect.bottom < -40 || rect.top > height + 40) return;
+        const y = (rect.top + Math.min(rect.height, 28) * 0.5) / height;
+        const next = y < 0.53 ? bright : deep;
+        if (el.style.color !== next) el.style.color = next;
+      });
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+
+    paint();
+    document.addEventListener("scroll", schedule, { passive: true, capture: true });
+    window.addEventListener("resize", schedule);
+    const observer = new MutationObserver(schedule);
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      document.removeEventListener("scroll", schedule, true);
+      window.removeEventListener("resize", schedule);
+      observer.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+}
+
 export default function App() {
   useEffect(() => {
     reportVisit();
@@ -48,6 +102,7 @@ function Portfolio() {
   const skillsOpen = isSkillsPath();
   const skillFocus = focusFromPath() ?? new URLSearchParams(window.location.search).get("focus");
   const [bodyLocked, setBodyLocked] = useState(false);
+  useGradientInk();
   const [showCookieNotice, setShowCookieNotice] = useState(
     () => !document.cookie.split("; ").some((cookie) => cookie.startsWith("portfolio-cookie-notice=")),
   );
@@ -126,11 +181,7 @@ function Portfolio() {
 
   return (
     <div className="relative isolate min-h-screen bg-transparent text-ink-primary rubik">
-      <div className="site-atmosphere" aria-hidden="true">
-        <span className="site-orb site-orb-one" />
-        <span className="site-orb site-orb-two" />
-        <span className="site-diamond" />
-      </div>
+      <div className="site-atmosphere" aria-hidden="true" />
       {skillsOpen ? (
         <main className="skill-detail-view">
           <SkillsCatalog focus={skillFocus} />
