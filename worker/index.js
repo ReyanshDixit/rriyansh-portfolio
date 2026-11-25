@@ -2,16 +2,23 @@ const BOT_UA = /bot|crawl|spider|slurp|preview|facebookexternalhit|facebot|whats
 
 function cookieValue(header, name) {
   const match = (header || "").match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`));
-  return match ? decodeURIComponent(match[1]) : "";
+  if (!match) return "";
+
+  try {
+    return decodeURIComponent(match[1]);
+  } catch {
+    // Ignore malformed cookie encoding rather than failing the request.
+    return "";
+  }
 }
 
-function networkLabel(body) {
-  const type = String(body.connectionType || "").toLowerCase();
+function networkLabel(body = {}) {
+  const type = String(body?.connectionType || "").toLowerCase();
   if (type === "cellular") return "Mobile data";
   if (type === "wifi") return "Wi-Fi";
   if (type === "ethernet") return "Office / wired network";
   if (type === "bluetooth") return "Bluetooth tether";
-  if (body.mobile) return "Mobile data (browser did not confirm Wi-Fi)";
+  if (body?.mobile) return "Mobile data (browser did not confirm Wi-Fi)";
   if (type) return type;
   return "Not shared by the browser";
 }
@@ -44,9 +51,12 @@ async function handleVisit(request, env) {
 
   let body = {};
   try {
-    body = await request.json();
+    const parsedBody = await request.json();
+    if (parsedBody && typeof parsedBody === "object" && !Array.isArray(parsedBody)) {
+      body = parsedBody;
+    }
   } catch {
-    body = {};
+    // Invalid or empty JSON: continue with safe defaults.
   }
 
   const cf = request.cf || {};
@@ -59,7 +69,7 @@ async function handleVisit(request, env) {
     `Place: ${place}`,
     cf.latitude && cf.longitude ? `Near: ${cf.latitude}, ${cf.longitude}` : "",
     `Network: ${networkLabel(body)}`,
-    body.effectiveType ? `Speed hint: ${body.effectiveType}` : "",
+    body.effectiveType ? `Speed hint: ${String(body.effectiveType).slice(0, 40)}` : "",
     cf.asOrganization ? `Provider: ${cf.asOrganization}` : "",
     `Page: ${String(body.path || "/").slice(0, 180)}`,
     body.referrer ? `From: ${String(body.referrer).slice(0, 180)}` : "From: direct",
