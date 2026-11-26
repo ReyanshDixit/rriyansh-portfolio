@@ -13,7 +13,7 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
     <SectionWrapper id="contact">
       <div className="portfolio-copy">
         {standalone ? <h1>Here are the options to connect with me.</h1> :
-          <h2><a href="/contact">Here are the options to connect with me.</a></h2>}
+          <h2><a className="contact-heading-link" href="/contact">Here are the options to connect with me.</a></h2>}
         <ul className="contact-lines">
           {contacts.map(([brand, label, href]) => (
             <li key={brand}><a className="icon-link" href={href}><BrandLogo brand={brand} className="link-mark" />{label}</a></li>
