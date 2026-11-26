@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { PERSONAL } from "@/lib/constants";
-import { SectionWrapper, SectionHeading } from "@/components/ui/SectionHeading";
+import { SectionWrapper } from "@/components/ui/SectionHeading";
 
 const contacts = [
   { label: "LinkedIn", href: PERSONAL.linkedin },
@@ -9,10 +9,13 @@ const contacts = [
   { label: "LeetCode", href: PERSONAL.leetcode },
 ];
 
-export function Contact() {
+export function Contact({ standalone = false }: { standalone?: boolean }) {
   return (
     <SectionWrapper id="contact">
-      <SectionHeading label="Connect" title="Have an idea? Say hello." subtitle="The fastest way to reach me is right here." />
+      <div className="portfolio-copy">
+        {standalone ? <h1>Here are the options to connect with me.</h1> :
+          <h2><a href="/contact">Here are the options to connect with me.</a></h2>}
+      </div>
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}

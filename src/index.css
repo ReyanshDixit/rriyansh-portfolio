@@ -2834,3 +2834,32 @@ footer {
     display: none;
   }
 }
+
+
+.portfolio-copy {
+  width: min(100%, 62ch);
+  margin-inline: auto;
+  font: 400 1rem/1.5 var(--font-body);
+  text-align: left;
+}
+.portfolio-copy :is(h1, h2, h3, p) {
+  max-width: none;
+  margin: 0;
+  font: inherit;
+  letter-spacing: normal;
+  text-align: inherit;
+}
+.portfolio-copy :is(h1, h2, h3) {
+  font-weight: 600;
+  line-height: 1.2;
+}
+.portfolio-copy > * + *, .portfolio-copy article > * + * {
+  margin-top: 0.8em;
+}
+.portfolio-copy :is(h2, h3) a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+@media (min-width: 1024px) {
+  .portfolio-copy { font-size: 150%; }
+}

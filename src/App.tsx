@@ -1,17 +1,14 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect } from "react";
 import { Cookie } from "lucide-react";
 import { Hero } from "@/components/hero/Hero";
 import { About } from "@/components/about/About";
 import { Certificates } from "@/components/certificates/Certificates";
 import { Skills } from "@/components/skills/Skills";
 import { Projects } from "@/components/projects/Projects";
-import { FeatureShowcase } from "@/components/projects/FeatureShowcase";
-import { ProjectCaseStudy } from "@/components/projects/ProjectCaseStudy";
 import { Contact } from "@/components/contact/Contact";
 import { Footer } from "@/components/footer/Footer";
 import { FAQSection } from "@/components/faq/FAQSection";
 import { LegalPage } from "@/components/legal/LegalPage";
-import { getProjectById, type Project } from "@/lib/projects";
 import { reportVisit } from "@/lib/visit";
 import { SkillsCatalog } from "@/components/skills/SkillsCatalog";
 
@@ -82,11 +79,6 @@ export default function App() {
   }
   return <Portfolio />;
 }
-function projectFromLocation() {
-  const id = new URLSearchParams(window.location.search).get("project");
-  return id ? getProjectById(id) ?? null : null;
-}
-
 function isSkillsPath(path = window.location.pathname) {
   const clean = path.replace(/\/+$/, "") || "/";
   return clean === "/skills" || clean.startsWith("/skills/");
@@ -98,87 +90,23 @@ function focusFromPath(path = window.location.pathname) {
 }
 
 function Portfolio() {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const skillsOpen = isSkillsPath();
   const skillFocus = focusFromPath() ?? new URLSearchParams(window.location.search).get("focus");
-  const [bodyLocked, setBodyLocked] = useState(false);
   useGradientInk();
   const [showCookieNotice, setShowCookieNotice] = useState(
     () => !document.cookie.split("; ").some((cookie) => cookie.startsWith("portfolio-cookie-notice=")),
   );
 
-  const scrollY = useRef(0);
-
   useEffect(() => {
-    if (!bodyLocked) return;
-    scrollY.current = window.scrollY;
-    const html = document.documentElement;
-    const previousHtml = html.style.overflow;
-    const previousBody = document.body.style.overflow;
-    html.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-    return () => {
-      html.style.overflow = previousHtml;
-      document.body.style.overflow = previousBody;
-      window.scrollTo(0, scrollY.current);
+    if (!skillsOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") window.location.assign("/#skills");
     };
-  }, [bodyLocked]);
-
-  const applyProject = useCallback((project: Project | null) => {
-    setSelectedProject(project);
-    setBodyLocked(Boolean(project));
-  }, []);
-
-  const handleSelectProject = (id: string) => {
-    const project = getProjectById(id);
-    if (!project) return;
-    const url = new URL(window.location.href);
-    url.searchParams.set("project", id);
-    history.pushState({ portfolioProject: id }, "", `${url.pathname}${url.search}${url.hash}`);
-    applyProject(project);
-  };
-
-  const handleCloseCaseStudy = () => {
-    const state = history.state as { portfolioProject?: string } | null;
-    if (state?.portfolioProject) {
-      history.back();
-      return;
-    }
-    const url = new URL(window.location.href);
-    if (url.searchParams.has("project")) {
-      url.searchParams.delete("project");
-      history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
-    }
-    applyProject(null);
-  };
-
-  const closeRef = useRef(handleCloseCaseStudy);
-  closeRef.current = handleCloseCaseStudy;
-
-  useEffect(() => {
-    applyProject(projectFromLocation());
-
-    const onPop = () => {
-      applyProject(projectFromLocation());
-
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        if (skillsOpen) {
-          window.location.assign("/#skills");
-        } else {
-          closeRef.current();
-        }
-      }
-    };
-    window.addEventListener("popstate", onPop);
     window.addEventListener("keydown", onKey);
-    return () => {
-      window.removeEventListener("popstate", onPop);
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [applyProject, skillsOpen]);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [skillsOpen]);
 
+  const path = window.location.pathname.replace(/\/+$/, "");
   return (
     <div className="relative isolate min-h-screen bg-transparent text-ink-primary rubik">
       <div className="site-atmosphere" aria-hidden="true" />
@@ -186,24 +114,28 @@ function Portfolio() {
         <main className="skill-detail-view">
           <SkillsCatalog focus={skillFocus} />
         </main>
+      ) : path === "/certificates" ? (
+        <main><Certificates /><a className="block p-4 underline" href="/#certificates">Back to portfolio</a></main>
+      ) : path === "/contact" ? (
+        <main><Contact standalone /><a className="block p-4 underline" href="/#contact">Back to portfolio</a></main>
       ) : (
         <>
           <main>
             <Hero />
-            <About />
-            <Certificates />
             <Skills />
-            <Projects onSelectProject={handleSelectProject} />
-            <FeatureShowcase onSelectProject={handleSelectProject} />
-            <FAQSection />
+            <Projects />
+            <section id="certificates" className="site-section">
+              <div className="portfolio-copy"><h2><a href="/certificates">Here are my certificates.</a></h2></div>
+            </section>
             <Contact />
+            <About />
+            <FAQSection />
           </main>
 
           <Footer />
         </>
       )}
 
-      <ProjectCaseStudy project={selectedProject} onClose={handleCloseCaseStudy} />
 
       {showCookieNotice && (
         <aside

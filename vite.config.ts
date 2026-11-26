@@ -6,6 +6,8 @@ import { skillCategories } from './src/lib/skills';
 
 const site = 'https://iamreyansh.online';
 const pages = [
+  { path: 'certificates', title: 'Certificates', description: 'Here are my certificates.' },
+  { path: 'contact', title: 'Contact', description: 'Here are the options to connect with me.' },
   { path: 'skills', title: 'Technical skills', description: 'Explore the frontend, backend, cloud and AI tools Reyansh Dixit uses to build websites and intelligent automation.' },
   { path: 'privacy-policy', title: 'Privacy Policy', description: 'How this portfolio handles visits, cookies and contact information.' },
   { path: 'terms-of-service', title: 'Terms of Service', description: 'Terms for using the portfolio of Reyansh Dixit.' },
@@ -28,7 +30,7 @@ function routePages(): Plugin {
           .replace(/((?:name|property)="(?:og:title|twitter:title)" content=")[^"]*/g, '$1' + name)
           .replace(/((?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*/g, '$1' + description)
           .replace(/(rel="canonical" href="|property="og:url" content=")[^"]+/g, '$1' + url)
-          .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, `<div id="root"><main><a href="/#skills">Portfolio</a><h1>${title}</h1><p>${description}</p>${overview}</main></div>`);
+          .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, `<div id="root"><main><a href="/">Portfolio</a><h1>${title}</h1><p>${description}</p>${overview}</main></div>`);
         mkdirSync(`dist/${path}`, { recursive: true });
         writeFileSync(`dist/${path}/index.html`, html);
       }
