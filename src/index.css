@@ -2766,7 +2766,7 @@ textarea,
 
 /* Sampled from the supplied sky gradient: navy at the top, pale blue at the bottom. */
 html {
-  background-color: #000d32;
+  background-color: #a9d3e9;
 }
 
 body,
@@ -2786,7 +2786,7 @@ body::before {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background-color: #000d32;
+  background-color: #a9d3e9;
   background-image: linear-gradient(
     180deg,
     #000d32 0%,
@@ -2803,8 +2803,8 @@ body::before {
     #a9d3e9 100%
   );
   background-repeat: no-repeat;
-  background-size: 100% 118%;
-  background-position: center calc(var(--scroll, 0) * -9%);
+  background-size: 100% 100%;
+  background-position: center top;
 }
 
 .site-atmosphere::after {
@@ -2864,14 +2864,115 @@ footer {
   .portfolio-copy { font-size: 150%; }
 }
 
-.portfolio-copy { color: #fff; }
+.portfolio-copy {
+  color: #fff;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: 1rem;
+  background: transparent;
+}
 .portfolio-copy :is(h1,h2,h3) { color: #fff; font-size: 1.15em; }
 .portfolio-copy p { color: #fff; }
 .credential-lines { list-style: disc; padding-left: 1.15em; }
 .credential-lines li + li, .contact-lines li + li { margin-top: .65em; }
 .credential-line, .icon-link, .reso-project h3 { display: inline-flex; align-items: center; gap: .65em; }
-.credential-line img { width: 2em; height: 1.45em; object-fit: contain; flex: none; }
+.credential-line img { width: 2em; height: 1.45em; object-fit: contain; filter: brightness(0) invert(1); flex: none; }
 .icon-link { min-height: 44px; text-decoration: underline; text-underline-offset: .18em; }
-.link-mark { width: 1.1em; height: 1.1em; }
+.link-mark { width: 1.1em; height: 1.1em; filter: brightness(0) invert(1); }
 .reso-project { padding: clamp(1rem, 3vw, 2rem); border-radius: 1rem; background: #1e344e; box-shadow: 0 12px 24px #0005, inset 0 1px #ffffff26; }
 .project-destinations { display: flex; flex-wrap: wrap; gap: .5em 1.4em; }
+
+/* Portfolio reading layout refinements */
+.portfolio-copy > :is(h1, h2, h3) {
+  margin-bottom: 1.25em;
+}
+.portfolio-copy > :is(h1, h2, h3) + * { margin-top: 0; }
+.contact-heading-link { text-decoration: none !important; }
+
+/* The catalogue is intentionally a simple list: clear hierarchy, genuine brand marks, no cards. */
+.skills-catalog-body :is(h1, h2, h3),
+.skill-use-row h3 {
+  font-family: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
+  font-weight: 650;
+  font-style: normal;
+  letter-spacing: -0.015em;
+  text-transform: none;
+}
+.skill-use-row {
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 0;
+}
+.skill-use-logo {
+  width: 2.15rem;
+  height: 2.15rem;
+  flex: 0 0 2.15rem;
+  object-fit: contain;
+  filter: none;
+}
+.skill-use-row h3 {
+  margin: 0 0 0.2rem;
+  color: #0b0b0b;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.2;
+}
+
+/* Certification entries use centered dots and compact, LinkedIn-style proof previews. */
+.credential-lines {
+  display: grid;
+  gap: 1.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.credential-lines li + li { margin-top: 0; }
+.credential-item { min-width: 0; }
+.credential-line {
+  display: grid;
+  grid-template-columns: 0.55rem 2rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.3rem;
+  color: #fff;
+}
+.credential-dot {
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 999px;
+  background: currentColor;
+  justify-self: center;
+}
+.credential-line img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+  filter: none;
+}
+.credential-line a { color: inherit; text-underline-offset: 0.18em; }
+.certificate-preview {
+  display: block;
+  width: min(100%, 20rem);
+  max-height: 13rem;
+  margin: 0.7rem 0 0 3.25rem;
+  border-radius: 0.45rem;
+  object-fit: cover;
+  object-position: top center;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.22);
+}
+
+/* Legal pages keep the same restrained visual language while improving scanability. */
+.legal-doc { background: linear-gradient(180deg, #f8fbff 0%, #e6f1f8 100%); }
+.legal-doc-bar { border-bottom-color: rgb(11 11 11 / 0.12); box-shadow: 0 1px 0 rgb(255 255 255 / 0.65); }
+.legal-doc-layout { width: min(1120px, calc(100% - 2rem)); margin-block: clamp(1.5rem, 4vw, 3.5rem); gap: clamp(1.5rem, 4vw, 3.5rem); }
+.legal-doc-toc { border: 0; border-radius: 0.75rem; background: rgb(255 255 255 / 0.7); box-shadow: 0 8px 28px rgb(19 43 68 / 0.08); }
+.legal-doc-article { max-width: 46rem; }
+.legal-doc-article h1 { font-family: "DM Sans", "Plus Jakarta Sans", sans-serif; font-weight: 700; letter-spacing: -0.035em; }
+.legal-doc-article h2 { font-family: "DM Sans", "Plus Jakarta Sans", sans-serif; font-weight: 650; }
+.legal-doc-article section { border-top-color: rgb(11 11 11 / 0.12); }
+.legal-doc-article :is(.legal-doc-intro, section p) { color: #263544; }
+.legal-doc-foot { border-top-color: rgb(11 11 11 / 0.12); }
+
+@media (max-width: 640px) {
+  .portfolio-copy > :is(h1, h2, h3) { margin-bottom: 1em; }
+  .certificate-preview { width: calc(100% - 3.25rem); max-height: 10rem; }
+  .skill-use-row { align-items: flex-start; }
+}
