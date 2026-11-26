@@ -2863,3 +2863,20 @@ footer {
 @media (min-width: 1024px) {
   .portfolio-copy { font-size: 150%; }
 }
+
+.portfolio-copy {
+  color: #fff;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: 1rem;
+  background: #14253c;
+}
+.portfolio-copy :is(h1,h2,h3) { color: #fff; font-size: 1.15em; }
+.portfolio-copy p { color: #fff; }
+.credential-lines { list-style: disc; padding-left: 1.15em; }
+.credential-lines li + li, .contact-lines li + li { margin-top: .65em; }
+.credential-line, .icon-link, .reso-project h3 { display: inline-flex; align-items: center; gap: .65em; }
+.credential-line img { width: 2em; height: 1.45em; object-fit: contain; filter: brightness(0) invert(1); flex: none; }
+.icon-link { min-height: 44px; text-decoration: underline; text-underline-offset: .18em; }
+.link-mark { width: 1.1em; height: 1.1em; filter: brightness(0) invert(1); }
+.reso-project { padding: clamp(1rem, 3vw, 2rem); border-radius: 1rem; background: #1e344e; box-shadow: 0 12px 24px #0005, inset 0 1px #ffffff26; }
+.project-destinations { display: flex; flex-wrap: wrap; gap: .5em 1.4em; }

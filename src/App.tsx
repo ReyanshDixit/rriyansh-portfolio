@@ -1,18 +1,16 @@
 import { useState, useEffect } from "react";
 import { Cookie } from "lucide-react";
 import { Hero } from "@/components/hero/Hero";
-import { About } from "@/components/about/About";
 import { Certificates } from "@/components/certificates/Certificates";
 import { Skills } from "@/components/skills/Skills";
 import { Projects } from "@/components/projects/Projects";
 import { Contact } from "@/components/contact/Contact";
 import { Footer } from "@/components/footer/Footer";
-import { FAQSection } from "@/components/faq/FAQSection";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { reportVisit } from "@/lib/visit";
 import { SkillsCatalog } from "@/components/skills/SkillsCatalog";
 
-const INK_SKIP = ".glass, .glass-strong, .particle-panel, .credential-grid, .faq-item, .project-stack-card, .skills-catalog, .legal-doc, .flagship-section, button, .hero-project-button";
+const INK_SKIP = ".portfolio-copy, .glass, .glass-strong, .particle-panel, .credential-grid, .faq-item, .project-stack-card, .skills-catalog, .legal-doc, .flagship-section, button, .hero-project-button";
 
 function useGradientInk() {
   useEffect(() => {
@@ -115,7 +113,7 @@ function Portfolio() {
           <SkillsCatalog focus={skillFocus} />
         </main>
       ) : path === "/certificates" ? (
-        <main><Certificates /><a className="block p-4 underline" href="/#certificates">Back to portfolio</a></main>
+        <main><Certificates standalone /><a className="block p-4 underline" href="/#certificates">Back to portfolio</a></main>
       ) : path === "/contact" ? (
         <main><Contact standalone /><a className="block p-4 underline" href="/#contact">Back to portfolio</a></main>
       ) : (
@@ -124,12 +122,8 @@ function Portfolio() {
             <Hero />
             <Skills />
             <Projects />
-            <section id="certificates" className="site-section">
-              <div className="portfolio-copy"><h2><a href="/certificates">Here are my certificates.</a></h2></div>
-            </section>
+            <Certificates />
             <Contact />
-            <About />
-            <FAQSection />
           </main>
 
           <Footer />
