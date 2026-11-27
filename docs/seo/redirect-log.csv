@@ -1,0 +1,4 @@
+source,destination,status,reason,date,verification
+/terms,/terms-of-service,301,canonical legal URL,2026-11-27,automated Worker route
+/tos,/terms-of-service,301,canonical legal URL,2026-11-27,automated Worker route
+/privacy,/privacy-policy,301,canonical legal URL,2026-11-27,automated Worker route
