@@ -22,6 +22,12 @@ export function Projects() {
       description: "A cost-aware LLM routing starter that sends each request to a suitable model tier, helping balance response quality, latency, and API spend.",
       github: "https://github.com/rriyansh/llm-cost-router",
     },
+    {
+      name: "Local RAG Pipeline Visualizer",
+      logo: "/logos/rag-visualizer.svg",
+      description: "A local-first visual workspace concept for making every step of a RAG pipeline easier to understand: ingestion, chunking, embeddings, retrieval, and grounded answers.",
+      github: "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer",
+    },
   ];
 
   return (
@@ -32,12 +38,15 @@ export function Projects() {
         <div className="project-list">
           {projects.map((project) => (
             <article className="reso-project" key={project.name}>
-              <h3><img src={project.logo} alt="" width="48" height="48" />{project.name}</h3>
-              <p>{project.description}</p>
-              <div className="project-destinations">
-                <a className="icon-link" href={project.github} target="_blank" rel="noreferrer"><BrandLogo brand="github" className="link-mark" />Source Code</a>
-                {project.live && <a className="icon-link" href={project.live} target="_blank" rel="noreferrer"><ExternalLink size={18} aria-hidden="true" />Visit</a>}
+              <div className="project-card-copy">
+                <h3><img src={project.logo} alt="" width="48" height="48" />{project.name}</h3>
+                <p>{project.description}</p>
+                <div className="project-destinations">
+                  <a className="icon-link" href={project.github} target="_blank" rel="noreferrer"><BrandLogo brand="github" className="link-mark" />Source Code</a>
+                  {project.live && <a className="icon-link" href={project.live} target="_blank" rel="noreferrer"><ExternalLink size={18} aria-hidden="true" />Visit</a>}
+                </div>
               </div>
+              <div className="project-visual" aria-hidden="true"><img src={project.logo} alt="" /></div>
             </article>
           ))}
         </div>
