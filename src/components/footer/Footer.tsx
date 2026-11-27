@@ -55,6 +55,7 @@ export function Footer() {
           </p>
             <div className="footer-legal-links">
               <a href="/projects" className="font-ui text-nav">Projects</a>
+              <a href="/services" className="font-ui text-nav">Services</a>
               <a href="/insights" className="font-ui text-nav">Insights</a>
               <a href="/contact" className="font-ui text-nav">Contact</a>
               <a href="/terms-of-service" className="font-ui text-nav">Terms of Service</a>

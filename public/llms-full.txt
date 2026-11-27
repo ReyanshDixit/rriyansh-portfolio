@@ -4,6 +4,8 @@
 
 ## Services
 
+- [Services index](https://iamreyansh.online/services)
+
 Contact Reyansh Dixit about full-stack websites, RAG assistants, MCP tools, and workflow automation for Faridabad, Delhi NCR, and remote teams across India.
 
 ## Technical stack
@@ -12,12 +14,16 @@ React, TypeScript, Tailwind CSS, Node.js, Python, Supabase, cloud deployment, RA
 
 ## Selected projects
 
+- [Projects index](https://iamreyansh.online/projects)
+
 - [ResoAgent](https://github.com/rriyansh/RAG-Assistant)
 - [API to MCP Generator](https://github.com/rriyansh/api-to-mcp-generator)
 - [LLM Cost Router](https://github.com/rriyansh/llm-cost-router)
 - [Local RAG Pipeline Visualizer](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer)
 
 ## Technical guides
+
+- [Insights index](https://iamreyansh.online/insights)
 
 - [Local-first AI](https://iamreyansh.online/insights/local-first-ai)
 - [RAG pipelines](https://iamreyansh.online/insights/rag-pipelines)

@@ -5,12 +5,22 @@ import { fileURLToPath, URL } from 'node:url';
 import { skillCategories } from './src/lib/skills';
 import { insightBySlug, pillarPages, relatedInsights } from './src/seo/content';
 import { canonicalUrl, schemaForRoute, seoRoutes, SITE_URL } from './src/seo/routes';
+import { services } from './src/data/services';
+import { caseStudies } from './src/data/caseStudies';
+import { insights } from './src/data/insights';
 
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]!);
 const escapeXml = (value: string) => escapeHtml(value);
 
 function staticBody(path: string) {
   const homeLink = '<nav aria-label="Breadcrumb"><a href="/">Portfolio</a></nav>';
+  const caseStudy = caseStudies.find((item) => path === `/projects/${item.slug}` && item.publishPermission);
+  if (caseStudy) return `<main>${homeLink}<article><h1>${escapeHtml(caseStudy.client || caseStudy.role)}</h1><section class="answer-first"><p>${escapeHtml([caseStudy.problem, caseStudy.architecture, caseStudy.outcome].filter(Boolean).join(' ').split(/\s+/).slice(0,60).join(' '))}</p></section><h2>Problem</h2><p>${escapeHtml(caseStudy.problem)}</p><h2>Architecture</h2><p>${escapeHtml(caseStudy.architecture)}</p><h2>Measurable Outcome</h2><p>${caseStudy.outcome && caseStudy.evidenceUrl ? escapeHtml(caseStudy.outcome) : 'Awaiting evidence'}</p></article></main>`;
+  if (path === '/services') return `<main>${homeLink}<h1>Services</h1>${services.length ? `<ul>${services.map((item)=>`<li><a href="/services/${item.slug}">${escapeHtml(item.name)}</a></li>`).join('')}</ul>` : '<p>Service details are awaiting approved content.</p>'}</main>`;
+  const service = services.find((item)=>path===`/services/${item.slug}`);
+  if (service) return `<main>${homeLink}<article><h1>${escapeHtml(service.name)}</h1><section class="answer-first"><p>${escapeHtml(service.shortDescription)}</p></section><p>${service.priceFrom === null ? 'Contact for quote' : `From ${service.priceFrom}`}</p><h2>Deliverables</h2><ul>${service.deliverables.map((item)=>`<li>${escapeHtml(item)}</li>`).join('')}</ul></article></main>`;
+  const dataInsight = insights.find((item)=>path===`/insights/${item.pillar}/${item.slug}`);
+  if (dataInsight) return `<main>${homeLink}<article><h1>${escapeHtml(dataInsight.title)}</h1><p>By ${escapeHtml(dataInsight.author)} · Published ${escapeHtml(dataInsight.publishedAt)} · Updated ${escapeHtml(dataInsight.updatedAt)}</p><section class="answer-first"><p>${escapeHtml(dataInsight.summary)}</p></section><p>${escapeHtml(dataInsight.body)}</p></article><p><a href="/insights/${dataInsight.pillar}">Parent pillar</a></p></main>`;
   if (path === '/') return `<main><h1>Reyansh Dixit — AI Engineer and Full-Stack Developer in Faridabad</h1><p>Reyansh Dixit builds local-first AI, RAG assistants, MCP tools, workflow automation, and responsive web applications for Faridabad, Delhi NCR, and remote teams across India.</p><nav aria-label="Main navigation"><a href="/skills">Skills</a> · <a href="/projects">Projects</a> · <a href="/insights">Insights</a> · <a href="/certificates">Certificates</a> · <a href="/contact">Contact</a></nav></main>`;
   if (path === '/skills') return `<main>${homeLink}<h1>Technical skills</h1><p>Tools used to build websites, AI agents, retrieval systems, and automation.</p>${skillCategories.map((group) => `<section><h2>${escapeHtml(group.title)}</h2><ul>${group.skills.map((skill) => `<li><strong>${escapeHtml(skill.name)}</strong> — ${escapeHtml(skill.description)}</li>`).join('')}</ul></section>`).join('')}</main>`;
   if (path === '/projects') return `<main>${homeLink}<h1>AI and full-stack projects</h1><p>Public project work by Reyansh Dixit.</p><ul><li><a href="https://github.com/rriyansh/RAG-Assistant">ResoAgent</a> — private-document RAG with page citations.</li><li><a href="https://github.com/rriyansh/api-to-mcp-generator">API to MCP Generator</a> — generate MCP tools from REST API configuration.</li><li><a href="https://github.com/rriyansh/llm-cost-router">LLM Cost Router</a> — route requests by capability and budget.</li><li><a href="https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer">Local RAG Pipeline Visualizer</a> — inspect local retrieval stages.</li></ul><p><a href="/contact">Contact Reyansh about a project</a>.</p></main>`;
