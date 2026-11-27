@@ -46,7 +46,7 @@ export function FeatureShowcase({ onSelectProject }: { onSelectProject: (id: str
 
         <div className="flagship-stage" aria-label={`${flagship.name} product screenshot shown on desktop and mobile`}>
           <div className="flagship-desktop">
-            <img src={flagship.cover} alt={`${flagship.name} application screenshot`} loading="lazy" decoding="async" />
+            <img src={flagship.cover} alt={`${flagship.name} application screenshot`} width="1600" height="900" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
