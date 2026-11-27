@@ -1,5 +1,4 @@
-import { useState, useEffect } from "react";
-import { Cookie } from "lucide-react";
+import { useEffect } from "react";
 import { Hero } from "@/components/hero/Hero";
 import { Certificates } from "@/components/certificates/Certificates";
 import { Skills } from "@/components/skills/Skills";
@@ -7,8 +6,11 @@ import { Projects } from "@/components/projects/Projects";
 import { Contact } from "@/components/contact/Contact";
 import { Footer } from "@/components/footer/Footer";
 import { LegalPage } from "@/components/legal/LegalPage";
-import { reportVisit } from "@/lib/visit";
 import { SkillsCatalog } from "@/components/skills/SkillsCatalog";
+import { ConsentBanner } from "@/components/consent/ConsentBanner";
+import { InsightsPage } from "@/components/insights/InsightsPage";
+import { RagChunkEstimator } from "@/components/tools/RagChunkEstimator";
+import { AccessibilityPage } from "@/components/legal/AccessibilityPage";
 
 const INK_SKIP = ".portfolio-copy, .glass, .glass-strong, .particle-panel, .credential-grid, .faq-item, .project-stack-card, .skills-catalog, .legal-doc, .flagship-section, button, .hero-project-button";
 
@@ -65,9 +67,6 @@ function useGradientInk() {
 }
 
 export default function App() {
-  useEffect(() => {
-    reportVisit();
-  }, []);
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
   if (path === "/terms" || path === "/terms-of-service" || path === "/tos") {
     return <LegalPage type="terms" />;
@@ -75,6 +74,10 @@ export default function App() {
   if (path === "/privacy" || path === "/privacy-policy") {
     return <LegalPage type="privacy" />;
   }
+  if (path === "/accessibility") return <AccessibilityPage />;
+  if (path === "/tools/rag-chunk-estimator") return <RagChunkEstimator />;
+  if (path === "/insights") return <InsightsPage />;
+  if (path.startsWith("/insights/")) return <InsightsPage slug={path.slice("/insights/".length)} />;
   return <Portfolio />;
 }
 function isSkillsPath(path = window.location.pathname) {
@@ -91,9 +94,6 @@ function Portfolio() {
   const skillsOpen = isSkillsPath();
   const skillFocus = focusFromPath() ?? new URLSearchParams(window.location.search).get("focus");
   useGradientInk();
-  const [showCookieNotice, setShowCookieNotice] = useState(
-    () => !document.cookie.split("; ").some((cookie) => cookie.startsWith("portfolio-cookie-notice=")),
-  );
 
   useEffect(() => {
     if (!skillsOpen) return;
@@ -116,6 +116,8 @@ function Portfolio() {
         <main><Certificates standalone /><a className="block p-4 underline" href="/#certificates">Back to portfolio</a></main>
       ) : path === "/contact" ? (
         <main><Contact standalone /><a className="block p-4 underline" href="/#contact">Back to portfolio</a></main>
+      ) : path === "/projects" ? (
+        <main><Projects /><a className="block p-4 underline" href="/">Back to portfolio</a></main>
       ) : (
         <>
           <main>
@@ -129,33 +131,7 @@ function Portfolio() {
           <Footer />
         </>
       )}
-
-
-      {showCookieNotice && (
-        <aside
-          aria-label="Cookie notice"
-          className="glass-strong fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-[100] mx-auto flex max-w-xl items-center gap-3 rounded-lg p-3 shadow-lg sm:inset-x-auto sm:bottom-5 sm:p-4"
-        >
-          <Cookie className="h-5 w-5 shrink-0 text-ink-secondary" aria-hidden="true" />
-          <p className="min-w-0 flex-1 text-xs leading-relaxed text-ink-secondary sm:text-sm">
-            This site stores a visit cookie in your browser and sends the visit, including IP address and connection type, to the site owner. It is not used for advertising.{" "}
-            <a href="/privacy-policy">Privacy</a>
-            {" · "}
-            <a href="/terms-of-service">Terms</a>
-          </p>
-          <button
-            type="button"
-            className="shrink-0 rounded-md bg-ink-primary px-3 py-2 text-xs text-bg transition-opacity hover:opacity-80 sm:text-sm"
-            onClick={() => {
-              document.cookie = "portfolio-cookie-notice=dismissed; Max-Age=31536000; Path=/; SameSite=Lax";
-              setShowCookieNotice(false);
-            }}
-          >
-            Got it
-          </button>
-        </aside>
-      )}
+      <ConsentBanner />
     </div>
   );
 }
-
