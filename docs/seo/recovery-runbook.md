@@ -1,0 +1,3 @@
+# Recovery runbook
+
+For an indexing loss, confirm HTTP status, robots rules, canonical, sitemap membership, rendered HTML, security headers, and Search Console coverage before changing content. For a broken release, identify the last verified commit, roll back through the hosting provider, and rerun `npm run verify`. For an inaccurate public claim, remove it from visible content, schema, AI-readable files, and social metadata in the same release. For a data or security incident, stop the affected collection path, preserve necessary logs, rotate exposed credentials, document scope, and follow the applicable notification process.
