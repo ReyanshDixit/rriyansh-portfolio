@@ -11,6 +11,7 @@ import { ConsentBanner } from "@/components/consent/ConsentBanner";
 import { InsightsPage } from "@/components/insights/InsightsPage";
 import { RagChunkEstimator } from "@/components/tools/RagChunkEstimator";
 import { AccessibilityPage } from "@/components/legal/AccessibilityPage";
+import { ContentRoutes } from "@/components/content/ContentRoutes";
 
 const INK_SKIP = ".portfolio-copy, .glass, .glass-strong, .particle-panel, .credential-grid, .faq-item, .project-stack-card, .skills-catalog, .legal-doc, .flagship-section, button, .hero-project-button";
 
@@ -68,6 +69,8 @@ function useGradientInk() {
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  const contentRoute = path === "/services" || path.startsWith("/services/") || path.startsWith("/projects/") || /^\/insights\/(local-first-ai|rag-pipelines|mcp|workflow-automation)(\/|$)/.test(path);
+  if (contentRoute) return <ContentRoutes path={path} />;
   if (path === "/terms" || path === "/terms-of-service" || path === "/tos") {
     return <LegalPage type="terms" />;
   }
