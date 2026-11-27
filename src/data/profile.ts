@@ -1,0 +1,2 @@
+export interface Profile { publicName:string; alternateName:string; preferredRole:string; bio:string; founderOf:string; education:string; publicProfileUrls:string[]; portraitFile:string; approvedByline:boolean }
+export const profile: Profile = { publicName:'Reyansh Dixit', alternateName:'Reyansh', preferredRole:'', bio:'', founderOf:'', education:'', publicProfileUrls:[], portraitFile:'', approvedByline:false };
