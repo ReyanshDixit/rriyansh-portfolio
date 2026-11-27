@@ -3,15 +3,30 @@ import react from '@vitejs/plugin-react';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, URL } from 'node:url';
 import { skillCategories } from './src/lib/skills';
+import { insightBySlug, pillarPages, relatedInsights } from './src/seo/content';
+import { canonicalUrl, schemaForRoute, seoRoutes, SITE_URL } from './src/seo/routes';
 
-const site = 'https://iamreyansh.online';
-const pages = [
-  { path: 'certificates', title: 'Certificates', description: 'Here are my certificates.' },
-  { path: 'contact', title: 'Contact', description: 'Here are the options to connect with me.' },
-  { path: 'skills', title: 'Technical skills', description: 'Explore the frontend, backend, cloud and AI tools Reyansh Dixit uses to build websites and intelligent automation.' },
-  { path: 'privacy-policy', title: 'Privacy Policy', description: 'How this portfolio handles visits, cookies and contact information.' },
-  { path: 'terms-of-service', title: 'Terms of Service', description: 'Terms for using the portfolio of Reyansh Dixit.' },
-];
+const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]!);
+const escapeXml = (value: string) => escapeHtml(value);
+
+function staticBody(path: string) {
+  const homeLink = '<nav aria-label="Breadcrumb"><a href="/">Portfolio</a></nav>';
+  if (path === '/') return `<main><h1>Reyansh Dixit — AI Engineer and Full-Stack Developer in Faridabad</h1><p>Reyansh Dixit builds local-first AI, RAG assistants, MCP tools, workflow automation, and responsive web applications for Faridabad, Delhi NCR, and remote teams across India.</p><nav aria-label="Main navigation"><a href="/skills">Skills</a> · <a href="/projects">Projects</a> · <a href="/insights">Insights</a> · <a href="/certificates">Certificates</a> · <a href="/contact">Contact</a></nav></main>`;
+  if (path === '/skills') return `<main>${homeLink}<h1>Technical skills</h1><p>Tools used to build websites, AI agents, retrieval systems, and automation.</p>${skillCategories.map((group) => `<section><h2>${escapeHtml(group.title)}</h2><ul>${group.skills.map((skill) => `<li><strong>${escapeHtml(skill.name)}</strong> — ${escapeHtml(skill.description)}</li>`).join('')}</ul></section>`).join('')}</main>`;
+  if (path === '/projects') return `<main>${homeLink}<h1>AI and full-stack projects</h1><p>Public project work by Reyansh Dixit.</p><ul><li><a href="https://github.com/rriyansh/RAG-Assistant">ResoAgent</a> — private-document RAG with page citations.</li><li><a href="https://github.com/rriyansh/api-to-mcp-generator">API to MCP Generator</a> — generate MCP tools from REST API configuration.</li><li><a href="https://github.com/rriyansh/llm-cost-router">LLM Cost Router</a> — route requests by capability and budget.</li><li><a href="https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer">Local RAG Pipeline Visualizer</a> — inspect local retrieval stages.</li></ul><p><a href="/contact">Contact Reyansh about a project</a>.</p></main>`;
+  if (path === '/certificates') return `<main>${homeLink}<h1>Certificates</h1><ul><li>Introduction of LLMs — Google</li><li>RAG and Agentic AI — IBM</li><li>Machine Learning Operations — Duke University</li><li>Python Programming — Udemy</li><li>Claude with the Anthropic API — Anthropic</li></ul></main>`;
+  if (path === '/contact') return `<main>${homeLink}<h1>Contact Reyansh Dixit</h1><p>Discuss AI engineering, RAG, MCP, automation, or full-stack development.</p><ul><li><a href="mailto:riyanshs@proton.me">Email Reyansh</a></li><li><a href="https://github.com/rriyansh">GitHub</a></li><li><a href="https://www.linkedin.com/in/rriyansh">LinkedIn</a></li></ul></main>`;
+  if (path === '/insights') return `<main>${homeLink}<h1>AI engineering and automation guides</h1><p>Practical guides about local-first AI, RAG pipelines, Model Context Protocol, and workflow automation.</p>${pillarPages.map((page) => `<article><h2><a href="/insights/${page.slug}">${escapeHtml(page.title)}</a></h2><p>${escapeHtml(page.description)}</p></article>`).join('')}</main>`;
+  if (path.startsWith('/insights/')) {
+    const page = insightBySlug.get(path.slice('/insights/'.length));
+    if (page) return `<main>${homeLink}<article><h1>${escapeHtml(page.title)}</h1><p>${escapeHtml(page.answer)}</p>${page.sections.map((section) => `<section><h2>${escapeHtml(section.heading)}</h2>${section.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}${section.items ? `<ul>${section.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>` : ''}</section>`).join('')}<section><h2>Sources and further reading</h2><ul>${page.sources.map((source) => `<li><a href="${source.url}">${escapeHtml(source.label)}</a></li>`).join('')}</ul></section></article><aside><h2>Related guides</h2><ul>${relatedInsights(page).map((item) => `<li><a href="/insights/${item.slug}">${escapeHtml(item.title)}</a></li>`).join('')}</ul></aside></main>`;
+  }
+  if (path === '/tools/rag-chunk-estimator') return `<main>${homeLink}<h1>RAG chunk-count estimator</h1><p>Estimate chunk counts from text length, chunk size, and overlap. The interactive calculator loads with the application.</p><p>Formula: ceil((characters − overlap) ÷ (chunk size − overlap)).</p><p><a href="/insights/rag-pipelines/chunking-strategies">Read the chunking strategy guide</a>.</p></main>`;
+  if (path === '/privacy-policy') return `<main>${homeLink}<h1>Privacy Policy</h1><p>Optional visit reporting is disabled until the visitor accepts it. The privacy page provides controls to allow or withdraw that choice.</p><h2>Data and purpose</h2><p>When accepted, a visit report can include technical connection details, approximate Cloudflare location, page, referrer, language, timezone, and a random visitor identifier. It is sent to the site owner for basic site awareness and is not used for advertising.</p><h2>Your choice</h2><p>Visitors can reject reporting or withdraw consent from this page.</p></main>`;
+  if (path === '/terms-of-service') return `<main>${homeLink}<h1>Terms of Service</h1><p>These terms explain use of the public portfolio, project links, and published resources.</p></main>`;
+  if (path === '/accessibility') return `<main>${homeLink}<h1>Accessibility statement</h1><p>iamreyansh.online supports keyboard navigation, responsive reflow, visible focus, reduced motion, and accessible alternatives for meaningful content.</p><p>Report an issue at <a href="mailto:riyanshs@proton.me">riyanshs@proton.me</a>.</p></main>`;
+  return '<main><h1>Page not found</h1><p><a href="/">Return to the portfolio</a>.</p></main>';
+}
 
 function routePages(): Plugin {
   return {
@@ -19,21 +34,37 @@ function routePages(): Plugin {
     apply: 'build',
     closeBundle() {
       const home = readFileSync('dist/index.html', 'utf8');
-      for (const { path, title, description } of pages) {
-        const name = title + ' | Reyansh Dixit';
-        const url = site + '/' + path;
-        const overview = path === 'skills' ? skillCategories.map(group =>
-          `<section><h2>${group.title}</h2><ul>${group.skills.map(skill => `<li>${skill.description}</li>`).join('')}</ul></section>`
-        ).join('') : '';
+      for (const route of seoRoutes) {
+        const { path, title: name, description } = route;
+        const url = canonicalUrl(path);
+        const jsonLd = JSON.stringify(schemaForRoute(route)).replace(/</g, '\\u003c');
         const html = home
+          .replace('<html lang="en-IN">', '<html lang="en-IN">')
           .replace(/<title>.*?<\/title>/, `<title>${name}</title>`)
           .replace(/((?:name|property)="(?:og:title|twitter:title)" content=")[^"]*/g, '$1' + name)
           .replace(/((?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*/g, '$1' + description)
           .replace(/(rel="canonical" href="|property="og:url" content=")[^"]+/g, '$1' + url)
-          .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, `<div id="root"><main><a href="/">Portfolio</a><h1>${title}</h1><p>${description}</p>${overview}</main></div>`);
-        mkdirSync(`dist/${path}`, { recursive: true });
-        writeFileSync(`dist/${path}/index.html`, html);
+          .replace(/rel="alternate" hreflang="en-IN" href="[^"]+"/g, `rel="alternate" hreflang="en-IN" href="${url}"`)
+          .replace(/rel="alternate" hreflang="x-default" href="[^"]+"/g, `rel="alternate" hreflang="x-default" href="${url}"`)
+          .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${jsonLd}</script>`)
+          .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, `<div id="root">${staticBody(path)}</div>`);
+        if (path === '/') writeFileSync('dist/index.html', html);
+        else {
+          mkdirSync(`dist${path}`, { recursive: true });
+          writeFileSync(`dist${path}/index.html`, html);
+        }
       }
+      const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${seoRoutes.map((route) => `  <url><loc>${escapeXml(canonicalUrl(route.path))}</loc><lastmod>2026-11-27</lastmod></url>`).join('\n')}\n</urlset>\n`;
+      const imageEntries = [
+        { loc: `${canonicalUrl('/')}#home`, image: `${SITE_URL}/og-preview.jpg`, caption: 'Reyansh Dixit AI engineering and full-stack development portfolio' },
+        { loc: canonicalUrl('/projects'), image: `${SITE_URL}/logos/reso.svg`, caption: 'ResoAgent project identity' },
+        { loc: canonicalUrl('/projects'), image: `${SITE_URL}/logos/api-to-mcp.svg`, caption: 'API to MCP Generator project identity' },
+        { loc: canonicalUrl('/projects'), image: `${SITE_URL}/logos/llm-router.svg`, caption: 'LLM Cost Router project identity' },
+        { loc: canonicalUrl('/projects'), image: `${SITE_URL}/logos/rag-visualizer.svg`, caption: 'Local RAG Pipeline Visualizer project identity' },
+      ];
+      const imageSitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${imageEntries.map((entry) => `  <url><loc>${escapeXml(entry.loc.replace('#home', ''))}</loc><image:image><image:loc>${escapeXml(entry.image)}</image:loc><image:caption>${escapeXml(entry.caption)}</image:caption></image:image></url>`).join('\n')}\n</urlset>\n`;
+      writeFileSync('dist/sitemap.xml', sitemap);
+      writeFileSync('dist/image-sitemap.xml', imageSitemap);
     },
   };
 }
