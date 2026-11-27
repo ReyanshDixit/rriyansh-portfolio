@@ -14,7 +14,7 @@
     "check:links": "node scripts/check-links.mjs",
     "check:schema": "node scripts/check-schema.mjs",
     "verify": "npm run typecheck && npm run build && npm run verify:build && npm run check:links && npm run check:schema && npm run verify:worker",
-    "deploy": "npm run build && npx wrangler deploy"
+    "deploy": "npm run build && npx wrangler deploy && node scripts/ping-indexnow.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.3.3",

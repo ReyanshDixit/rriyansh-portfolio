@@ -1,0 +1,1 @@
+{"ci":{"collect":{"staticDistDir":"./dist","url":["http://localhost/"]},"assert":{"assertions":{"largest-contentful-paint":["error",{"maxNumericValue":2500}],"cumulative-layout-shift":["error",{"maxNumericValue":0.1}],"interaction-to-next-paint":["error",{"maxNumericValue":200}]}},"upload":{"target":"temporary-public-storage"}}}
