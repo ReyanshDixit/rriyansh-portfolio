@@ -19,7 +19,7 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
             <li key={brand}>
               <a className="icon-link contact-link" href={href}>
                 <span className="contact-icon-shell"><BrandLogo brand={brand} className="link-mark" /></span>
-                <span>{label}</span>
+                <span className="contact-label">{label}</span>
                 <span className="contact-tap" aria-hidden="true">Tap me</span>
               </a>
             </li>
