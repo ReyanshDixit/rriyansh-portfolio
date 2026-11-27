@@ -46,7 +46,7 @@ export function Projects() {
                   {project.live && <a className="icon-link" href={project.live} target="_blank" rel="noreferrer"><ExternalLink size={18} aria-hidden="true" />Visit</a>}
                 </div>
               </div>
-              <div className="project-visual" aria-hidden="true"><img src={project.logo} alt="" /></div>
+              <div className="project-visual" aria-hidden="true"><img src={project.logo} alt="" width="112" height="112" loading="lazy" decoding="async" /></div>
             </article>
           ))}
         </div>
