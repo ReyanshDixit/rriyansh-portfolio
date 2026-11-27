@@ -1,5 +1,12 @@
 # SEO changelog
 
+## 2026-11-27 — Batch 3 and Batch 4
+
+- Added typed, empty content records and evidence-safe route templates.
+- Added content-specific schemas, breadcrumbs, discovery files and index routes.
+- Added IndexNow, consent-gated analytics, health monitoring, security policy and CI gates.
+- Added empty AI citation baseline fields; external account results remain user action required.
+
 ## 2026-11-27 — Batch 2
 
 - Added a route registry and build-time static HTML for 26 indexable routes.

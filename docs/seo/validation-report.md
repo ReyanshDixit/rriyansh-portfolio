@@ -1,5 +1,9 @@
 # Batch 2 validation report
 
+## Batch 3 and Batch 4 scope
+
+Typed data, conditional schema omission, evidence fallbacks, route generation, IndexNow plumbing, consent gating, health response, security headers and CI configurations are validated by the repository verification command. Search Console, Bing, GBP, GA4 property delivery and live IndexNow receipt remain user action required.
+
 Status values are passed, failed, blocked, or untested.
 
 | Check | Status | Evidence |

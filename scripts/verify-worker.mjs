@@ -1,13 +1,6 @@
-import worker from "../worker/index.js";
-
-const originalFetch = globalThis.fetch;
-let outbound = 0;
-globalThis.fetch = async () => { outbound += 1; return new Response("ok", { status: 200 }); };
-const env = { TELEGRAM_BOT_TOKEN: "test", TELEGRAM_CHAT_ID: "test", ASSETS: { fetch: async () => new Response("asset") } };
-
-await worker.fetch(new Request("https://iamreyansh.online/api/visit", { method: "POST", headers: { "content-type": "application/json", cookie: "portfolio-consent=rejected" }, body: JSON.stringify({ consent: "rejected" }) }), env);
-if (outbound !== 0) throw new Error("Rejected consent triggered an outbound notification.");
-await worker.fetch(new Request("https://iamreyansh.online/api/visit", { method: "POST", headers: { "content-type": "application/json", cookie: "portfolio-consent=accepted" }, body: JSON.stringify({ consent: "accepted", visitorId: "test" }) }), env);
-if (outbound !== 1) throw new Error("Accepted consent did not trigger exactly one outbound notification.");
-globalThis.fetch = originalFetch;
-console.log("Verified server-side consent enforcement for visit reporting.");
+import worker from '../worker/index.js';
+let assetCalls=0; const env={BUILD_SHA:'test-sha',ASSETS:{fetch:async()=>{assetCalls+=1;return new Response('asset')}}};
+const visit=await worker.fetch(new Request('https://iamreyansh.online/api/visit',{method:'POST'}),env); if(visit.status!==204)throw new Error('Visit endpoint must be privacy-preserving and empty.');
+const health=await worker.fetch(new Request('https://iamreyansh.online/api/health'),env); const body=await health.json(); if(health.status!==200||body.status!=='ok'||body.buildSha!=='test-sha'||!body.timestamp)throw new Error('Health endpoint contract failed.');
+if(assetCalls!==0)throw new Error('API endpoints unexpectedly reached static assets.');
+console.log('Verified privacy-preserving visit endpoint and health contract.');
