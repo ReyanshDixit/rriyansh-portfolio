@@ -16,7 +16,13 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
           <h2><a className="contact-heading-link" href="/contact">Here are the options to connect with me.</a></h2>}
         <ul className="contact-lines">
           {contacts.map(([brand, label, href]) => (
-            <li key={brand}><a className="icon-link" href={href}><BrandLogo brand={brand} className="link-mark" />{label}</a></li>
+            <li key={brand}>
+              <a className="icon-link contact-link" href={href}>
+                <span className="contact-icon-shell"><BrandLogo brand={brand} className="link-mark" /></span>
+                <span>{label}</span>
+                <span className="contact-tap" aria-hidden="true">Tap me</span>
+              </a>
+            </li>
           ))}
         </ul>
       </div>
