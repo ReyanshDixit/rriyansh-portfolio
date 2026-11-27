@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { ArrowLeft } from "lucide-react";
 import { PERSONAL } from "@/lib/constants";
+import { ConsentPreferences } from "@/components/consent/ConsentBanner";
 
 type LegalPageType = "terms" | "privacy";
 
@@ -140,7 +141,7 @@ export function LegalPage({ type }: { type: LegalPageType }) {
     <div className={`legal-doc legal-doc-${type}`}>
       <header className="legal-doc-bar">
         <a href="/" className="legal-doc-brand" aria-label={`${PERSONAL.name}, home`}>
-          <img src="/reyansh-star.jpeg" alt="" />
+          <img src="/reyansh-star.jpeg" alt="" width="720" height="720" />
           <span>{PERSONAL.name}</span>
         </a>
         <a href="/" className="legal-doc-back">
@@ -179,6 +180,8 @@ export function LegalPage({ type }: { type: LegalPageType }) {
           ))}
         </article>
       </div>
+
+      {type === "privacy" && <div className="legal-doc-consent"><ConsentPreferences /></div>}
 
       <footer className="legal-doc-foot">
         <span>© 2026 {PERSONAL.name}</span>
