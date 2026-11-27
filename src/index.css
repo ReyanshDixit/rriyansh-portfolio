@@ -3120,8 +3120,9 @@ html { background: #dfe8f2; }
   transform: none;
   transition: width 140ms ease 160ms, opacity 100ms ease 160ms;
 }
-.contact-link:is(:hover, :focus-visible) .contact-label { width: 0; overflow: hidden; opacity: 0; }
-.contact-link:is(:hover, :focus-visible) .contact-tap { width: 3.7em; opacity: 1; }
+.contact-link:is(:hover, :focus-visible, :active) .contact-label { width: 0; overflow: hidden; opacity: 0; }
+.contact-link:is(:hover, :focus-visible, :active) .contact-tap { width: 3.7em; opacity: 1; }
+@media (max-width: 720px) { .contact-tap { display: inline-block; } }
 
 /* Clear project identity artwork stays visible on every desktop card. */
 .reso-project {
