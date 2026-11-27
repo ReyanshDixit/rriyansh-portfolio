@@ -137,7 +137,7 @@ export function LegalPage({ type }: { type: LegalPageType }) {
   }, [content.title]);
 
   return (
-    <div className="legal-doc">
+    <div className={`legal-doc legal-doc-${type}`}>
       <header className="legal-doc-bar">
         <a href="/" className="legal-doc-brand" aria-label={`${PERSONAL.name}, home`}>
           <img src="/reyansh-star.jpeg" alt="" />
