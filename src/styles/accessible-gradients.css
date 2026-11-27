@@ -1,0 +1,35 @@
+/* Text-safe gradients: every palette is intentionally dark enough for white copy. */
+.gradient-text-safe { color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / .32); background-size: 180% 180%; animation: gradient-drift 34s ease-in-out infinite; }
+.gradient-01 { background-image: linear-gradient(135deg,#0b1020,#1e3a8a); }
+.gradient-02 { background-image: linear-gradient(135deg,#111827,#155e75); }
+.gradient-03 { background-image: linear-gradient(135deg,#0f172a,#4c1d95); }
+.gradient-04 { background-image: linear-gradient(135deg,#1f2937,#7f1d1d); }
+.gradient-05 { background-image: linear-gradient(135deg,#052e16,#14532d); }
+.gradient-06 { background-image: linear-gradient(135deg,#172554,#0f766e); }
+.gradient-07 { background-image: linear-gradient(135deg,#3f0d12,#7c2d12); }
+.gradient-08 { background-image: linear-gradient(135deg,#1e1b4b,#312e81); }
+.gradient-09 { background-image: linear-gradient(135deg,#0c4a6e,#164e63); }
+.gradient-10 { background-image: linear-gradient(135deg,#3f1d0d,#78350f); }
+.gradient-11 { background-image: linear-gradient(135deg,#1c1917,#44403c); }
+.gradient-12 { background-image: linear-gradient(135deg,#3b0764,#701a75); }
+.gradient-13 { background-image: linear-gradient(135deg,#134e4a,#115e59); }
+.gradient-14 { background-image: linear-gradient(135deg,#172554,#3730a3); }
+.gradient-15 { background-image: linear-gradient(135deg,#450a0a,#9f1239); }
+.gradient-16 { background-image: linear-gradient(135deg,#083344,#155e75); }
+.gradient-17 { background-image: linear-gradient(135deg,#1e293b,#334155); }
+.gradient-18 { background-image: linear-gradient(135deg,#422006,#854d0e); }
+.gradient-19 { background-image: linear-gradient(135deg,#14532d,#166534); }
+.gradient-20 { background-image: linear-gradient(135deg,#2e1065,#581c87); }
+.gradient-21 { background-image: linear-gradient(135deg,#4a044e,#831843); }
+.gradient-22 { background-image: linear-gradient(135deg,#0f172a,#1d4ed8); }
+.gradient-23 { background-image: linear-gradient(135deg,#27272a,#3f3f46); }
+.gradient-24 { background-image: linear-gradient(135deg,#082f49,#164e63); }
+
+/* Use on a full-size pseudo-element if a page needs an especially gentle, long transition. */
+.gradient-cycle { position: relative; isolation: isolate; overflow: hidden; color: #fff; }
+.gradient-cycle::before, .gradient-cycle::after { content:""; position:absolute; inset:-18%; z-index:-1; background-size:180% 180%; animation:gradient-drift 42s ease-in-out infinite alternate; }
+.gradient-cycle::before { background-image:linear-gradient(135deg,#0b1020,#1d4ed8,#0f766e); }
+.gradient-cycle::after { background-image:linear-gradient(135deg,#3f0d12,#581c87,#082f49); opacity:0; animation:gradient-drift 46s ease-in-out infinite alternate-reverse, gradient-crossfade 22s ease-in-out infinite; }
+@keyframes gradient-drift { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+@keyframes gradient-crossfade { 0%,44% { opacity:0; } 50%,94% { opacity:1; } 100% { opacity:0; } }
+@media (prefers-reduced-motion: reduce) { .gradient-text-safe,.gradient-cycle::before,.gradient-cycle::after { animation:none; } }
