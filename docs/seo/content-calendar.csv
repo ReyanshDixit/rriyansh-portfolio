@@ -1,0 +1,13 @@
+week,pillar,working_title,format,status
+1,Local-first AI,Local-First AI Engineering Guide,pillar,published in code
+2,Local-first AI,Ollama Architecture for a Local AI Application,architecture,published in code
+3,Local-first AI,Local AI vs Cloud AI for Private Applications,comparison,published in code
+4,RAG Pipelines,RAG Pipeline Engineering Guide,pillar,published in code
+5,RAG Pipelines,RAG Chunking Strategies for PDFs and Knowledge Bases,technical guide,published in code
+6,RAG Pipelines,Fixing Incorrect Page Citations in a RAG Pipeline,troubleshooting,published in code
+7,Model Context Protocol,Model Context Protocol Implementation Guide,pillar,published in code
+8,Model Context Protocol,Converting an OpenAPI Operation into an MCP Tool,technical guide,published in code
+9,Model Context Protocol,Debugging MCP Tool Discovery and Execution,troubleshooting,published in code
+10,Workflow Automation,Workflow Automation Engineering Guide,pillar,published in code
+11,Workflow Automation,n8n vs Custom Code for Workflow Automation,comparison,published in code
+12,Workflow Automation,Troubleshooting Duplicate Actions in Automated Workflows,troubleshooting,published in code
