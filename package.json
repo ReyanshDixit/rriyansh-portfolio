@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "verify:build": "node scripts/verify-build.mjs",
     "verify:worker": "node scripts/verify-worker.mjs",
-    "verify": "npm run typecheck && npm run build && npm run verify:build && npm run verify:worker",
+    "check:links": "node scripts/check-links.mjs",
+    "check:schema": "node scripts/check-schema.mjs",
+    "verify": "npm run typecheck && npm run build && npm run verify:build && npm run check:links && npm run check:schema && npm run verify:worker",
     "deploy": "npm run build && npx wrangler deploy"
   },
   "dependencies": {
