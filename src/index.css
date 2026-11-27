@@ -2976,3 +2976,120 @@ footer {
   .certificate-preview { width: calc(100% - 3.25rem); max-height: 10rem; }
   .skill-use-row { align-items: flex-start; }
 }
+
+/* Soft, continuous glass surface: no separate light strip at the top of mobile. */
+html { background: #dfe8f2; }
+.site-atmosphere {
+  background-color: #dfe8f2;
+  background-image:
+    radial-gradient(72% 55% at 12% 8%, rgb(255 255 255 / 0.72), transparent 68%),
+    radial-gradient(58% 48% at 94% 14%, rgb(153 181 216 / 0.42), transparent 70%),
+    linear-gradient(145deg, #d8e3ef 0%, #edf3f8 48%, #c5d5e5 100%);
+  background-size: cover;
+  background-position: center;
+}
+.site-atmosphere::after { display: none; }
+.site-section { background: transparent; }
+.portfolio-copy {
+  color: #17202b;
+  background: rgb(255 255 255 / 0.28);
+  border: 1px solid rgb(255 255 255 / 0.55);
+  box-shadow: 0 18px 42px rgb(39 63 91 / 0.11), inset 0 1px rgb(255 255 255 / 0.68);
+  backdrop-filter: blur(22px) saturate(125%);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+}
+.portfolio-copy :is(h1, h2, h3), .portfolio-copy p { color: #17202b; }
+@media (min-width: 1024px) {
+  .portfolio-copy { font-size: 100%; }
+}
+.skill-watch-button {
+  font-family: "DM Sans", "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+}
+
+/* Certificates */
+.certificates-heading a { color: inherit; text-decoration: none !important; }
+.credential-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 24rem);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+}
+.credential-copy { min-width: 0; }
+.credential-line { color: #17202b; }
+.credential-copy p {
+  margin: 0.45rem 0 0 3.25rem;
+  color: #455466;
+  font-size: 0.94em;
+  line-height: 1.55;
+}
+.credential-logo { filter: none; }
+.credential-logo-google { width: 2.25rem !important; height: 2.25rem !important; }
+.credential-logo-ibm { width: 2.4rem !important; height: 2.1rem !important; filter: invert(35%) sepia(83%) saturate(1766%) hue-rotate(195deg) brightness(95%) contrast(107%); }
+.certificate-preview-link { display: block; min-width: 0; }
+.certificate-preview {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: 15rem;
+  margin: 0;
+  border: 1px solid rgb(46 65 86 / 0.16);
+  background: #fff;
+  object-fit: contain;
+  box-shadow: 0 12px 28px rgb(37 59 83 / 0.18);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.certificate-preview-link:hover .certificate-preview,
+.certificate-preview-link:focus-visible .certificate-preview { transform: translateY(-3px); box-shadow: 0 18px 34px rgb(37 59 83 / 0.24); }
+
+/* Real, colorful brand marks and a brief playful contact reveal. */
+.link-mark { filter: none; }
+.contact-link { position: relative; color: #17202b; text-decoration: none; }
+.contact-icon-shell { display: grid; width: 1.35em; height: 1.35em; place-items: center; }
+.contact-icon-shell .link-mark { width: 100%; height: 100%; }
+.contact-tap { position: absolute; left: 2.2rem; opacity: 0; color: #35506f; font-size: 0.72em; pointer-events: none; transform: translateY(0.25rem); transition: opacity 120ms ease 420ms, transform 120ms ease 420ms; }
+.contact-link:is(:hover, :focus-visible) .contact-icon-shell { animation: contact-spin-pop 650ms cubic-bezier(.2,.85,.24,1) both; }
+.contact-link:is(:hover, :focus-visible) .contact-tap { opacity: 1; transform: translateY(1.25rem); }
+@keyframes contact-spin-pop {
+  0% { opacity: 1; transform: rotate(0) scale(1); }
+  44% { opacity: 0; transform: rotate(260deg) scale(.12); }
+  72% { opacity: 1; transform: rotate(320deg) scale(1.2); }
+  100% { opacity: 1; transform: rotate(360deg) scale(1); }
+}
+
+/* A calmer, editorial privacy policy with a dedicated glass document surface. */
+.legal-doc { background: transparent; color: #17202b; }
+.legal-doc-bar { background: rgb(247 251 255 / 0.72); border-bottom: 1px solid rgb(41 66 92 / 0.13); }
+.legal-doc-privacy .legal-doc-layout { grid-template-columns: minmax(0, 1fr); width: min(900px, calc(100% - 2rem)); }
+.legal-doc-privacy .legal-doc-toc {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.2rem 1rem;
+  padding: 1.25rem;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  background: rgb(255 255 255 / 0.48);
+  box-shadow: 0 16px 36px rgb(37 59 83 / 0.1);
+  backdrop-filter: blur(18px);
+}
+.legal-doc-privacy .legal-doc-toc p { grid-column: 1 / -1; color: #54708f; }
+.legal-doc-privacy .legal-doc-article { max-width: none; padding: clamp(1.25rem, 4vw, 3rem); border-radius: 1.25rem; background: rgb(255 255 255 / 0.56); box-shadow: 0 18px 44px rgb(37 59 83 / 0.13); }
+.legal-doc-privacy .legal-doc-article h1 { color: #10243a; font-size: clamp(2.2rem, 6vw, 4rem); }
+.legal-doc-privacy .legal-doc-intro { max-width: 56rem; color: #35506f; font-size: 1.12rem; }
+.legal-doc-privacy .legal-doc-article section { padding-top: 1.5rem; border-top-color: rgb(37 59 83 / 0.13); }
+.legal-doc-privacy .legal-doc-article h2 { color: #173a5e; }
+.legal-doc-privacy .legal-doc-article h2 span { color: #6d8ca9; }
+.legal-doc-privacy .legal-doc-article section p { max-width: 54rem; color: #31465c; }
+
+.project-list { display: grid; gap: 1rem; }
+.reso-project { background: rgb(255 255 255 / 0.44); border: 1px solid rgb(255 255 255 / 0.58); box-shadow: 0 14px 32px rgb(37 59 83 / 0.12), inset 0 1px rgb(255 255 255 / 0.62); }
+.reso-project :is(h3, p, a) { color: #17202b; }
+.reso-project h3 img { width: 2.25rem; height: 2.25rem; object-fit: contain; }
+
+@media (max-width: 720px) {
+  .portfolio-copy { padding: 1rem; }
+  .credential-item { grid-template-columns: 1fr; gap: 0.85rem; }
+  .credential-copy p { margin-left: 3.25rem; }
+  .certificate-preview { max-height: none; }
+  .contact-tap { display: none; }
+}
