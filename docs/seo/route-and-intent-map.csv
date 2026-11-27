@@ -1,0 +1,15 @@
+path,primary_intent,supporting_intent,target_feature,primary_cta,schema
+/,navigational,local,knowledge panel and sitelinks,View projects,WebPage Person WebSite ProfessionalService
+/skills,technical evaluation,navigational,sitelink,View projects,CollectionPage BreadcrumbList
+/projects,commercial investigation,technical evaluation,sitelink,Contact,CollectionPage BreadcrumbList
+/certificates,navigational,trust,sitelink,Open credential,ProfilePage BreadcrumbList
+/contact,transactional,local,sitelink,Email Reyansh,ProfilePage BreadcrumbList
+/insights,informational,technical evaluation,sitelink,Open pillar,CollectionPage BreadcrumbList
+/insights/local-first-ai,informational,technical evaluation,paragraph and list,Contact,TechArticle BreadcrumbList
+/insights/rag-pipelines,informational,technical evaluation,paragraph and list,Contact,TechArticle BreadcrumbList
+/insights/model-context-protocol,informational,technical evaluation,paragraph and list,Contact,TechArticle BreadcrumbList
+/insights/workflow-automation,informational,technical evaluation,paragraph and list,Contact,TechArticle BreadcrumbList
+/tools/rag-chunk-estimator,informational,technical evaluation,interactive result,Read guide,WebApplication SoftwareApplication BreadcrumbList
+/privacy-policy,navigational,trust,sitelink,Manage consent,WebPage BreadcrumbList
+/terms-of-service,navigational,trust,sitelink,Read privacy policy,WebPage BreadcrumbList
+/accessibility,navigational,trust,sitelink,Report an issue,WebPage BreadcrumbList
