@@ -1,24 +1,34 @@
 # Reyansh Dixit
 
-> Explore Reyansh’s AI projects, skills, and certificates.
+> Reyansh Dixit is a Faridabad-based AI engineer and full-stack developer who publishes practical work on local-first AI, RAG pipelines, MCP tools, workflow automation, and responsive web applications.
 
 ## Services
 
-Hire Reyansh Dixit to build custom websites, portfolios, web apps, AI agents, and Telegram bots.
+Contact Reyansh Dixit about full-stack websites, RAG assistants, MCP tools, and workflow automation for Faridabad, Delhi NCR, and remote teams across India.
 
 ## Technical stack
 
-React, TypeScript, Tailwind CSS, Node.js, Python, Supabase, LangGraph and vLLM.
+React, TypeScript, Tailwind CSS, Node.js, Python, Supabase, cloud deployment, RAG, and Model Context Protocol.
 
 ## Selected projects
 
 - [ResoAgent](https://github.com/rriyansh/RAG-Assistant)
+- [API to MCP Generator](https://github.com/rriyansh/api-to-mcp-generator)
+- [LLM Cost Router](https://github.com/rriyansh/llm-cost-router)
+- [Local RAG Pipeline Visualizer](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer)
+
+## Technical guides
+
+- [Local-first AI](https://iamreyansh.online/insights/local-first-ai)
+- [RAG pipelines](https://iamreyansh.online/insights/rag-pipelines)
+- [Model Context Protocol](https://iamreyansh.online/insights/model-context-protocol)
+- [Workflow automation](https://iamreyansh.online/insights/workflow-automation)
 
 ## Portfolio and contact
 
 - [Skills](https://iamreyansh.online/skills)
-- [Projects](https://iamreyansh.online/#projects)
-- [Contact](https://iamreyansh.online/#contact)
+- [Projects](https://iamreyansh.online/projects)
+- [Contact](https://iamreyansh.online/contact)
 - [Email](mailto:riyanshs@proton.me)
 - [GitHub](https://github.com/rriyansh)
 - [LinkedIn](https://www.linkedin.com/in/rriyansh)
