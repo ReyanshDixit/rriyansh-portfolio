@@ -20,3 +20,27 @@ body:has(.hero-intro){overflow-x:clip}
 .social-strip,.compact-footer nav{display:flex;align-items:center;gap:12px}.social-strip a{display:grid;place-items:center;width:44px;height:44px;background:#fafafa;border-radius:50%}.brand-mark{width:24px;height:24px}
 .compact-footer small{display:block;margin:4px 0 12px}.legal-sheet{margin:32px auto;padding:26px;width:min(92%,700px);background:#f4f5f8;color:#263247;font-family:var(--font-ui),sans-serif;border-radius:16px}.legal-sheet h2{font-weight:550;margin-top:22px}.legal-sheet p{margin:8px 0 16px}
 @media(prefers-reduced-motion:reduce){.merge::before,.merge::after,.merge span{animation:none}}
+
+@font-face{font-family:PortfolioGoogle;src:url('/fonts/google-sans-flex.woff2') format('woff2');font-weight:100 900;font-display:swap}
+html:has(.sketch,.skills-catalog,.legal-sheet),body:has(.sketch,.skills-catalog,.legal-sheet){background:linear-gradient(145deg,#d8e3ef,#edf3f8 48%,#c5d5e5) fixed;color:#192839}
+.sketch,.skills-catalog p{font-family:Jost,sans-serif;font-weight:456;color:#192839}
+.sketch{padding-block:clamp(36px,7vw,76px)}
+.sketch.hero-intro{width:100%;padding-top:max(32px,env(safe-area-inset-top));overflow:clip}
+.sketch.hero-intro .portfolio-copy{width:100%;max-width:none;margin:0;padding:0;border:0;box-shadow:none;backdrop-filter:none;background:transparent}
+.sketch.hero-intro .merge{width:100%;max-width:none;border-radius:0;color:#182b40!important}
+.merge::before,.merge::after{border-radius:0;background:rgba(158,184,208,.66)}
+.sketch.hero-intro .portfolio-copy p{width:min(90%,680px);margin:22px auto;animation:rise-in .7s both}
+.sketch.hero-intro .portfolio-copy p+p{animation-delay:.15s}
+.sketch h2,.sketch h1{text-align:center;letter-spacing:-.025em}
+.stack-link,.cert-row a{background:rgba(255,255,255,.36);color:#192b40;border-radius:24px;box-shadow:inset 0 1px 1px #ffffffbf,0 3px 12px #27405a18;backdrop-filter:blur(14px);text-decoration:none}
+.project-entry{margin:40px 0}.project-entry .project-pair{margin:0}.project-entry:nth-of-type(even) .project-pair{flex-direction:row-reverse}
+.project-entry p{margin:14px 0;font:456 17px/1.55 Jost,sans-serif}
+.project-tile{background:#ffffff54;color:#192839;width:clamp(116px,32vw,172px)}
+.project-tile img{width:62px;height:62px;border-radius:23%}
+.cert-row{padding-block:16px}.cert-row p{margin:4px 0;font:456 15px/1.5 Jost,sans-serif}.cert-row a{font-size:13px;padding:5px 10px}
+.social-strip{justify-content:center}.social-strip a{background:transparent}
+.compact-footer{display:grid;grid-template-columns:1fr auto;gap:4px 12px}.compact-footer nav{grid-column:2;grid-row:1/3;align-items:flex-end;flex-direction:column;gap:4px}
+.legal-sheet,.legal-sheet *{font-family:PortfolioGoogle,sans-serif}.skills-catalog .skill-use-logo{filter:none}
+@keyframes rise-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@supports(animation-timeline:view()){.project-entry p,.cert-row p{animation:rise-in linear both;animation-timeline:view();animation-range:entry 0% entry 90%}}
+@media(prefers-reduced-motion:reduce){.sketch.hero-intro .portfolio-copy p,.project-entry p,.cert-row p{animation:none}}

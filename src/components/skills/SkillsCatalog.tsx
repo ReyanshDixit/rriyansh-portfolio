@@ -34,11 +34,6 @@ export function SkillsCatalog({ focus }: { focus?: string | null }) {
 
   return (
     <div className="skills-catalog">
-      <header className="skills-catalog-bar">
-        <a className="skills-back-button" href="/#skills">
-          Back
-        </a>
-      </header>
       <div className="skills-catalog-body">
         <h1>Languages and tools</h1>
         <p className="skills-catalog-lead">The tools I use to build websites, AI agents, and automation.</p>

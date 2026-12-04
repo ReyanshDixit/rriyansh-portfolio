@@ -13,60 +13,6 @@ import { RagChunkEstimator } from "@/components/tools/RagChunkEstimator";
 import { AccessibilityPage } from "@/components/legal/AccessibilityPage";
 import { ContentRoutes } from "@/components/content/ContentRoutes";
 
-const INK_SKIP = ".portfolio-copy, .glass, .glass-strong, .particle-panel, .credential-grid, .faq-item, .project-stack-card, .skills-catalog, .legal-doc, .flagship-section, button, .hero-project-button";
-
-function useGradientInk() {
-  useEffect(() => {
-    const root = document.documentElement;
-    const bright = "#f7fbff";
-    const deep = "#07111c";
-    let frame = 0;
-
-    const paint = () => {
-      frame = 0;
-      const overlay = document.querySelector<HTMLElement>(".project-page-overlay");
-      const scrollingOverlay = overlay && overlay.scrollHeight > overlay.clientHeight + 8;
-      const max = scrollingOverlay
-        ? overlay.scrollHeight - overlay.clientHeight
-        : document.documentElement.scrollHeight - window.innerHeight;
-      const current = scrollingOverlay ? overlay.scrollTop : window.scrollY;
-      const progress = max > 0 ? Math.min(1, Math.max(0, current / max)) : 0;
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        root.style.setProperty("--scroll", progress.toFixed(4));
-      }
-
-      const height = window.innerHeight || 1;
-      document.querySelectorAll<HTMLElement>("h1, h2, h3, h4, h5, h6, p, li, .type-subhead, .hero-role, .text-label").forEach((el) => {
-        if (el.closest(INK_SKIP)) {
-          el.style.removeProperty("color");
-          return;
-        }
-        const rect = el.getBoundingClientRect();
-        if (rect.bottom < -40 || rect.top > height + 40) return;
-        const y = (rect.top + Math.min(rect.height, 28) * 0.5) / height;
-        const next = y < 0.53 ? bright : deep;
-        if (el.style.color !== next) el.style.color = next;
-      });
-    };
-
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-
-    paint();
-    document.addEventListener("scroll", schedule, { passive: true, capture: true });
-    window.addEventListener("resize", schedule);
-    const observer = new MutationObserver(schedule);
-    observer.observe(document.body, { childList: true, subtree: true });
-    return () => {
-      document.removeEventListener("scroll", schedule, true);
-      window.removeEventListener("resize", schedule);
-      observer.disconnect();
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
-}
-
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
   const contentRoute = path === "/services" || path.startsWith("/services/") || path.startsWith("/projects/") || /^\/insights\/(local-first-ai|rag-pipelines|mcp|workflow-automation)(\/|$)/.test(path);
@@ -96,7 +42,7 @@ function focusFromPath(path = window.location.pathname) {
 function Portfolio() {
   const skillsOpen = isSkillsPath();
   const skillFocus = focusFromPath() ?? new URLSearchParams(window.location.search).get("focus");
-  useGradientInk();
+
 
   useEffect(() => {
     if (!skillsOpen) return;

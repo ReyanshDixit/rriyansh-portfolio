@@ -4,6 +4,7 @@ export function Projects() {
       name: "ResoAgent",
       logo: "/logos/reso.svg",
       description: "Ask questions about private PDFs and see page-level citations.",
+      working: "FastAPI receives the question. Chroma retrieves relevant passages so the answer can cite the original pages.",
       github: "https://github.com/rriyansh/RAG-Assistant",
       live: "https://resoagent-five.vercel.app",
     },
@@ -11,25 +12,28 @@ export function Projects() {
       name: "API to MCP Generator",
       logo: "/logos/api-to-mcp.svg",
       description: "Turn REST API endpoints into tools for an MCP server.",
+      working: "An endpoint configuration supplies the inputs for a callable MCP tool.",
       github: "https://github.com/rriyansh/api-to-mcp-generator",
     },
     {
       name: "LLM Cost Router",
       logo: "/logos/llm-router.svg",
       description: "Route each request by model capability and cost.",
+      working: "The router compares request requirements with model tiers to balance latency and API spend.",
       github: "https://github.com/rriyansh/llm-cost-router",
     },
     {
       name: "Local RAG Pipeline Visualizer",
       logo: "/logos/rag-visualizer.svg",
       description: "Explore how documents become searchable chunks and grounded answers.",
+      working: "Follow a document from ingestion and chunking through retrieval to the final answer.",
       github: "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer",
     },
   ];
 
   return <section id="projects" className="sketch"><h2>Projects</h2>{projects.map(project =>
-    <a className="project-pair" key={project.name} href={project.github}>
+    <article className="project-entry" key={project.name}><a className="project-pair" href={project.github}>
       <span className="project-tile"><strong>{project.name}</strong><img src={project.logo} alt="" width="52" height="52" /></span>
       <span>{project.description}</span>
-    </a>)}</section>;
+    </a><p>{project.working}</p></article>)}</section>;
 }
