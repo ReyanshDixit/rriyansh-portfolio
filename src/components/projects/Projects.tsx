@@ -34,6 +34,6 @@ export function Projects() {
   return <section id="projects" className="sketch"><h2>Projects</h2>{projects.map(project =>
     <article className="project-entry" key={project.name}><a className="project-pair" href={project.github}>
       <span className="project-tile"><strong>{project.name}</strong><img src={project.logo} alt="" width="52" height="52" /></span>
-      <span>{project.description}</span>
-    </a><p>{project.working}</p></article>)}</section>;
+      <span className="project-summary">{project.description}<small>{project.working}</small></span>
+    </a></article>)}</section>;
 }

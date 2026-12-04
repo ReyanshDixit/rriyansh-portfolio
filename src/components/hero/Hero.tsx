@@ -13,7 +13,13 @@ export function Hero() {
       frame = 0;
       if (!el) return;
       const progress = clamp(-el.getBoundingClientRect().top / Math.max(1, el.offsetHeight - (el.firstElementChild as HTMLElement).offsetHeight));
-      el.style.setProperty("--grow", String(clamp(progress / .44)));
+      const growth = clamp(progress / .44);
+      const stage = el.firstElementChild as HTMLElement;
+      const startWidth = Math.min(stage.clientWidth * .58, 440, stage.clientHeight * .65 * 704 / 384);
+      const startHeight = startWidth * 384 / 704;
+      el.style.setProperty("--film-width", (startWidth + (stage.clientWidth - startWidth) * growth) + "px");
+      el.style.setProperty("--film-height", (startHeight + (stage.clientHeight - startHeight) * growth) + "px");
+      el.style.setProperty("--grow", String(growth));
       el.style.setProperty("--title", String(clamp((progress-.42)/.12) * (1-clamp((progress-.66)/.12))));
       el.style.setProperty("--copy", String(clamp((progress-.72)/.16)));
       el.style.setProperty("--veil", String(.83 * clamp((progress-.36)/.18)));
