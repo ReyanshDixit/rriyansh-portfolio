@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@456&family=Plus+Jakarta+Sans:wght@300;500&family=Rubik:wght@424&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,200,0,-25&display=swap');
+.sketch{width:min(90%,680px);margin-inline:auto;padding-block:clamp(20px,4vw,40px);font-family:var(--font-ui),sans-serif}
+.hero-intro{padding-top:max(34px,env(safe-area-inset-top));overflow:visible}
+body:has(.hero-intro){overflow-x:clip}
+.hero-intro .portfolio-copy{padding:0;background:transparent}
+.sketch.hero-intro .merge{position:relative;isolation:isolate;margin:0 auto 28px;padding:14px 10px;text-align:center;font:424 clamp(17px,5vw,24px)/1.25 Rubik,sans-serif;color:white!important}
+.merge::before,.merge::after{content:'';position:absolute;inset:0 50% 0 0;background:#213352;border-radius:12px 0 0 12px;z-index:-1;animation:join-left 1s ease-out both}
+.merge::after{inset:0 0 0 50%;border-radius:0 12px 12px 0;animation-name:join-right}
+.merge span{animation:welcome .7s 1s both}
+@keyframes join-left{from{transform:translateX(-100vw)}}@keyframes join-right{from{transform:translateX(100vw)}}@keyframes welcome{from{opacity:0;filter:blur(3px)}to{opacity:1}}
+.sketch.hero-intro .portfolio-copy p{font:456 clamp(18px,4.8vw,21px)/1.5 Jost,sans-serif;text-align:start}
+.sketch h2,.sketch:not(.hero-intro) h1{font:500 22px/1.35 'Plus Jakarta Sans',sans-serif;margin-bottom:16px}
+.stack-link{display:flex;width:min(220px,85%);min-height:44px;margin:auto;align-items:center;justify-content:center;gap:8px;border-radius:24px;background:#213352;color:white}
+.touch-symbol{font:20px 'Material Symbols Outlined';font-variation-settings:'wght' 200,'GRAD' -25,'opsz' 20}
+.project-pair{display:flex;align-items:center;gap:clamp(12px,4vw,36px);margin-block:20px;font-size:clamp(14px,3vw,18px);line-height:1.35}
+.project-pair:nth-of-type(even){flex-direction:row-reverse}
+.project-tile{flex:none;width:clamp(110px,32vw,156px);aspect-ratio:1;border-radius:16px;background:#233550;color:white;display:grid;place-content:center;justify-items:center;text-align:center;gap:8px;padding:7px;font-size:15px}
+.project-tile img,.cert-row img{object-fit:contain}
+.cert-row{display:grid;align-items:center;grid-template-columns:36px 1fr auto;gap:12px;padding-block:10px}.cert-row a{text-decoration:underline;font-weight:600}
+.social-strip,.compact-footer nav{display:flex;align-items:center;gap:12px}.social-strip a{display:grid;place-items:center;width:44px;height:44px;background:#fafafa;border-radius:50%}.brand-mark{width:24px;height:24px}
+.compact-footer small{display:block;margin:4px 0 12px}.legal-sheet{margin:32px auto;padding:26px;width:min(92%,700px);background:#f4f5f8;color:#263247;font-family:var(--font-ui),sans-serif;border-radius:16px}.legal-sheet h2{font-weight:550;margin-top:22px}.legal-sheet p{margin:8px 0 16px}
+@media(prefers-reduced-motion:reduce){.merge::before,.merge::after,.merge span{animation:none}}

@@ -8,28 +8,8 @@ const credentials = [
 ];
 
 export function Certificates({ standalone = false }: { standalone?: boolean }) {
-  return (
-    <section id="certificates" className="site-section">
-      <div className="portfolio-copy">
-        {standalone ? <h1 className="certificates-heading">Certificates</h1> : <h2 className="certificates-heading"><a href="/certificates">Certificates</a></h2>}
-        <ul className="credential-lines">
-          {credentials.map(({ title, issuer, logo, certificate, width, height, href, description }) => (
-            <li key={title} className="credential-item">
-              <div className="credential-copy">
-                <div className="credential-line">
-                  <span className="credential-dot" aria-hidden="true" />
-                  <img className={`credential-logo credential-logo-${issuer.toLowerCase().replace(/[^a-z]+/g, "-")}`} src={`/logos/${logo}`} alt={`${issuer} logo`} width="32" height="32" />
-                  {href ? <a href={href} target="_blank" rel="noreferrer">{title}</a> : <span>{title}</span>}
-                </div>
-                {description && <p>{description}</p>}
-              </div>
-              <a className="certificate-preview-link" href={`/certificates/${certificate}`} target="_blank" rel="noreferrer" aria-label={`Open ${title} certificate in full view`}>
-                <img className="certificate-preview" src={`/certificates/${certificate}`} alt={`${title} certificate`} width={width} height={height} loading="lazy" decoding="async" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
+  const Heading = standalone ? "h1" : "h2";
+  return <section id="certificates" className="sketch"><Heading>Certificates</Heading>{credentials.map(c =>
+    <div className="cert-row" key={c.title}><img src={'/logos/'+c.logo} alt={c.issuer} width="36" height="36"/><span>{c.title}</span><a href={c.href || '/certificates/'+c.certificate} aria-label={'Watch '+c.title}>Watch</a></div>
+  )}</section>;
 }
