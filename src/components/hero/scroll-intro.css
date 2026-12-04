@@ -1,0 +1,13 @@
+.scroll-intro{--grow:0;--title:0;--copy:0;--veil:0;height:320vh;height:320svh;background:#dee9ed}
+.intro-stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.intro-film{position:absolute;inset:0;clip-path:inset(calc(41% * (1 - var(--grow))) calc(34% * (1 - var(--grow))) round calc(14px * (1 - var(--grow))));background:#c7dfeb}
+.intro-film video{height:100%;width:100%;object-fit:cover;transform:scale(calc(.45 + .55 * var(--grow)))}
+.intro-film::after{content:"";position:absolute;inset:0;background:#eef3f7;opacity:var(--veil)}
+.intro-stage h1,.intro-copy{grid-area:1/1;position:relative;width:min(88%,760px);color:#142339}
+.intro-stage h1{font:700 clamp(30px,6vw,72px)/1.05 PortfolioGoogle,sans-serif;text-align:center;opacity:var(--title);transform:translateY(calc(14px * (1 - var(--title))))}
+.intro-copy{opacity:var(--copy);transform:translateY(calc(12px * (1 - var(--copy))));font:456 clamp(16px,min(4.8vw,4.6vh),23px)/1.45 Jost,sans-serif}.intro-copy p+p{margin-top:1em}
+main:has(.scroll-intro)>.sketch{width:100%;padding-inline:max(5%,calc((100% - 680px)/2));background-size:cover;background-position:center}
+main:has(.scroll-intro)>#skills,main:has(.scroll-intro)>#certificates{background-image:linear-gradient(#ffffff85,#ffffffa8),url('/media/blue.webp');color:#18283a}
+main:has(.scroll-intro)>#projects{background-image:linear-gradient(#092a31bd,#092a31d9),url('/media/teal.webp');color:white}
+main:has(.scroll-intro)>#contact{background-image:linear-gradient(#0007,#000a),url('/media/cloud.webp');color:white}#contact .social-strip a[href*="github"] path{fill:currentColor}
+@media(prefers-reduced-motion:reduce),(max-height:400px){.scroll-intro{height:auto}.intro-stage{position:relative;height:auto;min-height:100svh;padding:2rem 0;gap:1rem}.intro-film{clip-path:none;background:center/cover url('/media/poster.jpg')}.intro-film video{display:none}.intro-film::after{opacity:.85}.intro-stage h1,.intro-copy{grid-area:auto;opacity:1;transform:none}}
