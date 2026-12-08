@@ -1,10 +1,12 @@
 import { useRef, useState } from "react";
+import resoPreview from "./resoagent-preview.html?raw";
 
 export function Projects() {
   const projects = [
     {
       name: "ResoAgent",
       logo: "/logos/reso.svg",
+      animation: resoPreview,
       description: "Ask questions about private PDFs and see page-level citations.",
       stages: ["PDF","Passages","Answer"],
       github: "https://github.com/rriyansh/RAG-Assistant",
@@ -55,7 +57,19 @@ export function Projects() {
       {projects.map(project => (
         <article key={project.name}>
           <div className="demo-frame">
-            <img src={project.logo} alt="" width="96" height="96" loading="lazy" />
+            {project.animation ? (
+              <iframe
+                aria-label="ResoAgent workflow animation: PDF upload, chunking, vector search, and a cited answer"
+                srcDoc={project.animation}
+                title="ResoAgent workflow animation"
+                sandbox=""
+                loading="lazy"
+                tabIndex={-1}
+                style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", border: 0, pointerEvents: "none" }}
+              />
+            ) : (
+              <img src={project.logo} alt="" width="96" height="96" loading="lazy" />
+            )}
           </div>
           <h3>{project.name}</h3>
           <p>{project.description}</p>
