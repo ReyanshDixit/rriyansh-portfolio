@@ -19,9 +19,9 @@
   --editorial-surface: #cfd8e8;
   --editorial-glass: rgba(255, 255, 255, .65);
   --editorial-glass-border: rgba(255, 255, 255, .5);
-  --editorial-hero-size: clamp(2.25rem, 5vw, 4rem);
-  --editorial-section-size: clamp(1.5rem, 3.2vw, 2.5rem);
-  --editorial-feature-size: clamp(1.25rem, 2.2vw, 1.375rem);
+  --editorial-hero-size: clamp(1.75rem, 3.7vw, 3rem);
+  --editorial-section-size: clamp(1.25rem, 2.5vw, 2rem);
+  --editorial-feature-size: clamp(1.0625rem, 1.7vw, 1.25rem);
 }
 
 html {
@@ -93,7 +93,7 @@ main.legal-sheet h1 {
 .intro-copy .editorial-subhead {
   max-width: 520px;
   margin: 16px auto 0;
-  font: 400 clamp(.95rem, 1.5vw, 1.125rem)/1.5 var(--font-inter);
+  font: 400 clamp(.875rem, 1.2vw, 1rem)/1.5 var(--font-inter);
   text-align: center;
   color: #3b4659;
   text-wrap: pretty;
@@ -154,7 +154,7 @@ time,
 .skill-use-row .editorial-feature-copy {
   margin: 0;
   max-width: 42ch;
-  font: 400 clamp(.9375rem, 1.25vw, 1rem)/1.5 var(--font-inter);
+  font: 400 clamp(.875rem, 1.12vw, .9375rem)/1.5 var(--font-inter);
   color: var(--editorial-body);
   text-wrap: pretty;
 }
