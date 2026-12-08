@@ -1,3 +1,5 @@
+import { EditorialHeading } from "@/components/ui/EditorialTypography";
+
 const credentials = [
   { title: "Introduction of LLMs", issuer: "Google", logo: "google.svg", certificate: "google-llm.jpg", width: 1470, height: 1132, href: "https://www.coursera.org/verify/77LHLSOTF1FK", description: "Foundations of large language models, their capabilities, and practical use cases." },
   { title: "RAG and Agentic AI", issuer: "IBM", logo: "ibm.svg", certificate: "ibm-rag.jpg", width: 1284, height: 1140, href: "https://www.coursera.org/verify/professional-cert/E545OP12XALY", description: "Grounded retrieval workflows and agentic patterns for useful AI applications." },
@@ -8,8 +10,7 @@ const credentials = [
 ];
 
 export function Certificates({ standalone = false }: { standalone?: boolean }) {
-  const Heading = standalone ? "h1" : "h2";
-  return <section id="certificates" className="sketch"><Heading>Certificates</Heading>{credentials.map(c =>
-    <div className="cert-row" key={c.title}><img src={'/logos/'+c.logo} alt={c.issuer} width="36" height="36"/><div><strong>{c.title}</strong><p>{c.description}</p></div><a href={c.href || '/certificates/'+c.certificate} aria-label={'Watch '+c.title}>Watch</a></div>
+  return <section id="certificates" className="sketch"><EditorialHeading as={standalone ? "h1" : "h2"} label="Learning" title="Certificates" accent="and credentials" />{credentials.map(c =>
+    <div className="cert-row" key={c.title}><img src={'/logos/'+c.logo} alt={c.issuer} width="36" height="36"/><div><h3 className="editorial-feature-title">{c.title}</h3><p className="editorial-feature-copy">{c.description}</p></div><a href={c.href || '/certificates/'+c.certificate} aria-label={'Watch '+c.title}>Watch</a></div>
   )}</section>;
 }

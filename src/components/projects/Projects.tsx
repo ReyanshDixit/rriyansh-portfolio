@@ -1,3 +1,5 @@
+import { EditorialHeading } from "@/components/ui/EditorialTypography";
+
 export function Projects() {
   const projects = [
     {
@@ -31,9 +33,21 @@ export function Projects() {
     },
   ];
 
-  return <section id="projects" className="sketch"><h2>Projects</h2>{projects.map(project =>
-    <article className="project-entry" key={project.name}><a className="project-pair" href={project.github}>
-      <span className="project-tile"><strong>{project.name}</strong><img src={project.logo} alt="" width="52" height="52" /></span>
-      <span className="project-summary">{project.description}<small>{project.working}</small></span>
-    </a></article>)}</section>;
+  return (
+    <section id="projects" className="sketch">
+      <EditorialHeading label="Selected work" title="Projects" accent="I’ve built" />
+      {projects.map((project, index) => (
+        <article className="project-entry" key={project.name}>
+          <a className="project-pair" href={project.github}>
+            <span className="project-tile"><img src={project.logo} alt="" width="52" height="52" /></span>
+            <div className="project-summary">
+              <span className="editorial-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <h3 className="editorial-feature-title">{project.name}</h3>
+              <p className="editorial-feature-copy">{project.description}<small>{project.working}</small></p>
+            </div>
+          </a>
+        </article>
+      ))}
+    </section>
+  );
 }

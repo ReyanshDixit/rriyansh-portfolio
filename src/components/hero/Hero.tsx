@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { EditorialCTA } from "@/components/ui/EditorialTypography";
 import "./landing.css";
 import "./scroll-intro.css";
 
@@ -22,6 +23,7 @@ export function Hero() {
       el.style.setProperty("--grow", String(growth));
       el.style.setProperty("--title", String(clamp((progress-.42)/.12) * (1-clamp((progress-.66)/.12))));
       el.style.setProperty("--copy", String(clamp((progress-.72)/.16)));
+      el.style.setProperty("--copy-visibility", progress > .72 ? "visible" : "hidden");
       el.style.setProperty("--veil", String(.83 * clamp((progress-.36)/.18)));
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
@@ -32,7 +34,14 @@ export function Hero() {
   }, []);
   return <section id="home" className="scroll-intro" ref={section}><div className="intro-stage">
     <div className="intro-film"><video autoPlay muted playsInline loop preload="metadata" poster="/media/poster.jpg" aria-hidden="true"><source media="(min-width: 900px), (min-resolution: 2dppx)" src="/media/intro-4k.mp4" type="video/mp4" /><source src="/media/intro.mp4" type="video/mp4" /></video></div>
-    <h1>Welcome to Riyansh Portfolio</h1><div className="intro-copy"><p>I’m Reyansh, an AI engineer and full-stack developer based in Faridabad, Haryana. I work on practical AI technology and build systems for Faridabad, Delhi NCR, and remote teams across India.</p>
-<p>I can develop tools like AI chatbots, automation systems, websites, and RAG assistants—all of which are ready for real-world use, even when handling large datasets.</p></div>
+    <div className="intro-heading">
+      <p className="editorial-badge"><span className="editorial-dot" aria-hidden="true" /><span>Portfolio</span><strong>Reyansh Dixit</strong></p>
+      <h1 className="editorial-hero-title"><span>Practical AI.</span> <span>Full-stack development.</span></h1>
+    </div>
+    <div className="intro-copy">
+      <p className="editorial-subhead">I’m Reyansh, an AI engineer and full-stack developer based in Faridabad, Haryana. I build for Delhi NCR and remote teams across India.</p>
+      <p className="editorial-subhead">I build AI chatbots, automation systems, websites, and RAG assistants for real-world use, including work with large datasets.</p>
+      <EditorialCTA href="#projects" caption="AI tools, websites, and automation.">View projects</EditorialCTA>
+    </div>
   </div></section>;
 }

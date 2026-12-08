@@ -1,0 +1,201 @@
+/* Inter Latin variable font sourced from Google Fonts; SIL OFL in public/fonts. */
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --editorial-ink: #111827;
+  --editorial-body: #1f2937;
+  --editorial-slate: #647087;
+  --editorial-kicker: #5b6577;
+  --editorial-dot: #3b5bdb;
+  --editorial-cta: #90b4e6;
+  --editorial-cta-hover: #7ea6df;
+  --editorial-cta-ink: #0f172a;
+  --editorial-surface: #cfd8e8;
+  --editorial-glass: rgba(255, 255, 255, .65);
+  --editorial-glass-border: rgba(255, 255, 255, .5);
+  --editorial-hero-size: clamp(2.25rem, 5vw, 4rem);
+  --editorial-section-size: clamp(1.5rem, 3.2vw, 2.5rem);
+  --editorial-feature-size: clamp(1.25rem, 2.2vw, 1.375rem);
+}
+
+html {
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body { font-family: var(--font-inter); color: var(--editorial-body); }
+body::before { opacity: .04; }
+body:has(.sketch,.skills-catalog,.legal-sheet),
+html:has(.sketch,.skills-catalog,.legal-sheet) {
+  color: var(--editorial-body);
+  background: linear-gradient(145deg, var(--editorial-surface), #eff5fc 48%, #dce6f6) fixed;
+}
+.sketch { color: var(--editorial-body); }
+.scroll-intro { background: var(--editorial-surface); }
+.intro-film::after { background: #f2f6fd; }
+
+.editorial-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+  margin: 0 auto 16px;
+  padding: 6px 14px;
+  border: 1px solid var(--editorial-glass-border);
+  border-radius: 9999px;
+  background: var(--editorial-glass);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: #5f6b7c;
+  font: 500 .8125rem/1.35 var(--font-inter);
+}
+.editorial-badge strong { color: var(--editorial-ink); font-weight: 600; }
+.editorial-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--editorial-dot);
+}
+.editorial-badge .editorial-dot { width: 6px; height: 6px; }
+
+.intro-heading .editorial-hero-title,
+.editorial-section-heading .editorial-hero-title,
+.content-page h1,
+.legal-sheet h1,
+main.legal-sheet h1 {
+  margin: 0;
+  font: 700 var(--editorial-hero-size)/1.08 var(--font-inter);
+  letter-spacing: -.035em;
+  color: var(--editorial-ink);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.intro-heading .editorial-hero-title span { display: block; }
+.intro-copy .editorial-subhead {
+  max-width: 520px;
+  margin: 16px auto 0;
+  font: 400 clamp(.95rem, 1.5vw, 1.125rem)/1.5 var(--font-inter);
+  text-align: center;
+  color: #3b4659;
+  text-wrap: pretty;
+}
+.intro-copy .editorial-subhead:first-child { margin-top: 0; }
+.intro-copy .editorial-cta-block { margin-top: 22px; }
+
+.editorial-section-heading { margin: 0 auto clamp(1rem, 3.5vw, 1.75rem); text-align: center; }
+.editorial-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0 0 8px;
+  color: #5c6678;
+  font: 500 .6875rem/1.35 var(--font-inter);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.editorial-section-heading .editorial-section-title,
+.skills-catalog .editorial-section-title,
+.content-page h2,
+.legal-sheet h2 {
+  color: #141b29;
+  font: 500 var(--editorial-section-size)/1.2 var(--font-inter);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.editorial-section-heading .editorial-section-title { margin: 0; }
+.editorial-muted { color: #6b778c; }
+
+.editorial-index {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--editorial-kicker);
+  font: 400 .8125rem/1.3 var(--font-inter);
+}
+.editorial-index,
+.content-kicker,
+.content-breadcrumb,
+time,
+.project-metadata,
+.estimator input,
+.estimator output { font-variant-numeric: tabular-nums; }
+
+.project-summary .editorial-feature-title,
+.cert-row .editorial-feature-title,
+.skill-use-row .editorial-feature-title {
+  margin: 0 0 8px;
+  color: var(--editorial-ink);
+  font: 500 var(--editorial-feature-size)/1.25 var(--font-inter);
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+.project-summary .editorial-feature-copy,
+.cert-row .editorial-feature-copy,
+.skill-use-row .editorial-feature-copy {
+  margin: 0;
+  max-width: 42ch;
+  font: 400 clamp(.9375rem, 1.25vw, 1rem)/1.5 var(--font-inter);
+  color: var(--editorial-body);
+  text-wrap: pretty;
+}
+.project-summary .editorial-feature-copy small {
+  display: block;
+  font-size: inherit;
+  color: #3b4659;
+}
+.project-pair .project-summary { min-width: 0; }
+
+.editorial-cta-block { text-align: center; }
+.editorial-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  background: var(--editorial-cta);
+  color: var(--editorial-cta-ink);
+  font: 600 clamp(.9375rem, 1.25vw, 1rem)/1.25 var(--font-inter);
+  letter-spacing: -.01em;
+  text-decoration: none;
+  transition: background-color .15s ease;
+}
+.editorial-cta:hover { background: var(--editorial-cta-hover); color: var(--editorial-cta-ink); }
+.editorial-cta:focus-visible { outline: 3px solid var(--editorial-dot); outline-offset: 3px; }
+.editorial-cta svg { flex: 0 0 16px; }
+.editorial-cta-block .editorial-caption {
+  margin: 10px 0 0;
+  color: #2b3445;
+  font: 400 clamp(.8125rem, 1.1vw, .875rem)/1.4 var(--font-inter);
+}
+
+main:has(.scroll-intro)>:is(#skills,#projects,#certificates,#contact) {
+  background-image: linear-gradient(#f2f6fcf0, #e5edfaf5), url('/media/blue.webp');
+  color: var(--editorial-body);
+}
+main:has(.scroll-intro)>:is(#projects,#contact) {
+  background-image: linear-gradient(#dce6f5f0, #f0f5fcf5), url('/media/blue.webp');
+}
+.cert-row { grid-template-columns: 36px minmax(0,1fr) auto; }
+
+@media (max-width: 450px) {
+  .sketch .project-tile { width: clamp(62px, 20vw, 90px); padding: 0; }
+  #projects .project-tile img { width: min(100%, 76px); }
+  .cert-row { gap: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-cta { transition: none; }
+}
