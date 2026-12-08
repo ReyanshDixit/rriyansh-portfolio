@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import localPreview from "./local-rag-preview.html?raw";
 import hybridPreview from "./hybrid-rag-preview.html?raw";
 import resoPreview from "./resoagent-preview.html?raw";
 
@@ -47,6 +48,11 @@ export function Projects() {
     },
     {
       name: "Local RAG Pipeline Visualizer",
+      animation: {
+        document: localPreview,
+        title: "Local RAG Pipeline workflow animation",
+        description: "Local RAG Pipeline animation: files, chunks, embeddings, vector store, retrieval, and a grounded answer",
+      },
       logo: "/logos/rag-visualizer.svg",
       description: "Explore how documents become searchable chunks and grounded answers.",
       stages: ["Chunks","Embeddings","Retrieval"],
