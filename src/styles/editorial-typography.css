@@ -32,6 +32,14 @@ html {
 }
 
 body { font-family: var(--font-inter); color: var(--editorial-body); }
+
+/* One family for actual UI text, including nested cards, native controls and
+   browser-default code/metadata. SVG artwork keeps its own presentation. */
+#root,
+#root :where(:not(svg, svg *)) {
+  font-family: var(--font-inter);
+}
+
 body::before { opacity: .04; }
 body:has(.sketch,.skills-catalog,.legal-sheet),
 html:has(.sketch,.skills-catalog,.legal-sheet) {
@@ -152,7 +160,7 @@ time,
 }
 .project-summary .editorial-feature-copy small {
   display: block;
-  font-size: inherit;
+  font: inherit;
   color: #3b4659;
 }
 .project-pair .project-summary { min-width: 0; }
