@@ -1,15 +1,25 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./landing.css";
 import "./scroll-intro.css";
 
 export function Hero() {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
+  const dock = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const dismiss = (event: PointerEvent) => {
+      if (!dock.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [open]);
+
   return (
     <section id="home" className="sky-hero">
-      <header className="sky-dock"
+      <header ref={dock} className="sky-dock"
         onBlur={event => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
         }}
         onKeyDown={event => {
           if (event.key === "Escape") {

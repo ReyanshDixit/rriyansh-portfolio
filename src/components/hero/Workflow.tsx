@@ -15,7 +15,7 @@ export function Workflow() {
     const update = () => {
       const bounds = section.current?.getBoundingClientRect();
       if (!bounds) return;
-      const distance = Math.max(1, bounds.height - window.innerHeight);
+      const distance = Math.max(1, bounds.height - (section.current?.firstElementChild?.clientHeight ?? window.innerHeight));
       setActive(Math.max(0, Math.min(steps.length - 1, Math.floor(-bounds.top / distance * steps.length))));
     };
     update();
@@ -30,12 +30,14 @@ export function Workflow() {
     <section id="workflow" ref={section}>
       <div className="work-pin">
         <h2>How I Worked</h2>
+        <div className="work-slides">
         {steps.map(({title, text, icon: Icon}, index) => (
           <div key={title} className="work-step" data-active={active === index}>
             <div><h3>{title}</h3><p>{text}</p></div>
             <div className="work-art"><Icon aria-hidden="true" strokeWidth={1.3} /></div>
           </div>
         ))}
+        </div>
       </div>
     </section>
   );

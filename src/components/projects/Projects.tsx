@@ -40,7 +40,9 @@ export function Projects() {
       <h2>Projects</h2>
       {projects.map(project => (
         <article key={project.name}>
-          <div className="demo-frame"><img src={project.logo} alt="" width="96" height="96" /></div>
+          <div className="demo-frame">
+            <img src={project.logo} alt="" width="96" height="96" loading="lazy" />
+          </div>
           <h3>{project.name}</h3>
           <p>{project.description}</p>
           <div className="demo-actions">
@@ -53,7 +55,9 @@ export function Projects() {
           </div>
         </article>
       ))}
-      <dialog ref={dialog} aria-labelledby="preview-title">
+      <dialog ref={dialog} aria-labelledby="preview-title" onClick={event => {
+        if (event.target === event.currentTarget) dialog.current?.close();
+      }}>
         <h3 id="preview-title">{preview.name}</h3>
         <ol key={preview.name}>{preview.stages.map(stage => <li key={stage}>{stage}</li>)}</ol>
         <form method="dialog"><button>Close</button></form>
