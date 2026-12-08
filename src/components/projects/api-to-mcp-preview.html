@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API to MCP Generator — Seamless Product Presentation</title>
+<style>
+:root{--u:min(100vw / 1280,100vh / 720);--dur:10s;--ease:cubic-bezier(.22,1,.36,1);--navy:#0a1931;--slate:#526784;--inactive:#a4b3c7;--blue:#1473ff;--deep:#0b4fd6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{display:grid;place-items:center;background:#e8f1fb;font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:none;text-size-adjust:none}
+.stage{position:relative;width:calc(1280 * var(--u));height:calc(720 * var(--u));padding:calc(58 * var(--u)) calc(102 * var(--u));overflow:hidden;display:grid;grid-template-columns:calc(356 * var(--u)) calc(672 * var(--u));align-items:center;gap:calc(48 * var(--u));background:radial-gradient(calc(640 * var(--u)) calc(420 * var(--u)) at 22% 98%,#a4d0ff8f,transparent 72%),radial-gradient(calc(500 * var(--u)) calc(320 * var(--u)) at 90% 10%,#c4e2ff70,transparent 70%),linear-gradient(#f6f9fd,#eff6fe 56%,#e3effc)}
+.left-col{z-index:4}
+.brand-block{margin-bottom:calc(34 * var(--u));animation:brandLoop var(--dur) var(--ease) infinite}
+.brand-title{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:calc(68 * var(--u));line-height:.93;letter-spacing:-.015em;color:var(--navy)}
+.brand-sub{margin-top:calc(10 * var(--u));font-size:calc(16 * var(--u));font-weight:600;letter-spacing:-.01em;color:var(--slate)}
+.step-rail{position:relative;padding-left:calc(22 * var(--u));display:grid;gap:calc(8 * var(--u));animation:railLoop var(--dur) var(--ease) infinite}
+.rail-dot{position:absolute;left:0;top:calc(11 * var(--u));width:calc(9 * var(--u));height:calc(9 * var(--u));border-radius:50%;background:var(--blue);box-shadow:0 0 calc(12 * var(--u)) #1473ff73;animation:dotStretch var(--dur) var(--ease) infinite}
+.rail-step{font-size:calc(22.5 * var(--u));line-height:calc(32 * var(--u));font-weight:600;letter-spacing:-.025em;color:var(--inactive);animation:var(--active) var(--dur) ease-in-out infinite}
+.perspective-wrap{perspective:calc(1200 * var(--u))}
+.app-window{position:relative;width:calc(672 * var(--u));height:calc(564 * var(--u));border-radius:calc(32 * var(--u));padding:calc(16 * var(--u));overflow:hidden;transform-style:preserve-3d;background:radial-gradient(calc(460 * var(--u)) calc(320 * var(--u)) at 84% 16%,#84daffc7,transparent 62%),radial-gradient(calc(440 * var(--u)) calc(360 * var(--u)) at 14% 88%,#0c4adae6,transparent 66%),linear-gradient(140deg,#218bff,#0d5be3 54%,#1896ff);border:calc(1.5 * var(--u)) solid #ffffff85;box-shadow:0 calc(34 * var(--u)) calc(66 * var(--u)) calc(-22 * var(--u)) #0a266257,0 calc(12 * var(--u)) calc(26 * var(--u)) calc(-10 * var(--u)) #0f4cc63d,inset 0 calc(1.5 * var(--u)) #ffffffa6;animation:windowLoop var(--dur) var(--ease) infinite}
+.window-sheen{position:absolute;inset:calc(-40 * var(--u));background:linear-gradient(118deg,transparent 24%,#ffffff29 44%,#aae8ff33 50%,transparent 66%);pointer-events:none;animation:sheenDrift var(--dur) ease-in-out infinite}
+.app-header{position:relative;z-index:6;height:calc(38 * var(--u));padding:0 calc(15 * var(--u));border-radius:calc(14 * var(--u));background:#ffffff38;border:calc(1 * var(--u)) solid #ffffff61;color:white;display:flex;align-items:center;justify-content:space-between}
+.win-controls{display:flex;gap:calc(7 * var(--u))}.win-controls span{width:calc(8.5 * var(--u));height:calc(8.5 * var(--u));border-radius:50%;background:#ffffff94}
+.win-title{font-size:calc(12 * var(--u));font-weight:600;letter-spacing:.01em}
+.win-pill{font-size:calc(11 * var(--u));font-weight:600;padding:calc(3.5 * var(--u)) calc(10 * var(--u));border-radius:calc(999 * var(--u));background:#ffffff3d;border:calc(1 * var(--u)) solid #ffffff66}
+.deck-viewport{position:relative;z-index:4;margin-top:calc(14 * var(--u));height:calc(478 * var(--u));perspective:calc(1000 * var(--u));transform-style:preserve-3d}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:calc(12 * var(--u));opacity:0;animation:var(--scene) var(--dur) var(--ease) infinite}
+.glass-card{position:relative;border-radius:calc(22 * var(--u));background:linear-gradient(138deg,#fffffff0,#f1f8ffe0 54%,#ffffffeb);border:calc(1.5 * var(--u)) solid #ffffffe6;box-shadow:0 calc(22 * var(--u)) calc(40 * var(--u)) calc(-18 * var(--u)) #08246047,0 calc(6 * var(--u)) calc(14 * var(--u)) calc(-8 * var(--u)) #0a286429,inset 0 calc(1 * var(--u)) white;overflow:hidden}
+.glass-card::before{content:"";position:absolute;inset:0;background:linear-gradient(116deg,#ffffff6b,#aae0ff24 34%,#ccc2ff1c 62%,transparent);pointer-events:none}
+.scene-badge{align-self:flex-start;padding:calc(6 * var(--u)) calc(13 * var(--u));border-radius:calc(999 * var(--u));font-size:calc(12 * var(--u));font-weight:700;letter-spacing:.015em;color:var(--navy);background:#fffffff0;border:calc(1 * var(--u)) solid white;box-shadow:0 calc(8 * var(--u)) calc(18 * var(--u)) calc(-8 * var(--u)) #0a26603d}
+.schema-card,.mcp-block,.result-card{padding:calc(24 * var(--u));display:grid;gap:calc(18 * var(--u))}
+.schema-head,.schema-file,.schema-bar,.endpoint-pill,.ep-left,.params-head,.mcp-top,.s-row,.ti-row,.res-header,.res-footer{display:flex;justify-content:space-between;align-items:center;gap:calc(12 * var(--u))}
+.spec-tag,.mcp-auto{padding:calc(5 * var(--u)) calc(10 * var(--u));border-radius:calc(9 * var(--u));background:linear-gradient(135deg,#1b7dff,#0d5be3);color:white;font-size:calc(11 * var(--u));font-weight:700;letter-spacing:.04em}
+.spec-name,.res-tool{font-size:calc(16 * var(--u));font-weight:700;color:var(--navy)}
+.spec-ver,.s-type,.res-ok{font-size:calc(12 * var(--u));font-weight:700;color:var(--deep);padding:calc(5 * var(--u)) calc(11 * var(--u));border-radius:calc(999 * var(--u));background:#ebf4ff;border:calc(1 * var(--u)) solid #c7dfff}
+.schema-preview,.res-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(12 * var(--u))}.res-grid{grid-template-columns:1fr 1fr}
+.preview-tile,.res-field{padding:calc(14 * var(--u)) calc(15 * var(--u));border-radius:calc(15 * var(--u));background:white;border:calc(1.5 * var(--u)) solid #d4e4f7;display:grid;gap:calc(6 * var(--u));animation:var(--pop) var(--dur) var(--ease) infinite;animation-delay:calc(var(--i) * var(--stagger))}
+.preview-tile{--pop:tileIn;--stagger:.2s}.res-field{--pop:resultIn;--stagger:.15s}
+.pt-label,.rf-k,.ti-title{font-size:calc(11 * var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--slate)}
+.pt-val,.rf-v{font-size:calc(14 * var(--u));font-weight:700;color:var(--navy)}.rf-v{font-size:calc(15 * var(--u));font-variant-numeric:tabular-nums}
+.schema-bar{padding:calc(13 * var(--u)) calc(16 * var(--u));border-radius:calc(13 * var(--u));background:#1473ff12;border:calc(1.5 * var(--u)) solid #1473ff38;font-size:calc(12.5 * var(--u));font-weight:600;color:var(--navy)}
+.schema-bar b,.params-head span:last-child,.res-footer b{color:var(--deep)}
+.detect-stack,.schema-rows,.test-inputs{display:grid;gap:calc(10 * var(--u))}
+.endpoint-pill{padding:calc(14 * var(--u)) calc(18 * var(--u));border-radius:calc(18 * var(--u));background:#fffffff0;border:calc(1.5 * var(--u)) solid white;box-shadow:0 calc(12 * var(--u)) calc(24 * var(--u)) calc(-14 * var(--u)) #0a266042;animation:epSlide var(--dur) var(--ease) infinite}
+.endpoint-pill:nth-child(2){animation-name:epSelected}
+.method-chip{min-width:calc(54 * var(--u));text-align:center;padding:calc(4.5 * var(--u)) calc(10 * var(--u));border-radius:calc(8 * var(--u));font-size:calc(11 * var(--u));font-weight:700;letter-spacing:.05em;color:white;background:var(--blue)}
+.m-get{background:#0ea5e9}
+.ep-route{font-size:calc(14 * var(--u));font-weight:700;color:var(--navy)}.ep-note{font-size:calc(11.5 * var(--u));font-weight:600;color:var(--slate)}
+.params-card{padding:calc(16 * var(--u)) calc(20 * var(--u));display:grid;gap:calc(11 * var(--u));animation:paramsIn var(--dur) var(--ease) infinite}
+.params-head{font-size:calc(12.5 * var(--u));font-weight:700;color:var(--navy)}.params-head span:last-child{font-size:calc(11 * var(--u))}
+.param-chips{display:flex;gap:calc(10 * var(--u));flex-wrap:wrap}
+.p-chip{padding:calc(7 * var(--u)) calc(12 * var(--u));border-radius:calc(10 * var(--u));background:#edf5ff;border:calc(1 * var(--u)) solid #c3dcff;font-size:calc(12 * var(--u));font-weight:600;color:var(--navy)}
+.p-chip b{color:var(--deep);margin-left:calc(4 * var(--u))}
+.mcp-id{display:grid;gap:calc(4 * var(--u))}.mcp-kicker{font-size:calc(11 * var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--deep)}
+.mcp-name{font-size:calc(22 * var(--u));font-weight:700;letter-spacing:-.02em;color:var(--navy)}.mcp-auto{border-radius:calc(999 * var(--u));padding:calc(6 * var(--u)) calc(12 * var(--u));font-size:calc(11.5 * var(--u))}
+.schema-rows{gap:calc(9 * var(--u))}.s-row,.ti-row{padding:calc(12 * var(--u)) calc(15 * var(--u));border-radius:calc(13 * var(--u));background:white;border:calc(1.5 * var(--u)) solid #d4e4f7;font-size:calc(13 * var(--u));font-weight:600;color:var(--navy)}
+.s-row{animation:schemaIn var(--dur) var(--ease) infinite;animation-delay:calc(var(--i) * .2s)}
+.s-type{font-size:calc(11.5 * var(--u));padding:calc(3.5 * var(--u)) calc(10 * var(--u));border:0}
+.val-card{padding:calc(24 * var(--u));display:grid;grid-template-columns:minmax(0,1fr) calc(188 * var(--u));gap:calc(18 * var(--u));align-items:center}
+.ti-row{padding:calc(11 * var(--u)) calc(14 * var(--u));border-radius:calc(12 * var(--u));font-size:calc(12.5 * var(--u));color:var(--slate)}.ti-row b{color:var(--navy)}
+.check-panel{height:calc(184 * var(--u));border-radius:calc(18 * var(--u));background:linear-gradient(160deg,#eff6ff,#e1efff);border:calc(1.5 * var(--u)) solid #bed9ff;display:grid;align-content:center;justify-items:center;gap:calc(12 * var(--u))}
+.check-svg{width:calc(68 * var(--u));height:calc(68 * var(--u))}
+.check-ring,.check-tick{fill:none;stroke:var(--blue);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:176;stroke-dashoffset:176;animation:drawRing var(--dur) var(--ease) infinite}
+.check-tick{stroke-width:3.6;stroke-dasharray:48;stroke-dashoffset:48;animation-name:drawTick}
+.check-label{font-size:calc(13 * var(--u));font-weight:700;color:var(--deep)}
+.result-card{gap:calc(16 * var(--u))}.res-ok{font-size:calc(11.5 * var(--u));background:#e7f2ff;border:calc(1.5 * var(--u)) solid #9dc6ff}.res-field:nth-child(2){animation-name:resultAccent;animation-delay:0s}
+.res-footer{padding-top:calc(12 * var(--u));border-top:calc(1 * var(--u)) solid #dce8f8;font-size:calc(12 * var(--u));font-weight:600;color:var(--slate)}
+.cursor{position:absolute;top:0;left:0;width:calc(30 * var(--u));height:calc(30 * var(--u));z-index:25;pointer-events:none;filter:drop-shadow(0 calc(6 * var(--u)) calc(10 * var(--u)) #081c4447);animation:cursorFlow var(--dur) var(--ease) infinite}
+@keyframes brandLoop{0%,100%{opacity:0;transform:translateY(calc(12 * var(--u)))}11%,91.25%{opacity:1;transform:none}}
+@keyframes railLoop{0%,6%,100%{opacity:0;transform:translateY(calc(10 * var(--u)))}14%,91.25%{opacity:1;transform:none}}
+@keyframes windowLoop{0%,100%{opacity:0;transform:translateY(calc(14 * var(--u))) rotateY(-3.5deg) scale(.985)}12%{opacity:1;transform:rotateY(-1deg)}52%{opacity:1;transform:rotateY(1.2deg)}91.25%{opacity:1;transform:rotateY(-1deg)}}
+@keyframes sheenDrift{0%,100%{transform:translateX(-26%)}50%{transform:translateX(22%)}}
+@keyframes dotStretch{
+0%,12%,100%{opacity:0;transform:scaleY(.7);background:#1473ff}15%,28.5%{opacity:1;transform:none;background:#1473ff}
+30%{transform:translateY(calc(20 * var(--u))) scaleY(2.2);background:#0ea5e9}32%,36.5%{transform:translateY(calc(40 * var(--u)));background:#0ea5e9}
+38%{transform:translateY(calc(60 * var(--u))) scaleY(2.1);background:#2563eb}40%,43.5%{transform:translateY(calc(80 * var(--u)));background:#2563eb}
+45%{transform:translateY(calc(100 * var(--u))) scaleY(2.2);background:#3b5bff}47.5%,58.5%{transform:translateY(calc(120 * var(--u)));background:#3b5bff}
+60%{transform:translateY(calc(140 * var(--u))) scaleY(2.2);background:#1473ff}62.5%,73.5%{transform:translateY(calc(160 * var(--u)));background:#1473ff}
+75%{transform:translateY(calc(180 * var(--u))) scaleY(2.2);background:#0b4fd6}77.5%,91.25%{opacity:1;transform:translateY(calc(200 * var(--u)));background:#0b4fd6}}
+@keyframes tileIn{0%,15%{opacity:0;transform:translateY(calc(14 * var(--u)))}19.5%,100%{opacity:1;transform:none}}
+@keyframes epSlide{0%,30.5%{opacity:0;transform:translateX(calc(-20 * var(--u)))}34.5%,100%{opacity:1;transform:none}}
+@keyframes epSelected{0%,32.5%{opacity:0;transform:translateX(calc(-20 * var(--u)));border-color:white}36.5%{opacity:1;transform:none;border-color:white}39%,100%{opacity:1;transform:none;border-color:var(--blue)}}
+@keyframes paramsIn{0%,36%{opacity:0;transform:translateY(calc(18 * var(--u))) scale(.96)}40.5%,100%{opacity:1;transform:none}}
+@keyframes schemaIn{0%,47.5%{opacity:0;transform:translateX(calc(-16 * var(--u)))}51%,100%{opacity:1;transform:none}}
+@keyframes drawRing{0%,63.5%{stroke-dashoffset:176}68.5%,100%{stroke-dashoffset:0}}
+@keyframes drawTick{0%,66.5%{stroke-dashoffset:48}71%,100%{stroke-dashoffset:0}}
+@keyframes resultIn{0%,77.5%{opacity:0;transform:translateY(calc(12 * var(--u)))}81%,100%{opacity:1;transform:none}}
+@keyframes resultAccent{0%,79%{opacity:0;transform:translateY(calc(12 * var(--u)));border-color:#d4e4f7}82.5%,100%{opacity:1;transform:none;border-color:var(--blue)}}
+@keyframes cursorFlow{
+0%,11%{opacity:0;transform:translate(calc(560 * var(--u)),calc(140 * var(--u)))}16%,25%{opacity:1;transform:translate(calc(480 * var(--u)),calc(235 * var(--u)))}22%{opacity:1;transform:translate(calc(480 * var(--u)),calc(235 * var(--u))) scale(.9)}
+35%,41%{opacity:1;transform:translate(calc(310 * var(--u)),calc(248 * var(--u)))}38%{opacity:1;transform:translate(calc(310 * var(--u)),calc(248 * var(--u))) scale(.9)}43%{opacity:1;transform:translate(calc(520 * var(--u)),calc(402 * var(--u)))}
+52%{opacity:1;transform:translate(calc(540 * var(--u)),calc(200 * var(--u)))}63%,68.5%{opacity:1;transform:translate(calc(530 * var(--u)),calc(290 * var(--u)))}65.5%{opacity:1;transform:translate(calc(530 * var(--u)),calc(290 * var(--u))) scale(.9)}82%,91.25%{opacity:1;transform:translate(calc(465 * var(--u)),calc(275 * var(--u)))}
+100%{opacity:0;transform:translate(calc(560 * var(--u)),calc(140 * var(--u))) scale(.96)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.scene:not(.scene-result),.cursor,.window-sheen{display:none}.scene-result{opacity:1}.rail-step:last-child{color:var(--navy)}.rail-dot{transform:translateY(calc(200 * var(--u)))}}
+@keyframes rail0{0%,12.5%,31%,100%{color:var(--inactive)}15%,29%{color:var(--navy)}}
+@keyframes rail1{0%,29%,39%,100%{color:var(--inactive)}31.5%,37%{color:var(--navy)}}
+@keyframes rail2{0%,37%,46%,100%{color:var(--inactive)}39.5%,44%{color:var(--navy)}}
+@keyframes rail3{0%,44%,61%,100%{color:var(--inactive)}46.5%,59%{color:var(--navy)}}
+@keyframes rail4{0%,59%,76%,100%{color:var(--inactive)}61.5%,74%{color:var(--navy)}}
+@keyframes rail5{0%,74%,100%,100%{color:var(--inactive)}76.5%,91.25%{color:var(--navy)}}
+@keyframes scene0{0%,12%{opacity:0;transform:translateY(calc(34 * var(--u))) rotateX(6deg) scale(.95)}16%,28.5%{opacity:1;transform:none}31.5%,100%{opacity:0;transform:translateY(calc(-34 * var(--u))) rotateX(-5deg) scale(.95)}}
+@keyframes scene1{0%,29.5%{opacity:0;transform:translateY(calc(36 * var(--u))) rotateX(6deg) scale(.95)}32.5%,43.8%{opacity:1;transform:none}46.5%,100%{opacity:0;transform:translateY(calc(-36 * var(--u))) rotateX(-5deg) scale(.95)}}
+@keyframes scene2{0%,44.5%{opacity:0;transform:translateY(calc(36 * var(--u))) rotateX(7deg) scale(.95)}47.5%,58.8%{opacity:1;transform:none}61.5%,100%{opacity:0;transform:translateY(calc(-36 * var(--u))) rotateX(-5deg) scale(.95)}}
+@keyframes scene3{0%,59.5%{opacity:0;transform:translateY(calc(36 * var(--u))) rotateX(6deg) scale(.95)}62.5%,73.8%{opacity:1;transform:none}76.5%,100%{opacity:0;transform:translateY(calc(-36 * var(--u))) rotateX(-5deg) scale(.95)}}
+@keyframes scene4{0%,74.5%{opacity:0;transform:translateY(calc(36 * var(--u))) rotateX(6deg) scale(.95)}77.5%,91.25%{opacity:1;transform:none}100%,100%{opacity:0;transform:translateY(calc(16 * var(--u))) scale(.97)}}
+</style>
+</head>
+<body>
+<main class="stage" aria-label="API to MCP Generator product presentation">
+  <section class="left-col">
+    <header class="brand-block"><h1 class="brand-title">API to MCP<br>Generator</h1><p class="brand-sub">REST API to AI Tool</p></header>
+    <nav class="step-rail" aria-label="Generation workflow"><span class="rail-dot" aria-hidden="true"></span>
+      <div class="rail-step" style="--active:rail0">API Schema</div>
+      <div class="rail-step" style="--active:rail1">Endpoints</div>
+      <div class="rail-step" style="--active:rail2">Parameters</div>
+      <div class="rail-step" style="--active:rail3">MCP Tool</div>
+      <div class="rail-step" style="--active:rail4">Validate</div>
+      <div class="rail-step" style="--active:rail5">Structured Result</div>
+    </nav>
+  </section>
+  <section class="perspective-wrap" aria-label="API to MCP desktop interface">
+    <div class="app-window">
+      <div class="window-sheen" aria-hidden="true"></div>
+      <div class="app-header"><div class="win-controls" aria-hidden="true"><span></span><span></span><span></span></div><div class="win-title">API to MCP Studio</div><div class="win-pill">OpenAPI 3.1</div></div>
+      <div class="deck-viewport" aria-hidden="true">
+        <div class="scene scene-schema" style="--scene:scene0">
+          <div class="scene-badge">API Schema</div>
+          <div class="glass-card schema-card">
+            <div class="schema-head"><div class="schema-file"><span class="spec-tag">REST</span><span class="spec-name">billing-api.yaml</span></div><span class="spec-ver">OpenAPI 3.1</span></div>
+            <div class="schema-preview"><div class="preview-tile" style="--i:0"><span class="pt-label">Base URL</span><span class="pt-val">api.acme.io/v2</span></div><div class="preview-tile" style="--i:1"><span class="pt-label">Endpoints</span><span class="pt-val">2 Detected</span></div><div class="preview-tile" style="--i:2"><span class="pt-label">Auth</span><span class="pt-val">Bearer Token</span></div></div>
+            <div class="schema-bar"><span>Specification Loaded</span><b>Ready to Parse</b></div>
+          </div>
+        </div>
+        <div class="scene scene-detect" style="--scene:scene1">
+          <div class="scene-badge">Endpoints</div>
+          <div class="detect-stack">
+            <div class="endpoint-pill"><div class="ep-left"><span class="method-chip m-get">GET</span><span class="ep-route">/v2/invoices/{id}</span></div><span class="ep-note">Fetch invoice</span></div>
+            <div class="endpoint-pill"><div class="ep-left"><span class="method-chip">POST</span><span class="ep-route">/v2/invoices</span></div><span class="ep-note">Selected for MCP</span></div>
+          </div>
+          <div class="glass-card params-card"><div class="params-head"><span>Parameters</span><span>3 Extracted</span></div><div class="param-chips"><span class="p-chip">customer_id <b>string</b></span><span class="p-chip">amount <b>number</b></span><span class="p-chip">currency <b>enum</b></span></div></div>
+        </div>
+        <div class="scene scene-mcp" style="--scene:scene2">
+          <div class="scene-badge">MCP Tool</div>
+          <div class="glass-card mcp-block">
+            <div class="mcp-top"><div class="mcp-id"><span class="mcp-kicker">Generated AI Tool</span><div class="mcp-name">create_invoice</div></div><span class="mcp-auto">Auto Schema</span></div>
+            <div class="schema-rows"><div class="s-row" style="--i:0"><span>customer_id</span><span class="s-type">string · required</span></div><div class="s-row" style="--i:1"><span>amount</span><span class="s-type">number · required</span></div><div class="s-row" style="--i:2"><span>currency</span><span class="s-type">USD | EUR</span></div></div>
+          </div>
+        </div>
+        <div class="scene scene-validate" style="--scene:scene3">
+          <div class="scene-badge">Validate</div>
+          <div class="glass-card val-card">
+            <div class="test-inputs"><div class="ti-title">Test Input</div><div class="ti-row"><span>customer_id</span><b>cus_9041</b></div><div class="ti-row"><span>amount</span><b>420.00</b></div><div class="ti-row"><span>currency</span><b>USD</b></div></div>
+            <div class="check-panel"><svg class="check-svg" viewBox="0 0 64 64" aria-hidden="true"><circle class="check-ring" cx="32" cy="32" r="28"/><path class="check-tick" d="M20 33 L28.5 41.5 L45 24.5"/></svg><span class="check-label">Schema Valid</span></div>
+          </div>
+        </div>
+        <div class="scene scene-result" style="--scene:scene4">
+          <div class="scene-badge">Structured Result</div>
+          <div class="glass-card result-card">
+            <div class="res-header"><span class="res-tool">create_invoice</span><span class="res-ok">200 · Verified</span></div>
+            <div class="res-grid"><div class="res-field" style="--i:0"><span class="rf-k">Status</span><span class="rf-v">Created</span></div><div class="res-field" style="--i:1"><span class="rf-k">Invoice ID</span><span class="rf-v">inv_8492</span></div><div class="res-field" style="--i:2"><span class="rf-k">Total</span><span class="rf-v">$420.00 USD</span></div><div class="res-field" style="--i:3"><span class="rf-k">Latency</span><span class="rf-v">142 ms</span></div></div>
+            <div class="res-footer"><span>MCP Tool Output Ready</span><b>Typed &amp; Grounded</b></div>
+          </div>
+        </div>
+      </div>
+      <svg class="cursor" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5.5 3.5L22.2 14.4L14.4 15.8L17.9 23.2L14.9 24.6L11.4 17.2L6.2 21.8L5.5 3.5Z" fill="#fff" stroke="#0a1931" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </div>
+  </section>
+</main>
+</body>
+</html>

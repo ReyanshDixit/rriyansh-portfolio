@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLM Invoice JSON Extractor — Seamless Product Presentation</title>
+<style>
+/* One design pixel, scaled to the smaller of the viewport dimensions. */
+:root {
+  --u:min(calc(100vw / 1280),calc(100vh / 720));
+  --dur:10s;
+  --ease-apple:cubic-bezier(.22,1,.36,1);
+  --navy:#0a1931;
+  --slate:#516684;
+  --inactive:#a3b3c7;
+  --blue:#1473ff;
+  --blue-deep:#0b4fd6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{display:grid;place-items:center;background:#e7f0fb;font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-text-size-adjust:none;text-size-adjust:none}
+.stage{position:relative;width:calc(1280 * var(--u));height:calc(720 * var(--u));padding:calc(58 * var(--u)) calc(102 * var(--u));overflow:hidden;display:grid;grid-template-columns:calc(356 * var(--u)) calc(672 * var(--u));align-items:center;gap:calc(48 * var(--u));background:radial-gradient(calc(640 * var(--u)) calc(400 * var(--u)) at 22% 98%,#a4d0ff8f,transparent 72%),radial-gradient(calc(500 * var(--u)) calc(320 * var(--u)) at 90% 10%,#c4e2ff75,transparent 70%),linear-gradient(#f6f9fd,#eff6fe 56%,#e3effc)}
+.left-col{z-index:4}
+.brand-block{margin-bottom:calc(38 * var(--u));animation:brandLoop var(--dur) var(--ease-apple) infinite}
+.brand-title{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:calc(70 * var(--u));line-height:.92;letter-spacing:-.015em;color:var(--navy)}
+.brand-sub{margin-top:calc(10 * var(--u));font-size:calc(16 * var(--u));font-weight:600;letter-spacing:-.01em;color:var(--slate)}
+.step-rail{position:relative;padding-left:calc(22 * var(--u));display:grid;gap:calc(8 * var(--u));animation:railLoop var(--dur) var(--ease-apple) infinite}
+.rail-dot{position:absolute;left:0;top:calc(12 * var(--u));width:calc(9 * var(--u));height:calc(9 * var(--u));border-radius:50%;background:var(--blue);box-shadow:0 0 calc(12 * var(--u)) #1473ff73;animation:dotStretch var(--dur) var(--ease-apple) infinite}
+.rail-step{font-size:calc(23 * var(--u));line-height:calc(34 * var(--u));font-weight:600;letter-spacing:-.025em;color:var(--inactive);animation:var(--active) var(--dur) ease-in-out infinite}
+.perspective-wrap{perspective:calc(1200 * var(--u))}
+.app-window{position:relative;width:calc(672 * var(--u));height:calc(564 * var(--u));border-radius:calc(32 * var(--u));padding:calc(16 * var(--u));overflow:hidden;transform-style:preserve-3d;background:radial-gradient(calc(460 * var(--u)) calc(320 * var(--u)) at 84% 16%,#84daffc7,transparent 62%),radial-gradient(calc(440 * var(--u)) calc(360 * var(--u)) at 14% 88%,#0c4adae6,transparent 66%),linear-gradient(140deg,#218bff,#0d5be3 54%,#1896ff);border:calc(1.5 * var(--u)) solid #ffffff85;box-shadow:0 calc(34 * var(--u)) calc(66 * var(--u)) calc(-22 * var(--u)) #0a266257,0 calc(12 * var(--u)) calc(26 * var(--u)) calc(-10 * var(--u)) #0f4cc63d,inset 0 calc(1.5 * var(--u)) #ffffffa6;animation:windowLoop var(--dur) var(--ease-apple) infinite}
+.window-sheen{position:absolute;inset:calc(-40 * var(--u));background:linear-gradient(118deg,transparent 24%,#ffffff29 44%,#aae8ff33 50%,transparent 66%);pointer-events:none;animation:sheenDrift var(--dur) ease-in-out infinite}
+.app-header{position:relative;z-index:6;height:calc(38 * var(--u));padding:0 calc(15 * var(--u));border-radius:calc(14 * var(--u));background:#ffffff38;border:calc(1 * var(--u)) solid #ffffff61;color:white;display:flex;align-items:center;justify-content:space-between}
+.win-controls{display:flex;gap:calc(7 * var(--u))}.win-controls span{width:calc(8.5 * var(--u));height:calc(8.5 * var(--u));border-radius:50%;background:#ffffff94}
+.win-title{font-size:calc(12 * var(--u));font-weight:600;letter-spacing:.01em}
+.win-pill{font-size:calc(11 * var(--u));font-weight:600;padding:calc(3.5 * var(--u)) calc(10 * var(--u));border-radius:calc(999 * var(--u));background:#ffffff3d;border:calc(1 * var(--u)) solid #ffffff66}
+.deck-viewport{position:relative;z-index:4;margin-top:calc(14 * var(--u));height:calc(478 * var(--u));perspective:calc(1000 * var(--u));transform-style:preserve-3d}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:calc(12 * var(--u));opacity:0;animation:var(--scene) var(--dur) var(--ease-apple) infinite}
+.glass-card{position:relative;border-radius:calc(22 * var(--u));background:linear-gradient(138deg,#fffffff2,#f1f8ffe6 54%,#ffffffed);border:calc(1.5 * var(--u)) solid #ffffffeb;box-shadow:0 calc(22 * var(--u)) calc(40 * var(--u)) calc(-18 * var(--u)) #08246047,0 calc(6 * var(--u)) calc(14 * var(--u)) calc(-8 * var(--u)) #0a286429,inset 0 calc(1 * var(--u)) white;overflow:hidden}
+.glass-card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(116deg,#ffffff6b,#aae0ff24 36%,#ccc2ff1a 64%,transparent);pointer-events:none}
+.scene-badge{align-self:flex-start;padding:calc(6 * var(--u)) calc(13 * var(--u));border-radius:calc(999 * var(--u));font-size:calc(12 * var(--u));font-weight:700;letter-spacing:.015em;color:var(--navy);background:#fffffff0;border:calc(1 * var(--u)) solid white;box-shadow:0 calc(8 * var(--u)) calc(18 * var(--u)) calc(-8 * var(--u)) #0a26603d}
+.invoice-header-row,.inv-top,.inv-bottom,.inv-line,.slm-top,.tok-chip,.slm-prog-head,.json-head,.json-row{display:flex;justify-content:space-between;align-items:center}
+.ocr-status-pill{padding:calc(5.5 * var(--u)) calc(12 * var(--u));border-radius:calc(999 * var(--u));font-size:calc(11.5 * var(--u));font-weight:700;color:white;background:#ffffff38;border:calc(1 * var(--u)) solid #ffffff7a;animation:ocrBadge var(--dur) ease-in-out infinite}
+.invoice-sheet{padding:calc(24 * var(--u)) calc(26 * var(--u));display:grid;gap:calc(16 * var(--u))}
+.ocr-beam{position:absolute;inset:0 0 auto;height:calc(4 * var(--u));background:linear-gradient(90deg,transparent,#1473ff,#65c6ff,#1473ff,transparent);box-shadow:0 0 calc(18 * var(--u)) #1473ffb8;z-index:6;animation:ocrSweep var(--dur) ease-in-out infinite}
+.inv-top{align-items:flex-start;gap:calc(16 * var(--u));padding-bottom:calc(14 * var(--u));border-bottom:calc(1 * var(--u)) solid #dde9f8}
+.inv-field{position:relative;padding:calc(8 * var(--u)) calc(11 * var(--u));border-radius:calc(11 * var(--u));border:calc(1.5 * var(--u)) solid transparent;animation:var(--highlight) var(--dur) ease-in-out infinite}
+.field-tag{position:absolute;top:calc(-9 * var(--u));left:calc(10 * var(--u));padding:calc(1.5 * var(--u)) calc(6 * var(--u));border-radius:calc(5 * var(--u));background:var(--blue);color:white;font-size:calc(9 * var(--u));font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:0;animation:var(--tag) var(--dur) ease-in-out infinite}
+.inv-vendor-name{font-size:calc(18 * var(--u));font-weight:700;color:var(--navy);letter-spacing:-.02em}
+.inv-vendor-sub{margin-top:calc(2 * var(--u));font-size:calc(11.5 * var(--u));font-weight:500;color:var(--slate)}
+.inv-meta-right{display:flex;gap:calc(10 * var(--u))}
+.meta-k{font-size:calc(10 * var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--slate)}
+.meta-v{margin-top:calc(2 * var(--u));font-size:calc(13.5 * var(--u));font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.inv-items{display:grid;gap:calc(8 * var(--u))}
+.inv-line{padding:calc(9 * var(--u)) calc(12 * var(--u));border-radius:calc(10 * var(--u));background:#f7fbff;border:calc(1 * var(--u)) solid #e2eefb;font-size:calc(12.5 * var(--u));font-weight:600;color:var(--navy)}
+.inv-line span:last-child{font-variant-numeric:tabular-nums;color:var(--slate)}
+.inv-bottom{padding-top:calc(12 * var(--u));border-top:calc(1 * var(--u)) solid #dde9f8}
+.inv-file-label{font-size:calc(11.5 * var(--u));font-weight:600;color:var(--slate)}
+.inv-total-wrap{display:flex;align-items:baseline;gap:calc(12 * var(--u))}
+.inv-total-label{font-size:calc(11.5 * var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--slate)}
+.inv-total-val{font-size:calc(20 * var(--u));font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.slm-card{padding:calc(26 * var(--u)) calc(26 * var(--u)) calc(24 * var(--u));display:grid;gap:calc(20 * var(--u))}
+.slm-title{font-size:calc(18 * var(--u));font-weight:700;color:var(--navy);letter-spacing:-.02em}
+.slm-model-pill{padding:calc(5 * var(--u)) calc(12 * var(--u));border-radius:calc(999 * var(--u));background:#eaf3ff;border:calc(1 * var(--u)) solid #c3dcff;font-size:calc(11.5 * var(--u));font-weight:700;color:var(--blue-deep)}
+.detected-tokens{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(10 * var(--u))}
+.tok-chip{padding:calc(11 * var(--u)) calc(14 * var(--u));border-radius:calc(13 * var(--u));background:white;border:calc(1.5 * var(--u)) solid #d4e4f7;font-size:calc(12 * var(--u));font-weight:600;color:var(--slate);animation:tokenIn var(--dur) var(--ease-apple) infinite;animation-delay:calc(var(--i) * .15s)}
+.tok-chip b{color:var(--navy);font-weight:700}
+.slm-progress-block{display:grid;gap:calc(10 * var(--u));padding:calc(15 * var(--u)) calc(18 * var(--u));border-radius:calc(15 * var(--u));background:#1473ff12;border:calc(1.5 * var(--u)) solid #1473ff38}
+.slm-prog-head{font-size:calc(12.5 * var(--u));font-weight:700;color:var(--navy)}
+.slm-prog-head span:last-child{color:var(--blue)}
+.prog-track{height:calc(9 * var(--u));border-radius:calc(999 * var(--u));background:#1473ff29;overflow:hidden}
+.prog-bar{height:100%;border-radius:calc(999 * var(--u));background:linear-gradient(90deg,#1473ff,#42abff);transform-origin:left;animation:slmProgress var(--dur) var(--ease-apple) infinite}
+.json-card{padding:calc(22 * var(--u)) calc(24 * var(--u)) calc(20 * var(--u));display:grid;gap:calc(14 * var(--u));animation:cardVerifiedGlow var(--dur) ease-in-out infinite}
+.json-head{padding-bottom:calc(12 * var(--u));border-bottom:calc(1 * var(--u)) solid #dde9f8}
+.json-filename{font-size:calc(14 * var(--u));font-weight:700;color:var(--navy)}
+.valid-badge{display:inline-flex;align-items:center;gap:calc(7 * var(--u));padding:calc(6 * var(--u)) calc(13 * var(--u));border-radius:calc(999 * var(--u));background:#e8f3ff;border:calc(1.5 * var(--u)) solid #1473ff;font-size:calc(12 * var(--u));font-weight:700;color:var(--blue-deep);animation:validReveal var(--dur) var(--ease-apple) infinite}
+.valid-svg{width:calc(16 * var(--u));height:calc(16 * var(--u));flex:none}
+.v-circle{fill:var(--blue)}
+.v-tick{fill:none;stroke:white;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;animation:vTickDraw var(--dur) var(--ease-apple) infinite}
+.json-body{display:grid;gap:calc(8 * var(--u))}
+.json-row{padding:calc(10 * var(--u)) calc(14 * var(--u));border-radius:calc(12 * var(--u));background:white;border:calc(1.5 * var(--u)) solid #d9e7f8;font-size:calc(13 * var(--u));animation:jsonIn var(--dur) var(--ease-apple) infinite;animation-delay:calc(var(--i) * .3s)}
+.j-key{font-weight:700;color:var(--blue-deep)}
+.j-val{font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}
+.cursor{position:absolute;top:0;left:0;width:calc(30 * var(--u));height:calc(30 * var(--u));z-index:25;pointer-events:none;filter:drop-shadow(0 calc(6 * var(--u)) calc(10 * var(--u)) #081c4447);animation:cursorMotion var(--dur) var(--ease-apple) infinite}
+
+@keyframes brandLoop{0%,100%{opacity:0;transform:translateY(calc(12 * var(--u)))}11%,93.75%{opacity:1;transform:none}}
+@keyframes railLoop{0%,6%,100%{opacity:0;transform:translateY(calc(10 * var(--u)))}14%,93.75%{opacity:1;transform:none}}
+@keyframes windowLoop{0%,100%{opacity:0;transform:translateY(calc(14 * var(--u))) rotateY(-3.5deg) scale(.985)}12%,93.75%{opacity:1;transform:rotateY(-1deg)}52%{opacity:1;transform:rotateY(1.1deg)}}
+@keyframes sheenDrift{0%,100%{transform:translateX(-26%)}50%{transform:translateX(22%)}}
+@keyframes dotStretch{
+  0%,12%,100%{opacity:0;transform:scaleY(.7);background:var(--blue)}
+  15%,28.5%{opacity:1;transform:none;background:var(--blue)}
+  30%{transform:translateY(calc(21 * var(--u))) scaleY(2.2);background:#0ea5e9}
+  32%,46%{transform:translateY(calc(42 * var(--u)));background:#0ea5e9}
+  47.5%{transform:translateY(calc(63 * var(--u))) scaleY(2.2);background:#3b5bff}
+  49.5%,61%{transform:translateY(calc(84 * var(--u)));background:#3b5bff}
+  62.5%{transform:translateY(calc(105 * var(--u))) scaleY(2.2);background:var(--blue)}
+  64.5%,79.5%{transform:translateY(calc(126 * var(--u)));background:var(--blue)}
+  81.25%{transform:translateY(calc(147 * var(--u))) scaleY(2.2);background:var(--blue-deep)}
+  83.5%,93.75%{opacity:1;transform:translateY(calc(168 * var(--u)));background:var(--blue-deep)}
+}
+@keyframes sceneInvoice{0%,12.5%{opacity:0;transform:translateY(calc(34 * var(--u))) rotateX(6deg) scale(.95)}16.5%,46%{opacity:1;transform:none}49%,100%{opacity:0;transform:translateY(calc(-34 * var(--u))) rotateX(-5deg) scale(.95)}}
+@keyframes ocrBadge{0%,29%{opacity:0;transform:translateY(calc(-4 * var(--u)))}31.5%,46%{opacity:1;transform:none}48%,100%{opacity:0}}
+@keyframes ocrSweep{0%,29.5%{opacity:0;top:0}31%{opacity:1;top:3%}44%{opacity:1;top:96%}46%,100%{opacity:0;top:98%}}
+@keyframes sceneSlm{0%,46.8%{opacity:0;transform:translateY(calc(36 * var(--u))) rotateX(6deg) scale(.95)}49.8%,61.2%{opacity:1;transform:none}64%,100%{opacity:0;transform:translateY(calc(-36 * var(--u))) rotateX(-5deg) scale(.95)}}
+@keyframes tokenIn{0%,49%{opacity:0;transform:translateY(calc(10 * var(--u)))}52.5%,100%{opacity:1;transform:none}}
+@keyframes slmProgress{0%,51%{transform:scaleX(0)}60.5%,100%{transform:scaleX(1)}}
+@keyframes sceneJson{0%,62%{opacity:0;transform:translateY(calc(36 * var(--u))) rotateX(6deg) scale(.95)}65%,93.75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(calc(16 * var(--u))) scale(.97)}}
+@keyframes jsonIn{0%,64.5%{opacity:0;transform:translateX(calc(-14 * var(--u)))}67.5%,100%{opacity:1;transform:none}}
+@keyframes validReveal{0%,80.5%{opacity:0;transform:scale(.86)}84%,100%{opacity:1;transform:none}}
+@keyframes vTickDraw{0%,82.5%{stroke-dashoffset:20}86.5%,100%{stroke-dashoffset:0}}
+@keyframes cardVerifiedGlow{0%,81%{border-color:#ffffffeb;box-shadow:0 calc(22 * var(--u)) calc(40 * var(--u)) calc(-18 * var(--u)) #08246047,0 calc(6 * var(--u)) calc(14 * var(--u)) calc(-8 * var(--u)) #0a286429,inset 0 calc(1 * var(--u)) white}85%,100%{border-color:#91cefffa;box-shadow:0 calc(24 * var(--u)) calc(44 * var(--u)) calc(-16 * var(--u)) #0c44c657,0 0 0 calc(2 * var(--u)) #1473ff3d,inset 0 calc(1 * var(--u)) white}}
+@keyframes cursorMotion{
+  0%,11%{opacity:0;transform:translate(calc(560 * var(--u)),calc(140 * var(--u)))}
+  16%,26%{opacity:1;transform:translate(calc(330 * var(--u)),calc(250 * var(--u)))}
+  22%{opacity:1;transform:translate(calc(330 * var(--u)),calc(250 * var(--u))) scale(.9)}
+  35%{opacity:1;transform:translate(calc(520 * var(--u)),calc(205 * var(--u)))}
+  43%{opacity:1;transform:translate(calc(520 * var(--u)),calc(402 * var(--u)))}
+  55%{opacity:1;transform:translate(calc(490 * var(--u)),calc(345 * var(--u)))}
+  72%{opacity:1;transform:translate(calc(440 * var(--u)),calc(290 * var(--u)))}
+  83%,93.75%{opacity:1;transform:translate(calc(540 * var(--u)),calc(150 * var(--u)))}
+  86%{opacity:1;transform:translate(calc(540 * var(--u)),calc(150 * var(--u))) scale(.92)}
+  100%{opacity:0;transform:translate(calc(560 * var(--u)),calc(140 * var(--u))) scale(.96)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important}
+  .scene:not(.scene-json),.cursor,.window-sheen{display:none}
+  .scene-json{opacity:1}
+  .rail-step:last-child{color:var(--navy)}
+  .rail-dot{transform:translateY(calc(168 * var(--u)));background:var(--blue-deep)}
+  .v-tick{stroke-dashoffset:0}
+}
+
+@keyframes railStep0{0%,12.5%,31%,100%{color:var(--inactive)}15%,29%{color:var(--navy)}}
+@keyframes railStep1{0%,29%,48.5%,100%{color:var(--inactive)}31.5%,46.5%{color:var(--navy)}}
+@keyframes railStep2{0%,46.5%,63.5%,100%{color:var(--inactive)}48.5%,61.5%{color:var(--navy)}}
+@keyframes railStep3{0%,61.5%,82%,100%{color:var(--inactive)}63.5%,80%{color:var(--navy)}}
+@keyframes railStep4{0%,80%,100%,100%{color:var(--inactive)}82%,93.75%{color:var(--navy)}}
+@keyframes highlight-vendor{0%,31.5%{background:transparent;border-color:transparent}34%,100%{background:#1473ff14;border-color:var(--blue)}}
+@keyframes tag-vendor{0%,31.5%{opacity:0;transform:translateY(calc(3 * var(--u)))}34%,100%{opacity:1;transform:none}}
+@keyframes highlight-number{0%,33.5%{background:transparent;border-color:transparent}36%,100%{background:#1473ff14;border-color:var(--blue)}}
+@keyframes tag-number{0%,33.5%{opacity:0;transform:translateY(calc(3 * var(--u)))}36%,100%{opacity:1;transform:none}}
+@keyframes highlight-date{0%,35.5%{background:transparent;border-color:transparent}38%,100%{background:#1473ff14;border-color:var(--blue)}}
+@keyframes tag-date{0%,35.5%{opacity:0;transform:translateY(calc(3 * var(--u)))}38%,100%{opacity:1;transform:none}}
+@keyframes highlight-total{0%,40.5%{background:transparent;border-color:transparent}43%,100%{background:#1473ff14;border-color:var(--blue)}}
+@keyframes tag-total{0%,40.5%{opacity:0;transform:translateY(calc(3 * var(--u)))}43%,100%{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main class="stage" aria-label="SLM Invoice JSON Extractor product presentation">
+  <section class="left-col">
+    <header class="brand-block">
+      <h1 class="brand-title">SLM Invoice<br>Extractor</h1>
+      <p class="brand-sub">Invoice to Structured JSON</p>
+    </header>
+    <nav class="step-rail" aria-label="Extraction workflow">
+      <span class="rail-dot" aria-hidden="true"></span>
+      <div class="rail-step" style="--active:railStep0">Invoice Upload</div>
+      <div class="rail-step" style="--active:railStep1">OCR Detection</div>
+      <div class="rail-step" style="--active:railStep2">SLM Processing</div>
+      <div class="rail-step" style="--active:railStep3">JSON Output</div>
+      <div class="rail-step" style="--active:railStep4">Validated JSON</div>
+    </nav>
+  </section>
+  <section class="perspective-wrap" aria-label="SLM Invoice Extractor desktop interface">
+    <div class="app-window">
+      <div class="window-sheen" aria-hidden="true"></div>
+      <div class="app-header">
+        <div class="win-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="win-title">SLM Invoice JSON Extractor</div>
+        <div class="win-pill">SLM · Local</div>
+      </div>
+      <div class="deck-viewport" aria-hidden="true">
+        <div class="scene scene-invoice" style="--scene:sceneInvoice">
+          <div class="invoice-header-row">
+            <div class="scene-badge">Invoice Preview</div>
+            <div class="ocr-status-pill">OCR Detecting Fields</div>
+          </div>
+          <div class="glass-card invoice-sheet">
+            <div class="ocr-beam"></div>
+            <div class="inv-top">
+              <div class="inv-field" style="--highlight:highlight-vendor;--tag:tag-vendor"><span class="field-tag">Vendor</span><div class="inv-vendor-name">Northstar Cloud Ltd.</div><div class="inv-vendor-sub">Billing Department · Tax ID 48-2091</div></div>
+              <div class="inv-meta-right">
+                <div class="inv-field" style="--highlight:highlight-number;--tag:tag-number"><span class="field-tag">Invoice #</span><div class="meta-k">Invoice</div><div class="meta-v">INV-2026-0418</div></div>
+                <div class="inv-field" style="--highlight:highlight-date;--tag:tag-date"><span class="field-tag">Date</span><div class="meta-k">Date</div><div class="meta-v">2026-11-18</div></div>
+              </div>
+            </div>
+            <div class="inv-items">
+              <div class="inv-line"><span>GPU Inference Cluster (Monthly)</span><span>$1,120.00</span></div>
+              <div class="inv-line"><span>Encrypted Vector Storage (500 GB)</span><span>$360.00</span></div>
+            </div>
+            <div class="inv-bottom">
+              <span class="inv-file-label">invoice_0418.pdf · 1 Page</span>
+              <div class="inv-field" style="--highlight:highlight-total;--tag:tag-total"><span class="field-tag">Total</span><div class="inv-total-wrap"><span class="inv-total-label">Total Due</span><span class="inv-total-val">$1,480.00</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="scene scene-slm" style="--scene:sceneSlm">
+          <div class="scene-badge">SLM Processing</div>
+          <div class="glass-card slm-card">
+            <div class="slm-top"><div class="slm-title">Structured Schema Mapping</div><span class="slm-model-pill">Local SLM · 3B</span></div>
+            <div class="detected-tokens">
+              <div class="tok-chip" style="--i:0"><span>Vendor</span><b>Northstar Cloud</b></div>
+              <div class="tok-chip" style="--i:1"><span>Invoice #</span><b>INV-2026-0418</b></div>
+              <div class="tok-chip" style="--i:2"><span>Date</span><b>2026-11-18</b></div>
+              <div class="tok-chip" style="--i:3"><span>Total</span><b>$1,480.00</b></div>
+            </div>
+            <div class="slm-progress-block">
+              <div class="slm-prog-head"><span>Normalizing JSON Schema</span><span>100%</span></div>
+              <div class="prog-track"><div class="prog-bar"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="scene scene-json" style="--scene:sceneJson">
+          <div class="scene-badge">Structured JSON</div>
+          <div class="glass-card json-card">
+            <div class="json-head">
+              <span class="json-filename">invoice_0418.json</span>
+              <div class="valid-badge">
+                <svg class="valid-svg" viewBox="0 0 18 18" aria-hidden="true">
+                  <circle class="v-circle" cx="9" cy="9" r="8.5"/>
+                  <path class="v-tick" d="M5.4 9.2 L7.9 11.7 L12.8 6.6"/>
+                </svg>
+                Validated JSON
+              </div>
+            </div>
+            <div class="json-body">
+              <div class="json-row" style="--i:0"><span class="j-key">"invoice_number"</span><span class="j-val">"INV-2026-0418"</span></div>
+              <div class="json-row" style="--i:1"><span class="j-key">"vendor"</span><span class="j-val">"Northstar Cloud Ltd."</span></div>
+              <div class="json-row" style="--i:2"><span class="j-key">"date"</span><span class="j-val">"2026-11-18"</span></div>
+              <div class="json-row" style="--i:3"><span class="j-key">"total"</span><span class="j-val">1480.00</span></div>
+              <div class="json-row" style="--i:4"><span class="j-key">"line_items"</span><span class="j-val">[2 items · verified]</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <svg class="cursor" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5.5 3.5L22.2 14.4L14.4 15.8L17.9 23.2L14.9 24.6L11.4 17.2L6.2 21.8L5.5 3.5Z" fill="#fff" stroke="#0a1931" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </div>
+  </section>
+</main>
+</body>
+</html>

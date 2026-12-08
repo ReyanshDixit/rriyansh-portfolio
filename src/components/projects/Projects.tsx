@@ -2,6 +2,22 @@ import { useRef, useState } from "react";
 import localPreview from "./local-rag-preview.html?raw";
 import hybridPreview from "./hybrid-rag-preview.html?raw";
 import resoPreview from "./resoagent-preview.html?raw";
+import apiToMcpPreview from "./api-to-mcp-preview.html?raw";
+import invoiceJsonPreview from "./invoice-json-preview.html?raw";
+import previewFonts from "./preview-fonts.css?raw";
+
+function withPreviewFonts(document: string) {
+  // Sandbox keeps preview styles isolated; each frame needs its own font faces.
+  return document.replace("</head>", () => "<style>" + previewFonts + "</style></head>");
+}
+
+const previewDocuments = {
+  reso: withPreviewFonts(resoPreview),
+  hybrid: withPreviewFonts(hybridPreview),
+  local: withPreviewFonts(localPreview),
+  apiToMcp: withPreviewFonts(apiToMcpPreview),
+  invoiceJson: withPreviewFonts(invoiceJsonPreview),
+};
 
 function WorkflowPreview({ animation }: { animation: { document: string; title: string; description: string } }) {
   return (
@@ -23,7 +39,7 @@ export function Projects() {
       name: "ResoAgent",
       logo: "/logos/reso.svg",
       animation: {
-        document: resoPreview,
+        document: previewDocuments.reso,
         title: "ResoAgent workflow animation",
         description: "ResoAgent workflow animation: PDF upload, chunking, vector search, and a cited answer",
       },
@@ -34,6 +50,11 @@ export function Projects() {
     },
     {
       name: "API to MCP Generator",
+      animation: {
+        document: previewDocuments.apiToMcp,
+        title: "API to MCP workflow animation",
+        description: "API to MCP workflow animation: read an API schema, extract parameters, generate an MCP tool, validate it, and show a structured result",
+      },
       logo: "/logos/api-to-mcp.svg",
       description: "Turn REST API endpoints into tools for an MCP server.",
       stages: ["REST endpoint","Inputs","MCP tool"],
@@ -49,7 +70,7 @@ export function Projects() {
     {
       name: "Local RAG Pipeline Visualizer",
       animation: {
-        document: localPreview,
+        document: previewDocuments.local,
         title: "Local RAG Pipeline workflow animation",
         description: "Local RAG Pipeline animation: files, chunks, embeddings, vector store, retrieval, and a grounded answer",
       },
@@ -61,7 +82,7 @@ export function Projects() {
     {
       name: "Hybrid RAG with Reranking",
       animation: {
-        document: hybridPreview,
+        document: previewDocuments.hybrid,
         title: "Hybrid RAG workflow animation",
         description: "Hybrid RAG workflow animation: chunks, semantic and keyword search, merge, rerank, and a cited answer",
       },
@@ -72,6 +93,11 @@ export function Projects() {
     },
     {
       name: "SLM Invoice JSON Extractor",
+      animation: {
+        document: previewDocuments.invoiceJson,
+        title: "SLM Invoice JSON workflow animation",
+        description: "SLM Invoice JSON workflow animation: invoice upload, OCR, local model processing, and validated structured JSON",
+      },
       logo: "/logos/generative-ai.svg",
       description: "A project concept for turning invoice details into structured JSON using a small language model and LoRA.",
       stages: ["Invoice", "LoRA-adapted model", "JSON fields"],
