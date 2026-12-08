@@ -1,12 +1,3 @@
-/* Inter Latin variable font sourced from Google Fonts; SIL OFL in public/fonts. */
-@font-face {
-  font-family: Inter;
-  src: url('/fonts/inter-latin.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-}
-
 :root {
   --editorial-ink: #111827;
   --editorial-body: #1f2937;
@@ -206,4 +197,77 @@ main:has(.sky-hero)>#contact {
 }
 @media (prefers-reduced-motion: reduce) {
   .editorial-cta { transition: none; }
+}
+
+/* Responsive type scale. Keep existing font token for legacy components. */
+:root {
+  --copy-size: clamp(14px, 1.2vw, 15px);
+  --action-size: clamp(13px, 1.1vw, 14px);
+  --section-size: clamp(20px, 1.8vw, 22px);
+  --display-size: clamp(28px, 3vw, 36px);
+  --support-size: clamp(14px, 1.3vw, 16px);
+  --display-family: 'Barlow Condensed', 'Oswald', var(--font-inter);
+}
+@media (max-width: 640px) {
+  :root { --section-size: 18px; --display-size: 22px; --support-size: 13px; }
+}
+html { font-variant-numeric: tabular-nums; }
+body, #root :is(p, li, dd, .editorial-feature-copy, .type-body) {
+  font: 400 var(--copy-size)/1.55 var(--font-inter);
+  letter-spacing: 0;
+}
+#root :is(h1,h2,.type-section), #root #workflow h2, #root #contact :is(h1,h2) {
+  font: 700 var(--section-size)/1.25 var(--font-inter);
+  letter-spacing: -.02em;
+}
+#root .sky-hero h1, #root .sky-hero h1 span, #root .type-banner {
+  font: 800 var(--display-size)/1.05 var(--display-family);
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+#root .sky-hero p, #root .type-support {
+  font: 600 var(--support-size)/1.35 var(--font-inter);
+  letter-spacing: -.01em;
+}
+#root :is(h3,h4,.type-header,.compact-footer strong,.type-price) {
+  font: 700 var(--copy-size)/1.2 var(--font-inter);
+  letter-spacing: -.01em;
+}
+#root :is(.type-action,.content-cta,.cert-row a,.content-page a) {
+  font: 600 var(--action-size)/1.2 var(--font-inter);
+}
+#root :is(input,textarea,select), #root input::placeholder { font: 400 14px/1.4 var(--font-inter); }
+#root #sky-menu a, #root .type-tab {
+  font: 500 14px/1.2 var(--font-inter);
+  white-space: nowrap;
+}
+#root #sky-menu a:last-child, #root .type-tab[aria-selected=true] { font-weight: 600; }
+#root .type-utility { font: 500 clamp(11px,1vw,12px)/1.2 var(--font-inter); }
+#root :is(.type-sublabel,.type-category) { font: 400 clamp(12px,1vw,13px)/1.3 var(--font-inter); }
+#root .type-category { font-weight: 600; text-align: center; }
+#root .sky-projects article h3, #root .type-product {
+  font: 500 var(--action-size)/1.35 var(--font-inter);
+  letter-spacing: -.01em;
+}
+#root .sky-projects article h3, #root :is(.type-category,.type-product) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+#root :is(.type-meta,.type-mrp,time) { font: 400 12px/1.3 var(--font-inter); }
+#root .type-mrp { text-decoration: line-through; }
+#root :is(.type-price,.type-mrp), #root, #root :where(:not(svg,svg *)) { font-variant-numeric: tabular-nums; }
+#root :is(small,figcaption,.editorial-caption,.compact-footer nav a,.type-caption) {
+  font: 400 12px/1.45 var(--font-inter);
+  letter-spacing: 0;
+}
+#root :is(button,.demo-actions a,.editorial-cta,.type-button) {
+  font: 700 var(--action-size)/1 var(--font-inter);
+  letter-spacing: .02em;
+}
+#root :is(.type-badge,.editorial-kicker,.content-kicker,.editorial-badge) {
+  font: 700 10px/1 var(--font-inter);
+  text-transform: uppercase;
+  letter-spacing: .04em;
 }

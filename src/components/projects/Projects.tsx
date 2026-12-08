@@ -31,6 +31,20 @@ export function Projects() {
       stages: ["Chunks","Embeddings","Retrieval"],
       github: "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer",
     },
+    {
+      name: "Hybrid RAG with Reranking",
+      logo: "/logos/rag-visualizer.svg",
+      description: "Search PDFs by meaning and keyword, rerank matching passages and trace answers to the original file and page.",
+      stages: ["PDF question", "Semantic + keyword search", "Reranked passages", "Cited answer"],
+      github: "https://github.com/rriyansh/hybrid-rag-with-reranking",
+    },
+    {
+      name: "SLM Invoice JSON Extractor",
+      logo: "/logos/generative-ai.svg",
+      description: "A project concept for turning invoice details into structured JSON using a small language model and LoRA.",
+      stages: ["Invoice", "LoRA-adapted model", "JSON fields"],
+      github: "https://github.com/rriyansh/slm-invoice-json-extractor-lora",
+    },
   ];
 
   const dialog = useRef<HTMLDialogElement>(null);

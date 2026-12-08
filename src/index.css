@@ -5,7 +5,7 @@
 @layer base {
   :root {
     color-scheme: light;
-    --font-inter: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+    --font-inter: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-display: var(--font-inter);
     --font-ui: var(--font-inter);
     --font-body: var(--font-inter);
@@ -3142,8 +3142,8 @@ html { background: #dfe8f2; }
 .content-page a { color: #0c4a6e; text-decoration: underline; text-underline-offset: .18em; }
 .content-page ul { padding-left: 1.3rem; }
 .content-breadcrumb { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: .86rem; }
-.content-kicker { margin: 0 0 .55rem; color: #526b84 !important; font-size: .8rem !important; font-weight: 700 !important; letter-spacing: .08em; text-transform: uppercase; }
-.answer-first { margin-block: 1rem 2.5rem !important; padding-left: 1rem; border-left: 3px solid #3d6f99; font-size: 1.1rem !important; }
+.content-kicker { margin: 0 0 .55rem; color: #526b84 !important; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.answer-first { margin-block: 1rem 2.5rem !important; padding-left: 1rem; border-left: 3px solid #3d6f99; font-size: var(--copy-size); }
 .content-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; width: min(100%, 58rem); margin: 1rem auto; }
 .content-index article { padding: 1rem 0; border-top: 1px solid rgb(23 32 43 / .18); }
 .related-insights { margin-top: 3rem; padding-top: .5rem; border-top: 1px solid rgb(23 32 43 / .18); }

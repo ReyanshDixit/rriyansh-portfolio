@@ -31,7 +31,7 @@ main:has(.sky-hero) {
   font-size:clamp(15px,1.5vw,18px);
   color:#314763;
 }
-.sky-dock,#sky-menu {
+.sky-dock {
   background:rgba(255,255,255,.72);
   backdrop-filter:blur(20px) saturate(145%);
   -webkit-backdrop-filter:blur(20px) saturate(145%);
@@ -42,7 +42,7 @@ main:has(.sky-hero) {
   top:calc(env(safe-area-inset-top) + 14px);
   inset-inline:0;
   margin:auto;
-  width:min(90%,760px);
+  width:min(78%,460px);
   border-radius:40px;
   display:grid;
   place-items:center;
@@ -58,7 +58,7 @@ main:has(.sky-hero) {
   border:0;background:transparent;box-shadow:none;
 }
 .sky-dock button span { width:22px;height:2px;background:#122339; }
-#sky-menu { position:absolute;top:66px;width:220px;border-radius:22px;padding:8px;left:50%;transform:translateX(-50%); }
+#sky-menu { position:absolute;top:66px;width:100%;background:#f2f6fc;border-radius:22px;padding:8px;left:50%;transform:translateX(-50%); }
 #sky-menu a { display:block;padding:12px;border-radius:16px; }
 #sky-menu a:hover { background:#dceafa; }
 #sky-menu a:last-child,.demo-actions>:first-child { background:#214e88;color:white; }
@@ -71,9 +71,9 @@ main:has(.sky-hero) {
 .demo-frame { aspect-ratio:16/9;margin-bottom:24px; }
 .demo-frame img { width:18%;max-width:112px; }
 .sky-projects h3,.work-step h3 { font-size:clamp(20px,2.4vw,28px);font-weight:600;line-height:1.2;letter-spacing:-.025em; }
-.sky-projects p { margin:10px 0 22px; }
+.sky-projects p { margin:8px 0 12px; }
 .demo-actions { display:flex;gap:12px;flex-wrap:wrap; }
-.demo-actions>*,.sky-projects dialog button { padding:12px 20px;background:#ffffffb8;border-radius:32px;font-size:14px;font-weight:500; }
+.demo-actions>*,.sky-projects dialog button { padding:9px 15px;background:#ffffffb8;border-radius:32px;font-size:14px;font-weight:500; }
 .sky-projects dialog { margin:auto;padding:32px;border-radius:28px;background:#eff6ff;color:#122339;width:min(90%,450px); }
 .sky-projects dialog::backdrop { background:#10294980; }
 .sky-projects dialog li { margin:18px;padding:10px;background:#d7e9ff;border-radius:14px;animation:step-in .5s both; }
@@ -87,9 +87,17 @@ body:has(.sky-hero) { overflow-x:clip; }
 .sky-projects .demo-frame { overflow:hidden; }
 .demo-frame :is(video,img[src$=".gif"]) { width:100%; height:100%; object-fit:contain; max-width:none; }
 #workflow { height:400vh; height:400svh; }
-.work-slides { display:grid; }
+.work-slides { display:grid; perspective:1000px; }
+.work-slides .work-step {
+  animation:none;
+  opacity:calc(1 - var(--fade,0));
+  transform:translateY(calc(var(--tilt,0) * 52%)) translateZ(calc(var(--fade,0) * -110px)) rotateX(calc(var(--tilt,0) * 25deg));
+  backface-visibility:hidden;
+}
 .work-step { grid-area:1/1; }
-.work-step[data-active=false] { visibility:hidden; pointer-events:none; animation:none; }
+.work-step:not(:first-child) { --fade:1; }
+.work-step[aria-hidden=true] { pointer-events:none; }
+
 .work-pin { position:sticky;top:0;height:100vh;height:100svh;display:grid;align-content:center;gap:44px;padding:68px 5% 0; }
 .work-step { display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(16px,5vw,70px);align-items:center;width:min(100%,880px);margin:auto;animation:step-in .4s both; }
 
@@ -100,6 +108,18 @@ body:has(.sky-hero) { overflow-x:clip; }
   #workflow,.work-pin { height:auto;position:static; }
   .work-pin { padding-block:90px; }
   .work-slides { gap:40px; }
-  .work-step,.work-step[data-active=false] { grid-area:auto; visibility:visible; pointer-events:auto; }
+  .work-step:not(:first-child) { --fade:0; }
+  .work-step { grid-area:auto; visibility:visible; pointer-events:auto; }
   .sky-dock,.work-step,.sky-projects dialog li { animation:none; }
 }
+
+.sky-dock button span { transition:transform .24s ease, opacity .18s; }
+.sky-dock button[aria-expanded=true] span:first-child { transform:translateY(7px) rotate(45deg); }
+.sky-dock button[aria-expanded=true] span:nth-child(2) { opacity:0; }
+.sky-dock button[aria-expanded=true] span:last-child { transform:translateY(-7px) rotate(-45deg); }
+#sky-menu { box-shadow:0 10px 28px #32578c20; }
+#root .compact-footer { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding-bottom:calc(16px + env(safe-area-inset-bottom)); }
+#root .compact-footer nav { flex-direction:row; flex-wrap:wrap; gap:12px; }
+#root .compact-footer small { flex:0 0 100%; text-align:center; margin:0; }
+#root,body { min-height:100vh; min-height:100dvh; }
+@media(prefers-reduced-motion:reduce) { .sky-dock button span { transition:none; } }
