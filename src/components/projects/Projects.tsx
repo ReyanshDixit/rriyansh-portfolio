@@ -1,4 +1,4 @@
-import { EditorialHeading } from "@/components/ui/EditorialTypography";
+import { useRef, useState } from "react";
 
 export function Projects() {
   const projects = [
@@ -6,7 +6,7 @@ export function Projects() {
       name: "ResoAgent",
       logo: "/logos/reso.svg",
       description: "Ask questions about private PDFs and see page-level citations.",
-      working: "FastAPI receives the question. Chroma retrieves relevant passages so the answer can cite the original pages.",
+      stages: ["PDF","Passages","Answer"],
       github: "https://github.com/rriyansh/RAG-Assistant",
       live: "https://resoagent-five.vercel.app",
     },
@@ -14,40 +14,50 @@ export function Projects() {
       name: "API to MCP Generator",
       logo: "/logos/api-to-mcp.svg",
       description: "Turn REST API endpoints into tools for an MCP server.",
-      working: "An endpoint configuration supplies the inputs for a callable MCP tool.",
+      stages: ["REST endpoint","Inputs","MCP tool"],
       github: "https://github.com/rriyansh/api-to-mcp-generator",
     },
     {
       name: "LLM Cost Router",
       logo: "/logos/llm-router.svg",
       description: "Route each request by model capability and cost.",
-      working: "The router compares request requirements with model tiers to balance latency and API spend.",
+      stages: ["Request","Budget","Model"],
       github: "https://github.com/rriyansh/llm-cost-router",
     },
     {
       name: "Local RAG Pipeline Visualizer",
       logo: "/logos/rag-visualizer.svg",
       description: "Explore how documents become searchable chunks and grounded answers.",
-      working: "Follow a document from ingestion and chunking through retrieval to the final answer.",
+      stages: ["Chunks","Embeddings","Retrieval"],
       github: "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer",
     },
   ];
 
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [preview, setPreview] = useState(projects[0]);
   return (
-    <section id="projects" className="sketch">
-      <EditorialHeading label="Selected work" title="Projects" accent="I’ve built" />
-      {projects.map((project, index) => (
-        <article className="project-entry" key={project.name}>
-          <a className="project-pair" href={project.github}>
-            <span className="project-tile"><img src={project.logo} alt="" width="52" height="52" /></span>
-            <div className="project-summary">
-              <span className="editorial-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="editorial-feature-title">{project.name}</h3>
-              <p className="editorial-feature-copy">{project.description}<small>{project.working}</small></p>
-            </div>
-          </a>
+    <section id="projects" className="sky-projects">
+      <h2>Projects</h2>
+      {projects.map(project => (
+        <article key={project.name}>
+          <div className="demo-frame"><img src={project.logo} alt="" width="96" height="96" /></div>
+          <h3>{project.name}</h3>
+          <p>{project.description}</p>
+          <div className="demo-actions">
+            {project.live ? <a href={project.live}>Visit Live</a> :
+              <button type="button" onClick={() => {
+                setPreview(project);
+                dialog.current?.showModal();
+              }}>Live Preview</button>}
+            <a href={project.github}>Source Code</a>
+          </div>
         </article>
       ))}
+      <dialog ref={dialog} aria-labelledby="preview-title">
+        <h3 id="preview-title">{preview.name}</h3>
+        <ol key={preview.name}>{preview.stages.map(stage => <li key={stage}>{stage}</li>)}</ol>
+        <form method="dialog"><button>Close</button></form>
+      </dialog>
     </section>
   );
 }

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Hero } from "@/components/hero/Hero";
 import { Certificates } from "@/components/certificates/Certificates";
-import { Skills } from "@/components/skills/Skills";
+import { Workflow } from "@/components/hero/Workflow";
 import { Projects } from "@/components/projects/Projects";
 import { Contact } from "@/components/contact/Contact";
 import { Footer } from "@/components/footer/Footer";
@@ -71,9 +71,8 @@ function Portfolio() {
         <>
           <main>
             <Hero />
-            <Skills />
             <Projects />
-            <Certificates />
+            <Workflow />
             <Contact />
           </main>
 

@@ -190,11 +190,11 @@ time,
   font: 400 clamp(.8125rem, 1.1vw, .875rem)/1.4 var(--font-inter);
 }
 
-main:has(.scroll-intro)>:is(#skills,#projects,#certificates,#contact) {
+main:has(.sky-hero)>#contact {
   background-image: linear-gradient(#f2f6fcf0, #e5edfaf5), url('/media/blue.webp');
   color: var(--editorial-body);
 }
-main:has(.scroll-intro)>:is(#projects,#contact) {
+main:has(.sky-hero)>#contact {
   background-image: linear-gradient(#dce6f5f0, #f0f5fcf5), url('/media/blue.webp');
 }
 .cert-row { grid-template-columns: 36px minmax(0,1fr) auto; }
