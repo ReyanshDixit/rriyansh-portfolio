@@ -1,12 +1,31 @@
 import { useRef, useState } from "react";
+import hybridPreview from "./hybrid-rag-preview.html?raw";
 import resoPreview from "./resoagent-preview.html?raw";
+
+function WorkflowPreview({ animation }: { animation: { document: string; title: string; description: string } }) {
+  return (
+    <iframe
+      aria-label={animation.description}
+      srcDoc={animation.document}
+      title={animation.title}
+      sandbox=""
+      loading="lazy"
+      tabIndex={-1}
+      style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", border: 0, pointerEvents: "none" }}
+    />
+  );
+}
 
 export function Projects() {
   const projects = [
     {
       name: "ResoAgent",
       logo: "/logos/reso.svg",
-      animation: resoPreview,
+      animation: {
+        document: resoPreview,
+        title: "ResoAgent workflow animation",
+        description: "ResoAgent workflow animation: PDF upload, chunking, vector search, and a cited answer",
+      },
       description: "Ask questions about private PDFs and see page-level citations.",
       stages: ["PDF","Passages","Answer"],
       github: "https://github.com/rriyansh/RAG-Assistant",
@@ -35,6 +54,11 @@ export function Projects() {
     },
     {
       name: "Hybrid RAG with Reranking",
+      animation: {
+        document: hybridPreview,
+        title: "Hybrid RAG workflow animation",
+        description: "Hybrid RAG workflow animation: chunks, semantic and keyword search, merge, rerank, and a cited answer",
+      },
       logo: "/logos/rag-visualizer.svg",
       description: "Search PDFs by meaning and keyword, rerank matching passages and trace answers to the original file and page.",
       stages: ["PDF question", "Semantic + keyword search", "Reranked passages", "Cited answer"],
@@ -58,15 +82,7 @@ export function Projects() {
         <article key={project.name}>
           <div className="demo-frame">
             {project.animation ? (
-              <iframe
-                aria-label="ResoAgent workflow animation: PDF upload, chunking, vector search, and a cited answer"
-                srcDoc={project.animation}
-                title="ResoAgent workflow animation"
-                sandbox=""
-                loading="lazy"
-                tabIndex={-1}
-                style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", border: 0, pointerEvents: "none" }}
-              />
+              <WorkflowPreview animation={project.animation} />
             ) : (
               <img src={project.logo} alt="" width="96" height="96" loading="lazy" />
             )}
@@ -87,6 +103,9 @@ export function Projects() {
         if (event.target === event.currentTarget) dialog.current?.close();
       }}>
         <h3 id="preview-title">{preview.name}</h3>
+        {preview.animation && (
+          <div className="demo-frame"><WorkflowPreview animation={preview.animation} /></div>
+        )}
         <ol key={preview.name}>{preview.stages.map(stage => <li key={stage}>{stage}</li>)}</ol>
         <form method="dialog"><button>Close</button></form>
       </dialog>
