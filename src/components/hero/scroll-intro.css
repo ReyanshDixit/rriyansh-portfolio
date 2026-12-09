@@ -59,27 +59,23 @@ main:has(.sky-hero) {
   border:0;background:transparent;box-shadow:none;
 }
 .sky-dock button span { width:22px;height:2px;background:#122339; }
-/* The opened dock is one panel; the logo stays centered above the links. */
+/* Keep the closed dock's logo out of the expanded menu. */
 .sky-dock:has(> button[aria-expanded=true]) {
-  --open-dock-ink:#153c33;
+  --open-dock-ink:#122339;
   height:auto;
   max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px);
-  padding:12px clamp(14px,3.5vw,28px) clamp(22px,5vw,32px);
+  padding:64px clamp(14px,3.5vw,28px) clamp(22px,5vw,32px);
   grid-template-columns:minmax(0,1fr);
   align-content:start;
-  row-gap:clamp(12px,4vw,22px);
-  border:1px solid #fffdf8;
+  border:1px solid #ffffff;
   border-radius:clamp(26px,8vw,36px);
-  background:#faf5e9fa;
-  box-shadow:0 18px 48px #183d3330;
+  background:linear-gradient(155deg,#f7fbfffa,#e9f2fffa);
+  box-shadow:0 18px 48px #32578c30;
   overflow-y:auto;
   overscroll-behavior:contain;
 }
 .sky-dock:has(> button[aria-expanded=true]) > a {
-  display:grid;
-  place-items:center;
-  width:44px;
-  height:44px;
+  display:none;
 }
 .sky-dock > button[aria-expanded=true] {
   top:12px;
@@ -87,7 +83,7 @@ main:has(.sky-hero) {
   right:auto;
   z-index:1;
   border-radius:14px;
-  background:#fffdf666;
+  background:#ffffffa6;
 }
 .sky-dock > button[aria-expanded=true] span { background:var(--open-dock-ink); }
 
@@ -108,14 +104,14 @@ main:has(.sky-hero) {
   font-size:clamp(15px,4vw,18px);
   line-height:1.35;
 }
-#root .sky-dock #sky-menu a:hover { background:#153c330d; }
+#root .sky-dock #sky-menu a:hover { background:#dceafa; }
 #root .sky-dock #sky-menu a:last-child {
   margin-top:8px;
   min-height:48px;
   color:white;
-  background:#0a392e;
+  background:#214e88;
 }
-#root .sky-dock #sky-menu a:last-child:hover { background:#154b3d; }
+#root .sky-dock #sky-menu a:last-child:hover { background:#193e70; }
 
 .demo-actions>:first-child { background:#214e88;color:white; }
 #projects,#workflow,#contact { scroll-margin-top:90px; }
