@@ -1,26 +1,27 @@
-/* Keep the page canvas flush with the wallpaper, including the mobile safe areas. */
+/* Shared deep-purple and pure-white theme. Keep the canvas edge-to-edge. */
 html:has(#root) {
-  --portfolio-wallpaper: url("/media/portfolio-background.jpg");
-  --photo-canvas: #071418;
-  --photo-top-edge: #000509;
-  --photo-surface: #10252d;
-  --photo-strong: #f4fbfd;
-  --photo-copy: #d2e2e6;
-  --photo-muted: #bdd3d9;
-  --photo-accent: #b8e9f2;
-  --photo-border: #62838c;
-  --photo-button: #b8e9f2;
-  --photo-button-hover: #def7fc;
-  --photo-button-ink: #092027;
-  background: var(--photo-top-edge);
+  --theme-deep: #321078;
+  --theme-electric: #4d12be;
+  --theme-white: #ffffff;
+  --theme-surface: #f5eeff;
+  --theme-strong: #22103f;
+  --theme-copy: #3b2852;
+  --theme-muted: #59446f;
+  --theme-accent: #4910a7;
+  --theme-border: #b8a2db;
+  --theme-control-border: #7652bc;
+  --theme-focus: #5e12c9;
+  background: var(--theme-white);
+}
+html:has(.sky-hero, .prerender-grid nav[aria-label="Main navigation"]) {
+  background: var(--theme-deep);
 }
 
 body:has(#root) {
   isolation: isolate;
   background: transparent;
-  color: var(--photo-strong);
+  color: var(--theme-strong);
 }
-
 body:has(#root)::before {
   content: "";
   display: block;
@@ -29,65 +30,96 @@ body:has(#root)::before {
   min-height: 100vh;
   min-height: 100lvh;
   z-index: -1;
-  pointer-events: none;
   opacity: 1;
-  background: linear-gradient(180deg, var(--photo-top-edge), transparent 32px),
-    linear-gradient(180deg, #07141826, #0714188f),
-    var(--portfolio-wallpaper) center / 100% 100% no-repeat var(--photo-canvas);
+  pointer-events: none;
+  background: radial-gradient(85% 60% at 100% 0%, #e7d8ff, transparent 100%),
+    linear-gradient(150deg, #f4ebff, #fff 60%, #fff);
 }
 #root .site-atmosphere { display: none; }
 
 #root main:has(.sky-hero),
-#root :is(.sky-hero, .sky-projects, #workflow, #contact, .skills-catalog, .legal-sheet, .compact-footer, .content-page) {
+#root :is(.sky-hero, .sky-projects, #workflow, #contact, #certificates, .skills-catalog, .legal-sheet, .compact-footer, .content-page) {
   background: transparent;
-  color: var(--photo-strong);
+  color: var(--theme-strong);
 }
 
-#root { color: var(--photo-strong); }
-#root :is(h1, h2, h3, h4) { color: var(--photo-strong); }
-#root :is(.sky-hero h1 span, #contact h1 span, #contact h2 span, .editorial-muted) {
-  color: var(--photo-accent);
-}
-#root :is(.sky-hero p, .sky-projects p, .work-step p, .skills-catalog p, .skills-catalog .skill-use-row p, .sketch .cert-row p, .legal-sheet p, .content-page p, .content-page li) {
-  color: var(--photo-copy);
-}
-#root :is(.editorial-kicker, .editorial-section-title .editorial-index, .compact-footer small) { color: var(--photo-muted); }
-#root .content-page .content-kicker { color: var(--photo-accent) !important; }
-#root :is(.content-page a, .legal-sheet a, .compact-footer nav a, a.block.underline) { color: var(--photo-accent); }
-#root :is(.content-page a, .legal-sheet a, .compact-footer nav a):hover { color: var(--photo-strong); }
-#root :is(.content-index article, .related-insights, .answer-first) { border-color: var(--photo-border); }
+#root { color: var(--theme-strong); }
+#root :is(h1, h2, h3, h4, h5, h6) { color: var(--theme-strong); }
+#root :is(#contact h1 span, #contact h2 span, .editorial-muted) { color: var(--theme-accent); }
+#root :is(.sky-projects p, .work-step p, .skills-catalog p, .skills-catalog .skill-use-row p,
+  .sketch .cert-row p, .legal-sheet p, .content-page p, .content-page li) { color: var(--theme-copy); }
+#root :is(.editorial-kicker, .editorial-section-title .editorial-index, .compact-footer small) { color: var(--theme-muted); }
+#root .editorial-dot { background: var(--theme-electric); }
+#root .content-page .content-kicker { color: var(--theme-accent) !important; }
+#root :is(.content-page a, .legal-sheet a, .compact-footer nav a, a.block.underline) { color: var(--theme-accent); }
+#root :is(.content-page a, .legal-sheet a, .compact-footer nav a):hover { color: var(--theme-deep); }
+#root :is(.content-index article, .related-insights, .answer-first) { border-color: var(--theme-border); }
 
-/* Keep media and real brand marks legible without changing the artwork. */
-#root .social-strip a { background: #e4f2f6; color: #092027; }
-#root .social-strip a:hover { background: #fff; }
-#root .skill-use-row { border-color: #bfd3d94d; }
-#root .skill-use-row.is-active { border-color: var(--photo-accent); background: #19353e; box-shadow: 0 0 0 2px #b8e9f23d; }
-#root :is(.skills-catalog .skill-use-logo, .cert-row > img) { background: #e4f2f6; border-radius: 6px; padding: 3px; }
+/* Transition below the hero copy, so no text straddles the high-contrast fade. */
+#root :is(.sky-hero, .prerender-grid:has(nav[aria-label="Main navigation"])) {
+  --theme-strong: #fff;
+  --theme-copy: #fff;
+  --theme-accent: #f1e8ff;
+  --theme-focus: #fff;
+  position: relative;
+  isolation: isolate;
+  color: var(--theme-copy);
+}
+#root :is(.sky-hero, .prerender-grid:has(nav[aria-label="Main navigation"]))::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset-block: 0 calc(-.8 * var(--layout-section));
+  inset-inline: 50% auto;
+  width: calc(100vw + 2px);
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #321078 0%, transparent 32px),
+    radial-gradient(ellipse at 88% 42%, #5815cf, transparent 72%),
+    linear-gradient(138deg, #321078, #390c9a);
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 1.35 * var(--layout-section)), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 1.35 * var(--layout-section)), transparent);
+}
+#root .sky-hero p { color: var(--theme-copy); }
+#root .sky-hero h1 span { color: var(--theme-accent); }
+
+/* Keep project artwork and service logos intact; recolor their surrounding UI. */
+#root :is(.demo-frame, .work-art) {
+  background: linear-gradient(145deg, #d5beff, #fff 62%, #e2d1ff);
+}
+#root .work-art svg { color: var(--theme-accent); }
+#root .social-strip a { background: var(--theme-white); color: var(--theme-deep); }
+#root .social-strip a:hover { background: var(--theme-surface); }
+#root .skill-use-row { border-color: var(--theme-border); }
+#root .skill-use-row.is-active { border-color: var(--theme-electric); background: var(--theme-surface); box-shadow: 0 0 0 2px #7444d033; }
+#root :is(.skills-catalog .skill-use-logo, .cert-row > img) { background: #fff; border-radius: 6px; padding: 3px; }
 
 #root :is(.demo-actions a, .demo-actions button, .sky-projects dialog button, .cert-row a) {
-  border: 1px solid var(--photo-border);
-  background: #17343e;
-  color: var(--photo-strong);
+  border: 1px solid var(--theme-control-border);
+  background: var(--theme-white);
+  color: var(--theme-accent);
   box-shadow: none;
 }
 #root :is(.demo-actions a, .demo-actions button, .sky-projects dialog button, .cert-row a):hover {
-  background: #27505e;
+  background: var(--theme-surface);
 }
-#root :is(.demo-actions > :first-child, .editorial-cta) {
+#root :is(.demo-actions > :first-child, .editorial-cta, .consent-actions button:first-of-type) {
   border-color: transparent;
-  color: var(--photo-button-ink);
-  background: var(--photo-button);
+  color: var(--theme-white);
+  background: linear-gradient(135deg, var(--theme-electric), var(--theme-deep));
 }
-#root :is(.demo-actions > :first-child, .editorial-cta):hover { background: var(--photo-button-hover); color: var(--photo-button-ink); }
-#root .sky-projects dialog { background: var(--photo-surface); border: 1px solid var(--photo-border); color: var(--photo-strong); }
-#root .sky-projects dialog::backdrop { background: #02080caa; }
-#root .sky-projects dialog li { background: #193943; color: var(--photo-copy); }
-
-#root .estimator input { background: #0e242d; border-color: var(--photo-border); color: var(--photo-strong); }
-#root .estimator output { background: #193943; border: 1px solid var(--photo-border); color: var(--photo-strong); }
-#root :is(.consent-banner, .consent-manager) { background: #0e242df7; color: var(--photo-strong); border-color: var(--photo-border); }
-#root .consent-banner p { color: var(--photo-copy); }
-#root .consent-preferences { border-color: var(--photo-border); }
-#root .consent-actions button:first-of-type { background: var(--photo-button); color: var(--photo-button-ink); }
-#root .consent-actions :is(button:not(:first-of-type), a) { background: #284754; color: var(--photo-strong); }
-#root :is(a, button, input, select, summary):focus-visible { outline: 2px solid #b8e9f2; outline-offset: 3px; }
+#root :is(.demo-actions > :first-child, .editorial-cta, .consent-actions button:first-of-type):hover {
+  background: var(--theme-deep);
+  color: var(--theme-white);
+}
+#root .sky-projects dialog { background: var(--theme-white); border: 1px solid var(--theme-border); color: var(--theme-strong); }
+#root .sky-projects dialog::backdrop { background: #1c093ba6; }
+#root .sky-projects dialog li { background: var(--theme-surface); color: var(--theme-copy); }
+#root .estimator input { background: var(--theme-white); border-color: var(--theme-control-border); color: var(--theme-strong); }
+#root .estimator output { background: var(--theme-surface); border: 1px solid var(--theme-border); color: var(--theme-strong); }
+#root :is(.consent-banner, .consent-manager) { background: var(--theme-white); color: var(--theme-strong); border-color: var(--theme-border); }
+#root .consent-banner p { color: var(--theme-copy); }
+#root .consent-preferences { border-color: var(--theme-border); }
+#root .consent-actions :is(button:not(:first-of-type), a) { background: var(--theme-surface); color: var(--theme-accent); }
+#root :is(a, button, input, select, summary):focus-visible { outline: 2px solid var(--theme-focus); outline-offset: 3px; }
+#root ::selection { background: #decaff; color: #22103f; }
