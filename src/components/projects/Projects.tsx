@@ -213,12 +213,14 @@ export function Projects() {
               <div className="paper-swap" aria-hidden="true">
                 <span>Project {ordinals[i]}</span><span>{project.name}</span>
               </div>
-              <div className="paper-caption">
-                <h2>{project.name}</h2>
-                <p>{note.summary}</p>
-                <a href={`/projects/${note.slug}`} aria-label={`Read more about ${project.name}`}>Read More <span aria-hidden="true">→</span></a>
+              <div className="project-showcase">
+                <div className="paper-caption">
+                  <h2>{project.name}</h2>
+                  <p>{note.summary}</p>
+                  <a href={`/projects/${note.slug}`} aria-label={`Read more about ${project.name}`}>Read More <span aria-hidden="true">→</span></a>
+                </div>
+                <ProjectPreview animation={project.animation} logo={project.logo} />
               </div>
-              <ProjectPreview animation={project.animation} logo={project.logo} />
             </article>
           );
         })}
