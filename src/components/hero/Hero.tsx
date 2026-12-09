@@ -1,3 +1,4 @@
+import { BlurReveal } from "./BlurReveal";
 import { useLayoutEffect, useRef } from "react";
 import "./landing.css";
 import "./scroll-intro.css";
@@ -21,8 +22,8 @@ export function Hero() {
   }, []);
   return (
     <section id="home" className="paper-intro">
-      <h1 ref={heading}><span>Welcome to my portfolio</span></h1>
-      <p>Here you can know a bit about me, and use the projects I have built and connect with me.</p>
+      <h1 ref={heading}><span><BlurReveal>Welcome to my portfolio</BlurReveal></span></h1>
+      <p><BlurReveal delay={0.24}>Explore the projects I’ve built. Get to know me and get in touch.</BlurReveal></p>
     </section>
   );
 }

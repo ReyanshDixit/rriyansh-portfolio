@@ -1,13 +1,13 @@
 /* The same paper extends behind safe areas, the sticky stage and the footer. */
 :root { --paper-gutter:max(12px,env(safe-area-inset-left)); --paper-body:"DM Sans",sans-serif; }
 #root .paper-intro {
-  padding:calc(env(safe-area-inset-top) + 2mm) max(12px,env(safe-area-inset-right)) 2.5rem var(--paper-gutter);
+  padding:calc(env(safe-area-inset-top) + clamp(24px, 5svh, 56px)) max(12px,env(safe-area-inset-right)) 2.5rem var(--paper-gutter);
   text-align:left;
 }
 #root .paper-intro h1 {
   width:70vw; margin:0; line-height:1.25;
 }
-#root .paper-intro h1 span {
+#root .paper-intro h1 > span {
   display:inline-block; width:max-content; white-space:nowrap;
   font:400 30px/1.25 Matemasie,sans-serif; letter-spacing:0; text-transform:none;
   transform:scaleX(var(--fit,1)); transform-origin:left center;
@@ -84,3 +84,7 @@ body:has(.paper-projects) { overflow-x:clip; }
 #root .paper-about, #root .paper-footer { border:0; }
 
 .paper-bio img { object-position:50% 35%; }
+
+#root .paper-intro .blur-reveal, #root .paper-intro .blur-reveal span { font:inherit; letter-spacing:inherit; }
+.blur-word { display:inline-block; white-space:nowrap; }
+.blur-letter { display:inline-block; }
