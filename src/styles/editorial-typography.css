@@ -203,13 +203,13 @@ main:has(.sky-hero)>#contact {
 :root {
   --copy-size: clamp(14px, 1.2vw, 15px);
   --action-size: clamp(13px, 1.1vw, 14px);
-  --section-size: clamp(20px, 1.8vw, 22px);
-  --display-size: clamp(28px, 3vw, 36px);
+  --section-size: clamp(18px, 1.65vw, 20px);
+  --display-size: clamp(26px, 2.7vw, 32px);
   --support-size: clamp(14px, 1.3vw, 16px);
   --display-family: 'Barlow Condensed', 'Oswald', var(--font-inter);
 }
 @media (max-width: 640px) {
-  :root { --section-size: 18px; --display-size: 22px; --support-size: 13px; }
+  :root { --section-size: 17px; --display-size: 20px; --support-size: 13px; }
 }
 html { font-variant-numeric: tabular-nums; }
 body, #root :is(p, li, dd, .editorial-feature-copy, .type-body) {
@@ -255,7 +255,7 @@ body, #root :is(p, li, dd, .editorial-feature-copy, .type-body) {
   line-height: 1.2;
 }
 #root .sky-projects h3, #root .work-step h3 {
-  font-size: clamp(17px,1.7vw,22px);
+  font-size: clamp(16px,1.5vw,19px);
   font-weight: 700;
   line-height: 1.3;
 }
