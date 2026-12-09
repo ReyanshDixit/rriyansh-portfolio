@@ -27,9 +27,6 @@ export function Hero() {
             trigger.current?.focus();
           }
         }}>
-        <a href="#home" aria-label="Reyansh Dixit home" onClick={() => setOpen(false)}>
-          <img src="/reyansh-r.webp" width="36" height="36" alt="" />
-        </a>
         <button type="button" ref={trigger} aria-label="Navigation" aria-expanded={open}
           aria-controls="sky-menu" onClick={event => { event.currentTarget.focus(); setOpen(!open); }}>
           <span /><span /><span />

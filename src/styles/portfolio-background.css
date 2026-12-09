@@ -1,7 +1,8 @@
-/* One continuous backdrop across the portfolio and its inner routes. */
+/* Keep the page canvas flush with the wallpaper, including the mobile safe areas. */
 html:has(#root) {
   --portfolio-wallpaper: url("/media/portfolio-background.jpg");
   --photo-canvas: #071418;
+  --photo-top-edge: #000509;
   --photo-surface: #10252d;
   --photo-strong: #f4fbfd;
   --photo-copy: #d2e2e6;
@@ -11,7 +12,7 @@ html:has(#root) {
   --photo-button: #b8e9f2;
   --photo-button-hover: #def7fc;
   --photo-button-ink: #092027;
-  background: var(--photo-canvas);
+  background: var(--photo-top-edge);
 }
 
 body:has(#root) {
@@ -25,10 +26,13 @@ body:has(#root)::before {
   display: block;
   position: fixed;
   inset: 0;
+  min-height: 100vh;
+  min-height: 100lvh;
   z-index: -1;
   pointer-events: none;
   opacity: 1;
-  background: linear-gradient(180deg, #07141826, #0714188f),
+  background: linear-gradient(180deg, var(--photo-top-edge), transparent 32px),
+    linear-gradient(180deg, #07141826, #0714188f),
     var(--portfolio-wallpaper) center / 100% 100% no-repeat var(--photo-canvas);
 }
 #root .site-atmosphere { display: none; }
@@ -82,10 +86,9 @@ body:has(#root)::before {
 /* Preserve the dock layout and use a darker scrim locally over the same photograph. */
 #root .sky-dock {
   background: #0c232ded;
-  border: 1px solid #b9e1ec55;
+  border: 0;
   box-shadow: 0 12px 38px #02060a70;
 }
-#root .sky-dock > a { border-radius: 50%; background: #e8f5f8; }
 #root .sky-dock button span { background: var(--photo-strong); }
 #root .sky-dock:has(> button[aria-expanded=true]) {
   --open-dock-ink: var(--photo-strong);
