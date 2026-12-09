@@ -1,171 +1,1117 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>API to MCP Generator — Seamless Product Presentation</title>
-<style>
-:root{--u:min(100vw / 1280,100vh / 720);--dur:10s;--ease:cubic-bezier(.22,1,.36,1);--navy:#0a1931;--slate:#526784;--inactive:#a4b3c7;--blue:#1473ff;--deep:#0b4fd6}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden}
-body{display:grid;place-items:center;background:#e8f1fb;font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:none;text-size-adjust:none}
-.stage{position:relative;width:calc(1280 * var(--u));height:calc(720 * var(--u));padding:calc(58 * var(--u)) calc(102 * var(--u));overflow:hidden;display:grid;grid-template-columns:calc(356 * var(--u)) calc(672 * var(--u));align-items:center;gap:calc(48 * var(--u));background:radial-gradient(calc(640 * var(--u)) calc(420 * var(--u)) at 22% 98%,#a4d0ff8f,transparent 72%),radial-gradient(calc(500 * var(--u)) calc(320 * var(--u)) at 90% 10%,#c4e2ff70,transparent 70%),linear-gradient(#f6f9fd,#eff6fe 56%,#e3effc)}
-.left-col{z-index:4}
-.brand-block{margin-bottom:calc(34 * var(--u));animation:brandLoop var(--dur) var(--ease) infinite}
-.brand-title{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:calc(68 * var(--u));line-height:.93;letter-spacing:-.015em;color:var(--navy)}
-.brand-sub{margin-top:calc(10 * var(--u));font-size:calc(16 * var(--u));font-weight:600;letter-spacing:-.01em;color:var(--slate)}
-.step-rail{position:relative;padding-left:calc(22 * var(--u));display:grid;gap:calc(8 * var(--u));animation:railLoop var(--dur) var(--ease) infinite}
-.rail-dot{position:absolute;left:0;top:calc(11 * var(--u));width:calc(9 * var(--u));height:calc(9 * var(--u));border-radius:50%;background:var(--blue);box-shadow:0 0 calc(12 * var(--u)) #1473ff73;animation:dotStretch var(--dur) var(--ease) infinite}
-.rail-step{font-size:calc(22.5 * var(--u));line-height:calc(32 * var(--u));font-weight:600;letter-spacing:-.025em;color:var(--inactive);animation:var(--active) var(--dur) ease-in-out infinite}
-.perspective-wrap{perspective:calc(1200 * var(--u))}
-.app-window{position:relative;width:calc(672 * var(--u));height:calc(564 * var(--u));border-radius:calc(32 * var(--u));padding:calc(16 * var(--u));overflow:hidden;transform-style:preserve-3d;background:radial-gradient(calc(460 * var(--u)) calc(320 * var(--u)) at 84% 16%,#84daffc7,transparent 62%),radial-gradient(calc(440 * var(--u)) calc(360 * var(--u)) at 14% 88%,#0c4adae6,transparent 66%),linear-gradient(140deg,#218bff,#0d5be3 54%,#1896ff);border:calc(1.5 * var(--u)) solid #ffffff85;box-shadow:0 calc(34 * var(--u)) calc(66 * var(--u)) calc(-22 * var(--u)) #0a266257,0 calc(12 * var(--u)) calc(26 * var(--u)) calc(-10 * var(--u)) #0f4cc63d,inset 0 calc(1.5 * var(--u)) #ffffffa6;animation:windowLoop var(--dur) var(--ease) infinite}
-.window-sheen{position:absolute;inset:calc(-40 * var(--u));background:linear-gradient(118deg,transparent 24%,#ffffff29 44%,#aae8ff33 50%,transparent 66%);pointer-events:none;animation:sheenDrift var(--dur) ease-in-out infinite}
-.app-header{position:relative;z-index:6;height:calc(38 * var(--u));padding:0 calc(15 * var(--u));border-radius:calc(14 * var(--u));background:#ffffff38;border:calc(1 * var(--u)) solid #ffffff61;color:white;display:flex;align-items:center;justify-content:space-between}
-.win-controls{display:flex;gap:calc(7 * var(--u))}.win-controls span{width:calc(8.5 * var(--u));height:calc(8.5 * var(--u));border-radius:50%;background:#ffffff94}
-.win-title{font-size:calc(12 * var(--u));font-weight:600;letter-spacing:.01em}
-.win-pill{font-size:calc(11 * var(--u));font-weight:600;padding:calc(3.5 * var(--u)) calc(10 * var(--u));border-radius:calc(999 * var(--u));background:#ffffff3d;border:calc(1 * var(--u)) solid #ffffff66}
-.deck-viewport{position:relative;z-index:4;margin-top:calc(14 * var(--u));height:calc(478 * var(--u));perspective:calc(1000 * var(--u));transform-style:preserve-3d}
-.scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:calc(12 * var(--u));opacity:0;animation:var(--scene) var(--dur) var(--ease) infinite}
-.glass-card{position:relative;border-radius:calc(22 * var(--u));background:linear-gradient(138deg,#fffffff0,#f1f8ffe0 54%,#ffffffeb);border:calc(1.5 * var(--u)) solid #ffffffe6;box-shadow:0 calc(22 * var(--u)) calc(40 * var(--u)) calc(-18 * var(--u)) #08246047,0 calc(6 * var(--u)) calc(14 * var(--u)) calc(-8 * var(--u)) #0a286429,inset 0 calc(1 * var(--u)) white;overflow:hidden}
-.glass-card::before{content:"";position:absolute;inset:0;background:linear-gradient(116deg,#ffffff6b,#aae0ff24 34%,#ccc2ff1c 62%,transparent);pointer-events:none}
-.scene-badge{align-self:flex-start;padding:calc(6 * var(--u)) calc(13 * var(--u));border-radius:calc(999 * var(--u));font-size:calc(12 * var(--u));font-weight:700;letter-spacing:.015em;color:var(--navy);background:#fffffff0;border:calc(1 * var(--u)) solid white;box-shadow:0 calc(8 * var(--u)) calc(18 * var(--u)) calc(-8 * var(--u)) #0a26603d}
-.schema-card,.mcp-block,.result-card{padding:calc(24 * var(--u));display:grid;gap:calc(18 * var(--u))}
-.schema-head,.schema-file,.schema-bar,.endpoint-pill,.ep-left,.params-head,.mcp-top,.s-row,.ti-row,.res-header,.res-footer{display:flex;justify-content:space-between;align-items:center;gap:calc(12 * var(--u))}
-.spec-tag,.mcp-auto{padding:calc(5 * var(--u)) calc(10 * var(--u));border-radius:calc(9 * var(--u));background:linear-gradient(135deg,#1b7dff,#0d5be3);color:white;font-size:calc(11 * var(--u));font-weight:700;letter-spacing:.04em}
-.spec-name,.res-tool{font-size:calc(16 * var(--u));font-weight:700;color:var(--navy)}
-.spec-ver,.s-type,.res-ok{font-size:calc(12 * var(--u));font-weight:700;color:var(--deep);padding:calc(5 * var(--u)) calc(11 * var(--u));border-radius:calc(999 * var(--u));background:#ebf4ff;border:calc(1 * var(--u)) solid #c7dfff}
-.schema-preview,.res-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(12 * var(--u))}.res-grid{grid-template-columns:1fr 1fr}
-.preview-tile,.res-field{padding:calc(14 * var(--u)) calc(15 * var(--u));border-radius:calc(15 * var(--u));background:white;border:calc(1.5 * var(--u)) solid #d4e4f7;display:grid;gap:calc(6 * var(--u));animation:var(--pop) var(--dur) var(--ease) infinite;animation-delay:calc(var(--i) * var(--stagger))}
-.preview-tile{--pop:tileIn;--stagger:.2s}.res-field{--pop:resultIn;--stagger:.15s}
-.pt-label,.rf-k,.ti-title{font-size:calc(11 * var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--slate)}
-.pt-val,.rf-v{font-size:calc(14 * var(--u));font-weight:700;color:var(--navy)}.rf-v{font-size:calc(15 * var(--u));font-variant-numeric:tabular-nums}
-.schema-bar{padding:calc(13 * var(--u)) calc(16 * var(--u));border-radius:calc(13 * var(--u));background:#1473ff12;border:calc(1.5 * var(--u)) solid #1473ff38;font-size:calc(12.5 * var(--u));font-weight:600;color:var(--navy)}
-.schema-bar b,.params-head span:last-child,.res-footer b{color:var(--deep)}
-.detect-stack,.schema-rows,.test-inputs{display:grid;gap:calc(10 * var(--u))}
-.endpoint-pill{padding:calc(14 * var(--u)) calc(18 * var(--u));border-radius:calc(18 * var(--u));background:#fffffff0;border:calc(1.5 * var(--u)) solid white;box-shadow:0 calc(12 * var(--u)) calc(24 * var(--u)) calc(-14 * var(--u)) #0a266042;animation:epSlide var(--dur) var(--ease) infinite}
-.endpoint-pill:nth-child(2){animation-name:epSelected}
-.method-chip{min-width:calc(54 * var(--u));text-align:center;padding:calc(4.5 * var(--u)) calc(10 * var(--u));border-radius:calc(8 * var(--u));font-size:calc(11 * var(--u));font-weight:700;letter-spacing:.05em;color:white;background:var(--blue)}
-.m-get{background:#0ea5e9}
-.ep-route{font-size:calc(14 * var(--u));font-weight:700;color:var(--navy)}.ep-note{font-size:calc(11.5 * var(--u));font-weight:600;color:var(--slate)}
-.params-card{padding:calc(16 * var(--u)) calc(20 * var(--u));display:grid;gap:calc(11 * var(--u));animation:paramsIn var(--dur) var(--ease) infinite}
-.params-head{font-size:calc(12.5 * var(--u));font-weight:700;color:var(--navy)}.params-head span:last-child{font-size:calc(11 * var(--u))}
-.param-chips{display:flex;gap:calc(10 * var(--u));flex-wrap:wrap}
-.p-chip{padding:calc(7 * var(--u)) calc(12 * var(--u));border-radius:calc(10 * var(--u));background:#edf5ff;border:calc(1 * var(--u)) solid #c3dcff;font-size:calc(12 * var(--u));font-weight:600;color:var(--navy)}
-.p-chip b{color:var(--deep);margin-left:calc(4 * var(--u))}
-.mcp-id{display:grid;gap:calc(4 * var(--u))}.mcp-kicker{font-size:calc(11 * var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--deep)}
-.mcp-name{font-size:calc(22 * var(--u));font-weight:700;letter-spacing:-.02em;color:var(--navy)}.mcp-auto{border-radius:calc(999 * var(--u));padding:calc(6 * var(--u)) calc(12 * var(--u));font-size:calc(11.5 * var(--u))}
-.schema-rows{gap:calc(9 * var(--u))}.s-row,.ti-row{padding:calc(12 * var(--u)) calc(15 * var(--u));border-radius:calc(13 * var(--u));background:white;border:calc(1.5 * var(--u)) solid #d4e4f7;font-size:calc(13 * var(--u));font-weight:600;color:var(--navy)}
-.s-row{animation:schemaIn var(--dur) var(--ease) infinite;animation-delay:calc(var(--i) * .2s)}
-.s-type{font-size:calc(11.5 * var(--u));padding:calc(3.5 * var(--u)) calc(10 * var(--u));border:0}
-.val-card{padding:calc(24 * var(--u));display:grid;grid-template-columns:minmax(0,1fr) calc(188 * var(--u));gap:calc(18 * var(--u));align-items:center}
-.ti-row{padding:calc(11 * var(--u)) calc(14 * var(--u));border-radius:calc(12 * var(--u));font-size:calc(12.5 * var(--u));color:var(--slate)}.ti-row b{color:var(--navy)}
-.check-panel{height:calc(184 * var(--u));border-radius:calc(18 * var(--u));background:linear-gradient(160deg,#eff6ff,#e1efff);border:calc(1.5 * var(--u)) solid #bed9ff;display:grid;align-content:center;justify-items:center;gap:calc(12 * var(--u))}
-.check-svg{width:calc(68 * var(--u));height:calc(68 * var(--u))}
-.check-ring,.check-tick{fill:none;stroke:var(--blue);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:176;stroke-dashoffset:176;animation:drawRing var(--dur) var(--ease) infinite}
-.check-tick{stroke-width:3.6;stroke-dasharray:48;stroke-dashoffset:48;animation-name:drawTick}
-.check-label{font-size:calc(13 * var(--u));font-weight:700;color:var(--deep)}
-.result-card{gap:calc(16 * var(--u))}.res-ok{font-size:calc(11.5 * var(--u));background:#e7f2ff;border:calc(1.5 * var(--u)) solid #9dc6ff}.res-field:nth-child(2){animation-name:resultAccent;animation-delay:0s}
-.res-footer{padding-top:calc(12 * var(--u));border-top:calc(1 * var(--u)) solid #dce8f8;font-size:calc(12 * var(--u));font-weight:600;color:var(--slate)}
-.cursor{position:absolute;top:0;left:0;width:calc(30 * var(--u));height:calc(30 * var(--u));z-index:25;pointer-events:none;filter:drop-shadow(0 calc(6 * var(--u)) calc(10 * var(--u)) #081c4447);animation:cursorFlow var(--dur) var(--ease) infinite}
-@keyframes brandLoop{0%,100%{opacity:0;transform:translateY(calc(12 * var(--u)))}11%,91.25%{opacity:1;transform:none}}
-@keyframes railLoop{0%,6%,100%{opacity:0;transform:translateY(calc(10 * var(--u)))}14%,91.25%{opacity:1;transform:none}}
-@keyframes windowLoop{0%,100%{opacity:0;transform:translateY(calc(14 * var(--u))) rotateY(-3.5deg) scale(.985)}12%{opacity:1;transform:rotateY(-1deg)}52%{opacity:1;transform:rotateY(1.2deg)}91.25%{opacity:1;transform:rotateY(-1deg)}}
-@keyframes sheenDrift{0%,100%{transform:translateX(-26%)}50%{transform:translateX(22%)}}
-@keyframes dotStretch{
-0%,12%,100%{opacity:0;transform:scaleY(.7);background:#1473ff}15%,28.5%{opacity:1;transform:none;background:#1473ff}
-30%{transform:translateY(calc(20 * var(--u))) scaleY(2.2);background:#0ea5e9}32%,36.5%{transform:translateY(calc(40 * var(--u)));background:#0ea5e9}
-38%{transform:translateY(calc(60 * var(--u))) scaleY(2.1);background:#2563eb}40%,43.5%{transform:translateY(calc(80 * var(--u)));background:#2563eb}
-45%{transform:translateY(calc(100 * var(--u))) scaleY(2.2);background:#3b5bff}47.5%,58.5%{transform:translateY(calc(120 * var(--u)));background:#3b5bff}
-60%{transform:translateY(calc(140 * var(--u))) scaleY(2.2);background:#1473ff}62.5%,73.5%{transform:translateY(calc(160 * var(--u)));background:#1473ff}
-75%{transform:translateY(calc(180 * var(--u))) scaleY(2.2);background:#0b4fd6}77.5%,91.25%{opacity:1;transform:translateY(calc(200 * var(--u)));background:#0b4fd6}}
-@keyframes tileIn{0%,15%{opacity:0;transform:translateY(calc(14 * var(--u)))}19.5%,100%{opacity:1;transform:none}}
-@keyframes epSlide{0%,30.5%{opacity:0;transform:translateX(calc(-20 * var(--u)))}34.5%,100%{opacity:1;transform:none}}
-@keyframes epSelected{0%,32.5%{opacity:0;transform:translateX(calc(-20 * var(--u)));border-color:white}36.5%{opacity:1;transform:none;border-color:white}39%,100%{opacity:1;transform:none;border-color:var(--blue)}}
-@keyframes paramsIn{0%,36%{opacity:0;transform:translateY(calc(18 * var(--u))) scale(.96)}40.5%,100%{opacity:1;transform:none}}
-@keyframes schemaIn{0%,47.5%{opacity:0;transform:translateX(calc(-16 * var(--u)))}51%,100%{opacity:1;transform:none}}
-@keyframes drawRing{0%,63.5%{stroke-dashoffset:176}68.5%,100%{stroke-dashoffset:0}}
-@keyframes drawTick{0%,66.5%{stroke-dashoffset:48}71%,100%{stroke-dashoffset:0}}
-@keyframes resultIn{0%,77.5%{opacity:0;transform:translateY(calc(12 * var(--u)))}81%,100%{opacity:1;transform:none}}
-@keyframes resultAccent{0%,79%{opacity:0;transform:translateY(calc(12 * var(--u)));border-color:#d4e4f7}82.5%,100%{opacity:1;transform:none;border-color:var(--blue)}}
-@keyframes cursorFlow{
-0%,11%{opacity:0;transform:translate(calc(560 * var(--u)),calc(140 * var(--u)))}16%,25%{opacity:1;transform:translate(calc(480 * var(--u)),calc(235 * var(--u)))}22%{opacity:1;transform:translate(calc(480 * var(--u)),calc(235 * var(--u))) scale(.9)}
-35%,41%{opacity:1;transform:translate(calc(310 * var(--u)),calc(248 * var(--u)))}38%{opacity:1;transform:translate(calc(310 * var(--u)),calc(248 * var(--u))) scale(.9)}43%{opacity:1;transform:translate(calc(520 * var(--u)),calc(402 * var(--u)))}
-52%{opacity:1;transform:translate(calc(540 * var(--u)),calc(200 * var(--u)))}63%,68.5%{opacity:1;transform:translate(calc(530 * var(--u)),calc(290 * var(--u)))}65.5%{opacity:1;transform:translate(calc(530 * var(--u)),calc(290 * var(--u))) scale(.9)}82%,91.25%{opacity:1;transform:translate(calc(465 * var(--u)),calc(275 * var(--u)))}
-100%{opacity:0;transform:translate(calc(560 * var(--u)),calc(140 * var(--u))) scale(.96)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.scene:not(.scene-result),.cursor,.window-sheen{display:none}.scene-result{opacity:1}.rail-step:last-child{color:var(--navy)}.rail-dot{transform:translateY(calc(200 * var(--u)))}}
-@keyframes rail0{0%,12.5%,31%,100%{color:var(--inactive)}15%,29%{color:var(--navy)}}
-@keyframes rail1{0%,29%,39%,100%{color:var(--inactive)}31.5%,37%{color:var(--navy)}}
-@keyframes rail2{0%,37%,46%,100%{color:var(--inactive)}39.5%,44%{color:var(--navy)}}
-@keyframes rail3{0%,44%,61%,100%{color:var(--inactive)}46.5%,59%{color:var(--navy)}}
-@keyframes rail4{0%,59%,76%,100%{color:var(--inactive)}61.5%,74%{color:var(--navy)}}
-@keyframes rail5{0%,74%,100%,100%{color:var(--inactive)}76.5%,91.25%{color:var(--navy)}}
-@keyframes scene0{0%,12%{opacity:0;transform:translateY(calc(34 * var(--u))) rotateX(6deg) scale(.95)}16%,28.5%{opacity:1;transform:none}31.5%,100%{opacity:0;transform:translateY(calc(-34 * var(--u))) rotateX(-5deg) scale(.95)}}
-@keyframes scene1{0%,29.5%{opacity:0;transform:translateY(calc(36 * var(--u))) rotateX(6deg) scale(.95)}32.5%,43.8%{opacity:1;transform:none}46.5%,100%{opacity:0;transform:translateY(calc(-36 * var(--u))) rotateX(-5deg) scale(.95)}}
-@keyframes scene2{0%,44.5%{opacity:0;transform:translateY(calc(36 * var(--u))) rotateX(7deg) scale(.95)}47.5%,58.8%{opacity:1;transform:none}61.5%,100%{opacity:0;transform:translateY(calc(-36 * var(--u))) rotateX(-5deg) scale(.95)}}
-@keyframes scene3{0%,59.5%{opacity:0;transform:translateY(calc(36 * var(--u))) rotateX(6deg) scale(.95)}62.5%,73.8%{opacity:1;transform:none}76.5%,100%{opacity:0;transform:translateY(calc(-36 * var(--u))) rotateX(-5deg) scale(.95)}}
-@keyframes scene4{0%,74.5%{opacity:0;transform:translateY(calc(36 * var(--u))) rotateX(6deg) scale(.95)}77.5%,91.25%{opacity:1;transform:none}100%,100%{opacity:0;transform:translateY(calc(16 * var(--u))) scale(.97)}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API to MCP Generator — 15s Seamless Motion Presentation</title>
+  <style>
+    :root {
+      --unit: min(calc(100vw / 1280), calc(100vh / 720));
+      --dur: 15s;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-pop: cubic-bezier(0.34, 1.38, 0.64, 1);
+      --cobalt: #175cff;
+      --royal: #0c3ec8;
+      --navy: #071330;
+      --sky: #8ac4ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background: #000000;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Exact 1280x720 16:9 Stage (Zero Watermarks) */
+    .stage {
+      position: relative;
+      width: calc(1280 * var(--unit));
+      height: calc(720 * var(--unit));
+      overflow: hidden;
+      background: #000000;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      will-change: opacity, transform;
+    }
+
+    /* ============================================================
+       SCENE 1 (0.0s – 3.7s): DARK SPOTLIGHT + GLOWING PILL CTA
+       + FLOATING OPENAPI CARDS + VERTICAL BEAM WIPE
+       ============================================================ */
+    .s1 {
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(calc(560 * var(--unit)) calc(420 * var(--unit)) at 50% 50%, rgba(28, 92, 245, 0.72) 0%, rgba(12, 42, 128, 0.42) 48%, #000000 84%),
+        #000000;
+      animation: s1Life var(--dur) var(--ease) infinite;
+    }
+
+    .s1-kicker {
+      position: absolute;
+      top: calc(174 * var(--unit));
+      font-size: calc(14 * var(--unit));
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(188, 214, 255, 0.9);
+      animation: kickerIn var(--dur) var(--ease) infinite;
+    }
+
+    /* Center Glowing Dark-Blue Pill Button */
+    .cta-pill {
+      position: relative;
+      z-index: 6;
+      padding: calc(24 * var(--unit)) calc(56 * var(--unit));
+      border-radius: calc(999 * var(--unit));
+      background:
+        radial-gradient(calc(240 * var(--unit)) calc(70 * var(--unit)) at 50% 100%, rgba(114, 174, 255, 0.6), transparent 72%),
+        linear-gradient(180deg, rgba(16, 36, 98, 0.92) 0%, rgba(10, 26, 78, 0.96) 100%);
+      border: calc(2 * var(--unit)) solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 0 calc(38 * var(--unit)) rgba(32, 108, 255, 0.72),
+        0 calc(14 * var(--unit)) calc(36 * var(--unit)) rgba(0, 0, 0, 0.65),
+        inset 0 calc(-3 * var(--unit)) calc(12 * var(--unit)) rgba(154, 206, 255, 0.55);
+      font-size: calc(32 * var(--unit));
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      animation: ctaPulse var(--dur) var(--ease) infinite;
+      will-change: transform, box-shadow;
+    }
+
+    /* Glossy Blue 3D Pointer Cursor clicking CTA */
+    .blue-cursor {
+      position: absolute;
+      z-index: 12;
+      left: 50%;
+      top: 50%;
+      width: calc(58 * var(--unit));
+      height: calc(58 * var(--unit));
+      filter: drop-shadow(0 calc(10 * var(--unit)) calc(18 * var(--unit)) rgba(12, 42, 140, 0.75));
+      animation: cursorClick var(--dur) var(--ease) infinite;
+      will-change: transform, opacity;
+    }
+
+    /* Surrounding Translucent Dark-Glass OpenAPI Cards */
+    .dark-widget {
+      position: absolute;
+      z-index: 4;
+      border-radius: calc(18 * var(--unit));
+      background: rgba(16, 30, 68, 0.62);
+      border: calc(1 * var(--unit)) solid rgba(142, 184, 255, 0.28);
+      box-shadow: 0 calc(22 * var(--unit)) calc(44 * var(--unit)) calc(-14 * var(--unit)) rgba(0, 0, 0, 0.72);
+      padding: calc(16 * var(--unit)) calc(18 * var(--unit));
+      color: #ffffff;
+      will-change: transform, opacity;
+    }
+
+    .dw-top-left {
+      top: calc(76 * var(--unit));
+      left: calc(164 * var(--unit));
+      width: calc(286 * var(--unit));
+      animation: dw1 var(--dur) var(--ease) infinite;
+    }
+
+    .dw-top-right {
+      top: calc(94 * var(--unit));
+      right: calc(174 * var(--unit));
+      width: calc(244 * var(--unit));
+      animation: dw2 var(--dur) var(--ease) infinite;
+    }
+
+    .dw-bottom-left {
+      bottom: calc(84 * var(--unit));
+      left: calc(192 * var(--unit));
+      width: calc(230 * var(--unit));
+      animation: dw3 var(--dur) var(--ease) infinite;
+    }
+
+    .dw-bottom-center {
+      bottom: calc(62 * var(--unit));
+      left: 50%;
+      margin-left: calc(-130 * var(--unit));
+      width: calc(260 * var(--unit));
+      animation: dw4 var(--dur) var(--ease) infinite;
+    }
+
+    .dw-bottom-right {
+      bottom: calc(118 * var(--unit));
+      right: calc(160 * var(--unit));
+      width: calc(214 * var(--unit));
+      animation: dw5 var(--dur) var(--ease) infinite;
+    }
+
+    .dw-label {
+      font-size: calc(11 * var(--unit));
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #8cb8ff;
+      margin-bottom: calc(8 * var(--unit));
+    }
+
+    .dw-title {
+      font-size: calc(15 * var(--unit));
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .dw-sub {
+      margin-top: calc(4 * var(--unit));
+      font-size: calc(12 * var(--unit));
+      color: rgba(214, 228, 255, 0.75);
+    }
+
+    .method-row {
+      display: flex;
+      align-items: center;
+      gap: calc(9 * var(--unit));
+      margin-top: calc(8 * var(--unit));
+      font-size: calc(12.5 * var(--unit));
+      font-weight: 600;
+    }
+
+    .m-pill {
+      padding: calc(3 * var(--unit)) calc(8 * var(--unit));
+      border-radius: calc(6 * var(--unit));
+      font-size: calc(10 * var(--unit));
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .mp-get  { background: #0ea5e9; color: #ffffff; }
+    .mp-post { background: #3b82f6; color: #ffffff; }
+
+    .dw-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: calc(8 * var(--unit));
+      height: calc(44 * var(--unit));
+      margin-top: calc(10 * var(--unit));
+    }
+
+    .dw-bars span {
+      flex: 1;
+      border-radius: calc(5 * var(--unit)) calc(5 * var(--unit)) calc(2 * var(--unit)) calc(2 * var(--unit));
+      background: linear-gradient(180deg, #6cb2ff, #1b5cff);
+    }
+
+    /* Signature Vertical Beam Wipe (Reference 00:02.667) */
+    .beam-wipe {
+      position: absolute;
+      z-index: 15;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: calc(260 * var(--unit));
+      margin-left: calc(-130 * var(--unit));
+      background: linear-gradient(180deg, rgba(160, 210, 255, 0.98) 0%, rgba(45, 118, 255, 0.92) 55%, rgba(255, 255, 255, 0.96) 100%);
+      clip-path: polygon(0% 0%, 100% 0%, 54% 100%, 46% 100%);
+      box-shadow: 0 0 calc(80 * var(--unit)) rgba(72, 148, 255, 0.9);
+      animation: beamExpand var(--dur) var(--ease) infinite;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       SCENE 2 (3.7s – 6.8s): LUMINOUS SKY-TO-ROYAL-BLUE HORIZON
+       + 3 GLOWING CIRCULAR NODES + SWOOSHING BLUE PAPER-PLANE
+       ============================================================ */
+    .s2 {
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(calc(960 * var(--unit)) calc(360 * var(--unit)) at 50% 10%, #ffffff 0%, #eaf3ff 42%, transparent 78%),
+        linear-gradient(180deg, #f7fbff 0%, #c8e0ff 28%, #2a6bff 64%, #082d9c 100%);
+      animation: s2Life var(--dur) var(--ease) infinite;
+    }
+
+    /* Soft Depth Background Circles */
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      border: calc(2 * var(--unit)) solid rgba(255, 255, 255, 0.34);
+      background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.36), rgba(90, 152, 255, 0.14));
+      pointer-events: none;
+    }
+
+    .bo-1 { width: calc(120 * var(--unit)); height: calc(120 * var(--unit)); top: calc(72 * var(--unit)); left: calc(210 * var(--unit)); opacity: 0.45; }
+    .bo-2 { width: calc(144 * var(--unit)); height: calc(144 * var(--unit)); top: calc(54 * var(--unit)); right: calc(200 * var(--unit)); opacity: 0.42; }
+    .bo-3 { width: calc(92 * var(--unit));  height: calc(92 * var(--unit));  bottom: calc(92 * var(--unit)); left: calc(280 * var(--unit)); opacity: 0.32; }
+    .bo-4 { width: calc(110 * var(--unit)); height: calc(110 * var(--unit)); bottom: calc(86 * var(--unit)); right: calc(260 * var(--unit)); opacity: 0.32; }
+
+    .nodes-stage {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(78 * var(--unit));
+    }
+
+    .node-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: calc(16 * var(--unit));
+      will-change: transform, opacity;
+    }
+
+    .node-circle {
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ffffff 0%, #eaf3ff 100%);
+      border: calc(4 * var(--unit)) solid rgba(112, 174, 255, 0.85);
+      box-shadow:
+        0 calc(20 * var(--unit)) calc(44 * var(--unit)) calc(-10 * var(--unit)) rgba(7, 34, 118, 0.48),
+        0 0 calc(36 * var(--unit)) rgba(130, 192, 255, 0.65),
+        inset 0 calc(-8 * var(--unit)) calc(18 * var(--unit)) rgba(42, 114, 255, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: calc(6 * var(--unit));
+      color: #0b2d8a;
+    }
+
+    .nc-side {
+      width: calc(154 * var(--unit));
+      height: calc(154 * var(--unit));
+    }
+
+    .nc-center {
+      width: calc(234 * var(--unit));
+      height: calc(234 * var(--unit));
+      border-width: calc(5 * var(--unit));
+      box-shadow:
+        0 calc(26 * var(--unit)) calc(56 * var(--unit)) calc(-12 * var(--unit)) rgba(7, 34, 118, 0.56),
+        0 0 calc(54 * var(--unit)) rgba(145, 204, 255, 0.85),
+        inset 0 calc(-10 * var(--unit)) calc(22 * var(--unit)) rgba(32, 108, 255, 0.22);
+    }
+
+    .node-kicker {
+      font-size: calc(11 * var(--unit));
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1d5eff;
+    }
+
+    .node-main {
+      font-size: calc(18 * var(--unit));
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0a205c;
+    }
+
+    .nc-center .node-main {
+      font-size: calc(25 * var(--unit));
+    }
+
+    .node-sub {
+      font-size: calc(12 * var(--unit));
+      font-weight: 600;
+      color: #4a6394;
+    }
+
+    .node-caption {
+      padding: calc(6 * var(--unit)) calc(14 * var(--unit));
+      border-radius: calc(999 * var(--unit));
+      background: rgba(8, 30, 96, 0.42);
+      border: calc(1 * var(--unit)) solid rgba(255, 255, 255, 0.34);
+      font-size: calc(13 * var(--unit));
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .nw-left   { animation: nodeLeft var(--dur) var(--ease-pop) infinite; }
+    .nw-center { animation: nodeCenter var(--dur) var(--ease-pop) infinite; }
+    .nw-right  { animation: nodeRight var(--dur) var(--ease-pop) infinite; }
+
+    /* Swooshing Blue Paper-Plane Pointer (Reference 00:03.3 – 00:04.0) */
+    .swoosh-plane {
+      position: absolute;
+      z-index: 9;
+      width: calc(56 * var(--unit));
+      height: calc(56 * var(--unit));
+      filter: drop-shadow(0 calc(10 * var(--unit)) calc(18 * var(--unit)) rgba(8, 36, 128, 0.5));
+      animation: planeSwoosh var(--dur) var(--ease) infinite;
+      will-change: transform, opacity;
+    }
+
+    /* ============================================================
+       SCENE 3 (6.8s – 9.8s): EXPANDING WHITE PILL ON BLUE HORIZON
+       Reference: "Many Leads ≠ Many Clients" -> "REST API → Validated MCP Tool"
+       ============================================================ */
+    .s3 {
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(calc(960 * var(--unit)) calc(360 * var(--unit)) at 50% 10%, #ffffff 0%, #ebf4ff 42%, transparent 78%),
+        linear-gradient(180deg, #f7fbff 0%, #c8e0ff 28%, #2564ff 64%, #07288f 100%);
+      animation: s3Life var(--dur) var(--ease) infinite;
+    }
+
+    .pill-halo {
+      padding: calc(18 * var(--unit));
+      border-radius: calc(999 * var(--unit));
+      background: rgba(154, 206, 255, 0.28);
+      border: calc(1.5 * var(--unit)) solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 calc(28 * var(--unit)) calc(64 * var(--unit)) calc(-16 * var(--unit)) rgba(6, 28, 102, 0.56);
+      animation: haloIn var(--dur) var(--ease) infinite;
+      will-change: transform, opacity;
+    }
+
+    .expand-pill {
+      height: calc(116 * var(--unit));
+      border-radius: calc(999 * var(--unit));
+      background: #ffffff;
+      box-shadow: inset 0 calc(-4 * var(--unit)) calc(12 * var(--unit)) rgba(24, 92, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 calc(46 * var(--unit));
+      overflow: hidden;
+      animation: pillWiden var(--dur) var(--ease) infinite;
+      will-change: width;
+    }
+
+    .pill-copy {
+      font-size: calc(46 * var(--unit));
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #0b246e;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: calc(18 * var(--unit));
+    }
+
+    .pill-arrow {
+      color: #1b65ff;
+      font-weight: 800;
+    }
+
+    .pill-reveal-tail {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      animation: tailWiden var(--dur) var(--ease) infinite;
+    }
+
+    /* ============================================================
+       SCENE 4 (9.8s – 11.7s): KINETIC HEADLINE + LIVE CURVE SWEEP
+       Reference 00:07.3 – 00:08.0: "Marketing celebrates low CPLs"
+       ============================================================ */
+    .s4 {
+      z-index: 5;
+      background:
+        radial-gradient(calc(760 * var(--unit)) calc(440 * var(--unit)) at 50% 85%, rgba(28, 96, 255, 0.46), transparent 72%),
+        linear-gradient(180deg, #061436 0%, #0b2466 56%, #0c318a 100%);
+      animation: s4Life var(--dur) var(--ease) infinite;
+    }
+
+    .kinetic-headline {
+      position: absolute;
+      top: calc(176 * var(--unit));
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: calc(52 * var(--unit));
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      animation: headSettle var(--dur) var(--ease) infinite;
+      will-change: transform, opacity;
+    }
+
+    .kinetic-headline strong {
+      font-weight: 800;
+      color: #8cc4ff;
+    }
+
+    .sweep-chart {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(360 * var(--unit));
+      width: calc(1280 * var(--unit));
+      overflow: visible;
+    }
+
+    .sweep-area {
+      fill: url(#navyCurveGrad);
+      clip-path: inset(0 100% 0 0);
+      animation: sweepAreaIn var(--dur) var(--ease) infinite;
+    }
+
+    .sweep-line {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 920;
+      stroke-dashoffset: 920;
+      animation: sweepLineIn var(--dur) var(--ease) infinite;
+    }
+
+    .sweep-dot {
+      fill: #256eff;
+      stroke: #ffffff;
+      stroke-width: 4;
+      animation: sweepDotIn var(--dur) var(--ease) infinite;
+    }
+
+    /* ============================================================
+       SCENE 5 (11.6s – 15.0s): BRIGHT BLUE GLASSMORPHIC DASHBOARD
+       Reference 00:08.6 – 00:09.3: Central Glass Frame + Flanking Cards
+       ============================================================ */
+    .s5 {
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: calc(24 * var(--unit));
+      background:
+        radial-gradient(calc(640 * var(--unit)) calc(400 * var(--unit)) at 50% 8%, rgba(255, 255, 255, 0.92), transparent 72%),
+        linear-gradient(180deg, #eaf3ff 0%, #8ebdff 36%, #2464ff 76%, #0c35a8 100%);
+      animation: s5Life var(--dur) var(--ease) infinite;
+    }
+
+    .s5-headline {
+      font-size: calc(46 * var(--unit));
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #091d54;
+      text-align: center;
+      animation: s5Title var(--dur) var(--ease) infinite;
+    }
+
+    .s5-headline span {
+      color: #1652e8;
+    }
+
+    /* Flanking Translucent Context Cards (Left & Right) */
+    .flank-card {
+      position: absolute;
+      width: calc(240 * var(--unit));
+      border-radius: calc(20 * var(--unit));
+      padding: calc(18 * var(--unit)) calc(20 * var(--unit));
+      background: rgba(255, 255, 255, 0.22);
+      border: calc(1.5 * var(--unit)) solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 calc(20 * var(--unit)) calc(44 * var(--unit)) calc(-16 * var(--unit)) rgba(8, 32, 108, 0.35);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: calc(8 * var(--unit));
+      will-change: transform, opacity;
+    }
+
+    .fc-left {
+      left: calc(36 * var(--unit));
+      top: calc(320 * var(--unit));
+      animation: fcLeftIn var(--dur) var(--ease) infinite;
+    }
+
+    .fc-right {
+      right: calc(36 * var(--unit));
+      top: calc(230 * var(--unit));
+      animation: fcRightIn var(--dur) var(--ease) infinite;
+    }
+
+    .fc-k {
+      font-size: calc(11 * var(--unit));
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .fc-v {
+      font-size: calc(20 * var(--unit));
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .fc-s {
+      font-size: calc(12 * var(--unit));
+      font-weight: 600;
+      color: rgba(235, 244, 255, 0.88);
+    }
+
+    /* Central Glassmorphic Dashboard Frame (Exact reference aesthetic) */
+    .glass-frame {
+      position: relative;
+      z-index: 4;
+      width: calc(724 * var(--unit));
+      border-radius: calc(28 * var(--unit));
+      padding: calc(14 * var(--unit));
+      background: rgba(255, 255, 255, 0.28);
+      border: calc(2 * var(--unit)) solid rgba(255, 255, 255, 0.78);
+      box-shadow:
+        0 calc(34 * var(--unit)) calc(72 * var(--unit)) calc(-18 * var(--unit)) rgba(7, 28, 96, 0.56),
+        inset 0 calc(1 * var(--unit)) 0 #ffffff;
+      animation: framePop var(--dur) var(--ease) infinite;
+      will-change: transform, opacity;
+    }
+
+    .glass-inner {
+      border-radius: calc(18 * var(--unit));
+      padding: calc(24 * var(--unit)) calc(26 * var(--unit));
+      background:
+        radial-gradient(calc(460 * var(--unit)) calc(260 * var(--unit)) at 78% 85%, rgba(44, 118, 255, 0.55), transparent 70%),
+        linear-gradient(180deg, #061436 0%, #0d2a72 58%, #1648bd 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: calc(18 * var(--unit));
+    }
+
+    .gi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .gi-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: calc(12 * var(--unit));
+    }
+
+    .gi-title {
+      font-size: calc(20 * var(--unit));
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .gi-up {
+      padding: calc(4 * var(--unit)) calc(10 * var(--unit));
+      border-radius: calc(8 * var(--unit));
+      background: rgba(52, 211, 153, 0.2);
+      border: calc(1 * var(--unit)) solid rgba(52, 211, 153, 0.55);
+      color: #6ee7b7;
+      font-size: calc(11.5 * var(--unit));
+      font-weight: 700;
+    }
+
+    .gi-valid {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(7 * var(--unit));
+      padding: calc(6 * var(--unit)) calc(13 * var(--unit));
+      border-radius: calc(999 * var(--unit));
+      background: rgba(255, 255, 255, 0.14);
+      border: calc(1 * var(--unit)) solid rgba(154, 206, 255, 0.55);
+      font-size: calc(12 * var(--unit));
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .gi-chart-wrap {
+      height: calc(150 * var(--unit));
+      width: 100%;
+    }
+
+    .gi-curve-area {
+      fill: url(#innerCurveGrad);
+      clip-path: inset(0 100% 0 0);
+      animation: innerCurveArea var(--dur) var(--ease) infinite;
+    }
+
+    .gi-curve-line {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 720;
+      stroke-dashoffset: 720;
+      animation: innerCurveLine var(--dur) var(--ease) infinite;
+    }
+
+    /* Structured MCP Output Strip */
+    .result-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: calc(10 * var(--unit));
+    }
+
+    .rs-cell {
+      padding: calc(12 * var(--unit)) calc(13 * var(--unit));
+      border-radius: calc(13 * var(--unit));
+      background: rgba(255, 255, 255, 0.11);
+      border: calc(1 * var(--unit)) solid rgba(176, 212, 255, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: calc(4 * var(--unit));
+      will-change: transform, opacity;
+    }
+
+    .rs-k {
+      font-size: calc(10 * var(--unit));
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #9ec5ff;
+    }
+
+    .rs-v {
+      font-size: calc(14 * var(--unit));
+      font-weight: 700;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rc1 { animation: cellIn1 var(--dur) var(--ease) infinite; }
+    .rc2 { animation: cellIn2 var(--dur) var(--ease) infinite; }
+    .rc3 { animation: cellIn3 var(--dur) var(--ease) infinite; }
+    .rc4 { animation: cellIn4 var(--dur) var(--ease) infinite; }
+
+    /* ============================================================
+       15-SECOND SEAMLESS TIMELINE KEYFRAMES
+       0s=0% | 3.7s=24.7% | 6.8s=45.3% | 9.8s=65.3%
+       11.6s=77.3% | 14.3s=95.3% | 15.0s=100%
+       ============================================================ */
+
+    /* Scene 1: 0% – 25% */
+    @keyframes s1Life {
+      0% { opacity: 0; }
+      3.5%, 23.5% { opacity: 1; }
+      25.5%, 100% { opacity: 0; pointer-events: none; }
+    }
+
+    @keyframes kickerIn {
+      0% { opacity: 0; transform: translateY(calc(10 * var(--unit))); }
+      5%, 17% { opacity: 1; transform: translateY(0); }
+      20%, 100% { opacity: 0; }
+    }
+
+    @keyframes ctaPulse {
+      0% { opacity: 0; transform: scale(0.92); }
+      5% { opacity: 1; transform: scale(1); }
+      10.5% { transform: scale(1); }
+      12% { transform: scale(0.94); box-shadow: 0 0 calc(60 * var(--unit)) rgba(74, 152, 255, 0.95); }
+      14.5%, 23% { transform: scale(1); }
+      25%, 100% { opacity: 0; transform: scale(1.06); }
+    }
+
+    @keyframes cursorClick {
+      0%, 4% { opacity: 0; transform: translate(calc(150 * var(--unit)), calc(110 * var(--unit))) scale(1); }
+      9.5% { opacity: 1; transform: translate(calc(62 * var(--unit)), calc(12 * var(--unit))) scale(1); }
+      11.8% { opacity: 1; transform: translate(calc(58 * var(--unit)), calc(10 * var(--unit))) scale(0.86); }
+      14% { opacity: 1; transform: translate(calc(64 * var(--unit)), calc(16 * var(--unit))) scale(1); }
+      18% { opacity: 1; transform: translate(calc(120 * var(--unit)), calc(120 * var(--unit))) scale(0.95); }
+      21%, 100% { opacity: 0; transform: translate(calc(160 * var(--unit)), calc(150 * var(--unit))) scale(0.85); }
+    }
+
+    @keyframes dw1 { 0%, 12.5% { opacity: 0; transform: translate(calc(-24 * var(--unit)), calc(-16 * var(--unit))) scale(0.92); } 16.5%, 23.5% { opacity: 1; transform: translate(0, 0) scale(1); } 25.5%, 100% { opacity: 0; } }
+    @keyframes dw2 { 0%, 13.5% { opacity: 0; transform: translate(calc(24 * var(--unit)), calc(-16 * var(--unit))) scale(0.92); }  17.5%, 23.5% { opacity: 1; transform: translate(0, 0) scale(1); } 25.5%, 100% { opacity: 0; } }
+    @keyframes dw3 { 0%, 14.5% { opacity: 0; transform: translate(calc(-24 * var(--unit)), calc(18 * var(--unit))) scale(0.92); }  18.5%, 23.5% { opacity: 1; transform: translate(0, 0) scale(1); } 25.5%, 100% { opacity: 0; } }
+    @keyframes dw4 { 0%, 15.5% { opacity: 0; transform: translateY(calc(26 * var(--unit))) scale(0.92); }        19.5%, 23.5% { opacity: 1; transform: translateY(0) scale(1); }   25.5%, 100% { opacity: 0; } }
+    @keyframes dw5 { 0%, 16.5% { opacity: 0; transform: translate(calc(24 * var(--unit)), calc(18 * var(--unit))) scale(0.92); }   20.5%, 23.5% { opacity: 1; transform: translate(0, 0) scale(1); } 25.5%, 100% { opacity: 0; } }
+
+    @keyframes beamExpand {
+      0%, 21.5% { opacity: 0; transform: scaleX(0.05) scaleY(0.2); }
+      23.2% { opacity: 1; transform: scaleX(1.1) scaleY(1); }
+      25.2% { opacity: 1; transform: scaleX(7) scaleY(1.1); }
+      27%, 100% { opacity: 0; transform: scaleX(8) scaleY(1.1); }
+    }
+
+    /* Scene 2: 24.5% – 45.8% */
+    @keyframes s2Life {
+      0%, 24% { opacity: 0; }
+      26.5%, 44% { opacity: 1; }
+      46.2%, 100% { opacity: 0; pointer-events: none; }
+    }
+
+    @keyframes nodeLeft {
+      0%, 26% { opacity: 0; transform: translateX(calc(-44 * var(--unit))) scale(0.8); }
+      31%, 43.5% { opacity: 1; transform: translateX(0) scale(1); }
+      46%, 100% { opacity: 0; transform: scale(0.86); }
+    }
+
+    @keyframes nodeCenter {
+      0%, 27.5% { opacity: 0; transform: scale(0.68); }
+      32.5% { opacity: 1; transform: scale(1); }
+      37.5% { opacity: 1; transform: scale(1.07); }
+      43.5% { opacity: 1; transform: scale(1.02); }
+      46%, 100% { opacity: 0; transform: scale(0.82); }
+    }
+
+    @keyframes nodeRight {
+      0%, 29% { opacity: 0; transform: translateX(calc(44 * var(--unit))) scale(0.8); }
+      34%, 43.5% { opacity: 1; transform: translateX(0) scale(1); }
+      46%, 100% { opacity: 0; transform: scale(0.86); }
+    }
+
+    @keyframes planeSwoosh {
+      0%, 29.5% { opacity: 0; transform: translate(calc(-280 * var(--unit)), calc(-110 * var(--unit))) rotate(12deg) scale(0.8); }
+      32.5% { opacity: 1; transform: translate(calc(-90 * var(--unit)), calc(-145 * var(--unit))) rotate(4deg) scale(1); }
+      37.5% { opacity: 1; transform: translate(calc(150 * var(--unit)), calc(-110 * var(--unit))) rotate(22deg) scale(1.04); }
+      42% { opacity: 1; transform: translate(calc(190 * var(--unit)), calc(160 * var(--unit))) rotate(-18deg) scale(0.95); }
+      45%, 100% { opacity: 0; transform: translate(calc(290 * var(--unit)), calc(130 * var(--unit))) rotate(-24deg) scale(0.8); }
+    }
+
+    /* Scene 3: 45% – 66% */
+    @keyframes s3Life {
+      0%, 44.5% { opacity: 0; }
+      47%, 63.8% { opacity: 1; }
+      66%, 100% { opacity: 0; pointer-events: none; }
+    }
+
+    @keyframes haloIn {
+      0%, 45.5% { opacity: 0; transform: translateY(calc(80 * var(--unit))) scale(0.75); }
+      49.5%, 63.5% { opacity: 1; transform: translateY(0) scale(1); }
+      66%, 100% { opacity: 0; transform: scale(1.06); }
+    }
+
+    @keyframes pillWiden {
+      0%, 48% { width: calc(320 * var(--unit)); }
+      55%, 66% { width: calc(840 * var(--unit)); }
+      100% { width: calc(840 * var(--unit)); }
+    }
+
+    @keyframes tailWiden {
+      0%, 49.5% { max-width: 0; opacity: 0; }
+      56.5%, 100% { max-width: calc(580 * var(--unit)); opacity: 1; }
+    }
+
+    /* Scene 4: 65% – 78% */
+    @keyframes s4Life {
+      0%, 64.5% { opacity: 0; }
+      67%, 76.2% { opacity: 1; }
+      78.5%, 100% { opacity: 0; pointer-events: none; }
+    }
+
+    @keyframes headSettle {
+      0%, 65.5% { opacity: 0; transform: translateY(calc(28 * var(--unit))) scale(1.08); }
+      69.5%, 76.2% { opacity: 1; transform: translateY(0) scale(1); }
+      78.5%, 100% { opacity: 0; transform: translateY(calc(-24 * var(--unit))); }
+    }
+
+    @keyframes sweepAreaIn {
+      0%, 67.5% { clip-path: inset(0 100% 0 0); }
+      75.5%, 100% { clip-path: inset(0 0 0 0); }
+    }
+
+    @keyframes sweepLineIn {
+      0%, 67.5% { stroke-dashoffset: 920; }
+      75.5%, 100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes sweepDotIn {
+      0%, 73.5% { opacity: 0; transform: scale(0.4); }
+      75.5%, 100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Scene 5: 76.5% – 100% */
+    @keyframes s5Life {
+      0%, 76% { opacity: 0; }
+      79%, 95.5% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes s5Title {
+      0%, 77% { opacity: 0; transform: translateY(calc(18 * var(--unit))); }
+      81%, 95.5% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; }
+    }
+
+    @keyframes framePop {
+      0%, 77.5% { opacity: 0; transform: translateY(calc(30 * var(--unit))) scale(0.94); }
+      82%, 95.5% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: scale(0.97); }
+    }
+
+    @keyframes fcLeftIn {
+      0%, 80% { opacity: 0; transform: translateX(calc(-36 * var(--unit))); }
+      84.5%, 95.5% { opacity: 0.92; transform: translateX(0); }
+      100% { opacity: 0; }
+    }
+
+    @keyframes fcRightIn {
+      0%, 81% { opacity: 0; transform: translateX(calc(36 * var(--unit))); }
+      85.5%, 95.5% { opacity: 0.92; transform: translateX(0); }
+      100% { opacity: 0; }
+    }
+
+    @keyframes innerCurveArea {
+      0%, 80.5% { clip-path: inset(0 100% 0 0); }
+      87.5%, 100% { clip-path: inset(0 0 0 0); }
+    }
+
+    @keyframes innerCurveLine {
+      0%, 80.5% { stroke-dashoffset: 720; }
+      87.5%, 100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes cellIn1 { 0%, 83.5% { opacity: 0; transform: translateY(calc(10 * var(--unit))); } 86.5%, 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes cellIn2 { 0%, 85%   { opacity: 0; transform: translateY(calc(10 * var(--unit))); } 88%, 100%   { opacity: 1; transform: translateY(0); } }
+    @keyframes cellIn3 { 0%, 86.5% { opacity: 0; transform: translateY(calc(10 * var(--unit))); } 89.5%, 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes cellIn4 { 0%, 88%   { opacity: 0; transform: translateY(calc(10 * var(--unit))); } 91%, 100%   { opacity: 1; transform: translateY(0); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+      .scene:not(.s5) { display: none; }
+      .s5, .s5-headline, .glass-frame { opacity: 1; }
+    }
+  </style>
 </head>
 <body>
-<main class="stage" aria-label="API to MCP Generator product presentation">
-  <section class="left-col">
-    <header class="brand-block"><h1 class="brand-title">API to MCP<br>Generator</h1><p class="brand-sub">REST API to AI Tool</p></header>
-    <nav class="step-rail" aria-label="Generation workflow"><span class="rail-dot" aria-hidden="true"></span>
-      <div class="rail-step" style="--active:rail0">API Schema</div>
-      <div class="rail-step" style="--active:rail1">Endpoints</div>
-      <div class="rail-step" style="--active:rail2">Parameters</div>
-      <div class="rail-step" style="--active:rail3">MCP Tool</div>
-      <div class="rail-step" style="--active:rail4">Validate</div>
-      <div class="rail-step" style="--active:rail5">Structured Result</div>
-    </nav>
-  </section>
-  <section class="perspective-wrap" aria-label="API to MCP desktop interface">
-    <div class="app-window">
-      <div class="window-sheen" aria-hidden="true"></div>
-      <div class="app-header"><div class="win-controls" aria-hidden="true"><span></span><span></span><span></span></div><div class="win-title">API to MCP Studio</div><div class="win-pill">OpenAPI 3.1</div></div>
-      <div class="deck-viewport" aria-hidden="true">
-        <div class="scene scene-schema" style="--scene:scene0">
-          <div class="scene-badge">API Schema</div>
-          <div class="glass-card schema-card">
-            <div class="schema-head"><div class="schema-file"><span class="spec-tag">REST</span><span class="spec-name">billing-api.yaml</span></div><span class="spec-ver">OpenAPI 3.1</span></div>
-            <div class="schema-preview"><div class="preview-tile" style="--i:0"><span class="pt-label">Base URL</span><span class="pt-val">api.acme.io/v2</span></div><div class="preview-tile" style="--i:1"><span class="pt-label">Endpoints</span><span class="pt-val">2 Detected</span></div><div class="preview-tile" style="--i:2"><span class="pt-label">Auth</span><span class="pt-val">Bearer Token</span></div></div>
-            <div class="schema-bar"><span>Specification Loaded</span><b>Ready to Parse</b></div>
-          </div>
+  <main class="stage" aria-label="API to MCP Generator 15-second presentation">
+    <!-- SCENE 1 (0.0s – 3.7s): Dark Cobalt Spotlight + Generate MCP CTA + Floating API Cards + Beam Wipe -->
+    <section class="scene s1">
+      <div class="s1-kicker">API to MCP Generator · OpenAPI 3.1</div>
+
+      <!-- Floating Translucent Dark-Glass API Widgets -->
+      <div class="dark-widget dw-top-left">
+        <div class="dw-label">API Schema Input</div>
+        <div class="dw-title">billing-api.yaml</div>
+        <div class="dw-bars" aria-hidden="true">
+          <span style="height: 46%;"></span>
+          <span style="height: 82%;"></span>
+          <span style="height: 64%;"></span>
+          <span style="height: 96%;"></span>
+          <span style="height: 70%;"></span>
         </div>
-        <div class="scene scene-detect" style="--scene:scene1">
-          <div class="scene-badge">Endpoints</div>
-          <div class="detect-stack">
-            <div class="endpoint-pill"><div class="ep-left"><span class="method-chip m-get">GET</span><span class="ep-route">/v2/invoices/{id}</span></div><span class="ep-note">Fetch invoice</span></div>
-            <div class="endpoint-pill"><div class="ep-left"><span class="method-chip">POST</span><span class="ep-route">/v2/invoices</span></div><span class="ep-note">Selected for MCP</span></div>
+      </div>
+
+      <div class="dark-widget dw-top-right">
+        <div class="dw-label">Detected Endpoints</div>
+        <div class="method-row"><span class="m-pill mp-get">GET</span> /v2/invoices/{id}</div>
+        <div class="method-row"><span class="m-pill mp-post">POST</span> /v2/invoices</div>
+      </div>
+
+      <div class="dark-widget dw-bottom-left">
+        <div class="dw-label">Auth &amp; Host</div>
+        <div class="dw-title">api.acme.io/v2</div>
+        <div class="dw-sub">Bearer Token · Typed</div>
+      </div>
+
+      <div class="dark-widget dw-bottom-center">
+        <div class="dw-label">Extracted Parameters</div>
+        <div class="dw-title">customer_id · amount · currency</div>
+        <div class="dw-sub">3 Required Fields Mapped</div>
+      </div>
+
+      <div class="dark-widget dw-bottom-right">
+        <div class="dw-label">Target Protocol</div>
+        <div class="dw-title">MCP Tool Spec</div>
+        <div class="dw-sub">Auto JSON Schema</div>
+      </div>
+
+      <!-- Center Glowing Pill Button -->
+      <div class="cta-pill">Generate MCP</div>
+
+      <!-- Glossy 3D Blue Pointer Cursor -->
+      <svg class="blue-cursor" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="curGrad" x1="12" y1="8" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8cc8ff" />
+            <stop offset="48%" stop-color="#2268ff" />
+            <stop offset="100%" stop-color="#0b2b94" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M14 10L50 38L33 41L25 56L14 10Z"
+          fill="url(#curGrad)"
+          stroke="#dbeaff"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <!-- Dramatic Vertical Light-Beam Wipe -->
+      <div class="beam-wipe" aria-hidden="true"></div>
+    </section>
+
+    <!-- SCENE 2 (3.7s – 6.8s): Luminous Sky-to-Blue Horizon + 3 Glowing Circular Nodes -->
+    <section class="scene s2">
+      <div class="bg-orb bo-1" aria-hidden="true"></div>
+      <div class="bg-orb bo-2" aria-hidden="true"></div>
+      <div class="bg-orb bo-3" aria-hidden="true"></div>
+      <div class="bg-orb bo-4" aria-hidden="true"></div>
+
+      <!-- Swooshing Blue Paper-Plane Pointer -->
+      <svg class="swoosh-plane" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path
+          d="M8 30L56 12L38 54L30 36L8 30Z"
+          fill="#2268ff"
+          stroke="#ffffff"
+          stroke-width="2.2"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <div class="nodes-stage">
+        <div class="node-wrap nw-left">
+          <div class="node-circle nc-side">
+            <span class="node-kicker">Step 01</span>
+            <span class="node-main">Endpoints</span>
+            <span class="node-sub">GET · POST</span>
           </div>
-          <div class="glass-card params-card"><div class="params-head"><span>Parameters</span><span>3 Extracted</span></div><div class="param-chips"><span class="p-chip">customer_id <b>string</b></span><span class="p-chip">amount <b>number</b></span><span class="p-chip">currency <b>enum</b></span></div></div>
+          <span class="node-caption">Auto-Parsed</span>
         </div>
-        <div class="scene scene-mcp" style="--scene:scene2">
-          <div class="scene-badge">MCP Tool</div>
-          <div class="glass-card mcp-block">
-            <div class="mcp-top"><div class="mcp-id"><span class="mcp-kicker">Generated AI Tool</span><div class="mcp-name">create_invoice</div></div><span class="mcp-auto">Auto Schema</span></div>
-            <div class="schema-rows"><div class="s-row" style="--i:0"><span>customer_id</span><span class="s-type">string · required</span></div><div class="s-row" style="--i:1"><span>amount</span><span class="s-type">number · required</span></div><div class="s-row" style="--i:2"><span>currency</span><span class="s-type">USD | EUR</span></div></div>
+
+        <div class="node-wrap nw-center">
+          <div class="node-circle nc-center">
+            <span class="node-kicker">MCP Tool Block</span>
+            <span class="node-main">create_invoice</span>
+            <span class="node-sub">Typed Input Schema</span>
           </div>
+          <span class="node-caption">AI Tool Generated</span>
         </div>
-        <div class="scene scene-validate" style="--scene:scene3">
-          <div class="scene-badge">Validate</div>
-          <div class="glass-card val-card">
-            <div class="test-inputs"><div class="ti-title">Test Input</div><div class="ti-row"><span>customer_id</span><b>cus_9041</b></div><div class="ti-row"><span>amount</span><b>420.00</b></div><div class="ti-row"><span>currency</span><b>USD</b></div></div>
-            <div class="check-panel"><svg class="check-svg" viewBox="0 0 64 64" aria-hidden="true"><circle class="check-ring" cx="32" cy="32" r="28"/><path class="check-tick" d="M20 33 L28.5 41.5 L45 24.5"/></svg><span class="check-label">Schema Valid</span></div>
+
+        <div class="node-wrap nw-right">
+          <div class="node-circle nc-side">
+            <span class="node-kicker">Step 02</span>
+            <span class="node-main">Parameters</span>
+            <span class="node-sub">3 Validated</span>
           </div>
+          <span class="node-caption">Schema Mapped</span>
         </div>
-        <div class="scene scene-result" style="--scene:scene4">
-          <div class="scene-badge">Structured Result</div>
-          <div class="glass-card result-card">
-            <div class="res-header"><span class="res-tool">create_invoice</span><span class="res-ok">200 · Verified</span></div>
-            <div class="res-grid"><div class="res-field" style="--i:0"><span class="rf-k">Status</span><span class="rf-v">Created</span></div><div class="res-field" style="--i:1"><span class="rf-k">Invoice ID</span><span class="rf-v">inv_8492</span></div><div class="res-field" style="--i:2"><span class="rf-k">Total</span><span class="rf-v">$420.00 USD</span></div><div class="res-field" style="--i:3"><span class="rf-k">Latency</span><span class="rf-v">142 ms</span></div></div>
-            <div class="res-footer"><span>MCP Tool Output Ready</span><b>Typed &amp; Grounded</b></div>
+      </div>
+    </section>
+
+    <!-- SCENE 3 (6.8s – 9.8s): Expanding White Pill Bar on Luminous Horizon -->
+    <section class="scene s3">
+      <div class="pill-halo">
+        <div class="expand-pill">
+          <div class="pill-copy">
+            <span>REST API</span>
+            <span class="pill-reveal-tail">
+              <span class="pill-arrow">&rarr;</span> Ready MCP Tool
+            </span>
           </div>
         </div>
       </div>
-      <svg class="cursor" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5.5 3.5L22.2 14.4L14.4 15.8L17.9 23.2L14.9 24.6L11.4 17.2L6.2 21.8L5.5 3.5Z" fill="#fff" stroke="#0a1931" stroke-width="1.8" stroke-linejoin="round"/></svg>
-    </div>
-  </section>
-</main>
+    </section>
+
+    <!-- SCENE 4 (9.8s – 11.7s): Deep Navy Headline + Live Validation Curve Sweep -->
+    <section class="scene s4">
+      <h2 class="kinetic-headline">
+        Live validation with <strong>zero boilerplate</strong>
+      </h2>
+
+      <svg class="sweep-chart" viewBox="0 0 1280 360" aria-hidden="true">
+        <defs>
+          <linearGradient id="navyCurveGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3b82ff" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#0b2466" stop-opacity="0.02" />
+          </linearGradient>
+        </defs>
+        <path
+          class="sweep-area"
+          d="M 0 360 C 160 356, 260 278, 376 178 C 464 102, 540 162, 650 198 C 708 214, 738 190, 764 176 L 764 360 Z"
+        />
+        <path
+          class="sweep-line"
+          d="M 0 360 C 160 356, 260 278, 376 178 C 464 102, 540 162, 650 198 C 708 214, 738 190, 764 176"
+        />
+        <circle class="sweep-dot" cx="764" cy="176" r="14" />
+      </svg>
+    </section>
+
+    <!-- SCENE 5 (11.6s – 15.0s): Bright Blue Glassmorphic Showcase + Structured Result -->
+    <section class="scene s5">
+      <h2 class="s5-headline">Validated MCP Tool · <span>Structured Result</span></h2>
+
+      <!-- Flanking Frosted Context Cards -->
+      <div class="flank-card fc-left">
+        <span class="fc-k">Test Input</span>
+        <span class="fc-v">cus_9041</span>
+        <span class="fc-s">amount: 420.00 · USD</span>
+      </div>
+
+      <div class="flank-card fc-right">
+        <span class="fc-k">Schema Check</span>
+        <span class="fc-v">100% Valid</span>
+        <span class="fc-s">OpenAPI 3.1 Strict</span>
+      </div>
+
+      <!-- Central Frosted Glass Dashboard Frame -->
+      <div class="glass-frame">
+        <div class="glass-inner">
+          <div class="gi-top">
+            <div class="gi-title-wrap">
+              <span class="gi-title">create_invoice</span>
+              <span class="gi-up">200 OK ▲</span>
+            </div>
+            <div class="gi-valid">
+              <svg style="width:calc(15 * var(--unit));height:calc(15 * var(--unit))" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <circle cx="9" cy="9" r="8" fill="#38bdf8" />
+                <path d="M5.5 9.2L7.8 11.5L12.6 6.6" stroke="#061436" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Validated MCP
+            </div>
+          </div>
+
+          <div class="gi-chart-wrap">
+            <svg width="100%" style="height:calc(150 * var(--unit))" viewBox="0 0 644 150" aria-hidden="true">
+              <defs>
+                <linearGradient id="innerCurveGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.58" />
+                  <stop offset="100%" stop-color="#1748bd" stop-opacity="0.02" />
+                </linearGradient>
+              </defs>
+              <path
+                class="gi-curve-area"
+                d="M 10 140 C 78 134, 114 78, 178 96 C 242 114, 294 128, 356 82 C 414 38, 464 88, 526 60 C 572 38, 602 36, 628 24 L 628 140 Z"
+              />
+              <path
+                class="gi-curve-line"
+                d="M 10 140 C 78 134, 114 78, 178 96 C 242 114, 294 128, 356 82 C 414 38, 464 88, 526 60 C 572 38, 602 36, 628 24"
+              />
+              <circle cx="628" cy="24" r="7" fill="#38bdf8" stroke="#ffffff" stroke-width="2.5" />
+            </svg>
+          </div>
+
+          <!-- Clean Structured Result Grid -->
+          <div class="result-strip">
+            <div class="rs-cell rc1">
+              <span class="rs-k">Status</span>
+              <span class="rs-v">Created</span>
+            </div>
+            <div class="rs-cell rc2">
+              <span class="rs-k">Invoice ID</span>
+              <span class="rs-v">inv_8492</span>
+            </div>
+            <div class="rs-cell rc3">
+              <span class="rs-k">Total</span>
+              <span class="rs-v">$420.00</span>
+            </div>
+            <div class="rs-cell rc4">
+              <span class="rs-k">Latency</span>
+              <span class="rs-v">142 ms</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
