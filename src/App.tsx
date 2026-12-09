@@ -12,10 +12,17 @@ import { InsightsPage } from "@/components/insights/InsightsPage";
 import { RagChunkEstimator } from "@/components/tools/RagChunkEstimator";
 import { AccessibilityPage } from "@/components/legal/AccessibilityPage";
 import { ContentRoutes } from "@/components/content/ContentRoutes";
+import { insights } from "@/data/insights";
+import { insightBySlug } from "@/seo/content";
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
   const contentRoute = path === "/services" || path.startsWith("/services/") || path.startsWith("/projects/") || /^\/insights\/(local-first-ai|rag-pipelines|mcp|workflow-automation)(\/|$)/.test(path);
+  // Published guides without a CMS entry still render their built-in content.
+  const insightSlug = path.startsWith("/insights/") ? path.slice("/insights/".length) : "";
+  if (insightBySlug.has(insightSlug) && !insights.some(item => `${item.pillar}/${item.slug}` === insightSlug)) {
+    return <InsightsPage slug={insightSlug} />;
+  }
   if (contentRoute) return <ContentRoutes path={path} />;
   if (path === "/terms" || path === "/terms-of-service" || path === "/tos") {
     return <LegalPage type="terms" />;

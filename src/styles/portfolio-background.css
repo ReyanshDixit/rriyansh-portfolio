@@ -1,0 +1,107 @@
+/* One continuous backdrop across the portfolio and its inner routes. */
+html:has(#root) {
+  --portfolio-wallpaper: url("/media/portfolio-background.jpg");
+  --photo-canvas: #071418;
+  --photo-surface: #10252d;
+  --photo-strong: #f4fbfd;
+  --photo-copy: #d2e2e6;
+  --photo-muted: #bdd3d9;
+  --photo-accent: #b8e9f2;
+  --photo-border: #62838c;
+  --photo-button: #b8e9f2;
+  --photo-button-hover: #def7fc;
+  --photo-button-ink: #092027;
+  background: var(--photo-canvas);
+}
+
+body:has(#root) {
+  isolation: isolate;
+  background: transparent;
+  color: var(--photo-strong);
+}
+
+body:has(#root)::before {
+  content: "";
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 1;
+  background: linear-gradient(180deg, #07141826, #0714188f),
+    var(--portfolio-wallpaper) center / 100% 100% no-repeat var(--photo-canvas);
+}
+#root .site-atmosphere { display: none; }
+
+#root main:has(.sky-hero),
+#root :is(.sky-hero, .sky-projects, #workflow, #contact, .skills-catalog, .legal-sheet, .compact-footer, .content-page) {
+  background: transparent;
+  color: var(--photo-strong);
+}
+
+#root { color: var(--photo-strong); }
+#root :is(h1, h2, h3, h4) { color: var(--photo-strong); }
+#root :is(.sky-hero h1 span, #contact h1 span, #contact h2 span, .editorial-muted) {
+  color: var(--photo-accent);
+}
+#root :is(.sky-hero p, .sky-projects p, .work-step p, .skills-catalog p, .skills-catalog .skill-use-row p, .sketch .cert-row p, .legal-sheet p, .content-page p, .content-page li) {
+  color: var(--photo-copy);
+}
+#root :is(.editorial-kicker, .editorial-section-title .editorial-index, .compact-footer small) { color: var(--photo-muted); }
+#root .content-page .content-kicker { color: var(--photo-accent) !important; }
+#root :is(.content-page a, .legal-sheet a, .compact-footer nav a, a.block.underline) { color: var(--photo-accent); }
+#root :is(.content-page a, .legal-sheet a, .compact-footer nav a):hover { color: var(--photo-strong); }
+#root :is(.content-index article, .related-insights, .answer-first) { border-color: var(--photo-border); }
+
+/* Keep media and real brand marks legible without changing the artwork. */
+#root .social-strip a { background: #e4f2f6; color: #092027; }
+#root .social-strip a:hover { background: #fff; }
+#root .skill-use-row { border-color: #bfd3d94d; }
+#root .skill-use-row.is-active { border-color: var(--photo-accent); background: #19353e; box-shadow: 0 0 0 2px #b8e9f23d; }
+#root :is(.skills-catalog .skill-use-logo, .cert-row > img) { background: #e4f2f6; border-radius: 6px; padding: 3px; }
+
+#root :is(.demo-actions a, .demo-actions button, .sky-projects dialog button, .cert-row a) {
+  border: 1px solid var(--photo-border);
+  background: #17343e;
+  color: var(--photo-strong);
+  box-shadow: none;
+}
+#root :is(.demo-actions a, .demo-actions button, .sky-projects dialog button, .cert-row a):hover {
+  background: #27505e;
+}
+#root :is(.demo-actions > :first-child, .editorial-cta) {
+  border-color: transparent;
+  color: var(--photo-button-ink);
+  background: var(--photo-button);
+}
+#root :is(.demo-actions > :first-child, .editorial-cta):hover { background: var(--photo-button-hover); color: var(--photo-button-ink); }
+#root .sky-projects dialog { background: var(--photo-surface); border: 1px solid var(--photo-border); color: var(--photo-strong); }
+#root .sky-projects dialog::backdrop { background: #02080caa; }
+#root .sky-projects dialog li { background: #193943; color: var(--photo-copy); }
+
+/* Preserve the dock layout and use a darker scrim locally over the same photograph. */
+#root .sky-dock {
+  background: #0c232ded;
+  border: 1px solid #b9e1ec55;
+  box-shadow: 0 12px 38px #02060a70;
+}
+#root .sky-dock > a { border-radius: 50%; background: #e8f5f8; }
+#root .sky-dock button span { background: var(--photo-strong); }
+#root .sky-dock:has(> button[aria-expanded=true]) {
+  --open-dock-ink: var(--photo-strong);
+  background: linear-gradient(180deg,#07141833,#071418b3),
+    var(--portfolio-wallpaper) center / 100% 100% no-repeat var(--photo-surface);
+}
+#root .sky-dock > button[aria-expanded=true] { background: #14323de6; }
+#root .sky-dock #sky-menu a:hover { background: #17343e; }
+#root .sky-dock #sky-menu a:last-child { background: var(--photo-button); color: var(--photo-button-ink); }
+#root .sky-dock #sky-menu a:last-child:hover { background: var(--photo-button-hover); }
+
+#root .estimator input { background: #0e242d; border-color: var(--photo-border); color: var(--photo-strong); }
+#root .estimator output { background: #193943; border: 1px solid var(--photo-border); color: var(--photo-strong); }
+#root :is(.consent-banner, .consent-manager) { background: #0e242df7; color: var(--photo-strong); border-color: var(--photo-border); }
+#root .consent-banner p { color: var(--photo-copy); }
+#root .consent-preferences { border-color: var(--photo-border); }
+#root .consent-actions button:first-of-type { background: var(--photo-button); color: var(--photo-button-ink); }
+#root .consent-actions :is(button:not(:first-of-type), a) { background: #284754; color: var(--photo-strong); }
+#root :is(a, button, input, select, summary):focus-visible { outline: 2px solid #b8e9f2; outline-offset: 3px; }

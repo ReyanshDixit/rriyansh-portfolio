@@ -4,6 +4,7 @@ import App from './App.tsx';
 import './index.css';
 import './styles/accessible-gradients.css';
 import './styles/editorial-typography.css';
+import './styles/portfolio-background.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
