@@ -83,23 +83,6 @@ body:has(#root)::before {
 #root .sky-projects dialog::backdrop { background: #02080caa; }
 #root .sky-projects dialog li { background: #193943; color: var(--photo-copy); }
 
-/* Preserve the dock layout and use a darker scrim locally over the same photograph. */
-#root .sky-dock {
-  background: #0c232ded;
-  border: 0;
-  box-shadow: 0 12px 38px #02060a70;
-}
-#root .sky-dock button span { background: var(--photo-strong); }
-#root .sky-dock:has(> button[aria-expanded=true]) {
-  --open-dock-ink: var(--photo-strong);
-  background: linear-gradient(180deg,#07141833,#071418b3),
-    var(--portfolio-wallpaper) center / 100% 100% no-repeat var(--photo-surface);
-}
-#root .sky-dock > button[aria-expanded=true] { background: #14323de6; }
-#root .sky-dock #sky-menu a:hover { background: #17343e; }
-#root .sky-dock #sky-menu a:last-child { background: var(--photo-button); color: var(--photo-button-ink); }
-#root .sky-dock #sky-menu a:last-child:hover { background: var(--photo-button-hover); }
-
 #root .estimator input { background: #0e242d; border-color: var(--photo-border); color: var(--photo-strong); }
 #root .estimator output { background: #193943; border: 1px solid var(--photo-border); color: var(--photo-strong); }
 #root :is(.consent-banner, .consent-manager) { background: #0e242df7; color: var(--photo-strong); border-color: var(--photo-border); }

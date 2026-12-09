@@ -237,11 +237,10 @@ body, #root :is(p, li, dd, .editorial-feature-copy, .type-body) {
   font: 600 var(--action-size)/1.2 var(--font-inter);
 }
 #root :is(input,textarea,select), #root input::placeholder { font: 400 14px/1.4 var(--font-inter); }
-#root #sky-menu a, #root .type-tab {
+#root .type-tab {
   font: 500 14px/1.2 var(--font-inter);
   white-space: nowrap;
 }
-#root #sky-menu a { font-weight: 700; line-height: 1.35; }
 #root .type-tab[aria-selected=true] { font-weight: 600; }
 #root .type-utility { font: 500 clamp(11px,1vw,12px)/1.2 var(--font-inter); }
 #root :is(.type-sublabel,.type-category) { font: 400 clamp(12px,1vw,13px)/1.3 var(--font-inter); }

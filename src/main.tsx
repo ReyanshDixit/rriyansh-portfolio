@@ -5,6 +5,7 @@ import './index.css';
 import './styles/accessible-gradients.css';
 import './styles/editorial-typography.css';
 import './styles/portfolio-background.css';
+import './styles/portfolio-grid.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

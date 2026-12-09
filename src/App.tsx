@@ -69,11 +69,11 @@ function Portfolio() {
           <SkillsCatalog focus={skillFocus} />
         </main>
       ) : path === "/certificates" ? (
-        <main><Certificates standalone /><a className="block p-4 underline" href="/#certificates">Back to portfolio</a></main>
+        <main><Certificates standalone /><a className="portfolio-back block underline" href="/#certificates">Back to portfolio</a></main>
       ) : path === "/contact" ? (
-        <main><Contact standalone /><a className="block p-4 underline" href="/#contact">Back to portfolio</a></main>
+        <main><Contact standalone /><a className="portfolio-back block underline" href="/#contact">Back to portfolio</a></main>
       ) : path === "/projects" ? (
-        <main><Projects /><a className="block p-4 underline" href="/">Back to portfolio</a></main>
+        <main><Projects /><a className="portfolio-back block underline" href="/">Back to portfolio</a></main>
       ) : (
         <>
           <main>

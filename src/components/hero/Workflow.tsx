@@ -14,7 +14,7 @@ export function Workflow() {
     const root = section.current;
     if (!root) return;
     const slides = root.querySelectorAll<HTMLElement>(".work-step");
-    const staticView = window.matchMedia("(prefers-reduced-motion: reduce), (max-height: 520px)");
+    const staticView = window.matchMedia("(prefers-reduced-motion: reduce), (max-height: 520px), (max-width: 639px)");
     let frame = 0;
     const paint = () => {
       frame = 0;

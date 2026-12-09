@@ -57,7 +57,7 @@ function routePages(): Plugin {
           .replace(/rel="alternate" hreflang="en-IN" href="[^"]+"/g, `rel="alternate" hreflang="en-IN" href="${url}"`)
           .replace(/rel="alternate" hreflang="x-default" href="[^"]+"/g, `rel="alternate" hreflang="x-default" href="${url}"`)
           .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${jsonLd}</script>`)
-          .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, `<div id="root">${staticBody(path)}</div>`);
+          .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, `<div id="root">${staticBody(path).replace('<main>', '<main class="prerender-grid">')}</div>`);
         if (path === '/') writeFileSync('dist/index.html', html);
         else {
           mkdirSync(`dist${path}`, { recursive: true });
