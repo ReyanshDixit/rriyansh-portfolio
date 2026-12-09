@@ -54,7 +54,7 @@ function routePages(): Plugin {
         const jsonLd = JSON.stringify(schemaForRoute(route)).replace(/</g, '\\u003c');
         const html = home
           .replace('<html lang="en-IN">', '<html lang="en-IN">')
-          .replace(/(<meta name="theme-color" content=")[^"]+/g, '$1' + '#faf9f6')
+          .replace(/(<meta name="theme-color" content=")[^"]+/g, '$1' + '#ffffff')
           .replace(/<title>.*?<\/title>/, `<title>${name}</title>`)
           .replace(/((?:name|property)="(?:og:title|twitter:title)" content=")[^"]*/g, '$1' + name)
           .replace(/((?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*/g, '$1' + description)

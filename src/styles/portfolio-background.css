@@ -2,7 +2,7 @@
 html:has(#root) {
   --theme-deep: #222220;
   --theme-electric: #292927;
-  --theme-white: #faf9f6;
+  --theme-white: #ffffff;
   --theme-surface: #efeee9;
   --theme-strong: #242422;
   --theme-copy: #302f2d;
