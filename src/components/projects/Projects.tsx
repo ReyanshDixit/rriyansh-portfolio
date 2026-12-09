@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { projectNotes } from "@/data/projectNotes";
 import localPreview from "./local-rag-preview.html?raw";
 import hybridPreview from "./hybrid-rag-preview.html?raw";
 import resoPreview from "./resoagent-preview.html?raw";
@@ -36,7 +37,7 @@ function WorkflowPreview({ animation }: { animation: PreviewAnimation }) {
 
 function ProjectPreview({ animation, logo }: { animation?: PreviewAnimation; logo: string }) {
   const frame = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
+  const [inView, setInView] = useState(() => typeof IntersectionObserver === "undefined");
 
   useEffect(() => {
     const element = frame.current;
@@ -131,39 +132,97 @@ const projects = [
   },
 ];
 
+const ordinals = ["One", "Two", "Three", "Four", "Five", "Six"];
+const clamp = (n: number) => Math.max(0, Math.min(1, n));
+const smooth = (n: number) => { const t = clamp(n); return t * t * (3 - 2 * t); };
+
 export function Projects() {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [preview, setPreview] = useState(projects[0]);
-  const [previewOpen, setPreviewOpen] = useState(false);
+  const track = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const section = track.current;
+    if (!section) return;
+    const pin = section.querySelector<HTMLElement>(".paper-pin")!;
+    const slides = Array.from(section.querySelectorAll<HTMLElement>(".paper-slide"));
+    const staticMode = window.matchMedia("(prefers-reduced-motion: reduce), (max-height: 540px)");
+    let frame = 0;
+    let lastIndex = -1;
+    let enteredAt = -Infinity;
+    function draw(now: number) {
+      frame = 0;
+      if (!section) return;
+      const linear = staticMode.matches || window.location.pathname.replace(/\/+$/, "") === "/projects";
+      section.dataset.pinned = String(!linear);
+      if (linear) {
+        slides.forEach(slide => {
+          slide.hidden = false;
+          slide.removeAttribute("inert");
+          slide.removeAttribute("aria-hidden");
+        });
+        return;
+      }
+      const box = section.getBoundingClientRect();
+      const travel = Math.max(1, box.height - pin.offsetHeight);
+      const progress = clamp(-box.top / travel) * (slides.length - .13);
+      const index = Math.min(slides.length - 1, Math.floor(progress));
+      const previous = lastIndex;
+      if (index !== previous) {
+        enteredAt = previous < 0 || index < previous ? -Infinity : now;
+        lastIndex = index;
+      }
+      const mix = smooth((progress - index - .83) / .17);
+      slides.forEach((slide, i) => {
+        const current = i === index;
+        slide.hidden = !current && !(i === index + 1 && mix > 0);
+        if (slide.hidden) return;
+        const opacity = current ? (index === slides.length - 1 ? 1 : 1 - mix) : mix;
+        const front = current ? opacity >= .5 : opacity > .5;
+        slide.toggleAttribute("inert", !front);
+        slide.setAttribute("aria-hidden", String(!front));
+        const leadIn = index === 0 && location.pathname === "/" ? clamp(window.scrollY / 100) : 0;
+        const reveal = current ? Math.max(leadIn, smooth((progress - index - .08) / .14)) : 0;
+        const hold = clamp((now - enteredAt - 1000) / 220);
+        const name = current ? reveal * smooth(hold) : 0;
+        slide.style.setProperty("--slide-opacity", String(opacity));
+        slide.style.setProperty("--name-opacity", String(name));
+        slide.style.setProperty("--title-scale", String(1 - .12 * name));
+      });
+      if (now - enteredAt < 1220) frame = requestAnimationFrame(draw);
+    }
+    const update = () => { if (!frame) frame = requestAnimationFrame(draw); };
+    // CSS supplies the complete linear list until the sticky layout is enabled.
+    section.dataset.pinned = String(!staticMode.matches);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    staticMode.addEventListener("change", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      staticMode.removeEventListener("change", update);
+    };
+  }, []);
+
   return (
-    <section id="projects" className="sky-projects">
-      <h2>Projects</h2>
-      {projects.map(project => (
-        <article key={project.name}>
-          <ProjectPreview animation={project.animation} logo={project.logo} />
-          <h3>{project.name}</h3>
-          <p>{project.description}</p>
-          <div className="demo-actions">
-            {project.live ? <a href={project.live}>Visit Live</a> :
-              <button type="button" onClick={() => {
-                setPreview(project);
-                dialog.current?.showModal();
-                setPreviewOpen(true);
-              }}>Live Preview</button>}
-            <a href={project.github}>Source Code</a>
-          </div>
-        </article>
-      ))}
-      <dialog ref={dialog} aria-labelledby="preview-title" onClose={() => setPreviewOpen(false)} onClick={event => {
-        if (event.target === event.currentTarget) dialog.current?.close();
-      }}>
-        <h3 id="preview-title">{preview.name}</h3>
-        {previewOpen && preview.animation && (
-          <div className="demo-frame"><WorkflowPreview animation={preview.animation} /></div>
-        )}
-        <ol key={preview.name}>{preview.stages.map(stage => <li key={stage}>{stage}</li>)}</ol>
-        <form method="dialog"><button>Close</button></form>
-      </dialog>
+    <section id="projects" className="paper-projects" style={{ "--story-travel": `${projects.length * 100}svh` } as CSSProperties} ref={track} aria-label="Projects">
+      <div className="paper-pin">
+        {projects.map((project, i) => {
+          const note = projectNotes.find(item => item.name === project.name)!;
+          return (
+            <article className="paper-slide" key={note.slug}>
+              <div className="paper-swap" aria-hidden="true">
+                <span>Project {ordinals[i]}</span><span>{project.name}</span>
+              </div>
+              <div className="paper-caption">
+                <h2>{project.name}</h2>
+                <p>{note.summary}</p>
+                <a href={`/projects/${note.slug}`} aria-label={`Read more about ${project.name}`}>Read More <span aria-hidden="true">→</span></a>
+              </div>
+              <ProjectPreview animation={project.animation} logo={project.logo} />
+            </article>
+          );
+        })}
+      </div>
     </section>
   );
 }

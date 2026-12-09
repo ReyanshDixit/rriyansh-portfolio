@@ -1,0 +1,76 @@
+/* The same paper extends behind safe areas, the sticky stage and the footer. */
+:root { --paper-gutter:max(12px,env(safe-area-inset-left)); --paper-body:"DM Sans",sans-serif; }
+#root .paper-intro {
+  padding:calc(env(safe-area-inset-top) + 2mm) max(12px,env(safe-area-inset-right)) 2.5rem var(--paper-gutter);
+  text-align:left;
+}
+#root .paper-intro h1 {
+  width:70vw; margin:0; line-height:1.25;
+}
+#root .paper-intro h1 span {
+  display:inline-block; width:max-content; white-space:nowrap;
+  font:400 30px/1.25 Matemasie,sans-serif; letter-spacing:0; text-transform:none;
+  transform:scaleX(var(--fit,1)); transform-origin:left center;
+}
+#root .paper-intro p, #root .paper-bio p {
+  font:630 20px/1.15 var(--paper-body); letter-spacing:0; color:var(--theme-strong);
+}
+#root .paper-intro p { margin:1.15em 0 0; width:min(45vw,55ch); }
+.paper-projects { position:relative; }
+.paper-pin { padding:0 var(--paper-gutter); }
+.paper-slide { width:min(100%,54rem); margin:auto; padding-block:1rem 3rem; }
+.paper-swap { display:grid; place-items:center; text-align:center; min-height:3lh; }
+#root .paper-swap span { grid-area:1/1; font:440 20px/1.25 var(--paper-body); }
+.paper-swap span:first-child { display:none; }
+.paper-caption { margin-top:clamp(1rem,4svh,4rem); }
+#root .paper-caption h2 { margin:0; font:440 20px/1.25 var(--paper-body); letter-spacing:0; }
+#root .paper-caption p { margin:.3em 0 0; font:316 1rem/1.4 var(--paper-body); }
+#root .paper-caption a { display:inline-flex; align-items:center; gap:.4em; min-height:36px; text-decoration:none; color:var(--theme-strong); font:500 1rem/1.25 var(--paper-body); }
+.paper-slide .demo-frame {
+  width:min(100%,76svh); margin:2mm 0 0; border:0; border-radius:0; box-shadow:none;
+  overflow:hidden; background:transparent; aspect-ratio:16/9;
+}
+#root .paper-slide .demo-frame { background:transparent; }
+.paper-projects[data-pinned="true"] { height:var(--story-travel); }
+.paper-projects[data-pinned="true"] .paper-pin {
+  position:sticky; top:0; height:100svh; display:grid; align-items:start; padding-top:max(2svh,env(safe-area-inset-top));
+}
+.paper-projects[data-pinned="true"] .paper-slide {
+  grid-area:1/1; margin:0 auto; opacity:var(--slide-opacity,1);
+}
+.paper-slide[hidden] { display:none; }
+.paper-projects[data-pinned="true"] .paper-swap span:first-child {
+  display:block; opacity:calc(1 - var(--name-opacity,0)); transform:scale(var(--title-scale,1));
+}
+.paper-projects[data-pinned="true"] .paper-swap span:last-child { opacity:var(--name-opacity,0); }
+.paper-about,.paper-footer { width:min(100% - 2 * var(--paper-gutter),54rem); margin-inline:auto; padding-block:3rem; }
+#root .paper-about h2 { text-align:center; font-family:var(--paper-body); }
+.paper-bio { display:grid; grid-template-columns:20% 1fr; align-items:center; gap:clamp(12px,3vw,32px); margin-top:1.5rem; }
+.paper-bio img { width:100%; height:auto; aspect-ratio:1; border-radius:50%; object-fit:cover; }
+#root .paper-bio p {
+  grid-column:2; display:grid; grid-template-columns:auto 1fr auto; gap:.25em; align-items:center; margin:0;
+}
+.paper-bio p::before,.paper-bio p::after {
+  font:316 clamp(30px,8vw,100px)/1 var(--paper-body); color:var(--theme-muted);
+}
+.paper-bio p::before { content:"{"; }
+.paper-bio p::after { content:"}"; }
+.paper-footer { border:0; padding-bottom:max(1rem,env(safe-area-inset-bottom)); }
+.paper-footer > div { display:flex; justify-content:space-between; align-items:start; gap:1rem; margin:1rem 0 2rem; }
+.paper-footer nav { display:grid; gap:.5rem; }
+.paper-footer small { display:block; text-align:center; }
+@media print {
+  .paper-projects[data-pinned] {height:auto}
+  .paper-projects[data-pinned] .paper-pin {position:static;height:auto;display:block}
+  .paper-projects[data-pinned] .paper-slide {display:block;opacity:1}
+}
+
+body:has(.paper-projects) { overflow-x:clip; }
+#root main.legal-sheet h2 { margin:1rem 0 .25rem; }
+#root .paper-footer nav a { color:var(--theme-strong); }
+
+.paper-bio { --portrait-size:min(17vw,9rem); grid-template-columns:var(--portrait-size) 1fr; }
+.paper-bio p::before,.paper-bio p::after { font-size:var(--portrait-size); }
+#root .paper-about, #root .paper-footer { border:0; }
+
+.paper-bio img { object-position:50% 35%; }

@@ -1,3 +1,4 @@
+import { projectNotes } from "../data/projectNotes";
 import { insightPages } from "./content";
 import { caseStudies } from "../data/caseStudies";
 import { services } from "../data/services";
@@ -19,6 +20,7 @@ export const seoRoutes: SeoRoute[] = [
   { path: "/", title: "Reyansh Dixit — AI Engineer & Full-Stack Developer in Faridabad", description: "Portfolio of Reyansh Dixit, a Faridabad-based AI engineer and full-stack developer building RAG assistants, MCP tools, websites, and workflow automation.", type: "home" },
   { path: "/skills", title: "Technical Skills | Reyansh Dixit", description: "Explore the frontend, backend, cloud, AI, and automation tools Reyansh Dixit uses to build practical software.", type: "collection" },
   { path: "/projects", title: "AI and Full-Stack Projects | Reyansh Dixit", description: "Explore RAG, MCP, local AI, model routing, and full-stack projects built by Reyansh Dixit.", type: "collection" },
+  ...projectNotes.map((project): SeoRoute => ({ path: `/projects/${project.slug}`, title: `${project.name} | Reyansh Dixit`, description: project.summary, type: "article" })),
   ...caseStudies.filter((x) => x.publishPermission && x.slug).map((x): SeoRoute => ({ path: `/projects/${x.slug}`, title: `${(x.client || x.role).slice(0, 42)} | Case Study`, description: (x.problem || "Technical case study with architecture, constraints, measurement method, and evidence status.").slice(0, 155), type: "article" })),
   { path: "/services", title: "AI and Full-Stack Services | Reyansh Dixit", description: "Explore available AI engineering, RAG, automation, MCP and full-stack development services, deliverables, eligibility and pricing status.", type: "collection" },
   ...services.filter((x) => x.slug && x.name).map((x): SeoRoute => ({ path: `/services/${x.slug}`, title: `${x.name.slice(0, 42)} | Reyansh Dixit`, description: x.shortDescription.slice(0, 155), type: "profile" })),

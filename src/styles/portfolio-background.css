@@ -1,40 +1,26 @@
-/* Shared deep-purple and pure-white theme. Keep the canvas edge-to-edge. */
+/* Shared paper background and ink colors. */
 html:has(#root) {
-  --theme-deep: #321078;
-  --theme-electric: #4d12be;
-  --theme-white: #ffffff;
-  --theme-surface: #f5eeff;
-  --theme-strong: #22103f;
-  --theme-copy: #3b2852;
-  --theme-muted: #59446f;
-  --theme-accent: #4910a7;
-  --theme-border: #b8a2db;
-  --theme-control-border: #7652bc;
-  --theme-focus: #5e12c9;
+  --theme-deep: #222220;
+  --theme-electric: #292927;
+  --theme-white: #faf9f6;
+  --theme-surface: #efeee9;
+  --theme-strong: #242422;
+  --theme-copy: #302f2d;
+  --theme-muted: #55544f;
+  --theme-accent: #292927;
+  --theme-border: #bdbbb5;
+  --theme-control-border: #71706b;
+  --theme-focus: #41413d;
   background: var(--theme-white);
 }
-html:has(.sky-hero, .prerender-grid nav[aria-label="Main navigation"]) {
-  background: var(--theme-deep);
-}
+
 
 body:has(#root) {
   isolation: isolate;
   background: transparent;
   color: var(--theme-strong);
 }
-body:has(#root)::before {
-  content: "";
-  display: block;
-  position: fixed;
-  inset: 0;
-  min-height: 100vh;
-  min-height: 100lvh;
-  z-index: -1;
-  opacity: 1;
-  pointer-events: none;
-  background: radial-gradient(85% 60% at 100% 0%, #e7d8ff, transparent 100%),
-    linear-gradient(150deg, #f4ebff, #fff 60%, #fff);
-}
+body:has(#root)::before { display: none; }
 #root .site-atmosphere { display: none; }
 
 #root main:has(.sky-hero),
@@ -55,43 +41,15 @@ body:has(#root)::before {
 #root :is(.content-page a, .legal-sheet a, .compact-footer nav a):hover { color: var(--theme-deep); }
 #root :is(.content-index article, .related-insights, .answer-first) { border-color: var(--theme-border); }
 
-/* Transition below the hero copy, so no text straddles the high-contrast fade. */
-#root :is(.sky-hero, .prerender-grid:has(nav[aria-label="Main navigation"])) {
-  --theme-strong: #fff;
-  --theme-copy: #fff;
-  --theme-accent: #f1e8ff;
-  --theme-focus: #fff;
-  position: relative;
-  isolation: isolate;
-  color: var(--theme-copy);
-}
-#root :is(.sky-hero, .prerender-grid:has(nav[aria-label="Main navigation"]))::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  inset-block: 0 calc(-.8 * var(--layout-section));
-  inset-inline: 50% auto;
-  width: calc(100vw + 2px);
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, #321078 0%, transparent 32px),
-    radial-gradient(ellipse at 88% 42%, #5815cf, transparent 72%),
-    linear-gradient(138deg, #321078, #390c9a);
-  -webkit-mask-image: linear-gradient(#000 calc(100% - 1.35 * var(--layout-section)), transparent);
-  mask-image: linear-gradient(#000 calc(100% - 1.35 * var(--layout-section)), transparent);
-}
-#root .sky-hero p { color: var(--theme-copy); }
-#root .sky-hero h1 span { color: var(--theme-accent); }
-
 /* Keep project artwork and service logos intact; recolor their surrounding UI. */
 #root :is(.demo-frame, .work-art) {
-  background: linear-gradient(145deg, #d5beff, #fff 62%, #e2d1ff);
+  background: var(--theme-white);
 }
 #root .work-art svg { color: var(--theme-accent); }
 #root .social-strip a { background: var(--theme-white); color: var(--theme-deep); }
 #root .social-strip a:hover { background: var(--theme-surface); }
 #root .skill-use-row { border-color: var(--theme-border); }
-#root .skill-use-row.is-active { border-color: var(--theme-electric); background: var(--theme-surface); box-shadow: 0 0 0 2px #7444d033; }
+#root .skill-use-row.is-active { border-color: var(--theme-electric); background: var(--theme-surface); box-shadow: 0 0 0 2px #22222020; }
 #root :is(.skills-catalog .skill-use-logo, .cert-row > img) { background: #fff; border-radius: 6px; padding: 3px; }
 
 #root :is(.demo-actions a, .demo-actions button, .sky-projects dialog button, .cert-row a) {
@@ -113,7 +71,7 @@ body:has(#root)::before {
   color: var(--theme-white);
 }
 #root .sky-projects dialog { background: var(--theme-white); border: 1px solid var(--theme-border); color: var(--theme-strong); }
-#root .sky-projects dialog::backdrop { background: #1c093ba6; }
+#root .sky-projects dialog::backdrop { background: #222220a6; }
 #root .sky-projects dialog li { background: var(--theme-surface); color: var(--theme-copy); }
 #root .estimator input { background: var(--theme-white); border-color: var(--theme-control-border); color: var(--theme-strong); }
 #root .estimator output { background: var(--theme-surface); border: 1px solid var(--theme-border); color: var(--theme-strong); }
@@ -122,4 +80,9 @@ body:has(#root)::before {
 #root .consent-preferences { border-color: var(--theme-border); }
 #root .consent-actions :is(button:not(:first-of-type), a) { background: var(--theme-surface); color: var(--theme-accent); }
 #root :is(a, button, input, select, summary):focus-visible { outline: 2px solid var(--theme-focus); outline-offset: 3px; }
-#root ::selection { background: #decaff; color: #22103f; }
+#root ::selection { background: #e1e0da; color: #242422; }
+
+html:has(#root), body:has(#root), #root {
+  min-height:100%; background:var(--theme-white); color:var(--theme-strong); color-scheme:light;
+}
+body:has(#root)::after { content:none; }

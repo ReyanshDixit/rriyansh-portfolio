@@ -1,3 +1,4 @@
+import { projectNotes } from "./src/data/projectNotes";
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -14,6 +15,9 @@ const escapeXml = (value: string) => escapeHtml(value);
 
 function staticBody(path: string) {
   const homeLink = '<nav aria-label="Breadcrumb"><a href="/">Portfolio</a></nav>';
+  const note = projectNotes.find(project => path === `/projects/${project.slug}`);
+  if (note) return `<main>${homeLink}<article><h1>${escapeHtml(note.name)}</h1><p>${escapeHtml(note.summary)}</p><h2>The problem</h2><p>${escapeHtml(note.problem)}</p><h2>How it works</h2><p>${escapeHtml(note.process)}</p><h2>The result</h2><p>${escapeHtml(note.result)}</p><a href="${note.repository}">Source code on GitHub</a></article></main>`;
+  const projectList = projectNotes.map(item => `<li><a href="/projects/${item.slug}">${escapeHtml(item.name)}</a></li>`).join("");
   const caseStudy = caseStudies.find((item) => path === `/projects/${item.slug}` && item.publishPermission);
   if (caseStudy) return `<main>${homeLink}<article><h1>${escapeHtml(caseStudy.client || caseStudy.role)}</h1><section class="answer-first"><p>${escapeHtml([caseStudy.problem, caseStudy.architecture, caseStudy.outcome].filter(Boolean).join(' ').split(/\s+/).slice(0,60).join(' '))}</p></section><h2>Problem</h2><p>${escapeHtml(caseStudy.problem)}</p><h2>Architecture</h2><p>${escapeHtml(caseStudy.architecture)}</p><h2>Measurable Outcome</h2><p>${caseStudy.outcome && caseStudy.evidenceUrl ? escapeHtml(caseStudy.outcome) : 'Awaiting evidence'}</p></article></main>`;
   if (path === '/services') return `<main>${homeLink}<h1>Services</h1>${services.length ? `<ul>${services.map((item)=>`<li><a href="/services/${item.slug}">${escapeHtml(item.name)}</a></li>`).join('')}</ul>` : '<p>Service details are awaiting approved content.</p>'}</main>`;
@@ -21,9 +25,9 @@ function staticBody(path: string) {
   if (service) return `<main>${homeLink}<article><h1>${escapeHtml(service.name)}</h1><section class="answer-first"><p>${escapeHtml(service.shortDescription)}</p></section><p>${service.priceFrom === null ? 'Contact for quote' : `From ${service.priceFrom}`}</p><h2>Deliverables</h2><ul>${service.deliverables.map((item)=>`<li>${escapeHtml(item)}</li>`).join('')}</ul></article></main>`;
   const dataInsight = insights.find((item)=>path===`/insights/${item.pillar}/${item.slug}`);
   if (dataInsight) return `<main>${homeLink}<article><h1>${escapeHtml(dataInsight.title)}</h1><p>By ${escapeHtml(dataInsight.author)} · Published ${escapeHtml(dataInsight.publishedAt)} · Updated ${escapeHtml(dataInsight.updatedAt)}</p><section class="answer-first"><p>${escapeHtml(dataInsight.summary)}</p></section><p>${escapeHtml(dataInsight.body)}</p></article><p><a href="/insights/${dataInsight.pillar}">Parent pillar</a></p></main>`;
-  if (path === '/') return `<main><h1>Reyansh Dixit — AI Engineer and Full-Stack Developer in Faridabad</h1><p>Reyansh Dixit builds local-first AI, RAG assistants, MCP tools, workflow automation, and responsive web applications for Faridabad, Delhi NCR, and remote teams across India.</p><nav aria-label="Main navigation"><a href="/skills">Skills</a> · <a href="/projects">Projects</a> · <a href="/insights">Insights</a> · <a href="/certificates">Certificates</a> · <a href="/contact">Contact</a></nav></main>`;
+  if (path === '/') return `<main><h1>Welcome to my portfolio</h1><p>Here you can know a bit about me, and use the projects I have built and connect with me.</p><nav aria-label="Main navigation"><a href="/projects">Projects</a> · <a href="/contact">Connect with me</a></nav><ul>${projectList}</ul></main>`;
   if (path === '/skills') return `<main>${homeLink}<h1>Technical skills</h1><p>Tools used to build websites, AI agents, retrieval systems, and automation.</p>${skillCategories.map((group) => `<section><h2>${escapeHtml(group.title)}</h2><ul>${group.skills.map((skill) => `<li><strong>${escapeHtml(skill.name)}</strong> — ${escapeHtml(skill.description)}</li>`).join('')}</ul></section>`).join('')}</main>`;
-  if (path === '/projects') return `<main>${homeLink}<h1>AI and full-stack projects</h1><p>Public project work by Reyansh Dixit.</p><ul><li><a href="https://github.com/rriyansh/RAG-Assistant">ResoAgent</a> — private-document RAG with page citations.</li><li><a href="https://github.com/rriyansh/api-to-mcp-generator">API to MCP Generator</a> — generate MCP tools from REST API configuration.</li><li><a href="https://github.com/rriyansh/llm-cost-router">LLM Cost Router</a> — route requests by capability and budget.</li><li><a href="https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer">Local RAG Pipeline Visualizer</a> — inspect local retrieval stages.</li></ul><p><a href="/contact">Contact Reyansh about a project</a>.</p></main>`;
+  if (path === '/projects') return `<main>${homeLink}<h1>Projects</h1><ul>${projectList}</ul></main>`;
   if (path === '/certificates') return `<main>${homeLink}<h1>Certificates</h1><ul><li>Introduction of LLMs — Google</li><li>RAG and Agentic AI — IBM</li><li>Machine Learning Operations — Duke University</li><li>Python Programming — Udemy</li><li>Claude with the Anthropic API — Anthropic</li></ul></main>`;
   if (path === '/contact') return `<main>${homeLink}<h1>Contact Reyansh Dixit</h1><p>Discuss AI engineering, RAG, MCP, automation, or full-stack development.</p><ul><li><a href="mailto:riyanshs@proton.me">Email Reyansh</a></li><li><a href="https://wa.me/14472623207?text=Hi%20Reyansh%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.">WhatsApp Business: +1 (447) 262-3207</a></li><li><a href="https://github.com/rriyansh">GitHub</a></li><li><a href="https://www.linkedin.com/in/rriyansh">LinkedIn</a></li></ul></main>`;
   if (path === '/insights') return `<main>${homeLink}<h1>AI engineering and automation guides</h1><p>Practical guides about local-first AI, RAG pipelines, Model Context Protocol, and workflow automation.</p>${pillarPages.map((page) => `<article><h2><a href="/insights/${page.slug}">${escapeHtml(page.title)}</a></h2><p>${escapeHtml(page.description)}</p></article>`).join('')}</main>`;
@@ -50,7 +54,7 @@ function routePages(): Plugin {
         const jsonLd = JSON.stringify(schemaForRoute(route)).replace(/</g, '\\u003c');
         const html = home
           .replace('<html lang="en-IN">', '<html lang="en-IN">')
-          .replace(/(<meta name="theme-color" content=")[^"]+/g, '$1' + (path === '/' ? '#321078' : '#f4ebff'))
+          .replace(/(<meta name="theme-color" content=")[^"]+/g, '$1' + '#faf9f6')
           .replace(/<title>.*?<\/title>/, `<title>${name}</title>`)
           .replace(/((?:name|property)="(?:og:title|twitter:title)" content=")[^"]*/g, '$1' + name)
           .replace(/((?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*/g, '$1' + description)

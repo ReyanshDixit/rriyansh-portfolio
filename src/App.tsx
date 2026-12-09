@@ -1,7 +1,9 @@
 import { useEffect } from "react";
 import { Hero } from "@/components/hero/Hero";
 import { Certificates } from "@/components/certificates/Certificates";
-import { Workflow } from "@/components/hero/Workflow";
+import { projectNotes } from "@/data/projectNotes";
+import { ProjectStudy } from "@/components/projects/ProjectStudy";
+import { profile } from "@/data/profile";
 import { Projects } from "@/components/projects/Projects";
 import { Contact } from "@/components/contact/Contact";
 import { Footer } from "@/components/footer/Footer";
@@ -23,6 +25,8 @@ export default function App() {
   if (insightBySlug.has(insightSlug) && !insights.some(item => `${item.pillar}/${item.slug}` === insightSlug)) {
     return <InsightsPage slug={insightSlug} />;
   }
+  const project = projectNotes.find(item => path === `/projects/${item.slug}`);
+  if (project) return <ProjectStudy project={project} />;
   if (contentRoute) return <ContentRoutes path={path} />;
   if (path === "/terms" || path === "/terms-of-service" || path === "/tos") {
     return <LegalPage type="terms" />;
@@ -54,7 +58,7 @@ function Portfolio() {
   useEffect(() => {
     if (!skillsOpen) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") window.location.assign("/#skills");
+      if (event.key === "Escape") window.location.assign("/");
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -69,17 +73,23 @@ function Portfolio() {
           <SkillsCatalog focus={skillFocus} />
         </main>
       ) : path === "/certificates" ? (
-        <main><Certificates standalone /><a className="portfolio-back block underline" href="/#certificates">Back to portfolio</a></main>
+        <main><Certificates standalone /><a className="portfolio-back block underline" href="/">Back to portfolio</a></main>
       ) : path === "/contact" ? (
         <main><Contact standalone /><a className="portfolio-back block underline" href="/#contact">Back to portfolio</a></main>
       ) : path === "/projects" ? (
-        <main><Projects /><a className="portfolio-back block underline" href="/">Back to portfolio</a></main>
+        <main><h1 className="sr-only">Projects</h1><Projects /><a className="portfolio-back block underline" href="/">Back to portfolio</a></main>
       ) : (
         <>
           <main>
             <Hero />
             <Projects />
-            <Workflow />
+            <section className="paper-about" id="about">
+              <h2>Who I Am</h2>
+              <div className="paper-bio">
+                {profile.portraitFile && <img src={profile.portraitFile} alt="Reyansh Dixit" width="160" height="160" />}
+                <p>I’m Reyansh Dixit, an AI engineer and full-stack developer based in Faridabad, Haryana. I build websites, automation tools and AI assistants that help people find and use information in their documents.</p>
+              </div>
+            </section>
             <Contact />
           </main>
 

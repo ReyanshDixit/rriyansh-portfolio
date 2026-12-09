@@ -6,6 +6,7 @@ import './styles/accessible-gradients.css';
 import './styles/editorial-typography.css';
 import './styles/portfolio-background.css';
 import './styles/portfolio-grid.css';
+import './styles/paper-portfolio.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
