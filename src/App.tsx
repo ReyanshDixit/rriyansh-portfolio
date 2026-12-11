@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Hero } from "@/components/hero/Hero";
+import { MotionIntro } from "@/components/hero/MotionIntro";
 import { Certificates } from "@/components/certificates/Certificates";
 import { projectNotes } from "@/data/projectNotes";
 import { ProjectStudy } from "@/components/projects/ProjectStudy";
@@ -81,6 +82,7 @@ function Portfolio() {
       ) : (
         <>
           <main>
+            {path === "" && <MotionIntro />}
             <Hero />
             <Projects />
             <section className="paper-about" id="about">
