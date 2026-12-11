@@ -1,15 +1,20 @@
+import { BrandLogo } from "@/components/ui/BrandLogo";
+import { PERSONAL } from "@/lib/constants";
+
 export function Footer() {
   return (
     <footer className="paper-footer">
-      <div>
-        <nav aria-label="Quick links">
-          <a href="/">Home Page</a>
+      <div className="paper-footer-row">
+        <nav aria-label="Footer links">
+          <a href="/">Home</a>
           <a href="/#projects">Projects</a>
-        </nav>
-        <nav aria-label="Legal">
           <a href="/terms-of-service">Terms of Service</a>
           <a href="/privacy-policy">Privacy Policy</a>
         </nav>
+        <a className="paper-footer-chat" href={PERSONAL.whatsapp} aria-label="Direct Chat on WhatsApp">
+          <BrandLogo brand="whatsapp" className="paper-footer-whatsapp" />
+          <span>Direct Chat</span>
+        </a>
       </div>
       <small>© All Rights Reserved</small>
     </footer>

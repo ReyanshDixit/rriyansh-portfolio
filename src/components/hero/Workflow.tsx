@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { workCopy } from "@/data/workflow";
 import "./how-i-work.css";
 
@@ -11,11 +11,37 @@ const paths = [
   "M 150 2 C 150 35, 120 31, 120 74",
   "M 210 2 C 210 39, 120 27, 120 74",
 ];
-const builds = [
-  { name: "ResoAgent", detail: "Document Q&A with citations", logo: "reso" },
-  { name: "API to MCP Generator", detail: "OpenAPI operations as tools", logo: "api-to-mcp" },
-  { name: "LLM Cost Router", detail: "Semantic cache and model routing", logo: "llm-router" },
+const pipelinePaths = [
+  "M 16 29 H 61 L 80 13 H 144",
+  "M 16 29 H 144",
+  "M 16 29 H 61 L 80 45 H 144",
 ];
+const routePaths = ["M 16 29 H 44 L 65 12 H 105 L 126 29 H 153", "M 16 29 H 44 L 65 46 H 105 L 126 29 H 153"];
+
+function MotionTrace({ paths: tracks, selected }: { paths: string[]; selected: number }) {
+  return (
+    <svg className="work-process-trace" viewBox="0 0 170 58" aria-hidden="true">
+      {tracks.map(d => <path className="work-process-track" key={d} d={d} />)}
+      <path className="work-process-trace-active" key={selected} pathLength="100" d={tracks[selected]} />
+      <path className="work-process-trace-signal" pathLength="100" d={tracks[selected]} />
+    </svg>
+  );
+}
+
+function ProcessMode({ options, selected, select, label }: {
+  options: readonly { label: string }[];
+  selected: number;
+  select: (index: number) => void;
+  label: string;
+}) {
+  return (
+    <div className="work-process-options" role="group" aria-label={label}>
+      {options.map(({ label: text }, index) => (
+        <button type="button" aria-pressed={selected === index} key={text} onClick={() => select(index)}>{text}</button>
+      ))}
+    </div>
+  );
+}
 
 function Photo({ name }: { name: string }) {
   return <img className="work-process-photo" src={`/media/process/${name}.webp`} alt="" loading="lazy" decoding="async" />;
@@ -23,29 +49,23 @@ function Photo({ name }: { name: string }) {
 
 export function Workflow() {
   const section = useRef<HTMLElement>(null);
-  const review = useRef<HTMLElement>(null);
+  const [stage, setStage] = useState(0);
+  const [route, setRoute] = useState(0);
+  const step = workCopy.build.steps[stage];
+  const mode = workCopy.resilience.modes[route];
   const gradient = useId();
 
   useEffect(() => {
     const root = section.current;
-    const last = review.current;
-    if (!root || !last) return;
+    if (!root) return;
     if (!("IntersectionObserver" in window)) {
       root.classList.add("work-process-running");
-      last.classList.add("work-process-revealed");
       return;
     }
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.target === root) root.classList.toggle("work-process-running", entry.isIntersecting);
-        if (entry.target === last && entry.isIntersecting) {
-          last.classList.add("work-process-revealed");
-          observer.unobserve(last);
-        }
-      }
-    }, { threshold: 0.15 });
+    const observer = new IntersectionObserver(([entry]) => {
+      root.classList.toggle("work-process-running", entry.isIntersecting);
+    });
     observer.observe(root);
-    observer.observe(last);
     return () => observer.disconnect();
   }, []);
 
@@ -60,7 +80,10 @@ export function Workflow() {
             <div className="work-process-architecture">
               <ul className="work-process-logos" aria-label="Architecture tools">
                 {stack.map(([name, logo]) => (
-                  <li key={logo}><img src={`/logos/${logo}.svg`} alt={name} width="26" height="26" loading="lazy" /></li>
+                  <li key={logo}>
+                    <span className={`work-process-brand work-process-brand-${logo}`} aria-hidden="true" />
+                    <span>{name}</span>
+                  </li>
                 ))}
               </ul>
               <svg className="work-process-conduit" viewBox="0 0 240 76" preserveAspectRatio="none" aria-hidden="true">
@@ -90,31 +113,28 @@ export function Workflow() {
           <Photo name="build" />
           <div className="work-process-content">
             <h3>{workCopy.build.title}</h3>
-            <div className="work-process-build">
-              <ul className="work-process-build-list">
-                {builds.map(({ name, detail, logo }) => (
-                  <li key={logo}>
-                    <img src={`/logos/${logo}.svg`} alt="" width="22" height="22" loading="lazy" />
-                    <div><strong>{name}</strong><p>{detail}</p></div>
-                  </li>
-                ))}
-              </ul>
-              <div className="work-process-ship">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
-                <div><strong>{workCopy.build.heading}</strong><p>{workCopy.build.detail}</p></div>
+            <div className="work-process-demo">
+              <ProcessMode options={workCopy.build.steps} selected={stage} select={setStage} label="Release workflow" />
+              <MotionTrace paths={pipelinePaths} selected={stage} />
+              <div className="work-process-state" role="status">
+                <strong>{step.title}</strong>
+                <p>{step.detail}</p>
               </div>
             </div>
           </div>
         </article>
-        <article className="work-process-card" ref={review}>
+        <article className="work-process-card">
           <Photo name="verify" />
           <div className="work-process-content">
-            <h3>{workCopy.review.title}</h3>
-            <dl className="work-process-checks">
-              {workCopy.review.checks.map(([label, description]) => (
-                <div key={label}><dt>{label}</dt><dd>{description}</dd></div>
-              ))}
-            </dl>
+            <h3>{workCopy.resilience.title}</h3>
+            <div className="work-process-demo">
+              <ProcessMode options={workCopy.resilience.modes} selected={route} select={setRoute} label="Simulated request outcome" />
+              <MotionTrace paths={routePaths} selected={route} />
+              <div className="work-process-state" role="status">
+                <strong>{mode.title}</strong>
+                <p>{mode.detail}</p>
+              </div>
+            </div>
           </div>
         </article>
       </div>

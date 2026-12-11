@@ -115,8 +115,11 @@
 .paper-projects[data-pinned="true"] .paper-swap span:last-child { opacity:var(--name-opacity,0); }
 .paper-footer { width:min(100% - 2 * var(--paper-gutter),54rem); margin-inline:auto; padding-block:3rem; }
 .paper-footer { border:0; padding-bottom:max(1rem,env(safe-area-inset-bottom)); }
-.paper-footer > div { display:flex; justify-content:space-between; align-items:start; gap:1rem; margin:1rem 0 2rem; }
-.paper-footer nav { display:grid; gap:.5rem; }
+.paper-footer .paper-footer-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:.65rem 1rem; margin:1rem 0 2rem; }
+.paper-footer nav { display:flex; flex-wrap:wrap; align-items:center; gap:0 clamp(.65rem,2vw,1.25rem); }
+.paper-footer :is(nav a,.paper-footer-chat) { display:inline-flex; align-items:center; min-block-size:44px; font:500 .82rem/1.3 var(--font-ui); }
+.paper-footer-chat { gap:.4rem; white-space:nowrap; justify-self:end; }
+.paper-footer-chat .paper-footer-whatsapp { inline-size:17px; block-size:17px; flex:none; color:#60d394; }
 .paper-footer small { display:block; text-align:center; }
 @media print {
   .paper-projects[data-pinned] {height:auto}
@@ -126,9 +129,8 @@
 
 body:has(.paper-projects) { overflow-x:clip; }
 #root main.legal-sheet h2 { margin:1rem 0 .25rem; }
-#root .paper-footer nav a,
-#root .paper-footer small { color:#b6b1bb; }
-#root .paper-footer nav a:hover { color:#e9e5eb; }
+#root .paper-footer :is(nav a,.paper-footer-chat,small) { color:#b6b1bb; }
+#root .paper-footer :is(nav a,.paper-footer-chat):hover { color:#e9e5eb; }
 
 
 /* Keep the outside edge solid; avoid backdrop filters on Safari's sampled bar. */

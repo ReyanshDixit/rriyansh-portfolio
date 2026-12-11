@@ -88,7 +88,27 @@
   place-items: center;
   list-style: none;
 }
-.work-process-logos img { display: block; object-fit: contain; }
+.work-process-logos li {
+  min-inline-size: 0;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: var(--work-ink);
+  font: 500 .63rem/1.2 var(--font-ui);
+  white-space: nowrap;
+}
+.work-process-brand {
+  display: block;
+  inline-size: 25px;
+  block-size: 25px;
+  background: var(--work-brand);
+  -webkit-mask: var(--work-logo) center / contain no-repeat;
+  mask: var(--work-logo) center / contain no-repeat;
+}
+.work-process-brand-python { --work-logo: url("/logos/python.svg"); --work-brand: linear-gradient(142deg,#8dcaff 38%,#ffd657 66%); }
+.work-process-brand-fastapi { --work-logo: url("/logos/fastapi.svg"); --work-brand: #67ead0; }
+.work-process-brand-openai { --work-logo: url("/logos/openai.svg"); --work-brand: #f5f5f5; }
+.work-process-brand-react { --work-logo: url("/logos/react.svg"); --work-brand: #61dafb; }
 .work-process-conduit { display: block; inline-size: 100%; block-size: 74px; margin-block: 8px 5px; }
 .work-process-conduit path { fill: none; }
 .work-process-track { stroke: #b6aabd55; stroke-width: 1; }
@@ -106,56 +126,61 @@
   padding: 4px 0;
 }
 .work-process-hub svg { margin-block-end: 5px; }
-.work-process-build { display: grid; gap: 15px; margin-block: auto; }
-.work-process-build-list {
-  list-style: none;
-  margin: 0;
-  padding: 3px 0 0;
+.work-process-demo {
   display: grid;
-  grid-template-rows: repeat(3, minmax(50px, auto));
-  overflow: hidden;
+  align-content: center;
+  gap: 4px;
+  flex: 1;
 }
-.work-process-build-list li, .work-process-ship {
-  display: grid;
-  grid-template-columns: 22px minmax(0, 1fr);
-  align-items: center;
-  column-gap: 8px;
-  min-inline-size: 0;
+.work-process-options {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  border-block-end: 1px solid #b6aabd45;
 }
-.work-process-build-list li { --work-travel: 144px; animation: portfolio-work-merge 6.4s var(--work-ease) infinite; }
-.work-process-build-list li:nth-child(2) { --work-travel: 94px; animation-delay: .13s; }
-.work-process-build-list li:nth-child(3) { --work-travel: 44px; animation-delay: .26s; }
-.work-process-build-list img { object-fit: contain; }
-.work-process-ship {
-  border-block-start: 1px solid #b6aabd45;
-  padding-block-start: 10px;
-  animation: portfolio-work-ship 6.4s var(--work-ease) infinite;
+#root .work-process .work-process-options button {
+  flex: 1;
+  min-block-size: 44px;
+  padding: 0 clamp(3px, 1vw, 8px);
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: transparent;
+  color: var(--work-muted);
+  font: 500 .78rem/1.2 var(--font-ui);
+  cursor: pointer;
 }
-@keyframes portfolio-work-merge {
-  0%, 100% { opacity: 0; transform: translateY(-6px); }
-  14%, 66% { opacity: 1; transform: translateY(0); }
-  83%, 99% { opacity: 0; transform: translateY(var(--work-travel)) scale(.96); }
+#root .work-process .work-process-options button[aria-pressed="true"] {
+  border-block-end-color: #e6d8eb;
+  color: var(--work-ink);
 }
-@keyframes portfolio-work-ship {
-  0%, 68%, 100% { border-color: #b6aabd45; opacity: .8; }
-  82% { border-color: #f0e6f3a8; opacity: 1; }
+#root .work-process .work-process-options button:focus-visible {
+  outline: 2px solid var(--work-ink);
+  outline-offset: -3px;
 }
-.work-process:not(.work-process-running) :is(.work-process-build-list li, .work-process-ship, .work-process-pulse) {
-  animation: none;
+.work-process-trace { display: block; inline-size: 100%; block-size: 66px; }
+.work-process-trace path { fill: none; vector-effect: non-scaling-stroke; }
+.work-process-trace-active {
+  stroke: #e6d8eb;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  animation: portfolio-work-trace .72s var(--work-ease) both;
 }
-.work-process-checks { margin: auto 0; display: grid; gap: 10px; }
-.work-process-checks > div { padding-block: 7px; }
-.work-process-checks > div + div { border-block-start: 1px solid #b6aabd38; }
-.work-process-revealed .work-process-checks > div { animation: portfolio-work-reveal .65s var(--work-ease) both; }
-.work-process-revealed .work-process-checks > div:nth-child(2) { animation-delay: .14s; }
-.work-process-revealed .work-process-checks > div:nth-child(3) { animation-delay: .28s; }
-@keyframes portfolio-work-reveal {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
+@keyframes portfolio-work-trace {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
 }
+.work-process-trace-signal {
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 14 86;
+  opacity: .8;
+  animation: portfolio-work-flow 3s linear infinite;
+}
+.work-process-state { min-block-size: 6rem; }
+.work-process:not(.work-process-running) :is(.work-process-pulse, .work-process-trace-signal) { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
-  .work-process :is(.work-process-pulse, .work-process-build-list li, .work-process-ship, .work-process-checks > div) {
-    animation: none;
-  }
-  .work-process-pulse { display: none; }
+  .work-process :is(.work-process-pulse, .work-process-trace-active, .work-process-trace-signal) { animation: none; }
+  :is(.work-process-pulse, .work-process-trace-signal) { display: none; }
 }

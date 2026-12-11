@@ -5,16 +5,18 @@ export const workCopy = {
     detail: "Document retrieval, tool integrations, and model routing",
   },
   build: {
-    title: "Iterate and ship",
-    heading: "Ready to ship",
-    detail: "Test the main flow before release",
+    title: "From idea to release",
+    steps: [
+      { label: "Plan", title: "Define the handoffs", detail: "Map the inputs, outputs, and where the system can fail." },
+      { label: "Build", title: "Connect the workflow", detail: "Build one complete path from input to result before adding more." },
+      { label: "Ship", title: "Release with checks", detail: "Run the checks, then verify the deployed path." },
+    ],
   },
-  review: {
-    title: "Verify the result",
-    checks: [
-      ["Answer quality", "Check whether each citation supports the answer."],
-      ["Cost and latency", "Compare cached and routed requests with a baseline."],
-      ["Release checks", "Test failures and fallback paths before shipping."],
+  resilience: {
+    title: "Design for failure",
+    modes: [
+      { label: "Normal", title: "Primary route", detail: "The primary service handles the request." },
+      { label: "Timeout", title: "Fallback route", detail: "If the primary times out, the request switches to a backup." },
     ],
   },
 } as const;
