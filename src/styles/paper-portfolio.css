@@ -126,8 +126,9 @@
 
 body:has(.paper-projects) { overflow-x:clip; }
 #root main.legal-sheet h2 { margin:1rem 0 .25rem; }
-#root .paper-footer nav a { color:var(--theme-accent); }
-#root .paper-footer small { color:var(--theme-muted); }
+#root .paper-footer nav a,
+#root .paper-footer small { color:#b6b1bb; }
+#root .paper-footer nav a:hover { color:#e9e5eb; }
 
 
 /* Keep the outside edge solid; avoid backdrop filters on Safari's sampled bar. */
@@ -257,25 +258,11 @@ body:has(.paper-projects) { overflow-x:clip; }
   #root .social-dock + main .paper-intro { min-block-size:clamp(20rem,52svh,37rem); }
 }
 
-.portfolio-notes {
-  display:grid;
-  gap:.85rem;
-  margin-block:0 1.75rem;
-  padding-block:0 1.5rem;
-  border-block-end:1px solid #332e37;
-}
-#root .portfolio-notes blockquote {
-  margin:0;
-  font:500 clamp(.94rem,2.6vw,1.12rem)/1.55 var(--font-body);
-  color:#d5cfd9;
-}
-#root .paper-footer nav[aria-label="Legal"] a,
 #root .portfolio-policy :is(a, .policy-related a) {
   color:#ddd7e0;
   text-decoration-color:#747078;
   text-underline-offset:.22em;
 }
-#root .paper-footer nav[aria-label="Legal"] a:hover,
 #root .portfolio-policy a:hover { color:#fff; }
 #root .portfolio-policy {
   --font-body: Inter, -apple-system, BlinkMacSystemFont, sans-serif;

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Workflow } from "@/components/hero/Workflow";
 import { Hero } from "@/components/hero/Hero";
 import { SocialDock } from "@/components/hero/SocialDock";
 import { Certificates } from "@/components/certificates/Certificates";
@@ -84,6 +85,7 @@ function Portfolio() {
           <main>
             <Hero />
             <WorkingProjects />
+            <Workflow />
           </main>
 
           <Footer />
