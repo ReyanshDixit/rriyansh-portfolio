@@ -1,4 +1,5 @@
 import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { ProjectMorphCard } from "./ProjectMorphCard";
 import { projectNotes } from "@/data/projectNotes";
 import localPreview from "./local-rag-preview.html?raw";
 import hybridPreview from "./hybrid-rag-preview.html?raw";
@@ -232,6 +233,54 @@ export function Projects() {
           );
         })}
       </div>
+    </section>
+  );
+}
+
+function ProjectPreviewDialog({
+  project, onClose,
+}: { project: typeof projects[number]; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const element = dialog.current;
+    if (!element) return;
+    if (!element.open) element.showModal();
+  }, []);
+  const note = projectNotes.find(item => item.name === project.name)!;
+  return (
+    <dialog ref={dialog} className="working-preview" aria-label={project.name}
+      onClose={onClose} onClick={(event) => {
+        if (event.target === event.currentTarget) event.currentTarget.close();
+      }}>
+      <div className="working-preview-content">
+        <div className="working-preview-heading">
+          <h2>{project.name}</h2>
+          <button type="button" aria-label="Close preview" onClick={() => dialog.current?.close()}>×</button>
+        </div>
+        <WorkflowPreview animation={project.animation} />
+        <a href={`/projects/${note.slug}`}>View Case Study</a>
+      </div>
+    </dialog>
+  );
+}
+
+export function WorkingProjects() {
+  const [active, setActive] = useState<typeof projects[number] | null>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
+  return (
+    <section id="projects" className="working-projects" aria-labelledby="working-projects-title">
+      <h2 id="working-projects-title">Working On This Project</h2>
+      <div className="working-project-grid">
+        {projects.map((project, index) => (
+          <ProjectMorphCard key={project.name} title={project.name} logo={project.logo}
+            offset={index % 2} paused={active !== null}
+            onPreview={(button) => { trigger.current = button; setActive(project); }} />
+        ))}
+      </div>
+      {active && <ProjectPreviewDialog project={active} onClose={() => {
+        setActive(null);
+        trigger.current?.focus({ preventScroll: true });
+      }} />}
     </section>
   );
 }

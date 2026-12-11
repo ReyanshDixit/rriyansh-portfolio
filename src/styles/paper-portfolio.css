@@ -206,3 +206,53 @@ body:has(.paper-projects) { overflow-x:clip; }
 @media (max-height:440px) {
   #root .social-dock + main .paper-intro { min-block-size:auto; }
 }
+
+/* Screen One: the OS safe area remains above the rail; no simulated phone UI. */
+.social-dock { background:transparent; box-shadow:none; }
+.social-dock::after {
+  content:"";
+  position:absolute;
+  inset:env(safe-area-inset-top, 0px) 0 0;
+  background:linear-gradient(180deg,#676a70,#393b40 48%,#28292d);
+  box-shadow:inset 0 1px #ffffff40, inset 0 -1px #0009, 0 3px 10px #0004;
+  pointer-events:none;
+}
+.social-dock-inner { position:relative; z-index:1; padding-block:.18rem; }
+#root .social-dock-link { border-radius:99px; }
+.social-dock-icon {
+  box-sizing:content-box;
+  inline-size:19px;
+  block-size:19px;
+  padding:.42rem;
+  border-radius:50%;
+  background:linear-gradient(#28292c,#202125);
+  box-shadow:inset 0 1px #ffffff36, 0 1px 3px #0008;
+}
+@media (max-width:699px) {
+  #root .social-dock + main .paper-intro {
+    min-block-size:0;
+    padding-block:clamp(2rem,7svh,4.5rem) clamp(2rem,6svh,4rem);
+    padding-inline:max(1rem,env(safe-area-inset-left),env(safe-area-inset-right));
+  }
+  .paper-intro-layout {
+    grid-template-columns:clamp(4.4rem,25vw,7.75rem) minmax(0,1fr);
+    gap:clamp(.75rem,4vw,1.4rem);
+    justify-items:start;
+    text-align:start;
+  }
+  .paper-intro-portrait { inline-size:100%; }
+  #root .paper-intro h1 { font-size:clamp(1.18rem,5.55vw,2.3rem); }
+  #root #about.paper-intro-layout p {
+    margin:.45rem 0 0;
+    font-size:clamp(.75rem,3.45vw,1.1rem);
+    line-height:1.42;
+  }
+}
+@media (max-width:480px) and (max-height:660px) {
+  #root:has(.consent-banner) .social-dock + main .paper-intro { padding-block:1.25rem; }
+  #root:has(.consent-banner) .social-dock + main .paper-intro-layout { gap:.7rem; }
+  #root:has(.consent-banner) .social-dock + main .paper-intro-portrait { inline-size:100%; }
+}
+@media (min-width:700px) {
+  #root .social-dock + main .paper-intro { min-block-size:clamp(20rem,52svh,37rem); }
+}

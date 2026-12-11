@@ -4,7 +4,7 @@ import { SocialDock } from "@/components/hero/SocialDock";
 import { Certificates } from "@/components/certificates/Certificates";
 import { projectNotes } from "@/data/projectNotes";
 import { ProjectStudy } from "@/components/projects/ProjectStudy";
-import { Projects } from "@/components/projects/Projects";
+import { Projects, WorkingProjects } from "@/components/projects/Projects";
 import { Contact } from "@/components/contact/Contact";
 import { Footer } from "@/components/footer/Footer";
 import { LegalPage } from "@/components/legal/LegalPage";
@@ -83,7 +83,7 @@ function Portfolio() {
           <SocialDock />
           <main>
             <Hero />
-            <Projects />
+            <WorkingProjects />
             <Contact />
           </main>
 
