@@ -205,15 +205,15 @@ main:has(.sky-hero)>#contact {
   --action-size: clamp(13px, 1.1vw, 14px);
   --section-size: clamp(18px, 1.65vw, 20px);
   --display-size: clamp(26px, 2.7vw, 32px);
-  --display-family: 'Barlow Condensed', 'Oswald', var(--font-inter);
+  --display-family: var(--font-display);
 }
 @media (max-width: 640px) {
   :root { --section-size: 17px; --display-size: 20px; }
 }
 html { font-variant-numeric: tabular-nums; }
 #root :is(h1,h2,.type-section), #root #workflow h2, #root #contact :is(h1,h2) {
-  font: 700 var(--section-size)/1.25 var(--font-inter);
-  letter-spacing: -.02em;
+  font: 700 var(--section-size)/1.25 var(--font-display);
+  letter-spacing: var(--portfolio-heading-tracking);
 }
 #root .sky-hero h1, #root .sky-hero h1 span, #root .type-banner {
   font: 800 var(--display-size)/1.05 var(--display-family);
@@ -221,11 +221,11 @@ html { font-variant-numeric: tabular-nums; }
   letter-spacing: .02em;
 }
 #root :is(h3,h4,.type-header,.compact-footer strong,.type-price) {
-  font: 700 var(--copy-size)/1.2 var(--font-inter);
+  font: 700 var(--copy-size)/1.2 var(--font-display);
   letter-spacing: -.01em;
 }
 #root .content-page :is(h1,h2,h3,h4,h5,h6) a {
-  font: 600 var(--action-size)/1.2 var(--font-inter);
+  font: 600 var(--action-size)/1.2 var(--font-display);
 }
 #root .type-tab { white-space: nowrap; }
 #root .type-category { text-align: center; }
@@ -251,7 +251,7 @@ html { font-variant-numeric: tabular-nums; }
 #root :is(p,li,dd,.text-body,.type-body,.editorial-feature-copy,.editorial-subhead,.type-support,
   .project-description,.sky-hero p,.sketch .cert-row p,.skills-catalog .skill-use-row p,
   .content-page :is(p,li),main.legal-sheet p,.consent-banner p):not(.editorial-caption,.editorial-kicker,.content-kicker,.type-caption,.type-meta) {
-  font: 400 var(--portfolio-body-size)/1.6 var(--font-body);
+  font: 400 var(--portfolio-body-size)/1.47 var(--font-body);
   font-stretch: 100%;
   letter-spacing: var(--portfolio-tracking);
   word-spacing: normal;
@@ -261,7 +261,7 @@ html { font-variant-numeric: tabular-nums; }
   .type-caption,.type-meta,.type-mrp,.type-tab,.type-product,.type-action,.type-button,.type-badge,
   .type-category,.type-sublabel,.type-utility,.content-cta,.editorial-cta,.compact-footer nav a,.cert-row a,
   .demo-actions a,.demo-actions button,.sky-projects dialog button,.consent-actions a,.portfolio-back,.prerender-grid nav a) {
-  font: 500 var(--portfolio-body-size)/1.4 var(--font-body);
+  font: 500 var(--portfolio-body-size)/1.4 var(--font-ui);
   font-stretch: 100%;
   letter-spacing: var(--portfolio-tracking);
   word-spacing: normal;
