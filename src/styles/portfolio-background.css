@@ -35,7 +35,7 @@
 
 /* One black-and-blue canvas behind every portfolio route and safe area. */
 html:has(#root) {
-  --theme-canvas: #05080f;
+  --theme-canvas: #191919;
   --theme-deep: #173b89;
   --theme-electric: #224eb0;
   --theme-white: #f5f8ff;
@@ -57,7 +57,16 @@ body:has(#root) {
   background: transparent;
   color: var(--theme-strong);
 }
-body:has(#root)::before { display: none; }
+body:has(#root)::before {
+  content:"";
+  display:block;
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:1;
+  background:url("/media/portfolio-charcoal.webp") center / cover no-repeat;
+}
 #root .site-atmosphere { display: none; }
 
 #root main:has(.sky-hero),
@@ -123,11 +132,7 @@ html:has(#root), body:has(#root), #root {
   min-height:100%; color:var(--theme-strong); color-scheme:dark;
 }
 html:has(#root) { background:var(--theme-canvas); }
-body:has(#root) {
-  background:
-    radial-gradient(ellipse min(52rem, 90vw) 28rem at 50% 2rem, #173f854f 0%, #0d204949 52%, transparent 100%),
-    var(--theme-canvas);
-}
+body:has(#root) { background:var(--theme-canvas); }
 #root { background:transparent; }
 #root a { text-decoration-color: #557dbc; }
 #root :is(.content-breadcrumb, .editorial-index, .skill-use-row .skill-use-desc) { color:var(--theme-muted); }

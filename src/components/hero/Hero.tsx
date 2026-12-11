@@ -1,12 +1,26 @@
-import { BlurReveal } from "./BlurReveal";
+import { landingIntro, profile } from "@/data/profile";
 import "./landing.css";
 import "./scroll-intro.css";
 
 export function Hero() {
   return (
-    <section id="home" className="paper-intro">
-      <h1><BlurReveal>Welcome to my portfolio</BlurReveal></h1>
-      <p><BlurReveal delay={0.24}>Explore the projects I’ve built. Get to know me and get in touch.</BlurReveal></p>
+    <section id="home" className="paper-intro" aria-labelledby="intro-title">
+      <div id="about" className="paper-intro-layout">
+        {profile.portraitFile && (
+          <img
+            className="paper-intro-portrait"
+            src={profile.portraitFile}
+            alt={profile.publicName}
+            width="280"
+            height="280"
+            fetchPriority="high"
+          />
+        )}
+        <div className="paper-intro-copy">
+          <h1 id="intro-title">{landingIntro.title}</h1>
+          <p>{landingIntro.bio}</p>
+        </div>
+      </div>
     </section>
   );
 }

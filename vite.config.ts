@@ -1,3 +1,4 @@
+import { landingIntro, profile } from './src/data/profile';
 import { projectNotes } from "./src/data/projectNotes";
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -25,7 +26,7 @@ function staticBody(path: string) {
   if (service) return `<main>${homeLink}<article><h1>${escapeHtml(service.name)}</h1><section class="answer-first"><p>${escapeHtml(service.shortDescription)}</p></section><p>${service.priceFrom === null ? 'Contact for quote' : `From ${service.priceFrom}`}</p><h2>Deliverables</h2><ul>${service.deliverables.map((item)=>`<li>${escapeHtml(item)}</li>`).join('')}</ul></article></main>`;
   const dataInsight = insights.find((item)=>path===`/insights/${item.pillar}/${item.slug}`);
   if (dataInsight) return `<main>${homeLink}<article><h1>${escapeHtml(dataInsight.title)}</h1><p>By ${escapeHtml(dataInsight.author)} · Published ${escapeHtml(dataInsight.publishedAt)} · Updated ${escapeHtml(dataInsight.updatedAt)}</p><section class="answer-first"><p>${escapeHtml(dataInsight.summary)}</p></section><p>${escapeHtml(dataInsight.body)}</p></article><p><a href="/insights/${dataInsight.pillar}">Parent pillar</a></p></main>`;
-  if (path === '/') return `<main><h1>Welcome to my portfolio</h1><p>Explore the projects I’ve built. Get to know me and get in touch.</p><nav aria-label="Main navigation"><a href="/projects">Projects</a> · <a href="/contact">Connect with me</a></nav><ul>${projectList}</ul></main>`;
+  if (path === '/') return `<main><section id="home" class="paper-intro" aria-labelledby="intro-title"><div id="about" class="paper-intro-layout"><img class="paper-intro-portrait" src="${escapeHtml(profile.portraitFile)}" alt="${escapeHtml(profile.publicName)}" width="280" height="280" fetchpriority="high"><div class="paper-intro-copy"><h1 id="intro-title">${escapeHtml(landingIntro.title)}</h1><p>${escapeHtml(landingIntro.bio)}</p></div></div></section><nav class="prerender-home-links" aria-label="Main navigation"><a href="/projects">Projects</a> · <a href="/contact">Connect with me</a></nav><ul>${projectList}</ul></main>`;
   if (path === '/skills') return `<main>${homeLink}<h1>Technical skills</h1><p>Tools used to build websites, AI agents, retrieval systems, and automation.</p>${skillCategories.map((group) => `<section><h2>${escapeHtml(group.title)}</h2><ul>${group.skills.map((skill) => `<li><strong>${escapeHtml(skill.name)}</strong> — ${escapeHtml(skill.description)}</li>`).join('')}</ul></section>`).join('')}</main>`;
   if (path === '/projects') return `<main>${homeLink}<h1>Projects</h1><ul>${projectList}</ul></main>`;
   if (path === '/certificates') return `<main>${homeLink}<h1>Certificates</h1><ul><li>Introduction of LLMs — Google</li><li>RAG and Agentic AI — IBM</li><li>Machine Learning Operations — Duke University</li><li>Python Programming — Udemy</li><li>Claude with the Anthropic API — Anthropic</li></ul></main>`;
@@ -61,7 +62,7 @@ function routePages(): Plugin {
           .replace(/rel="alternate" hreflang="en-IN" href="[^"]+"/g, `rel="alternate" hreflang="en-IN" href="${url}"`)
           .replace(/rel="alternate" hreflang="x-default" href="[^"]+"/g, `rel="alternate" hreflang="x-default" href="${url}"`)
           .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${jsonLd}</script>`)
-          .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, `<div id="root">${staticBody(path).replace('<main>', `<main class="prerender-grid${path === '/' ? ' paper-intro' : ''}">`)}</div>`);
+          .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, `<div id="root">${path === '/' ? staticBody(path) : staticBody(path).replace('<main>', '<main class="prerender-grid">')}</div>`);
         if (path === '/') writeFileSync('dist/index.html', html);
         else {
           mkdirSync(`dist${path}`, { recursive: true });

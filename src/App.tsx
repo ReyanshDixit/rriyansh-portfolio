@@ -3,7 +3,6 @@ import { Hero } from "@/components/hero/Hero";
 import { Certificates } from "@/components/certificates/Certificates";
 import { projectNotes } from "@/data/projectNotes";
 import { ProjectStudy } from "@/components/projects/ProjectStudy";
-import { profile } from "@/data/profile";
 import { Projects } from "@/components/projects/Projects";
 import { Contact } from "@/components/contact/Contact";
 import { Footer } from "@/components/footer/Footer";
@@ -83,13 +82,6 @@ function Portfolio() {
           <main>
             <Hero />
             <Projects />
-            <section className="paper-about" id="about">
-              <h2>Who I Am</h2>
-              <div className="paper-bio">
-                {profile.portraitFile && <img src={profile.portraitFile} alt="Reyansh Dixit" width="160" height="160" />}
-                <p>“I’m Reyansh Dixit, an AI engineer and full-stack developer in Faridabad, Haryana. I build websites, automation tools, and AI assistants for documents.”</p>
-              </div>
-            </section>
             <Contact />
           </main>
 
