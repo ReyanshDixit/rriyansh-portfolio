@@ -1,3 +1,4 @@
+import { legalCopy, policyUpdated } from './src/data/legalCopy';
 import { PERSONAL } from './src/lib/constants';
 import { landingIntro } from './src/data/profile';
 import { projectNotes } from "./src/data/projectNotes";
@@ -31,7 +32,7 @@ function staticBody(path: string) {
   if (service) return `<main>${homeLink}<article><h1>${escapeHtml(service.name)}</h1><section class="answer-first"><p>${escapeHtml(service.shortDescription)}</p></section><p>${service.priceFrom === null ? 'Contact for quote' : `From ${service.priceFrom}`}</p><h2>Deliverables</h2><ul>${service.deliverables.map((item)=>`<li>${escapeHtml(item)}</li>`).join('')}</ul></article></main>`;
   const dataInsight = insights.find((item)=>path===`/insights/${item.pillar}/${item.slug}`);
   if (dataInsight) return `<main>${homeLink}<article><h1>${escapeHtml(dataInsight.title)}</h1><p>By ${escapeHtml(dataInsight.author)} · Published ${escapeHtml(dataInsight.publishedAt)} · Updated ${escapeHtml(dataInsight.updatedAt)}</p><section class="answer-first"><p>${escapeHtml(dataInsight.summary)}</p></section><p>${escapeHtml(dataInsight.body)}</p></article><p><a href="/insights/${dataInsight.pillar}">Parent pillar</a></p></main>`;
-  if (path === '/') return `<main><section id="home" class="intro-editorial" aria-labelledby="intro-title"><div id="about" class="intro-editorial-column"><h1 id="intro-title">Introduction</h1><p class="intro-editorial-lead">${escapeHtml(landingIntro.lead)}</p><div class="intro-editorial-actions"><a class="intro-editorial-action" href="${escapeHtml(PERSONAL.github)}">Open GitHub</a></div><div class="intro-editorial-body"><p>${escapeHtml(landingIntro.bio)}</p></div></div></section><nav class="prerender-home-links" aria-label="Main navigation"><a href="/projects">Projects</a> · <a href="/contact">Connect with me</a></nav><ul>${projectList}</ul></main>`;
+  if (path === '/') return `<main><section id="home" class="intro-editorial" aria-labelledby="intro-title"><div id="about" class="intro-editorial-column"><h1 id="intro-title">Introduction</h1><p class="intro-editorial-lead">${escapeHtml(landingIntro.lead)}</p><div class="intro-editorial-actions"><a class="intro-editorial-action" href="${escapeHtml(PERSONAL.github)}">Open GitHub</a></div><div class="intro-editorial-body"><p>${escapeHtml(landingIntro.bio)}</p></div></div></section><nav class="prerender-home-links" aria-label="Main navigation"><a href="/projects">Projects</a> · <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms-of-service">Terms of Service</a></nav><ul>${projectList}</ul></main>`;
   if (path === '/skills') return `<main>${homeLink}<h1>Technical skills</h1><p>Tools used to build websites, AI agents, retrieval systems, and automation.</p>${skillCategories.map((group) => `<section><h2>${escapeHtml(group.title)}</h2><ul>${group.skills.map((skill) => `<li><strong>${escapeHtml(skill.name)}</strong> — ${escapeHtml(skill.description)}</li>`).join('')}</ul></section>`).join('')}</main>`;
   if (path === '/projects') return `<main>${homeLink}<h1>Projects</h1><ul>${projectList}</ul></main>`;
   if (path === '/certificates') return `<main>${homeLink}<h1>Certificates</h1><ul><li>Introduction of LLMs — Google</li><li>RAG and Agentic AI — IBM</li><li>Machine Learning Operations — Duke University</li><li>Python Programming — Udemy</li><li>Claude with the Anthropic API — Anthropic</li></ul></main>`;
@@ -42,8 +43,14 @@ function staticBody(path: string) {
     if (page) return `<main>${homeLink}<article><h1>${escapeHtml(page.title)}</h1><p>${escapeHtml(page.answer)}</p>${page.sections.map((section) => `<section><h2>${escapeHtml(section.heading)}</h2>${section.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}${section.items ? `<ul>${section.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>` : ''}</section>`).join('')}<section><h2>Sources and further reading</h2><ul>${page.sources.map((source) => `<li><a href="${source.url}">${escapeHtml(source.label)}</a></li>`).join('')}</ul></section></article><aside><h2>Related guides</h2><ul>${relatedInsights(page).map((item) => `<li><a href="/insights/${item.slug}">${escapeHtml(item.title)}</a></li>`).join('')}</ul></aside></main>`;
   }
   if (path === '/tools/rag-chunk-estimator') return `<main>${homeLink}<h1>RAG chunk-count estimator</h1><p>Estimate chunk counts from text length, chunk size, and overlap. The interactive calculator loads with the application.</p><p>Formula: ceil((characters − overlap) ÷ (chunk size − overlap)).</p><p><a href="/insights/rag-pipelines/chunking-strategies">Read the chunking strategy guide</a>.</p></main>`;
-  if (path === '/privacy-policy') return `<main>${homeLink}<h1>Privacy Policy</h1><p>Optional visit reporting is disabled until the visitor accepts it. The privacy page provides controls to allow or withdraw that choice.</p><h2>Data and purpose</h2><p>When accepted, a visit report can include technical connection details, approximate Cloudflare location, page, referrer, language, timezone, and a random visitor identifier. It is sent to the site owner for basic site awareness and is not used for advertising.</p><h2>Your choice</h2><p>Visitors can reject reporting or withdraw consent from this page.</p></main>`;
-  if (path === '/terms-of-service') return `<main>${homeLink}<h1>Terms of Service</h1><p>These terms explain use of the public portfolio, project links, and published resources.</p></main>`;
+  if (path === '/privacy-policy' || path === '/terms-of-service') {
+    const privacy = path === '/privacy-policy';
+    const policy = legalCopy[privacy ? 'privacy' : 'terms'];
+    const sections = policy.sections.map(([heading, paragraphs]) =>
+      `<section><h2>${escapeHtml(heading)}</h2>${paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}</section>`
+    ).join('');
+    return `<main>${homeLink}<header><h1>${escapeHtml(policy.title)}</h1><p>Last updated: ${escapeHtml(policyUpdated)}</p><p>${escapeHtml(policy.intro)}</p></header><article>${sections}<p><a href="mailto:${escapeHtml(PERSONAL.email)}">${escapeHtml(PERSONAL.email)}</a></p></article><nav aria-label="Legal pages"><a href="${privacy ? '/terms-of-service' : '/privacy-policy'}">${privacy ? 'Terms of Service' : 'Privacy Policy'}</a></nav></main>`;
+  }
   if (path === '/accessibility') return `<main>${homeLink}<h1>Accessibility statement</h1><p>iamreyansh.online supports keyboard navigation, responsive reflow, visible focus, reduced motion, and accessible alternatives for meaningful content.</p><p>Report an issue at <a href="mailto:riyanshs@proton.me">riyanshs@proton.me</a>.</p></main>`;
   return '<main><h1>Page not found</h1><p><a href="/">Return to the portfolio</a>.</p></main>';
 }
@@ -58,7 +65,7 @@ function routePages(): Plugin {
         const { path, title: name, description } = route;
         const url = canonicalUrl(path);
         const jsonLd = JSON.stringify(schemaForRoute(route)).replace(/</g, '\\u003c');
-        const source = path === '/' ? home : home
+        const source = path === '/' || path === '/privacy-policy' || path === '/terms-of-service' ? home : home
           .replace('name="theme-color" content="#100e12"', 'name="theme-color" content="#191919"')
           .replace('background-color: #100e12;', 'background-color: #191919;')
           .replace('/fonts/inter-latin.woff2', '/fonts/google-sans-latin.woff2');
@@ -71,7 +78,7 @@ function routePages(): Plugin {
           .replace(/rel="alternate" hreflang="en-IN" href="[^"]+"/g, `rel="alternate" hreflang="en-IN" href="${url}"`)
           .replace(/rel="alternate" hreflang="x-default" href="[^"]+"/g, `rel="alternate" hreflang="x-default" href="${url}"`)
           .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${jsonLd}</script>`)
-          .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, `<div id="root">${path === '/' ? staticBody(path) : staticBody(path).replace('<main>', '<main class="prerender-grid">')}</div>`);
+          .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, `<div id="root">${path === '/' ? staticBody(path) : staticBody(path).replace('<main>', path === '/privacy-policy' || path === '/terms-of-service' ? '<main class="content-page portfolio-policy">' : '<main class="prerender-grid">')}</div>`);
         if (path === '/') writeFileSync('dist/index.html', html);
         else {
           mkdirSync(`dist${path}`, { recursive: true });

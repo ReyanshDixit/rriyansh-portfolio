@@ -75,7 +75,7 @@ function Portfolio() {
       ) : path === "/certificates" ? (
         <main><Certificates standalone /><a className="portfolio-back block underline" href="/">Back to portfolio</a></main>
       ) : path === "/contact" ? (
-        <main><Contact standalone /><a className="portfolio-back block underline" href="/#contact">Back to portfolio</a></main>
+        <main><Contact standalone /><a className="portfolio-back block underline" href="/">Back to portfolio</a></main>
       ) : path === "/projects" ? (
         <main><h1 className="sr-only">Projects</h1><Projects /><a className="portfolio-back block underline" href="/">Back to portfolio</a></main>
       ) : (
@@ -84,7 +84,6 @@ function Portfolio() {
           <main>
             <Hero />
             <WorkingProjects />
-            <Contact />
           </main>
 
           <Footer />

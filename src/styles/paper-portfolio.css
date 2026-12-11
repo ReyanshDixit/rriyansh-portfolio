@@ -256,3 +256,51 @@ body:has(.paper-projects) { overflow-x:clip; }
 @media (min-width:700px) {
   #root .social-dock + main .paper-intro { min-block-size:clamp(20rem,52svh,37rem); }
 }
+
+.portfolio-notes {
+  display:grid;
+  gap:.85rem;
+  margin-block:0 1.75rem;
+  padding-block:0 1.5rem;
+  border-block-end:1px solid #332e37;
+}
+#root .portfolio-notes blockquote {
+  margin:0;
+  font:500 clamp(.94rem,2.6vw,1.12rem)/1.55 var(--font-body);
+  color:#d5cfd9;
+}
+#root .paper-footer nav[aria-label="Legal"] a,
+#root .portfolio-policy :is(a, .policy-related a) {
+  color:#ddd7e0;
+  text-decoration-color:#747078;
+  text-underline-offset:.22em;
+}
+#root .paper-footer nav[aria-label="Legal"] a:hover,
+#root .portfolio-policy a:hover { color:#fff; }
+#root .portfolio-policy {
+  --font-body: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-body);
+  --font-ui: var(--font-body);
+  --font-inter: var(--font-body);
+}
+html:has(#root .portfolio-policy),
+body:has(#root .portfolio-policy) { background:#100e12; }
+body:has(#root .portfolio-policy)::before { display:none; }
+#root .portfolio-policy .policy-updated { color:#b9b1be; }
+#root .portfolio-policy article p { color:#c6becb; }
+#root .portfolio-policy .consent-manager {
+  padding:1rem;
+  margin-block:1rem 1.6rem;
+  border:1px solid #37313c;
+  border-radius:.65rem;
+  background:#1c191e;
+}
+#root .portfolio-policy .consent-manager h2 { margin:0 0 .35rem; }
+#root .portfolio-policy .consent-manager button {
+  min-block-size:44px;
+  border:1px solid #49404f;
+  border-radius:7px;
+  background:#211c25;
+  color:#e9e5eb;
+}
+#root .portfolio-policy .consent-manager button:hover { background:#302835; }

@@ -72,14 +72,14 @@
   align-items:center;
   min-block-size:44px;
   padding:.4rem .68rem;
-  border:1px solid #778bb1;
+  border:1px solid #37323b;
   border-radius:7px;
-  background:#c6d6f1;
-  color:#171e2b;
-  font:650 .84rem/1.2 var(--font-ui);
+  background:#1c191e;
+  color:#e9e5eb;
+  font:500 .84rem/1.2 var(--font-ui);
   text-decoration:none;
 }
-#root :is(.text-projects, .working-preview) .project-study-link:hover { background:#e2ebfc; }
+#root :is(.text-projects, .working-preview) .project-study-link:hover { background:#29242c; }
 .working-preview .project-study-link { margin-top:.65rem; }
 #root .project-study > article { max-inline-size:66ch; }
 #root .project-study .project-flow {
