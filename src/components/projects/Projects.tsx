@@ -5,6 +5,7 @@ import hybridPreview from "./hybrid-rag-preview.html?raw";
 import resoPreview from "./resoagent-preview.html?raw";
 import apiToMcpPreview from "./api-to-mcp-preview.html?raw";
 import invoiceJsonPreview from "./invoice-json-preview.html?raw";
+import costRouterPreview from "./llm-cost-router-preview.html?raw";
 import previewFonts from "./preview-fonts.css?raw";
 
 function withPreviewFonts(document: string) {
@@ -13,6 +14,7 @@ function withPreviewFonts(document: string) {
 }
 
 const previewDocuments = {
+  costRouter: costRouterPreview,
   reso: withPreviewFonts(resoPreview),
   hybrid: withPreviewFonts(hybridPreview),
   local: withPreviewFonts(localPreview),
@@ -89,6 +91,11 @@ const projects = [
   },
   {
     name: "LLM Cost Router",
+    animation: {
+      document: previewDocuments.costRouter,
+      title: "LLM Cost Router workflow animation",
+      description: "Illustrative dashboard showing semantic caching, routing policy, and model tier changes with sample data",
+    },
     logo: "/logos/llm-router.svg",
     description: "Route each request by model capability and cost.",
     stages: ["Request","Budget","Model"],
