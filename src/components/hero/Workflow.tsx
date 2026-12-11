@@ -11,11 +11,6 @@ const paths = [
   "M 150 2 C 150 35, 120 31, 120 74",
   "M 210 2 C 210 39, 120 27, 120 74",
 ];
-const pipelinePaths = [
-  "M 16 29 H 61 L 80 13 H 144",
-  "M 16 29 H 144",
-  "M 16 29 H 61 L 80 45 H 144",
-];
 const routePaths = ["M 16 29 H 44 L 65 12 H 105 L 126 29 H 153", "M 16 29 H 44 L 65 46 H 105 L 126 29 H 153"];
 
 function MotionTrace({ paths: tracks, selected }: { paths: string[]; selected: number }) {
@@ -47,11 +42,90 @@ function Photo({ name }: { name: string }) {
   return <img className="work-process-photo" src={`/media/process/${name}.webp`} alt="" loading="lazy" decoding="async" />;
 }
 
+const releaseSteps = workCopy.build.steps;
+const releaseStepMs = 2400;
+
+function ReleaseTimeline() {
+  const card = useRef<HTMLElement>(null);
+  const [stage, setStage] = useState(0);
+  const [visible, setVisible] = useState(false);
+  const [reduced, setReduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [paused, setPaused] = useState(false);
+  const playing = visible && !paused && !reduced;
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotion = () => setReduced(motion.matches);
+    motion.addEventListener("change", updateMotion);
+    const node = card.current;
+    let observer: IntersectionObserver | undefined;
+    if (node && "IntersectionObserver" in window) {
+      observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.35 });
+      observer.observe(node);
+    } else {
+      setVisible(true);
+    }
+    return () => {
+      motion.removeEventListener("change", updateMotion);
+      observer?.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!playing) return;
+    const transition = window.setTimeout(() => setStage((stage + 1) % releaseSteps.length), releaseStepMs);
+    return () => window.clearTimeout(transition);
+  }, [playing, stage]);
+
+  function selectStep(index: number) {
+    setPaused(true);
+    setStage(index);
+  }
+
+  return (
+    <article className="work-process-card work-release" ref={card} data-playing={playing}>
+      <div className="work-process-content">
+        <h3>{workCopy.build.title}</h3>
+        <div className="work-release-demo">
+          <ol className="work-release-line" aria-label="Release workflow">
+            {releaseSteps.map(({ label }, index) => (
+              <li key={label} data-step={stage === index ? "active" : stage > index ? "complete" : "waiting"}>
+                <button type="button" onClick={() => selectStep(index)} aria-pressed={stage === index}>
+                  <span className="work-release-mark" aria-hidden="true">
+                    {index <= stage ? (
+                      <svg className="work-release-check" viewBox="0 0 16 16" fill="none">
+                        <path d="m3.5 8 3 3 6-6" pathLength="1" />
+                      </svg>
+                    ) : <span />}
+                  </span>
+                  {label}
+                </button>
+              </li>
+            ))}
+          </ol>
+          <div className="work-release-detail" aria-live={paused ? "polite" : "off"}>
+            {releaseSteps.map(({ label, title, detail }, index) => (
+              <div key={label} aria-hidden={stage !== index} data-active={stage === index}>
+                <strong>{title}</strong>
+                <p>{detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        {!reduced && (
+          <button className="work-release-toggle" type="button" onClick={() => setPaused(!paused)}
+            aria-label={paused ? "Play release animation" : "Pause release animation"}>
+            {paused ? "Play" : "Pause"}
+          </button>
+        )}
+      </div>
+    </article>
+  );
+}
+
 export function Workflow() {
   const section = useRef<HTMLElement>(null);
-  const [stage, setStage] = useState(0);
   const [route, setRoute] = useState(0);
-  const step = workCopy.build.steps[stage];
   const mode = workCopy.resilience.modes[route];
   const gradient = useId();
 
@@ -109,20 +183,7 @@ export function Workflow() {
             </div>
           </div>
         </article>
-        <article className="work-process-card">
-          <Photo name="build" />
-          <div className="work-process-content">
-            <h3>{workCopy.build.title}</h3>
-            <div className="work-process-demo">
-              <ProcessMode options={workCopy.build.steps} selected={stage} select={setStage} label="Release workflow" />
-              <MotionTrace paths={pipelinePaths} selected={stage} />
-              <div className="work-process-state" role="status">
-                <strong>{step.title}</strong>
-                <p>{step.detail}</p>
-              </div>
-            </div>
-          </div>
-        </article>
+        <ReleaseTimeline />
         <article className="work-process-card">
           <Photo name="verify" />
           <div className="work-process-content">

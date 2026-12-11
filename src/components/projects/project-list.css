@@ -13,14 +13,15 @@
   letter-spacing:-.032em;
 }
 #root .text-projects-list {
+  display:grid;
+  gap:clamp(1.55rem,5vw,2.35rem);
   list-style:none;
   padding:0;
-  margin:0;
+  margin:.95rem 0 0;
 }
 #root .text-projects .text-project {
   list-style:none;
-  border-block-end:1px solid #322e35;
-  padding-block:clamp(.95rem,3.7vw,1.3rem);
+  padding:0;
 }
 #root .text-projects .text-project h3 {
   margin:0;
