@@ -1,15 +1,34 @@
 import type { ProjectNote } from "@/data/projectNotes";
 
 export function ProjectStudy({ project }: { project: ProjectNote }) {
+  const evidence = project.source;
   return (
-    <main className="content-page">
-      <nav aria-label="Breadcrumb"><a href="/#projects">Projects</a></nav>
-      <h1>{project.name}</h1>
-      <p>{project.summary}</p>
-      <h2>The problem</h2><p>{project.problem}</p>
-      <h2>How it works</h2><p>{project.process}</p>
-      <h2>The result</h2><p>{project.result}</p>
-      <a href={project.repository}>Source code on GitHub</a>
+    <main className="content-page project-study">
+      <nav className="content-breadcrumb" aria-label="Breadcrumb"><a href="/#projects">Projects</a></nav>
+      <header>
+        <h1>{project.name}</h1>
+        <p>{project.summary}</p>
+      </header>
+      <article>
+        <h2>The problem</h2><p>{project.problem}</p>
+        <h2>How it works</h2><p>{project.process}</p>
+        <ol className="project-flow" aria-label="Project workflow">
+          {project.flow.map((step) => <li key={step.label}><strong>{step.label}</strong><span>{step.detail}</span></li>)}
+        </ol>
+        <h2>Verification</h2><p>{project.verification}</p>
+        {evidence && (
+          <>
+            <p>Reviewed commit: <a href={`${project.repository}/commit/${evidence.commit}`}><code>{evidence.commit.slice(0, 7)}</code></a>
+              {evidence.check && <> · <a href={evidence.check}>GitHub Actions result</a></>}
+            </p>
+            <ul className="project-source-files" aria-label="Reviewed files">
+              {evidence.files.map((path) => <li key={path}><a href={`${project.repository}/blob/${evidence.commit}/${path}`}><code>{path}</code></a></li>)}
+            </ul>
+          </>
+        )}
+        <h2>Conclusion</h2><p>{project.result}</p>
+        {evidence && <a href={project.repository}>Source code on GitHub</a>}
+      </article>
     </main>
   );
 }

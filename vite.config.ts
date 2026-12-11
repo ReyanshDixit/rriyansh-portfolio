@@ -18,8 +18,12 @@ const escapeXml = (value: string) => escapeHtml(value);
 function staticBody(path: string) {
   const homeLink = '<nav aria-label="Breadcrumb"><a href="/">Portfolio</a></nav>';
   const note = projectNotes.find(project => path === `/projects/${project.slug}`);
-  if (note) return `<main>${homeLink}<article><h1>${escapeHtml(note.name)}</h1><p>${escapeHtml(note.summary)}</p><h2>The problem</h2><p>${escapeHtml(note.problem)}</p><h2>How it works</h2><p>${escapeHtml(note.process)}</p><h2>The result</h2><p>${escapeHtml(note.result)}</p><a href="${note.repository}">Source code on GitHub</a></article></main>`;
-  const projectList = projectNotes.map(item => `<li><a href="/projects/${item.slug}">${escapeHtml(item.name)}</a></li>`).join("");
+  if (note) {
+    const flow = note.flow.map(step => `<li><strong>${escapeHtml(step.label)}</strong> <span>${escapeHtml(step.detail)}</span></li>`).join('');
+    const evidence = note.source ? `<p>Reviewed commit: <a href="${escapeHtml(note.repository)}/commit/${escapeHtml(note.source.commit)}">${escapeHtml(note.source.commit.slice(0, 7))}</a></p>` : '';
+    return `<main>${homeLink}<article><h1>${escapeHtml(note.name)}</h1><p>${escapeHtml(note.summary)}</p><h2>The problem</h2><p>${escapeHtml(note.problem)}</p><h2>How it works</h2><p>${escapeHtml(note.process)}</p><ol>${flow}</ol><h2>Verification</h2><p>${escapeHtml(note.verification)}</p>${evidence}<h2>Conclusion</h2><p>${escapeHtml(note.result)}</p></article></main>`;
+  }
+  const projectList = projectNotes.map(item => `<li><a href="/projects/${item.slug}">${escapeHtml(item.name)}</a><p>${escapeHtml(item.summary)}</p></li>`).join("");
   const caseStudy = caseStudies.find((item) => path === `/projects/${item.slug}` && item.publishPermission);
   if (caseStudy) return `<main>${homeLink}<article><h1>${escapeHtml(caseStudy.client || caseStudy.role)}</h1><section class="answer-first"><p>${escapeHtml([caseStudy.problem, caseStudy.architecture, caseStudy.outcome].filter(Boolean).join(' ').split(/\s+/).slice(0,60).join(' '))}</p></section><h2>Problem</h2><p>${escapeHtml(caseStudy.problem)}</p><h2>Architecture</h2><p>${escapeHtml(caseStudy.architecture)}</p><h2>Measurable Outcome</h2><p>${caseStudy.outcome && caseStudy.evidenceUrl ? escapeHtml(caseStudy.outcome) : 'Awaiting evidence'}</p></article></main>`;
   if (path === '/services') return `<main>${homeLink}<h1>Services</h1>${services.length ? `<ul>${services.map((item)=>`<li><a href="/services/${item.slug}">${escapeHtml(item.name)}</a></li>`).join('')}</ul>` : '<p>Service details are awaiting approved content.</p>'}</main>`;

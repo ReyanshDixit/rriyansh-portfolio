@@ -90,7 +90,7 @@ function ProjectPreviewDialog({
           <button type="button" aria-label="Close preview" onClick={() => dialog.current?.close()}>×</button>
         </div>
         <WorkflowPreview animation={animation} />
-        <a href={`/projects/${project.slug}`}>View Case Study</a>
+        <a className="project-study-link" href={`/projects/${project.slug}`}>View Case Study</a>
       </div>
     </dialog>
   );
@@ -107,13 +107,17 @@ export function Projects({ title = "Projects" }: { title?: string }) {
           <li className="text-project" key={project.slug}>
             <h3>{project.name}</h3>
             <p>{project.summary}</p>
-            {animations[project.slug] ? (
-              <button type="button" className="text-project-button" aria-haspopup="dialog"
-                aria-label={`View Preview: ${project.name}`}
-                onClick={(event) => { trigger.current = event.currentTarget; setActive(project); }}>
-                View Preview
-              </button>
-            ) : <a className="text-project-button" href={`/projects/${project.slug}`}>View Case Study</a>}
+            <div className="text-project-actions">
+              {animations[project.slug] && (
+                <button type="button" className="text-project-button" aria-haspopup="dialog"
+                  aria-label={`View Preview: ${project.name}`}
+                  onClick={(event) => { trigger.current = event.currentTarget; setActive(project); }}>
+                  View Preview
+                </button>
+              )}
+              <a className="project-study-link" href={`/projects/${project.slug}`}
+                aria-label={`View Case Study: ${project.name}`}>View Case Study</a>
+            </div>
           </li>
         ))}
       </ul>
