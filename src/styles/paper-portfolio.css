@@ -1,26 +1,35 @@
 /* The same paper extends behind safe areas, the sticky stage and the footer. */
 :root { --paper-gutter:max(12px,env(safe-area-inset-left)); --paper-body:var(--font-body); }
-#root .paper-intro {
-  padding:calc(env(safe-area-inset-top) + clamp(24px, 5svh, 56px)) max(12px,env(safe-area-inset-right)) 2.5rem var(--paper-gutter);
-  text-align:left;
+#root :is(.paper-intro, .prerender-grid.paper-intro) {
+  box-sizing:border-box;
+  inline-size:100%;
+  margin:0;
+  display:grid;
+  justify-items:center;
+  align-content:start;
+  row-gap:0;
+  padding-block:calc(env(safe-area-inset-top) + clamp(3.4rem, 12svh, 8.5rem)) clamp(3.5rem, 9svh, 7rem);
+  padding-inline:max(1rem,env(safe-area-inset-left),env(safe-area-inset-right));
+  text-align:center;
 }
 #root .paper-intro h1 {
-  max-inline-size: min(70vw, 32ch);
-  margin: 0;
-  font: 600 clamp(1.65rem, 4vw, 2rem)/1.12 var(--font-display);
-  letter-spacing: var(--portfolio-heading-tracking);
-  word-spacing: normal;
+  max-inline-size:min(100%, 26ch);
+  margin:0;
+  color:var(--theme-strong);
+  font:700 clamp(2.1rem, 5.6vw + 1rem, 5.15rem)/1.08 var(--font-display);
+  letter-spacing:-.045em;
+  word-spacing:normal;
+  text-wrap:balance;
 }
-#root .paper-intro p {
-  font: 500 clamp(1rem, 2.1vw, 1.25rem)/1.47 var(--paper-body);
-  letter-spacing: var(--portfolio-tracking);
-  word-spacing: normal;
-  color: var(--theme-strong);
+#root :is(#home, .prerender-grid).paper-intro p {
+  max-inline-size:min(100%, 46ch);
+  margin:clamp(.8rem, 2vw, 1.4rem) 0 0;
+  color:var(--theme-copy);
+  font:400 clamp(1.05rem, 1.55vw, 1.4rem)/1.5 var(--paper-body);
+  letter-spacing:-.014em;
+  text-wrap:pretty;
 }
-#root .paper-intro p { margin: .7em 0 0; max-inline-size: min(64vw, 55ch); }
-@media (max-width: 640px) {
-  #root .paper-intro :is(h1, p) { max-inline-size: 100%; }
-}
+#root .paper-intro nav { margin-top:1rem; }
 .paper-projects { position:relative; }
 .paper-pin { padding:0 var(--paper-gutter); }
 .paper-slide { width:min(100%,71rem); margin:auto; padding-block:clamp(8px,2svh,20px); }
@@ -30,7 +39,8 @@
 .project-showcase {
   margin-top:clamp(8px,2svh,22px);
   padding:clamp(18px,3.5svh,42px) clamp(12px,3vw,46px);
-  background:#fff;
+  background:linear-gradient(155deg, #101e38, var(--theme-panel) 57%);
+  border:1px solid var(--theme-border);
   border-radius:clamp(20px,3vw,40px);
   overflow:hidden;
 }
@@ -38,12 +48,13 @@
 
 #root .paper-caption h2 { margin:0 auto; text-align:center; font:540 clamp(20px,2vw,30px)/1.25 var(--font-display); letter-spacing:var(--portfolio-heading-tracking); }
 #root .paper-caption p { margin:.4em auto 0; max-width:52ch; text-align:center; font:400 1rem/1.47 var(--paper-body); }
-#root .paper-caption a { display:inline-flex; align-items:center; gap:.4em; min-height:36px; text-decoration:none; color:var(--theme-strong); font:500 1rem/1.25 var(--paper-body); }
+#root .paper-caption a { display:inline-flex; align-items:center; gap:.4em; min-height:36px; text-decoration:none; color:var(--theme-accent); font:500 1rem/1.25 var(--paper-body); }
 .paper-slide .demo-frame {
   width:min(100%,60rem); margin:clamp(10px,2svh,24px) auto 0; border:0; border-radius:clamp(12px,1.6vw,22px); box-shadow:none;
   overflow:hidden; background:transparent; aspect-ratio:16/9;
 }
-#root .paper-slide .demo-frame { background:transparent; }
+#root .paper-slide .demo-frame { background:#070f1f; }
+#root .paper-slide .demo-frame > img { background:#f5f8ff; border-radius:1.1rem; padding:.7rem; }
 .paper-projects[data-pinned="true"] { height:var(--story-travel); }
 .paper-projects[data-pinned="true"] .paper-pin {
   position:sticky; top:0; height:100svh; display:grid; align-items:center; padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom);
@@ -93,7 +104,8 @@
 
 body:has(.paper-projects) { overflow-x:clip; }
 #root main.legal-sheet h2 { margin:1rem 0 .25rem; }
-#root .paper-footer nav a { color:var(--theme-strong); }
+#root .paper-footer nav a { color:var(--theme-accent); }
+#root .paper-footer small { color:var(--theme-muted); }
 
 #root .paper-about, #root .paper-footer { border:0; }
 

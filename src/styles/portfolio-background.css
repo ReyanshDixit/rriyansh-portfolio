@@ -1,17 +1,54 @@
-/* Shared paper background and ink colors. */
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+:root {
+  --font-body: "DM Sans", "Google Sans", sans-serif;
+  --font-display: "Google Sans", "DM Sans", sans-serif;
+  --font-ui: var(--font-body);
+  --ink-bright: #f5f8ff;
+  --ink-deep: #05080f;
+  /* RGB channels for Tailwind opacity modifiers. */
+  --blue-300: 151 196 255;
+  --blue-400: 119 184 255;
+  --blue-600: 74 138 246;
+  --blue-700: 39 94 196;
+  --blue-900: 21 45 94;
+  --blue-950: 11 24 50;
+  --bg: 5 8 15;
+  --bg-elevated: 13 21 38;
+  --bg-card: 12 19 34;
+  --border: 40 58 86;
+  --border-light: 57 81 116;
+  --text-primary: 245 248 255;
+  --text-secondary: 207 221 245;
+  --text-muted: 162 181 213;
+  --accent: 140 191 255;
+  --accent-dark: 97 165 255;
+  --accent-glow: 28 72 145;
+  --text-inverse: 5 8 15;
+}
+
+/* One black-and-blue canvas behind every portfolio route and safe area. */
 html:has(#root) {
-  --theme-deep: #222220;
-  --theme-electric: #292927;
-  --theme-white: #ffffff;
-  --theme-surface: #efeee9;
-  --theme-strong: #242422;
-  --theme-copy: #302f2d;
-  --theme-muted: #55544f;
-  --theme-accent: #292927;
-  --theme-border: #bdbbb5;
-  --theme-control-border: #71706b;
-  --theme-focus: #41413d;
-  background: var(--theme-white);
+  --theme-canvas: #05080f;
+  --theme-deep: #173b89;
+  --theme-electric: #224eb0;
+  --theme-white: #f5f8ff;
+  --theme-panel: #0d1526;
+  --theme-surface: #12223e;
+  --theme-strong: #f5f8ff;
+  --theme-copy: #cfdcf2;
+  --theme-muted: #a7bbdc;
+  --theme-accent: #8cbfff;
+  --theme-border: #263c60;
+  --theme-control-border: #537caf;
+  --theme-focus: #82c2ff;
+  background: var(--theme-canvas);
 }
 
 
@@ -38,23 +75,23 @@ body:has(#root)::before { display: none; }
 #root .editorial-dot { background: var(--theme-electric); }
 #root .content-page .content-kicker { color: var(--theme-accent) !important; }
 #root :is(.content-page a, .legal-sheet a, .compact-footer nav a, a.block.underline) { color: var(--theme-accent); }
-#root :is(.content-page a, .legal-sheet a, .compact-footer nav a):hover { color: var(--theme-deep); }
+#root :is(.content-page a, .legal-sheet a, .compact-footer nav a):hover { color: var(--theme-white); }
 #root :is(.content-index article, .related-insights, .answer-first) { border-color: var(--theme-border); }
 
 /* Keep project artwork and service logos intact; recolor their surrounding UI. */
 #root :is(.demo-frame, .work-art) {
-  background: var(--theme-white);
+  background: var(--theme-panel);
 }
 #root .work-art svg { color: var(--theme-accent); }
-#root .social-strip a { background: var(--theme-white); color: var(--theme-deep); }
+#root .social-strip a { background: var(--theme-panel); color: var(--theme-deep); }
 #root .social-strip a:hover { background: var(--theme-surface); }
 #root .skill-use-row { border-color: var(--theme-border); }
-#root .skill-use-row.is-active { border-color: var(--theme-electric); background: var(--theme-surface); box-shadow: 0 0 0 2px #22222020; }
+#root .skill-use-row.is-active { border-color: var(--theme-electric); background: var(--theme-surface); box-shadow: 0 0 0 2px #558dfc32; }
 #root :is(.skills-catalog .skill-use-logo, .cert-row > img) { background: #fff; border-radius: 6px; padding: 3px; }
 
 #root :is(.demo-actions a, .demo-actions button, .sky-projects dialog button, .cert-row a) {
   border: 1px solid var(--theme-control-border);
-  background: var(--theme-white);
+  background: var(--theme-panel);
   color: var(--theme-accent);
   box-shadow: none;
 }
@@ -70,19 +107,39 @@ body:has(#root)::before { display: none; }
   background: var(--theme-deep);
   color: var(--theme-white);
 }
-#root .sky-projects dialog { background: var(--theme-white); border: 1px solid var(--theme-border); color: var(--theme-strong); }
-#root .sky-projects dialog::backdrop { background: #222220a6; }
+#root .sky-projects dialog { background: var(--theme-panel); border: 1px solid var(--theme-border); color: var(--theme-strong); }
+#root .sky-projects dialog::backdrop { background: #02050cbb; }
 #root .sky-projects dialog li { background: var(--theme-surface); color: var(--theme-copy); }
-#root .estimator input { background: var(--theme-white); border-color: var(--theme-control-border); color: var(--theme-strong); }
+#root .estimator input { background: var(--theme-panel); border-color: var(--theme-control-border); color: var(--theme-strong); }
 #root .estimator output { background: var(--theme-surface); border: 1px solid var(--theme-border); color: var(--theme-strong); }
-#root :is(.consent-banner, .consent-manager) { background: var(--theme-white); color: var(--theme-strong); border-color: var(--theme-border); }
+#root :is(.consent-banner, .consent-manager) { background: var(--theme-panel); color: var(--theme-strong); border-color: var(--theme-border); }
 #root .consent-banner p { color: var(--theme-copy); }
 #root .consent-preferences { border-color: var(--theme-border); }
 #root .consent-actions :is(button:not(:first-of-type), a) { background: var(--theme-surface); color: var(--theme-accent); }
 #root :is(a, button, input, select, summary):focus-visible { outline: 2px solid var(--theme-focus); outline-offset: 3px; }
-#root ::selection { background: #e1e0da; color: #242422; }
+#root ::selection { background: #224f9e; color: var(--theme-white); }
 
 html:has(#root), body:has(#root), #root {
-  min-height:100%; background:var(--theme-white); color:var(--theme-strong); color-scheme:light;
+  min-height:100%; color:var(--theme-strong); color-scheme:dark;
 }
+html:has(#root) { background:var(--theme-canvas); }
+body:has(#root) {
+  background:
+    radial-gradient(ellipse min(52rem, 90vw) 28rem at 50% 2rem, #173f854f 0%, #0d204949 52%, transparent 100%),
+    var(--theme-canvas);
+}
+#root { background:transparent; }
+#root a { text-decoration-color: #557dbc; }
+#root :is(.content-breadcrumb, .editorial-index, .skill-use-row .skill-use-desc) { color:var(--theme-muted); }
+#root .content-page :is(.content-index article, .related-insights, .answer-first) { background:var(--theme-panel); }
+#root .brand-mark { display:block; }
+#root .social-strip a { background:var(--theme-white); }
+#root .social-strip a:hover { background:#c5dfff; }
+#root .consent-actions button:not(:first-of-type) { border-color:var(--theme-control-border); }
 body:has(#root)::after { content:none; }
+
+#root :is(.credential-copy p, .legal-doc-article section p) { color:var(--theme-copy); }
+#root :is(.credential-line, .skills-catalog-lead, .skills-catalog-body, .legal-doc) { color:var(--theme-strong); }
+#root :is(.legal-doc, .project-page-shell) { background:var(--theme-canvas); color:var(--theme-strong); }
+#root :is(.legal-doc-bar, .legal-doc-toc, .project-page-nav) { background:var(--theme-panel); border-color:var(--theme-border); }
+#root :is(.content-page, .legal-sheet) :is(code, pre) { font-family:var(--font-body); }
