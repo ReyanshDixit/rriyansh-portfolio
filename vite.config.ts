@@ -1,3 +1,4 @@
+import { PERSONAL } from './src/lib/constants';
 import { landingIntro, profile } from './src/data/profile';
 import { projectNotes } from "./src/data/projectNotes";
 import { defineConfig, type Plugin } from 'vite';
@@ -26,7 +27,7 @@ function staticBody(path: string) {
   if (service) return `<main>${homeLink}<article><h1>${escapeHtml(service.name)}</h1><section class="answer-first"><p>${escapeHtml(service.shortDescription)}</p></section><p>${service.priceFrom === null ? 'Contact for quote' : `From ${service.priceFrom}`}</p><h2>Deliverables</h2><ul>${service.deliverables.map((item)=>`<li>${escapeHtml(item)}</li>`).join('')}</ul></article></main>`;
   const dataInsight = insights.find((item)=>path===`/insights/${item.pillar}/${item.slug}`);
   if (dataInsight) return `<main>${homeLink}<article><h1>${escapeHtml(dataInsight.title)}</h1><p>By ${escapeHtml(dataInsight.author)} · Published ${escapeHtml(dataInsight.publishedAt)} · Updated ${escapeHtml(dataInsight.updatedAt)}</p><section class="answer-first"><p>${escapeHtml(dataInsight.summary)}</p></section><p>${escapeHtml(dataInsight.body)}</p></article><p><a href="/insights/${dataInsight.pillar}">Parent pillar</a></p></main>`;
-  if (path === '/') return `<main><section id="home" class="paper-intro" aria-labelledby="intro-title"><div id="about" class="paper-intro-layout"><img class="paper-intro-portrait" src="${escapeHtml(profile.portraitFile)}" alt="${escapeHtml(profile.publicName)}" width="280" height="280" fetchpriority="high"><div class="paper-intro-copy"><h1 id="intro-title">${escapeHtml(landingIntro.title)}</h1><p>${escapeHtml(landingIntro.bio)}</p></div></div></section><nav class="prerender-home-links" aria-label="Main navigation"><a href="/projects">Projects</a> · <a href="/contact">Connect with me</a></nav><ul>${projectList}</ul></main>`;
+  if (path === '/') return `<main><section id="home" class="intro-editorial" aria-labelledby="intro-title"><div id="about" class="intro-editorial-column"><div class="intro-editorial-identity"><img class="intro-editorial-portrait" src="${escapeHtml(profile.portraitFile)}" alt="${escapeHtml(profile.publicName)}" width="76" height="76" fetchpriority="high"><div class="intro-editorial-heading"><p class="intro-editorial-eyebrow">${escapeHtml(landingIntro.eyebrow)}</p><h1 id="intro-title">${escapeHtml(profile.publicName)}</h1></div></div><p class="intro-editorial-lead">${escapeHtml(landingIntro.lead)}</p><div class="intro-editorial-actions"><a class="intro-editorial-action" href="mailto:${escapeHtml(PERSONAL.email)}">Email Me</a></div><div class="intro-editorial-body"><p>${escapeHtml(landingIntro.bio)}</p></div></div></section><nav class="prerender-home-links" aria-label="Main navigation"><a href="/projects">Projects</a> · <a href="/contact">Connect with me</a></nav><ul>${projectList}</ul></main>`;
   if (path === '/skills') return `<main>${homeLink}<h1>Technical skills</h1><p>Tools used to build websites, AI agents, retrieval systems, and automation.</p>${skillCategories.map((group) => `<section><h2>${escapeHtml(group.title)}</h2><ul>${group.skills.map((skill) => `<li><strong>${escapeHtml(skill.name)}</strong> — ${escapeHtml(skill.description)}</li>`).join('')}</ul></section>`).join('')}</main>`;
   if (path === '/projects') return `<main>${homeLink}<h1>Projects</h1><ul>${projectList}</ul></main>`;
   if (path === '/certificates') return `<main>${homeLink}<h1>Certificates</h1><ul><li>Introduction of LLMs — Google</li><li>RAG and Agentic AI — IBM</li><li>Machine Learning Operations — Duke University</li><li>Python Programming — Udemy</li><li>Claude with the Anthropic API — Anthropic</li></ul></main>`;
@@ -53,7 +54,11 @@ function routePages(): Plugin {
         const { path, title: name, description } = route;
         const url = canonicalUrl(path);
         const jsonLd = JSON.stringify(schemaForRoute(route)).replace(/</g, '\\u003c');
-        const html = home
+        const source = path === '/' ? home : home
+          .replace('name="theme-color" content="#121214"', 'name="theme-color" content="#191919"')
+          .replace('background-color: #121214;', 'background-color: #191919;')
+          .replace('/fonts/inter-latin.woff2', '/fonts/google-sans-latin.woff2');
+        const html = source
           .replace('<html lang="en-IN">', '<html lang="en-IN">')
           .replace(/<title>.*?<\/title>/, `<title>${name}</title>`)
           .replace(/((?:name|property)="(?:og:title|twitter:title)" content=")[^"]*/g, '$1' + name)

@@ -2,6 +2,7 @@ export interface Profile { publicName:string; alternateName:string; preferredRol
 export const profile: Profile = { publicName:'Reyansh Dixit', alternateName:'Reyansh', preferredRole:'', bio:'', founderOf:'', education:'', publicProfileUrls:[], portraitFile:'/media/reyansh-portrait.webp', approvedByline:false };
 
 export const landingIntro = {
-  title: "I’m Reyansh Dixit",
-  bio: "I’m an AI engineer and full-stack developer in Faridabad, Haryana. I build websites, automation tools, and AI assistants for documents.",
+  eyebrow: "Introduction",
+  lead: "I’m an AI engineer and full-stack developer in Faridabad, Haryana.",
+  bio: "I build websites, automation tools, and AI assistants for documents.",
 };
