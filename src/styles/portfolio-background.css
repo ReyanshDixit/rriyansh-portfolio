@@ -141,7 +141,17 @@ body:has(#root) { background:var(--theme-canvas); }
 #root .social-strip a { background:var(--theme-white); }
 #root .social-strip a:hover { background:#c5dfff; }
 #root .consent-actions button:not(:first-of-type) { border-color:var(--theme-control-border); }
-body:has(#root)::after { content:none; }
+/* A solid edge lets Safari tint its browser-owned chrome without sampling the texture. */
+body:has(#root)::after {
+  content:"";
+  position:fixed;
+  inset:auto 0 0;
+  block-size:env(safe-area-inset-bottom, 0px);
+  background-color:var(--theme-canvas);
+  pointer-events:none;
+  z-index:31;
+}
+body:has(#root) { padding-bottom:env(safe-area-inset-bottom, 0px); }
 
 #root :is(.credential-copy p, .legal-doc-article section p) { color:var(--theme-copy); }
 #root :is(.credential-line, .skills-catalog-lead, .skills-catalog-body, .legal-doc) { color:var(--theme-strong); }

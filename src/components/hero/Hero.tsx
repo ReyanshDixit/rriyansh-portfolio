@@ -1,4 +1,5 @@
 import { landingIntro, profile } from "@/data/profile";
+import { BlurReveal } from "./BlurReveal";
 import "./landing.css";
 import "./scroll-intro.css";
 
@@ -17,7 +18,7 @@ export function Hero() {
           />
         )}
         <div className="paper-intro-copy">
-          <h1 id="intro-title">{landingIntro.title}</h1>
+          <h1 id="intro-title"><BlurReveal>{landingIntro.title}</BlurReveal></h1>
           <p>{landingIntro.bio}</p>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Hero } from "@/components/hero/Hero";
+import { SocialDock } from "@/components/hero/SocialDock";
 import { Certificates } from "@/components/certificates/Certificates";
 import { projectNotes } from "@/data/projectNotes";
 import { ProjectStudy } from "@/components/projects/ProjectStudy";
@@ -79,6 +80,7 @@ function Portfolio() {
         <main><h1 className="sr-only">Projects</h1><Projects /><a className="portfolio-back block underline" href="/">Back to portfolio</a></main>
       ) : (
         <>
+          <SocialDock />
           <main>
             <Hero />
             <Projects />
