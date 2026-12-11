@@ -58,6 +58,21 @@
   #root .paper-intro { min-block-size:auto; }
   .paper-intro-portrait { max-inline-size:30svh; }
 }
+/* Keep the introduction above the fixed privacy banner on short phones. */
+@media (max-width:480px) and (max-height:660px) {
+  #root:has(.consent-banner) .paper-intro {
+    place-items:start center;
+    padding-block:max(1.2rem,env(safe-area-inset-top)) 1.3rem;
+  }
+  #root:has(.consent-banner) .paper-intro-layout { gap:.8rem; }
+  #root:has(.consent-banner) .paper-intro-portrait { inline-size:clamp(5rem,27vw,6.25rem); }
+  #root:has(.consent-banner) .paper-intro h1 { font-size:clamp(1.55rem,7.6vw,2rem); }
+  #root:has(.consent-banner) #about.paper-intro-layout p {
+    font-size:.9375rem;
+    line-height:1.44;
+    margin-block-start:.6rem;
+  }
+}
 .prerender-home-links { text-align:center; margin-block:1rem 2rem; }
 .paper-projects { position:relative; }
 .paper-pin { padding:0 var(--paper-gutter); }
