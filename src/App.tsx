@@ -87,7 +87,7 @@ function Portfolio() {
               <h2>Who I Am</h2>
               <div className="paper-bio">
                 {profile.portraitFile && <img src={profile.portraitFile} alt="Reyansh Dixit" width="160" height="160" />}
-                <p>I’m Reyansh Dixit, an AI engineer and full-stack developer based in Faridabad, Haryana. I build websites, automation tools and AI assistants that help people find and use information in their documents.</p>
+                <p>“I’m Reyansh Dixit, an AI engineer and full-stack developer in Faridabad, Haryana. I build websites, automation tools, and AI assistants for documents.”</p>
               </div>
             </section>
             <Contact />
