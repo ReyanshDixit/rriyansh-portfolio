@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useState, type KeyboardEvent } from "react";
 import { landingIntro } from "@/data/profile";
 import { PERSONAL } from "@/lib/constants";
 import "./landing.css";
@@ -10,7 +10,29 @@ function closeOnEscape(event: KeyboardEvent<HTMLDetailsElement>) {
   event.currentTarget.querySelector("summary")?.focus();
 }
 
+const profileActions = [
+  { label: "Copy GitHub", url: PERSONAL.github, kind: "copy" },
+  { label: "Copy LinkedIn", url: PERSONAL.linkedin, kind: "copy" },
+  { label: "Open LinkedIn", url: PERSONAL.linkedin, kind: "open" },
+  { label: "Open GitHub", url: PERSONAL.github, kind: "open" },
+] as const;
+
 export function Hero() {
+  const [active, setActive] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const current = profileActions[active];
+
+  useEffect(() => {
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    const id = window.setInterval(() => {
+      if (!preference.matches && !document.hidden && !hovered && !focused && !menuOpen) {
+        setActive(previous => (previous + 1) % profileActions.length);
+      }
+    }, 3000);
+    return () => window.clearInterval(id);
+  }, [hovered, focused, menuOpen]);
   const [message, setMessage] = useState("");
   const [fallback, setFallback] = useState("");
   async function copy(value: string, success: string) {
@@ -30,25 +52,38 @@ export function Hero() {
         <h1 id="intro-title">Introduction</h1>
         <p className="intro-editorial-lead">{landingIntro.lead}</p>
         <div className="intro-editorial-actions">
-          <div className="intro-copy-control">
-            <button type="button" className="intro-editorial-action" onClick={() =>
-              void copy(`Introduction\n\n${landingIntro.lead}\n\n${landingIntro.bio}`, "Page copied")}>
-              <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M7 4H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-2M8 3h4v3H8z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
-              </svg>
-              Copy page
-            </button>
-            <details className="intro-doc-menu" onKeyDown={closeOnEscape} onClick={(event) => {
-              if ((event.target as Element).closest("button")) event.currentTarget.open = false;
-            }}>
-              <summary className="intro-copy-more" aria-label="More copy options">
+          <div className="intro-copy-control intro-profile-control"
+            onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}
+            onPointerLeave={() => setHovered(false)}
+            onFocus={() => setFocused(true)}
+            onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
+            {current.kind === "copy" ? (
+              <button type="button" className="intro-editorial-action intro-profile-primary"
+                onClick={() => void copy(current.url, `${current.label.slice(5)} link copied`)}>
+                <span key={current.label} className="intro-profile-label">{current.label}</span>
+              </button>
+            ) : (
+              <a className="intro-editorial-action intro-profile-primary" href={current.url} target="_blank" rel="noopener noreferrer">
+                <span key={current.label} className="intro-profile-label">{current.label}</span>
+              </a>
+            )}
+            <details className="intro-doc-menu" onKeyDown={closeOnEscape}
+              onToggle={(event) => setMenuOpen(event.currentTarget.open)}
+              onClick={(event) => {
+                if ((event.target as Element).closest("a,button")) event.currentTarget.open = false;
+              }}>
+              <summary className="intro-copy-more" aria-label="More profile actions">
                 <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </summary>
               <div className="intro-doc-popover">
-                <button type="button" onClick={() => void copy(window.location.origin + "/", "Page link copied")}>Copy page link</button>
-                <button type="button" onClick={() => void copy(PERSONAL.email, "Email copied")}>Copy email</button>
+                {profileActions.map((action) => action.kind === "copy" ? (
+                  <button key={action.label} type="button" onClick={() =>
+                    void copy(action.url, `${action.label.slice(5)} link copied`)}>{action.label}</button>
+                ) : (
+                  <a key={action.label} href={action.url} target="_blank" rel="noopener noreferrer">{action.label}</a>
+                ))}
               </div>
             </details>
           </div>
