@@ -165,7 +165,7 @@ body:has(#root .intro-editorial)::before { display: none; }
   text-wrap:pretty;
 }
 
-/* Use the same text column and matte controls for the project presentation. */
+/* Keep the rotating profile action the same width in every state. */
 #root .intro-editorial .intro-profile-primary {
   inline-size: 9rem;
   white-space: nowrap;
@@ -177,30 +177,3 @@ body:has(#root .intro-editorial)::before { display: none; }
   from { opacity:0; transform:translateY(3px); }
   to { opacity:1; transform:none; }
 }
-#root:has(.intro-editorial) .working-projects {
-  --project-gutter: max(24px, env(safe-area-inset-left), env(safe-area-inset-right));
-  inline-size: min(calc(100% - 2 * var(--project-gutter)), 680px);
-  padding-inline: 0;
-}
-#root:has(.intro-editorial) #working-projects-title {
-  color:#e9e5eb;
-  font:550 clamp(1.3rem,4.5vw,1.9rem)/1.2 var(--intro-font);
-  letter-spacing:-.032em;
-  text-align:start;
-}
-#root:has(.intro-editorial) .working-project-grid { max-inline-size: none; }
-#root:has(.intro-editorial) .project-morph {
-  background:#1a171c;
-  border-radius:12px;
-  box-shadow:0 0 0 1px #342f38;
-}
-#root:has(.intro-editorial) .pm-frame { background:radial-gradient(ellipse at 50% 45%,#302c34,#18161a 65%,#141216); }
-#root:has(.intro-editorial) .pm-live-title .pm-ink-dark { color:#e9e5eb; }
-#root:has(.intro-editorial) .working-project-grid .pm-action { border-radius:7px; }
-#root:has(.intro-editorial) .pm-action .pm-ink-light,
-#root:has(.intro-editorial) .pm-action .pm-ink-dark {
-  color:#e0dce3;
-  background:#251f28;
-  box-shadow:inset 0 0 0 1px #3a333e;
-}
-#root:has(.intro-editorial) .working-preview { background:#18161a; border-color:#37323b; }
