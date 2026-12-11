@@ -45,52 +45,66 @@ function Photo({ name }: { name: string }) {
 const releaseSteps = workCopy.build.steps;
 const releaseStepMs = 2400;
 
-function ReleaseTimeline() {
+function useCardLoop(count: number, interval: number) {
   const card = useRef<HTMLElement>(null);
   const [stage, setStage] = useState(0);
   const [visible, setVisible] = useState(false);
   const [reduced, setReduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const [paused, setPaused] = useState(false);
-  const playing = visible && !paused && !reduced;
+  const [pageVisible, setPageVisible] = useState(() => !document.hidden);
+  const [keyboardActive, setKeyboardActive] = useState(false);
+  const playing = visible && pageVisible && !keyboardActive && !reduced;
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const updateMotion = () => setReduced(motion.matches);
+    const updatePage = () => setPageVisible(!document.hidden);
     motion.addEventListener("change", updateMotion);
+    document.addEventListener("visibilitychange", updatePage);
     const node = card.current;
     let observer: IntersectionObserver | undefined;
     if (node && "IntersectionObserver" in window) {
-      observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.35 });
+      observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting && entry.intersectionRatio >= 0.35), { threshold: 0.35 });
       observer.observe(node);
     } else {
       setVisible(true);
     }
     return () => {
       motion.removeEventListener("change", updateMotion);
+      document.removeEventListener("visibilitychange", updatePage);
       observer?.disconnect();
     };
   }, []);
 
   useEffect(() => {
     if (!playing) return;
-    const transition = window.setTimeout(() => setStage((stage + 1) % releaseSteps.length), releaseStepMs);
+    const transition = window.setTimeout(() => setStage((stage + 1) % count), interval);
     return () => window.clearTimeout(transition);
-  }, [playing, stage]);
+  }, [playing, stage, count, interval]);
 
-  function selectStep(index: number) {
-    setPaused(true);
-    setStage(index);
-  }
+  return {
+    stage, setStage, playing,
+    handlers: {
+      ref: card,
+      onFocus: (event: React.FocusEvent<HTMLElement>) => setKeyboardActive(event.target.matches(":focus-visible")),
+      onBlur: (event: React.FocusEvent<HTMLElement>) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardActive(false);
+      },
+    },
+  };
+}
+
+function ReleaseTimeline() {
+  const { stage, setStage, playing, handlers } = useCardLoop(releaseSteps.length, releaseStepMs);
 
   return (
-    <article className="work-process-card work-release" ref={card} data-playing={playing}>
+    <article className="work-process-card work-release" {...handlers} data-playing={playing}>
       <div className="work-process-content">
         <h3>{workCopy.build.title}</h3>
         <div className="work-release-demo">
           <ol className="work-release-line" aria-label="Release workflow">
             {releaseSteps.map(({ label }, index) => (
               <li key={label} data-step={stage === index ? "active" : stage > index ? "complete" : "waiting"}>
-                <button type="button" onClick={() => selectStep(index)} aria-pressed={stage === index}>
+                <button type="button" onClick={() => setStage(index)} aria-pressed={stage === index}>
                   <span className="work-release-mark" aria-hidden="true">
                     {index <= stage ? (
                       <svg className="work-release-check" viewBox="0 0 16 16" fill="none">
@@ -103,7 +117,7 @@ function ReleaseTimeline() {
               </li>
             ))}
           </ol>
-          <div className="work-release-detail" aria-live={paused ? "polite" : "off"}>
+          <div className="work-release-detail" aria-live={playing ? "off" : "polite"}>
             {releaseSteps.map(({ label, title, detail }, index) => (
               <div key={label} aria-hidden={stage !== index} data-active={stage === index}>
                 <strong>{title}</strong>
@@ -112,12 +126,27 @@ function ReleaseTimeline() {
             ))}
           </div>
         </div>
-        {!reduced && (
-          <button className="work-release-toggle" type="button" onClick={() => setPaused(!paused)}
-            aria-label={paused ? "Play release animation" : "Pause release animation"}>
-            {paused ? "Play" : "Pause"}
-          </button>
-        )}
+      </div>
+    </article>
+  );
+}
+
+function FailureDemo() {
+  const modes = workCopy.resilience.modes;
+  const { stage: route, setStage: setRoute, playing, handlers } = useCardLoop(modes.length, 3200);
+  return (
+    <article className="work-process-card work-failure" {...handlers} data-playing={playing}>
+      <Photo name="verify" />
+      <div className="work-process-content">
+        <h3>{workCopy.resilience.title}</h3>
+        <div className="work-process-demo">
+          <ProcessMode options={modes} selected={route} select={setRoute} label="Simulated request outcome" />
+          <MotionTrace paths={routePaths} selected={route} />
+          <div className="work-process-state" role="status" aria-live={playing ? "off" : "polite"}>
+            <strong>{modes[route].title}</strong>
+            <p>{modes[route].detail}</p>
+          </div>
+        </div>
       </div>
     </article>
   );
@@ -125,8 +154,6 @@ function ReleaseTimeline() {
 
 export function Workflow() {
   const section = useRef<HTMLElement>(null);
-  const [route, setRoute] = useState(0);
-  const mode = workCopy.resilience.modes[route];
   const gradient = useId();
 
   useEffect(() => {
@@ -184,20 +211,7 @@ export function Workflow() {
           </div>
         </article>
         <ReleaseTimeline />
-        <article className="work-process-card">
-          <Photo name="verify" />
-          <div className="work-process-content">
-            <h3>{workCopy.resilience.title}</h3>
-            <div className="work-process-demo">
-              <ProcessMode options={workCopy.resilience.modes} selected={route} select={setRoute} label="Simulated request outcome" />
-              <MotionTrace paths={routePaths} selected={route} />
-              <div className="work-process-state" role="status">
-                <strong>{mode.title}</strong>
-                <p>{mode.detail}</p>
-              </div>
-            </div>
-          </div>
-        </article>
+        <FailureDemo />
       </div>
     </section>
   );

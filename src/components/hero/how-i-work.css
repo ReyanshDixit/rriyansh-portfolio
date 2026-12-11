@@ -229,8 +229,7 @@
   0%, 18% { transform: scaleY(0); }
   92%, 100% { transform: scaleY(1); }
 }
-#root .work-release-line button,
-#root .work-release-toggle {
+#root .work-release-line button {
   display: flex;
   align-items: center;
   gap: 9px;
@@ -244,7 +243,7 @@
 }
 #root .work-release-line button { inline-size: 100%; text-align: start; }
 #root .work-release-line button[aria-pressed="true"] { color: var(--release-accent); }
-#root .work-release :is(.work-release-line button,.work-release-toggle):focus-visible {
+#root .work-release .work-release-line button:focus-visible {
   outline: 2px solid var(--release-accent);
   outline-offset: -2px;
 }
@@ -270,7 +269,6 @@
 .work-release-detail { display: grid; min-block-size: 4.25rem; }
 .work-release-detail > div { grid-area: 1 / 1; visibility: hidden; }
 .work-release-detail > div[data-active="true"] { visibility: visible; }
-#root .work-release-toggle { align-self: start; font-size: .72rem; }
 @media (prefers-reduced-motion: reduce) {
   .work-release .work-release-line li[data-step="active"]::after,
   .work-release .work-release-line li[data-step="active"] .work-release-check path { animation: none; }
