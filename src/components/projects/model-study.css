@@ -43,5 +43,37 @@ body:has(.model-study)::before { display:none; }
 .model-study :is(td,th) { text-align:start; padding:.45rem .35rem; border:1px solid #514a55; vertical-align:top; overflow-wrap:anywhere; }
 .model-study thead { background:#201c23; }
 .model-study :is(a,select):focus-visible,.model-teaser a:focus-visible { outline:2px solid #f5e4ff; outline-offset:3px; }
-.model-teaser .model-editorial-link { font-size:.84rem; margin-block-start:.65rem; }
-.model-editorial-link a { color:#d8d0db; text-decoration:underline; text-underline-offset:.2em; }
+
+.model-teaser { width:min(calc(100% - 2 * var(--model-gutter)),1140px); }
+.model-teaser-heading { max-width:680px; }
+.model-teaser ol.model-step-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));
+  gap:clamp(12px,2vw,22px);
+}
+.model-step-card {
+  display:grid;
+  grid-template-rows:auto auto 1fr;
+  min-inline-size:0;
+  padding:clamp(14px,2vw,20px);
+  border:1px solid #403943;
+  border-radius:14px;
+  background:radial-gradient(ellipse at 54% 32%,color-mix(in srgb,var(--step-accent) 10%,#19161c),#19161c 72%);
+}
+.model-step-figure { display:block; inline-size:100%; max-inline-size:420px; margin-inline:auto; height:auto; }
+.model-step-figure text { font:500 12px var(--font-ui); fill:#f0edf1; }
+.model-step-figure text.model-step-branch { fill:var(--step-accent); font-size:10.7px; }
+.model-step-flow {
+  fill:none; stroke-width:2.4; stroke-linecap:round; stroke-dasharray:18 82;
+  animation:model-diagram-progress 2.6s linear infinite;
+}
+@keyframes model-diagram-progress { from { stroke-dashoffset:100; } to { stroke-dashoffset:0; } }
+.model-study.model-study-wide { width:min(calc(100% - 2 * var(--model-gutter)),1120px); }
+.model-study-intro { max-inline-size:72ch; }
+.model-study-tools { direction:ltr; }
+.model-study-main { min-inline-size:0; }
+@media (min-width:900px) {
+  .model-study-columns { display:grid; grid-template-columns:minmax(205px,.7fr) minmax(0,2.3fr); align-items:start; gap:clamp(26px,4vw,58px); }
+  .model-study-contents { position:sticky; inset-block-start:1rem; max-block-size:calc(100dvh - 2rem); overflow:auto; }
+}
+@media (prefers-reduced-motion:reduce) { .model-step-flow { animation:none; display:none; } }

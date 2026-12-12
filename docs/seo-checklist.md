@@ -104,15 +104,15 @@ Use `npm run verify` to validate the build. For external work, obtain authorized
 | 96 | **First-Hand Experience Documentation** | Pinned original implementation and source checks; no fabricated production evidence. |
 | 97 | **Deep Niche Topical Authority** | Existing Insights clusters plus detailed specialist case study. |
 | 98 | **LocalBusiness Schema & NAP Consistency** | No invented street address or local listing; existing service area and contact retained. |
-| 99 | **Multilingual & Geo-Targeted `hreflang` Architecture** | Four self-canonical, reciprocal language variants. |
+| 99 | **Multilingual & Geo-Targeted `hreflang` Architecture** | Ten self-canonical, reciprocal language variants. |
 | 100 | **Verified User Reviews & Case Studies** | No verified reviews or production outcome supplied; no ratings published. |
-| 101 | **GA4 + Consent Mode v2 Implementation** | Blocked: needs authorized GA4 measurement ID, consent configuration and account access. |
-| 102 | **Google Tag Manager (GTM) with Server-Side Tagging** | Blocked: needs GTM account/container and approved server tagging endpoint. |
-| 103 | **Conversion & Event Tracking Setup** | Define a future conversion as case-study open, source click or contact intent; event delivery to GA4 not configured. |
-| 104 | **Google Search Console Verification & API Connection** | Blocked: requires verified Search Console property access, API authorization and reporting destination. |
+| 101 | **GA4 + Consent Mode v2 Implementation** | Consent-gated GA4/GTM integration is wired but off by default: needs the verified property, configuration and consent test. |
+| 102 | **Google Tag Manager (GTM) with Server-Side Tagging** | Client data-layer wiring is ready. Server-side GTM hosting, tag publishing and routing need account-owner approval. |
+| 103 | **Conversion & Event Tracking Setup** | Define a future conversion as case-study open, source click or contact intent; Becomes measurable after tag activation; key event configuration is still account-side. |
+| 104 | **Google Search Console Verification & API Connection** | Supports opt-in HTML verification; sitemap submission, API authorization and reporting need a verified property. |
 | 105 | **Rank Tracking & Share-of-Voice Dashboard** | Blocked: requires a query set, benchmark geography and a reporting source. |
 | 106 | **Backlink & Brand Mention Monitoring** | Blocked: requires a monitoring source and alert destination. |
-| 107 | **Log File Analysis for Bot Behaviour** | Blocked: requires access to validated Cloudflare traffic logs. |
+| 107 | **Log File Analysis for Bot Behaviour** | Optional aggregate error telemetry is wired; Workers Logs and verified crawler access data need Cloudflare dashboard setup. |
 | 108 | **Uptime & Error Monitoring** | Existing health endpoint plus a daily GitHub uptime spot check; continuous alerting needs an authorized monitor and destination. |
 | 109 | **Content-Security-Policy (CSP) Header** | Security headers handled in the Worker; enforcement depends on testing real external providers, if later added. |
 | 110 | **HSTS (HTTP Strict Transport Security)** | Worker HSTS for HTTPS responses. |

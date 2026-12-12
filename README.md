@@ -16,12 +16,13 @@ The animations are local HTML presentations, not embedded live dashboards. Examp
 
 ## Invoice model fine-tuning
 
-[Read the complete case study](https://iamreyansh.online/projects/invoice-model-fine-tuning) in English, French, Spanish, or Hinglish. It follows the invoice extraction project from schema and dataset design through LoRA training configuration, baseline comparison, GGUF export, local Ollama inference, and release gates. The project uses a pretrained Llama base; no production deployment or benchmark is claimed without evidence.
+[Read the complete case study](https://iamreyansh.online/projects/invoice-model-fine-tuning) in English, French, Spanish, Hinglish, German, Portuguese, Japanese, Arabic, Simplified Chinese, or Hindi. It follows the invoice extraction project from schema and dataset design through LoRA training configuration, baseline comparison, GGUF export, local Ollama inference, and release gates. The project uses a pretrained Llama base; no production deployment or benchmark is claimed without evidence.
 
-The case study has four crawlable static URLs. The on-page selector changes language without reloading or adding a history entry, while direct links remain available without JavaScript. Route metadata, reciprocal language alternates, JSON-LD, the sitemap, and the public AI-content directories point to the same canonical pages.
+The case study has ten crawlable static URLs. The on-page selector changes language without reloading or adding a history entry, while direct links remain available without JavaScript. Route metadata, reciprocal language alternates, JSON-LD, the sitemap, and the public AI-content directories point to the same canonical pages.
 
 - [Editorial standards and site index](https://iamreyansh.online/editorial-standards)
 - [SEO implementation ledger](docs/seo-checklist.md)
+- [Search Console, analytics, tagging and Cloudflare setup](docs/search-analytics-setup.md)
 - [Crawler-oriented site guide](https://iamreyansh.online/llms.txt)
 
 ## How the portfolio works

@@ -25,6 +25,13 @@ export const legalCopy = {
         ]
       ],
       [
+        "Optional Google Analytics",
+        [
+          "If Google Analytics is configured, it is off until you explicitly enable it in the settings below. This is separate from the technical visit request. Google may process browser and device information and set analytics cookies. The site sends its clean page path and a small set of case-study events, not invoice text, contact message content, or advertising consent.",
+          "You can turn off Google Analytics at any time. This stops future analytics from this browser; it does not erase data already sent. Clear site data to remove locally stored choices and cookies."
+        ]
+      ],
+      [
         "Changing your choice",
         [
           "You can turn off optional visit requests below. To remove visit cookies or reset stored choices on this device, clear site data for iamreyansh.online in your browser. Turning off optional reporting does not stop the requests needed to load the website."

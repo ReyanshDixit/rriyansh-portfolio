@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
+import { measure } from "../../lib/optionalAnalytics";
 import { ModelStudyArticle } from "./ModelStudyArticle";
-import { modelStudy, modelLocaleLabels } from "../../data/modelStudy";
-import { modelStudyPath, modelLanguage, studyLocales, type StudyLocale } from "../../seo/model-paths";
+import { modelStudy, modelLocaleLabels } from "../../data/allModelStudies";
+import { modelStudyPath, modelLanguage, modelOgLocale, studyLocales, type StudyLocale } from "../../seo/model-paths";
 import { routeByPath, canonicalUrl, schemaForRoute } from "../../seo/routes";
 
 export default function ModelStudyPage({ initialLocale }: { initialLocale: StudyLocale }) {
@@ -12,13 +13,14 @@ export default function ModelStudyPage({ initialLocale }: { initialLocale: Study
     const route = routeByPath(modelStudyPath(locale));
     if (!route) return;
     document.documentElement.lang = modelLanguage(locale);
+    document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
     document.title = route.title;
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonicalUrl(route.path));
     for (const [selector, value] of [
       ['meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]', route.description],
       ['meta[property="og:title"],meta[name="twitter:title"]', route.title],
       ['meta[property="og:url"]', canonicalUrl(route.path)],
-      ['meta[property="og:locale"]', { en: 'en_IN', fr: 'fr_FR', es: 'es_ES', 'hi-Latn': 'hi_IN' }[locale]],
+      ['meta[property="og:locale"]', modelOgLocale[locale]],
     ]) {
       document.querySelectorAll(selector).forEach(node => node.setAttribute("content", value));
     }
@@ -35,6 +37,7 @@ export default function ModelStudyPage({ initialLocale }: { initialLocale: Study
         // Keep the originating portfolio entry as the browser's Back destination.
         window.history.replaceState(window.history.state, "", modelStudyPath(next) + window.location.hash);
         setLocale(next);
+        measure('model_language_changed', next);
       }}>
         {studyLocales.map(lang => <option key={lang} value={lang} lang={modelLanguage(lang)}>{modelLocaleLabels[lang]}</option>)}
       </select>

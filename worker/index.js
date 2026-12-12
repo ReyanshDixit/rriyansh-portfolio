@@ -72,6 +72,10 @@ export default {
       // Wrangler's 404-page fallback preserves genuine 404 status at any URL depth.
       response = await env.ASSETS.fetch(request);
     }
+    // Only aggregate operational fields; do not log IPs, URLs, query strings or referrers.
+    if (env.PORTFOLIO_EDGE_LOGS === "1" && response.status >= 400 && (response.status >= 500 || Math.random() < .1)) {
+      console.log(JSON.stringify({ event:"portfolio_http_error", status:response.status, kind:path.startsWith("/api/") ? "api" : "asset" }));
+    }
     return headersFor(response, url, path);
   },
 };

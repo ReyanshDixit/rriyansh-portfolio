@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { modelLocaleForPath } from './seo/model-paths';
+import { modelLocaleForPath, editorialPath } from './seo/model-paths';
+import { initializeAnalytics } from './lib/optionalAnalytics';
 import './index.css';
 import './styles/accessible-gradients.css';
 import './styles/editorial-typography.css';
@@ -11,11 +12,16 @@ import './styles/intro-editorial.css';
 
 import './components/projects/model-study.css';
 
+initializeAnalytics();
+
 const element = document.getElementById('root')!;
 const locale = modelLocaleForPath(window.location.pathname);
 if (locale) {
   void import('./components/projects/ModelStudyPage').then(({ default: ModelStudyPage }) =>
     createRoot(element).render(<StrictMode><ModelStudyPage initialLocale={locale} /></StrictMode>));
+} else if (window.location.pathname.replace(/\/+$/, '') === editorialPath) {
+  void import('./components/projects/EditorialStandards').then(({ EditorialStandards }) =>
+    createRoot(element).render(<StrictMode><EditorialStandards /></StrictMode>));
 } else {
   void import('./App').then(({ default: App }) =>
     createRoot(element).render(<StrictMode><App /></StrictMode>));

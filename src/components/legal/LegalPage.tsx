@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { AnalyticsPreferences } from "../consent/AnalyticsPreferences";
 import { ConsentPreferences } from "../consent/ConsentBanner";
 import { legalCopy, policyUpdated } from "@/data/legalCopy";
 import { PERSONAL } from "@/lib/constants";
@@ -20,13 +21,14 @@ export function LegalPage({ type }: { type: keyof typeof legalCopy }) {
               <h2>{heading}</h2>
               {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </section>
-            {type === "privacy" && heading === "Changing your choice" && <ConsentPreferences />}
+            {type === "privacy" && heading === "Changing your choice" && <><ConsentPreferences /><AnalyticsPreferences /></>}
           </Fragment>
         ))}
         <p><a href={`mailto:${PERSONAL.email}`}>{PERSONAL.email}</a></p>
       </article>
       <nav aria-label="Legal pages" className="policy-related">
         {type === "privacy" ? <a href="/terms-of-service">Terms of Service</a> : <a href="/privacy-policy">Privacy Policy</a>}
+        {type === "privacy" && <a href="/editorial-standards">Editorial standards and site index</a>}
       </nav>
     </main>
   );

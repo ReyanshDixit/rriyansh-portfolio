@@ -3,13 +3,13 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { ModelStudyArticle } from './src/components/projects/ModelStudyArticle';
 import { ModelStudyTeaser } from './src/components/projects/ModelStudyTeaser';
 import { EditorialStandards } from './src/components/projects/EditorialStandards';
-import { editorialPath, modelLanguage, modelLocaleForPath, modelStudyHome } from './src/seo/model-paths';
+import { editorialPath, modelLanguage, modelLocaleForPath, modelOgLocale, modelStudyHome } from './src/seo/model-paths';
 import { workCopy } from './src/data/workflow';
 import { legalCopy, policyUpdated } from './src/data/legalCopy';
 import { PERSONAL } from './src/lib/constants';
 import { landingIntro } from './src/data/profile';
 import { projectNotes } from "./src/data/projectNotes";
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, URL } from 'node:url';
@@ -60,18 +60,31 @@ function staticBody(path: string) {
     const sections = policy.sections.map(([heading, paragraphs]) =>
       `<section><h2>${escapeHtml(heading)}</h2>${paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}</section>`
     ).join('');
-    return `<main>${homeLink}<header><h1>${escapeHtml(policy.title)}</h1><p>Last updated: ${escapeHtml(policyUpdated)}</p><p>${escapeHtml(policy.intro)}</p></header><article>${sections}<p><a href="mailto:${escapeHtml(PERSONAL.email)}">${escapeHtml(PERSONAL.email)}</a></p></article><nav aria-label="Legal pages"><a href="${privacy ? '/terms-of-service' : '/privacy-policy'}">${privacy ? 'Terms of Service' : 'Privacy Policy'}</a></nav></main>`;
+    return `<main>${homeLink}<header><h1>${escapeHtml(policy.title)}</h1><p>Last updated: ${escapeHtml(policyUpdated)}</p><p>${escapeHtml(policy.intro)}</p></header><article>${sections}<p><a href="mailto:${escapeHtml(PERSONAL.email)}">${escapeHtml(PERSONAL.email)}</a></p></article><nav aria-label="Legal pages"><a href="${privacy ? '/terms-of-service' : '/privacy-policy'}">${privacy ? 'Terms of Service' : 'Privacy Policy'}</a>${privacy ? '<a href="/editorial-standards">Editorial standards and site index</a>' : ''}</nav></main>`;
   }
   if (path === '/accessibility') return `<main>${homeLink}<h1>Accessibility statement</h1><p>iamreyansh.online supports keyboard navigation, responsive reflow, visible focus, reduced motion, and accessible alternatives for meaningful content.</p><p>Report an issue at <a href="mailto:riyanshs@proton.me">riyanshs@proton.me</a>.</p></main>`;
   return '<main><h1>Page not found</h1><p><a href="/">Return to the portfolio</a>.</p></main>';
 }
 
-function routePages(): Plugin {
+function routePages(env: Record<string, string | undefined>): Plugin {
   return {
     name: 'portfolio-route-pages',
     apply: 'build',
     closeBundle() {
-      const home = readFileSync('dist/index.html', 'utf8');
+      const variables = [
+        ["google-site-verification", env.GSC_VERIFICATION_TOKEN, /^[A-Za-z0-9_-]{16,255}$/],
+        ["portfolio-google-tag", env.PORTFOLIO_GOOGLE_TAG, /^(G|GTM)-[A-Z0-9]{4,20}$/],
+        ["portfolio-tag-server", env.PORTFOLIO_TAG_SERVER_URL, /^https:\/\/metrics\.iamreyansh\.online$/],
+      ] as const;
+      if (env.PORTFOLIO_TAG_SERVER_URL && !env.PORTFOLIO_GOOGLE_TAG?.startsWith("G-")) {
+        throw new Error("PORTFOLIO_TAG_SERVER_URL requires GA4 direct mode; configure routing in GTM for a GTM container.");
+      }
+      const tags = variables.map(([name, value, format]) => {
+        if (!value) return "";
+        if (!format.test(value)) throw new Error(`Invalid portfolio setting for ${name}`);
+        return `<meta name="${name}" content="${escapeHtml(value)}" />`;
+      }).join("\n    ");
+      const home = readFileSync('dist/index.html', 'utf8').replace('</head>', () => tags + '\n  </head>');
       for (const route of seoRoutes) {
         const { path, title: name, description } = route;
         const url = canonicalUrl(path);
@@ -80,13 +93,13 @@ function routePages(): Plugin {
         const alternates = routeAlternates(route).map(item =>
           `<link rel="alternate" hreflang="${item.language}" href="${canonicalUrl(item.path)}" />`
         ).join('\n    ');
-        const localeTag = { fr: 'fr_FR', es: 'es_ES', 'hi-Latn': 'hi_IN', 'en-IN': 'en_IN' }[language] ?? 'en_IN';
+        const localeTag = route.locale ? modelOgLocale[route.locale] : 'en_IN';
         const source = path === '/' || path === '/privacy-policy' || path === '/terms-of-service' || route.locale || path === editorialPath ? home : home
           .replace('name="theme-color" content="#100e12"', 'name="theme-color" content="#191919"')
           .replace('background-color: #100e12;', 'background-color: #191919;')
           .replace('/fonts/inter-latin.woff2', '/fonts/google-sans-latin.woff2');
         const html = source
-          .replace('<html lang="en-IN">', `<html lang="${language}">`)
+          .replace('<html lang="en-IN">', `<html lang="${language}"${route.locale === "ar" ? ' dir="rtl"' : ""}>`)
           .replace(/(<meta property="og:locale" content=")[^"]*/g, (_, prefix) => prefix + localeTag)
           .replace(/(<meta property="og:type" content=")[^"]*/g, (_, prefix) => prefix + (route.type === 'article' ? 'article' : 'website'))
           .replace(/<title>.*?<\/title>/, () => `<title>${escapeHtml(name)}</title>`)
@@ -117,9 +130,9 @@ function routePages(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [react(), routePages()],
+export default defineConfig(({ mode }) => ({
+  plugins: [react(), routePages({ ...loadEnv(mode, process.cwd(), ''), ...process.env })],
   build: { rollupOptions: { input: { portfolio: 'index.html', cymatic: 'cymatic.html' } } },
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   optimizeDeps: { exclude: ['lucide-react'] },
-});
+}));

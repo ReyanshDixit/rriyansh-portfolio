@@ -1,5 +1,5 @@
 import { routeDescriptions } from "./route-descriptions";
-import { modelStudy } from "../data/modelStudy";
+import { modelStudy } from "../data/allModelStudies";
 import { editorialPath, modelLanguage, modelLocaleForPath, modelStudyPath, studyLocales, type StudyLocale } from "./model-paths";
 import { projectNotes } from "../data/projectNotes";
 import { insightPages } from "./content";
@@ -26,6 +26,12 @@ const modelTitles: Record<StudyLocale, string> = {
   fr: "Ajuster un modèle de factures avec LoRA | Reyansh Dixit",
   es: "Ajuste fino de un modelo de facturas con LoRA",
   "hi-Latn": "Invoice Model Ko LoRA Se Tune Kaise Karein",
+  de: "Rechnungsmodell mit LoRA feinabstimmen",
+  pt: "Ajuste fino de um modelo de faturas com LoRA",
+  ja: "LoRAで請求書モデルをファインチューニング",
+  ar: "الضبط الدقيق لنموذج الفواتير باستخدام LoRA",
+  "zh-Hans": "用 LoRA 微调发票提取模型",
+  hi: "LoRA से इनवॉइस मॉडल की फ़ाइन-ट्यूनिंग",
 };
 const rawRoutes: SeoRoute[] = [
   { path: "/", title: "Reyansh Dixit | AI Engineer & Full-Stack Developer", description: "Portfolio of Reyansh Dixit, a Faridabad-based AI engineer and full-stack developer building RAG assistants, MCP tools, websites, and workflow automation.", type: "home", modified: "2026-12-12" },
