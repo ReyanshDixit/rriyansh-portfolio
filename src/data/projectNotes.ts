@@ -3,6 +3,7 @@ export interface ProjectNote {
   name: string;
   summary: string;
   repository: string;
+  repositoryAvailable?: boolean;
   problem: string;
   process: string;
   result: string;
@@ -51,13 +52,13 @@ export const projectNotes: ProjectNote[] = [
     }
   },
   {
-    "slug": "api-to-mcp-generator",
-    "name": "API to MCP Generator",
-    "repository": "https://github.com/rriyansh/api-to-mcp-generator",
-    "summary": "A portfolio demo showing how an OpenAPI endpoint can become a typed MCP tool. It walks through endpoint selection, argument validation, and an illustrative structured response.",
-    "problem": "A REST endpoint describes an HTTP call; a model-facing tool also needs a clear name, typed inputs, and an output the client can use.",
-    "process": "The animation starts with an OpenAPI 3.1 invoice example, extracts route parameters, and assembles an illustrated create_invoice tool. It then validates sample arguments and displays mock fields from the API response.",
-    "result": "The portfolio shows the interface contract and the shape of the conversion. It is not evidence of a deployed MCP server or a real invoice request.",
+    "slug": "mcp-api-bridge",
+    "name": "MCP API Bridge",
+    "repository": "https://github.com/rriyansh/mcp-api-bridge",
+    "summary": "A work-in-progress OpenAPI-to-MCP generator and MCP-to-REST bridge. The concept preview walks through mapping a REST operation into a typed tool without calling a live API.",
+    "problem": "An OpenAPI operation describes HTTP, while an MCP tool needs a typed, discoverable contract. The opposite direction needs an HTTP interface for selected local tools.",
+    "process": "The proposed design uses BridgeIR as a shared format for OpenAPI operations and tools exposed by local stdio MCP servers. The current portfolio preview demonstrates the OpenAPI-to-MCP direction with a mock invoice request.",
+    "result": "The preview illustrates the proposed contract. The public repo has a design README and source scaffolding, not a verified runnable release.",
     "flow": [
       {
         "label": "Read the API schema",
@@ -76,7 +77,8 @@ export const projectNotes: ProjectNote[] = [
         "detail": "Validate sample arguments and show a simulated structured result."
       }
     ],
-    "verification": "The linked GitHub repository returned 404 with the available access. No upstream revision or runtime was verified. The portfolio preview is the reviewed source for this case study."
+    "verification": "The MCP API Bridge GitHub repo and its scaffold were reviewed. The visual preview is illustrative, and runtime, code generation, and live API behavior have not been verified.",
+    "repositoryAvailable": true
   },
   {
     "slug": "llm-cost-router",

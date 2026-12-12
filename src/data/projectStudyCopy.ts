@@ -320,224 +320,6 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       ]
     }
   },
-  "api-to-mcp-generator": {
-    "en": {
-      "title": "API to MCP Generator",
-      "description": "An OpenAPI 3.1-to-MCP conversion case study: operation mapping, typed input, response design, validation and a clearly labelled invoice mock.",
-      "lead": "This portfolio prototype shows how an HTTP endpoint could become a tool an MCP client can discover and use. It follows a sample invoice creation operation from OpenAPI 3.1 into a typed tool contract and simulated structured response; it does not make a real billing call.",
-      "status": "Portfolio demo reviewed. The linked upstream repo was unavailable, and no deployed server or live API request was verified.",
-      "byline": "Reyansh Dixit",
-      "languageLabel": "Language",
-      "tocLabel": "On this page",
-      "sections": [
-        {
-          "id": "problem",
-          "title": "Why an HTTP endpoint is not yet a model tool",
-          "summary": "An OpenAPI operation describes the details of an HTTP request. A tool also needs a meaningful name, a brief decision-oriented description, well-defined arguments and predictable results.",
-          "points": [
-            "Separate what the tool does from how it connects: an agent supplies invoice arguments, while a server owns connection settings, authorization and request execution.",
-            "Good descriptions identify when the tool is appropriate, what is required and whether the operation changes data."
-          ]
-        },
-        {
-          "id": "architecture",
-          "title": "How the invoice example maps to a tool",
-          "summary": "The preview displays an OpenAPI 3.1 billing file with GET /v2/invoices/{id} and POST /v2/invoices, and illustrates create_invoice for the POST operation.",
-          "points": [
-            "Illustrated flow: choose an approved operation → map arguments into an input schema → validate sample values → display the sample result. The preview does not fetch an API, generate a runnable server, or execute this operation.",
-            "A real mapper would resolve permitted schema references, preserve required fields and types, and retain the original HTTP method, path, query and body separately from the visible tool name."
-          ]
-        },
-        {
-          "id": "contracts",
-          "title": "How to handle schemas and results",
-          "summary": "A robust implementation should define what subset of OpenAPI it supports and reject unsupported or ambiguous operations rather than silently creating a broken tool.",
-          "points": [
-            "Test required and optional inputs, nested objects, enums, nullable values and string/number differences. Validate again on the server so a client-supplied schema is not the only contract.",
-            "Map success and error outcomes deliberately. Keep stable machine-readable fields for downstream code and concise errors for the client; a successful HTTP status alone does not guarantee the payload matches the contract."
-          ]
-        },
-        {
-          "id": "use-cases",
-          "title": "Where this pattern fits and where it does not",
-          "summary": "Read-only lookup tools, internal report retrieval and sandbox operations make suitable first integrations. The mock invoice example is useful for explaining a write without touching real billing data.",
-          "points": [
-            "Prefer a small allowlist of well-named operations over exposing all routes from a large API. Test whether a client chooses the right tool, including when it should not invoke any.",
-            "Keep authentication outside agent-provided arguments. For real invoices, require authorized human confirmation, documented permissions and an idempotency policy before allowing writes."
-          ]
-        },
-        {
-          "id": "validation",
-          "title": "What evidence is available?",
-          "summary": "The portfolio HTML provides evidence of an illustrated schema conversion, validation screen and mock response. The linked upstream repository returned 404 in the available access; this does not establish whether it is private, renamed or absent.",
-          "points": [
-            "A production test should inspect tool discovery, input schema, missing and invalid values, response parsing, API failures and permissions against a sandbox with fixed fixtures.",
-            "Run read-only integration checks first, then verify that repeated writes do not create duplicate objects and that no mutation happens without confirmation. No such server or upstream run was verified here."
-          ]
-        },
-        {
-          "id": "limits",
-          "title": "What would a release require?",
-          "summary": "An actual service needs an MCP client/server integration, a controlled credential source and per-operation access rules. The animation does not implement these.",
-          "points": [
-            "Constrain outbound destinations, use timeouts and least-privilege credentials, and audit the selected operation and outcome without recording sensitive payloads.",
-            "Publish example configurations, an explicit scope and a dated compatibility test. Do not present a mock invoice result as proof of a live API integration."
-          ]
-        }
-      ],
-      "sourcesLabel": "Sources and verification",
-      "sources": [
-        {
-          "label": "Verified portfolio demo source",
-          "href": "https://github.com/rriyansh/rriyansh-portfolio/blob/0bbe27a1295d58ce83b0c8b9aff86894a92fb6d7/src/components/projects/api-to-mcp-preview.html"
-        }
-      ]
-    },
-    "fr": {
-      "title": "Générateur API vers MCP",
-      "description": "Étude de conversion OpenAPI 3.1 vers MCP : opération, entrées typées, réponses, validation et exemple de facturation simulé.",
-      "lead": "Ce prototype de portfolio illustre comment un point d’accès HTTP pourrait devenir un outil qu’un client MCP découvre et appelle. Il suit une opération de facturation OpenAPI 3.1 jusqu’au contrat typé et à la réponse structurée simulée, sans effectuer de facturation réelle.",
-      "status": "Démonstration du portfolio examinée. Dépôt amont inaccessible ; aucun serveur déployé ou appel réel n’a été vérifié.",
-      "byline": "Reyansh Dixit",
-      "languageLabel": "Langue",
-      "tocLabel": "Sur cette page",
-      "sections": [
-        {
-          "id": "problem",
-          "title": "Pourquoi un point d’accès n’est-il pas encore un outil ?",
-          "summary": "Une opération OpenAPI décrit un appel HTTP. Un outil a aussi besoin d’un nom explicite, d’une description orientée décision, d’arguments typés et de résultats prévisibles.",
-          "points": [
-            "Séparer fonction et connexion : le client fournit les données de facture, le serveur gère la configuration, les permissions et l’appel.",
-            "Décrire quand l’outil convient, quels champs sont requis et si l’opération modifie des données."
-          ]
-        },
-        {
-          "id": "architecture",
-          "title": "Comment la facture devient-elle un exemple d’outil ?",
-          "summary": "L’aperçu affiche GET /v2/invoices/{id} et POST /v2/invoices dans un document OpenAPI 3.1. Il illustre create_invoice à partir du POST.",
-          "points": [
-            "Flux illustré : choisir une opération approuvée → mapper les arguments → valider des valeurs d’exemple → afficher une réponse fictive. L’aperçu ne contacte pas un service et ne produit ni n’exécute de serveur.",
-            "Une véritable conversion devrait résoudre les références autorisées, conserver les types et champs requis, et distinguer le nom visible de la méthode, du chemin, des paramètres et du corps HTTP."
-          ]
-        },
-        {
-          "id": "contracts",
-          "title": "Comment traiter schémas et résultats ?",
-          "summary": "Définir précisément le sous-ensemble OpenAPI accepté et rejeter explicitement les opérations ambiguës ou non prises en charge.",
-          "points": [
-            "Tester champs requis et facultatifs, objets imbriqués, énumérations, valeurs nulles et types. Vérifier les arguments côté serveur et non uniquement côté client.",
-            "Prévoir succès et erreurs : champs stables pour le code, erreurs concises pour le client. Un statut HTTP de succès ne garantit pas la conformité du résultat."
-          ]
-        },
-        {
-          "id": "use-cases",
-          "title": "Quand utiliser ce modèle d’intégration ?",
-          "summary": "Les recherches en lecture seule, rapports internes et opérations de bac à sable sont de bons premiers outils. La facture fictive illustre une écriture sans toucher à la comptabilité.",
-          "points": [
-            "Choisir une petite liste autorisée d’opérations claires. Vérifier que le client sait sélectionner l’outil ou n’en appeler aucun.",
-            "Ne pas accepter des identifiants fournis par le modèle. Pour une vraie facturation, exiger une confirmation humaine autorisée, des permissions documentées et une politique d’idempotence."
-          ]
-        },
-        {
-          "id": "validation",
-          "title": "Quelles preuves sont disponibles ?",
-          "summary": "Le HTML du portfolio montre la conversion, la validation et la réponse fictive. Le dépôt indiqué a renvoyé 404 avec l’accès disponible ; cela ne permet pas de conclure qu’il est supprimé, privé ou renommé.",
-          "points": [
-            "Pour vérifier un service, tester découverte des outils, schéma, valeurs invalides, interprétation des réponses, pannes et permissions dans un bac à sable contrôlé.",
-            "Commencer par des appels en lecture seule, puis vérifier l’absence de doublons et la confirmation obligatoire pour les écritures. Aucun serveur ni lancement amont n’a été vérifié."
-          ]
-        },
-        {
-          "id": "limits",
-          "title": "Que faudrait-il avant une publication ?",
-          "summary": "Un service réel exige une intégration client-serveur MCP, un stockage contrôlé des identifiants et des droits définis par opération. L’animation ne fournit pas ces fonctions.",
-          "points": [
-            "Limiter les destinations réseau, imposer des délais et des droits minimaux, et ne pas enregistrer de données sensibles dans les audits.",
-            "Publier des exemples de configuration, les limites de prise en charge et une vérification de compatibilité datée. Ne pas prendre la fausse facture pour une preuve de fonctionnement."
-          ]
-        }
-      ],
-      "sourcesLabel": "Sources et vérification",
-      "sources": [
-        {
-          "label": "Code de la démonstration du portfolio",
-          "href": "https://github.com/rriyansh/rriyansh-portfolio/blob/0bbe27a1295d58ce83b0c8b9aff86894a92fb6d7/src/components/projects/api-to-mcp-preview.html"
-        }
-      ]
-    },
-    "hi-Latn": {
-      "title": "API to MCP Generator",
-      "description": "OpenAPI 3.1 endpoint se typed MCP tool kaise banta hai: mapping, input validation aur mock invoice response ko step-by-step samjhein.",
-      "lead": "Yeh portfolio prototype dikhata hai ki HTTP endpoint ko aise tool mein kaise map kiya ja sakta hai jise MCP client discover aur call kar sake. OpenAPI 3.1 ka invoice example typed contract aur simulated result tak jata hai; real billing request nahi bheji jati.",
-      "status": "Portfolio demo review hua. Upstream repo accessible nahi tha; koi deployed server ya live API call verify nahi hui.",
-      "byline": "Reyansh Dixit",
-      "languageLabel": "Language",
-      "tocLabel": "Is page par",
-      "sections": [
-        {
-          "id": "problem",
-          "title": "HTTP endpoint abhi model tool kyon nahi hai?",
-          "summary": "OpenAPI operation HTTP call describe karta hai. Tool ko meaningful naam, decision-friendly description, typed arguments aur predictable output bhi chahiye.",
-          "points": [
-            "Tool ka purpose aur connection alag rakho. Client invoice fields de, server config, credentials aur execution sambhale.",
-            "Tool description bataye kab use karna hai, kya required hai aur data badlega ya nahi."
-          ]
-        },
-        {
-          "id": "architecture",
-          "title": "Invoice example tool mein kaise map hota hai?",
-          "summary": "Preview OpenAPI 3.1 mein GET /v2/invoices/{id} aur POST /v2/invoices dikhata hai. POST se create_invoice tool illustrate kiya gaya hai.",
-          "points": [
-            "Demo flow: approved operation select karo → arguments map karo → sample values validate karo → mock result dikhao. Yeh API fetch nahi karta, runnable server generate nahi karta aur call execute nahi karta.",
-            "Real mapper ko allowed schema references resolve karne, required fields aur types preserve karne aur visible tool name ko method, path, query aur body se alag rakhne ki zaroorat hogi."
-          ]
-        },
-        {
-          "id": "contracts",
-          "title": "Input schema aur response kaise handle hon?",
-          "summary": "OpenAPI ka supported subset define karo. Unsupported ya ambiguous operations par clear error do, broken tool silently create mat karo.",
-          "points": [
-            "Required/optional fields, nested objects, enums, null values aur string/number types test karo. Client validation ke baad server par dobara validate karo.",
-            "Success aur failure outputs alag handle karo. Code ke liye stable fields aur client ke liye clear errors do; successful HTTP status se response shape prove nahi hoti."
-          ]
-        },
-        {
-          "id": "use-cases",
-          "title": "Yeh pattern kahan use karna chahiye?",
-          "summary": "Read-only lookup, internal reports aur sandbox calls achhe first tools hain. Mock invoice write flow ko explain karta hai bina real billing badle.",
-          "points": [
-            "Badi API ki sab routes expose mat karo. Chhoti, clearly named allowlist rakho aur test karo ki client kab tool call nahi karna chahiye.",
-            "Credentials agent arguments mein mat lo. Real invoice write se pehle authorized human confirmation, permissions aur duplicate prevent karne ki policy chahiye."
-          ]
-        },
-        {
-          "id": "validation",
-          "title": "Kya evidence available hai?",
-          "summary": "Portfolio HTML illustrated conversion, validation view aur mock response dikhata hai. Linked repo available access par 404 tha; isse private, renamed ya missing hone ka pakka pata nahi chalta.",
-          "points": [
-            "Real service ko controlled sandbox mein discovery, schema, invalid inputs, response parsing, API failure aur permissions ke against test karo.",
-            "Pehle read-only checks karo; phir confirm karo repeated write duplicate objects na banaye aur approval ke bina mutation na ho. Yahan server ya upstream run verify nahi hua."
-          ]
-        },
-        {
-          "id": "limits",
-          "title": "Production release ke liye kya chahiye?",
-          "summary": "Actual service mein MCP client-server integration, controlled credentials aur har operation ke access rules chahiye. Animation yeh implement nahi karta.",
-          "points": [
-            "Outbound destinations limit karo, timeouts aur least privilege lagao, aur sensitive payload ke bina outcome audit karo.",
-            "Example config, supported scope aur dated compatibility test publish karo. Mock invoice result ko live integration ka proof mat samjho."
-          ]
-        }
-      ],
-      "sourcesLabel": "Sources aur verification",
-      "sources": [
-        {
-          "label": "Portfolio demo ka source",
-          "href": "https://github.com/rriyansh/rriyansh-portfolio/blob/0bbe27a1295d58ce83b0c8b9aff86894a92fb6d7/src/components/projects/api-to-mcp-preview.html"
-        }
-      ]
-    }
-  },
   "resoagent": {
     "en": {
       "title": "ResoAgent",
@@ -1250,6 +1032,263 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         {
           "label": "Modelfile",
           "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/blob/e21d189b271f5aa9fd30510438d2c06485b3f2fd/Modelfile"
+        }
+      ]
+    }
+  },
+  "mcp-api-bridge": {
+    "en": {
+      "title": "MCP API Bridge: OpenAPI to MCP Generator",
+      "description": "Explore MCP API Bridge, a work-in-progress OpenAPI-to-MCP generator and MCP-to-REST bridge. See the proposed design and an illustrated invoice example.",
+      "lead": "MCP API Bridge is a work-in-progress OpenAPI-to-MCP generator and MCP-to-REST bridge. Its proposed shared format, BridgeIR, connects REST endpoints with tools from a local stdio MCP server. The portfolio preview illustrates one direction with a mock invoice response, not a live billing call.",
+      "status": "Public repository and source scaffold reviewed. The runtime bridge, code generator and real API calls are not verified.",
+      "byline": "Reyansh Dixit",
+      "languageLabel": "Language",
+      "tocLabel": "On this page",
+      "sections": [
+        {
+          "id": "problem",
+          "title": "Why an HTTP endpoint is not yet a model tool",
+          "summary": "An OpenAPI operation describes the details of an HTTP request. A tool also needs a meaningful name, a brief decision-oriented description, well-defined arguments and predictable results.",
+          "points": [
+            "Separate what the tool does from how it connects: an agent supplies invoice arguments, while a server owns connection settings, authorization and request execution.",
+            "Good descriptions identify when the tool is appropriate, what is required and whether the operation changes data."
+          ]
+        },
+        {
+          "id": "architecture",
+          "title": "How the invoice example maps to a tool",
+          "summary": "The preview displays an OpenAPI 3.1 billing file with GET /v2/invoices/{id} and POST /v2/invoices, and illustrates create_invoice for the POST operation.",
+          "points": [
+            "Illustrated flow: choose an approved operation → map arguments into an input schema → validate sample values → display the sample result. The preview does not fetch an API, generate a runnable server, or execute this operation.",
+            "A real mapper would resolve permitted schema references, preserve required fields and types, and retain the original HTTP method, path, query and body separately from the visible tool name."
+          ]
+        },
+        {
+          "id": "reverse-flow",
+          "title": "What is the reverse MCP-to-REST flow?",
+          "summary": "The proposed reverse mode would discover available tools from a local stdio MCP server, select a permitted subset, and expose typed HTTP endpoints for existing applications.",
+          "points": [
+            "Normalize both directions into BridgeIR so tool selection, field mapping and transport handling can be tested separately.",
+            "Validate error mapping, session lifecycle and reuse before promising a real gateway. The current preview does not implement the reverse flow."
+          ]
+        },
+        {
+          "id": "contracts",
+          "title": "How to handle schemas and results",
+          "summary": "A robust implementation should define what subset of OpenAPI it supports and reject unsupported or ambiguous operations rather than silently creating a broken tool.",
+          "points": [
+            "Test required and optional inputs, nested objects, enums, nullable values and string/number differences. Validate again on the server so a client-supplied schema is not the only contract.",
+            "Map success and error outcomes deliberately. Keep stable machine-readable fields for downstream code and concise errors for the client; a successful HTTP status alone does not guarantee the payload matches the contract."
+          ]
+        },
+        {
+          "id": "use-cases",
+          "title": "Where this pattern fits and where it does not",
+          "summary": "Read-only lookup tools, internal report retrieval and sandbox operations make suitable first integrations. The mock invoice example is useful for explaining a write without touching real billing data.",
+          "points": [
+            "Prefer a small allowlist of well-named operations over exposing all routes from a large API. Test whether a client chooses the right tool, including when it should not invoke any.",
+            "Keep authentication outside agent-provided arguments. For real invoices, require authorized human confirmation, documented permissions and an idempotency policy before allowing writes."
+          ]
+        },
+        {
+          "id": "validation",
+          "title": "What evidence is available?",
+          "summary": "The public repository contains a design README and starter files. The separate portfolio animation demonstrates the mapping with mock data. Neither shows that the bridge can run yet.",
+          "points": [
+            "A production test should inspect tool discovery, input schema, missing and invalid values, response parsing, API failures and permissions against a sandbox with fixed fixtures.",
+            "Run read-only integration checks first, then verify that repeated writes do not create duplicate objects and that no mutation happens without confirmation. No such server or upstream run was verified here."
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "What would a release require?",
+          "summary": "An actual service needs an MCP client/server integration, a controlled credential source and per-operation access rules. The animation does not implement these.",
+          "points": [
+            "Constrain outbound destinations, use timeouts and least-privilege credentials, and audit the selected operation and outcome without recording sensitive payloads.",
+            "Publish example configurations, an explicit scope and a dated compatibility test. Do not present a mock invoice result as proof of a live API integration."
+          ]
+        }
+      ],
+      "sourcesLabel": "Sources and verification",
+      "sources": [
+        {
+          "label": "MCP API Bridge on GitHub (work in progress)",
+          "href": "https://github.com/rriyansh/mcp-api-bridge"
+        },
+        {
+          "label": "Verified portfolio demo source",
+          "href": "https://github.com/rriyansh/rriyansh-portfolio/blob/0bbe27a1295d58ce83b0c8b9aff86894a92fb6d7/src/components/projects/api-to-mcp-preview.html"
+        }
+      ]
+    },
+    "fr": {
+      "title": "MCP API Bridge : générateur OpenAPI vers MCP",
+      "description": "Découvrez MCP API Bridge, un projet de générateur OpenAPI vers MCP et de passerelle MCP vers REST, avec une architecture proposée et une simulation de facture.",
+      "lead": "MCP API Bridge est un projet de générateur OpenAPI vers MCP et de passerelle MCP vers REST. Le format commun envisagé, BridgeIR, relie des opérations REST à des outils d’un serveur MCP local sur stdio. L’aperçu illustre une direction avec une facture fictive, sans appel de facturation réel.",
+      "status": "Le dépôt public et son squelette ont été examinés. L’exécution, la génération de code et les appels d’API réels n’ont pas été vérifiés.",
+      "byline": "Reyansh Dixit",
+      "languageLabel": "Langue",
+      "tocLabel": "Sur cette page",
+      "sections": [
+        {
+          "id": "problem",
+          "title": "Pourquoi un point d’accès n’est-il pas encore un outil ?",
+          "summary": "Une opération OpenAPI décrit un appel HTTP. Un outil a aussi besoin d’un nom explicite, d’une description orientée décision, d’arguments typés et de résultats prévisibles.",
+          "points": [
+            "Séparer fonction et connexion : le client fournit les données de facture, le serveur gère la configuration, les permissions et l’appel.",
+            "Décrire quand l’outil convient, quels champs sont requis et si l’opération modifie des données."
+          ]
+        },
+        {
+          "id": "architecture",
+          "title": "Comment la facture devient-elle un exemple d’outil ?",
+          "summary": "L’aperçu affiche GET /v2/invoices/{id} et POST /v2/invoices dans un document OpenAPI 3.1. Il illustre create_invoice à partir du POST.",
+          "points": [
+            "Flux illustré : choisir une opération approuvée → mapper les arguments → valider des valeurs d’exemple → afficher une réponse fictive. L’aperçu ne contacte pas un service et ne produit ni n’exécute de serveur.",
+            "Une véritable conversion devrait résoudre les références autorisées, conserver les types et champs requis, et distinguer le nom visible de la méthode, du chemin, des paramètres et du corps HTTP."
+          ]
+        },
+        {
+          "id": "reverse-flow",
+          "title": "Comment fonctionnerait le trajet inverse, de MCP vers REST ?",
+          "summary": "Le mode inverse envisagé découvrirait les outils d’un serveur MCP local sur stdio, en choisirait un sous-ensemble autorisé et les exposerait sous forme de points d’accès HTTP typés.",
+          "points": [
+            "Normaliser les deux directions dans BridgeIR pour tester séparément la sélection, le mappage et le transport.",
+            "Valider les erreurs et le cycle de vie des sessions avant de présenter la passerelle comme utilisable. L’aperçu ne montre pas le trajet inverse."
+          ]
+        },
+        {
+          "id": "contracts",
+          "title": "Comment traiter schémas et résultats ?",
+          "summary": "Définir précisément le sous-ensemble OpenAPI accepté et rejeter explicitement les opérations ambiguës ou non prises en charge.",
+          "points": [
+            "Tester champs requis et facultatifs, objets imbriqués, énumérations, valeurs nulles et types. Vérifier les arguments côté serveur et non uniquement côté client.",
+            "Prévoir succès et erreurs : champs stables pour le code, erreurs concises pour le client. Un statut HTTP de succès ne garantit pas la conformité du résultat."
+          ]
+        },
+        {
+          "id": "use-cases",
+          "title": "Quand utiliser ce modèle d’intégration ?",
+          "summary": "Les recherches en lecture seule, rapports internes et opérations de bac à sable sont de bons premiers outils. La facture fictive illustre une écriture sans toucher à la comptabilité.",
+          "points": [
+            "Choisir une petite liste autorisée d’opérations claires. Vérifier que le client sait sélectionner l’outil ou n’en appeler aucun.",
+            "Ne pas accepter des identifiants fournis par le modèle. Pour une vraie facturation, exiger une confirmation humaine autorisée, des permissions documentées et une politique d’idempotence."
+          ]
+        },
+        {
+          "id": "validation",
+          "title": "Quelles preuves sont disponibles ?",
+          "summary": "Le dépôt public contient une documentation de conception et des fichiers de départ. L’animation distincte illustre la conversion avec des données fictives ; aucun de ces éléments ne prouve qu’un service fonctionne.",
+          "points": [
+            "Pour vérifier un service, tester découverte des outils, schéma, valeurs invalides, interprétation des réponses, pannes et permissions dans un bac à sable contrôlé.",
+            "Commencer par des appels en lecture seule, puis vérifier l’absence de doublons et la confirmation obligatoire pour les écritures. Aucun serveur ni lancement amont n’a été vérifié."
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "Que faudrait-il avant une publication ?",
+          "summary": "Un service réel exige une intégration client-serveur MCP, un stockage contrôlé des identifiants et des droits définis par opération. L’animation ne fournit pas ces fonctions.",
+          "points": [
+            "Limiter les destinations réseau, imposer des délais et des droits minimaux, et ne pas enregistrer de données sensibles dans les audits.",
+            "Publier des exemples de configuration, les limites de prise en charge et une vérification de compatibilité datée. Ne pas prendre la fausse facture pour une preuve de fonctionnement."
+          ]
+        }
+      ],
+      "sourcesLabel": "Sources et vérification",
+      "sources": [
+        {
+          "label": "MCP API Bridge sur GitHub (en cours)",
+          "href": "https://github.com/rriyansh/mcp-api-bridge"
+        },
+        {
+          "label": "Code de la démonstration du portfolio",
+          "href": "https://github.com/rriyansh/rriyansh-portfolio/blob/0bbe27a1295d58ce83b0c8b9aff86894a92fb6d7/src/components/projects/api-to-mcp-preview.html"
+        }
+      ]
+    },
+    "hi-Latn": {
+      "title": "MCP API Bridge: OpenAPI se MCP Tools",
+      "description": "MCP API Bridge ka planned OpenAPI se MCP tools aur MCP se REST endpoint flow dekhein, saath hi typed inputs aur mock invoice preview ko samjhein.",
+      "lead": "MCP API Bridge ek work-in-progress OpenAPI-to-MCP generator aur MCP-to-REST bridge hai. Proposed BridgeIR format REST operations aur local stdio MCP server ke tools ko ek common structure mein laata hai. Portfolio preview mock invoice se ek direction samjhata hai; real billing call nahi karta.",
+      "status": "Public repo aur scaffold review hua. Runtime, code generation aur live API calls verify nahi hui hain.",
+      "byline": "Reyansh Dixit",
+      "languageLabel": "Language",
+      "tocLabel": "Is page par",
+      "sections": [
+        {
+          "id": "problem",
+          "title": "HTTP endpoint abhi model tool kyon nahi hai?",
+          "summary": "OpenAPI operation HTTP call describe karta hai. Tool ko meaningful naam, decision-friendly description, typed arguments aur predictable output bhi chahiye.",
+          "points": [
+            "Tool ka purpose aur connection alag rakho. Client invoice fields de, server config, credentials aur execution sambhale.",
+            "Tool description bataye kab use karna hai, kya required hai aur data badlega ya nahi."
+          ]
+        },
+        {
+          "id": "architecture",
+          "title": "Invoice example tool mein kaise map hota hai?",
+          "summary": "Preview OpenAPI 3.1 mein GET /v2/invoices/{id} aur POST /v2/invoices dikhata hai. POST se create_invoice tool illustrate kiya gaya hai.",
+          "points": [
+            "Demo flow: approved operation select karo → arguments map karo → sample values validate karo → mock result dikhao. Yeh API fetch nahi karta, runnable server generate nahi karta aur call execute nahi karta.",
+            "Real mapper ko allowed schema references resolve karne, required fields aur types preserve karne aur visible tool name ko method, path, query aur body se alag rakhne ki zaroorat hogi."
+          ]
+        },
+        {
+          "id": "reverse-flow",
+          "title": "MCP se REST ka reverse flow kya hoga?",
+          "summary": "Planned reverse mode local stdio MCP server ke tools discover karega, approved tools select karega aur unhe typed HTTP endpoints ke roop mein expose karega.",
+          "points": [
+            "BridgeIR mein dono directions ko normalize karne se mapping, tool selection aur transport alag test ho sakte hain.",
+            "Gateway release se pehle error handling aur session reuse test karo. Current preview reverse direction implement nahi karta."
+          ]
+        },
+        {
+          "id": "contracts",
+          "title": "Input schema aur response kaise handle hon?",
+          "summary": "OpenAPI ka supported subset define karo. Unsupported ya ambiguous operations par clear error do, broken tool silently create mat karo.",
+          "points": [
+            "Required/optional fields, nested objects, enums, null values aur string/number types test karo. Client validation ke baad server par dobara validate karo.",
+            "Success aur failure outputs alag handle karo. Code ke liye stable fields aur client ke liye clear errors do; successful HTTP status se response shape prove nahi hoti."
+          ]
+        },
+        {
+          "id": "use-cases",
+          "title": "Yeh pattern kahan use karna chahiye?",
+          "summary": "Read-only lookup, internal reports aur sandbox calls achhe first tools hain. Mock invoice write flow ko explain karta hai bina real billing badle.",
+          "points": [
+            "Badi API ki sab routes expose mat karo. Chhoti, clearly named allowlist rakho aur test karo ki client kab tool call nahi karna chahiye.",
+            "Credentials agent arguments mein mat lo. Real invoice write se pehle authorized human confirmation, permissions aur duplicate prevent karne ki policy chahiye."
+          ]
+        },
+        {
+          "id": "validation",
+          "title": "Kya evidence available hai?",
+          "summary": "Public repo mein design README aur starter files hain. Portfolio animation mock data se mapping dikhata hai. Dono mein se koi bhi working runtime ka proof nahi hai.",
+          "points": [
+            "Real service ko controlled sandbox mein discovery, schema, invalid inputs, response parsing, API failure aur permissions ke against test karo.",
+            "Pehle read-only checks karo; phir confirm karo repeated write duplicate objects na banaye aur approval ke bina mutation na ho. Yahan server ya upstream run verify nahi hua."
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "Production release ke liye kya chahiye?",
+          "summary": "Actual service mein MCP client-server integration, controlled credentials aur har operation ke access rules chahiye. Animation yeh implement nahi karta.",
+          "points": [
+            "Outbound destinations limit karo, timeouts aur least privilege lagao, aur sensitive payload ke bina outcome audit karo.",
+            "Example config, supported scope aur dated compatibility test publish karo. Mock invoice result ko live integration ka proof mat samjho."
+          ]
+        }
+      ],
+      "sourcesLabel": "Sources aur verification",
+      "sources": [
+        {
+          "label": "MCP API Bridge ka GitHub repo (work in progress)",
+          "href": "https://github.com/rriyansh/mcp-api-bridge"
+        },
+        {
+          "label": "Portfolio demo ka source",
+          "href": "https://github.com/rriyansh/rriyansh-portfolio/blob/0bbe27a1295d58ce83b0c8b9aff86894a92fb6d7/src/components/projects/api-to-mcp-preview.html"
         }
       ]
     }

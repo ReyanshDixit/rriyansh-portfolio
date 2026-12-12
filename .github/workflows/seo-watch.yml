@@ -18,8 +18,12 @@ jobs:
         run: |
           set -euo pipefail
           site=https://iamreyansh.online
-          for path in / /robots.txt /sitemap.xml /llms.txt /api/health; do
+          for path in / /robots.txt /llms.txt /api/health; do
             curl -fsS --retry 2 --max-time 18 --output /dev/null --write-out '%{http_code} %{time_total}s %{url_effective}\n' "$site$path"
+          done
+          for file in sitemap.xml image-sitemap.xml; do
+            curl -fsS --retry 2 --max-time 18 "$site/$file" -o "$RUNNER_TEMP/$file"
+            python -c 'import sys, xml.etree.ElementTree as ET; root=ET.parse(sys.argv[1]).getroot(); ns="{http://www.sitemaps.org/schemas/sitemap/0.9}"; assert root.tag == ns+"urlset" and root.findall(ns+"url"), sys.argv[1]' "$RUNNER_TEMP/$file"
           done
           # A route that does not exist must not masquerade as the portfolio homepage.
           code="$(curl -sS --max-time 18 --output /dev/null --write-out '%{http_code}' "$site/projects/__monitor_missing_page__")"

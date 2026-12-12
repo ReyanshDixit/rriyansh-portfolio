@@ -33,6 +33,9 @@ assert.equal(assetCalls, 0);
 for (const [input, target] of [
   ["http://www.iamreyansh.online/terms/?utm_source=qa", "https://iamreyansh.online/terms-of-service?utm_source=qa"],
   ["/fr/projects/invoice-model-fine-tuning/", "https://iamreyansh.online/fr/projects/invoice-model-fine-tuning"],
+  ["/projects/api-to-mcp-generator/?ref=demo", "https://iamreyansh.online/projects/mcp-api-bridge?ref=demo"],
+  ["/fr/projects/api-to-mcp-generator", "https://iamreyansh.online/fr/projects/mcp-api-bridge"],
+  ["/hi-latn/projects/api-to-mcp-generator", "https://iamreyansh.online/hi-latn/projects/mcp-api-bridge"],
   ["/privacy/", "https://iamreyansh.online/privacy-policy"],
 ]) {
   const response = await run(input);

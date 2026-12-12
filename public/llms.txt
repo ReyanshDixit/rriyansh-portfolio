@@ -17,7 +17,7 @@ React, TypeScript, Tailwind CSS, Node.js, Python, Supabase, cloud deployment, RA
 - [Projects index](https://iamreyansh.online/projects)
 
 - [ResoAgent](https://github.com/rriyansh/RAG-Assistant)
-- [API to MCP Generator demo](https://iamreyansh.online/projects/api-to-mcp-generator)
+- [MCP API Bridge: OpenAPI to MCP generator](https://iamreyansh.online/projects/mcp-api-bridge) — work in progress; the visual preview is illustrative.
 - [LLM Cost Router](https://github.com/rriyansh/llm-cost-router)
 - [Local RAG Pipeline Visualizer](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer)
 

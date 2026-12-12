@@ -44,10 +44,10 @@ const animations: Record<string, PreviewAnimation> = {
     title: "ResoAgent workflow animation",
     description: "Sample prompt, document results, connected apps, and cited answers",
   },
-  "api-to-mcp-generator": {
+  "mcp-api-bridge": {
     document: previewDocuments.apiToMcp,
-    title: "API to MCP workflow animation",
-    description: "Read an API schema, generate an MCP tool, and show a structured result",
+    title: "MCP API Bridge concept preview",
+    description: "Illustrated OpenAPI schema mapping into an MCP tool with a simulated result",
   },
   "llm-cost-router": {
     document: previewDocuments.costRouter,

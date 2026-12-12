@@ -118,7 +118,7 @@ function routePages(env: Record<string, string | undefined>): Plugin {
       const imageEntries = [
         { loc: `${canonicalUrl('/')}#home`, image: `${SITE_URL}/og-preview.jpg`, caption: 'Reyansh Dixit AI engineering and full-stack development portfolio' },
         { loc: canonicalUrl('/projects'), image: `${SITE_URL}/logos/reso.svg`, caption: 'ResoAgent project identity' },
-        { loc: canonicalUrl('/projects'), image: `${SITE_URL}/logos/api-to-mcp.svg`, caption: 'API to MCP Generator project identity' },
+        { loc: canonicalUrl('/projects'), image: `${SITE_URL}/logos/api-to-mcp.svg`, caption: 'MCP API Bridge project identity' },
         { loc: canonicalUrl('/projects'), image: `${SITE_URL}/logos/llm-router.svg`, caption: 'LLM Cost Router project identity' },
         { loc: canonicalUrl('/projects'), image: `${SITE_URL}/logos/rag-visualizer.svg`, caption: 'Local RAG Pipeline Visualizer project identity' },
       ];

@@ -22,6 +22,7 @@ The case study has ten crawlable static URLs. The on-page selector changes langu
 
 - [Editorial standards and site index](https://iamreyansh.online/editorial-standards)
 - [SEO implementation ledger](docs/seo-checklist.md)
+- [GitHub discovery terms and About metadata](docs/github-discovery.md)
 - [Search Console, analytics, tagging and Cloudflare setup](docs/search-analytics-setup.md)
 - [Crawler-oriented site guide](https://iamreyansh.online/llms.txt)
 
@@ -41,7 +42,7 @@ flowchart TD
   J --> K["Cloudflare Workers serves the portfolio"]
 ```
 
-The project notes drive both project listings. Six editorial case studies have English, French, and Hinglish editions with direct URLs and a no-reload language switcher. A GitHub mark links to the reviewed source where the repository is available; the API to MCP demo does not link to an unverified repository. The site builds prerendered HTML for each published route so core content and case-study links are available without relying on the preview scripts. React adds the interactive preview dialog; the iframe is mounted only when requested and removed again on close.
+The project notes drive both project listings. Six editorial case studies have English, French, and Hinglish editions with direct URLs and a no-reload language switcher. A GitHub mark links to the reviewed source where the repository is available; MCP API Bridge links to the public work-in-progress repo without implying that its runtime is ready. The site builds prerendered HTML for each published route so core content and case-study links are available without relying on the preview scripts. React adds the interactive preview dialog; the iframe is mounted only when requested and removed again on close.
 
 **Stack:** React, TypeScript, Vite, HTML/CSS and Cloudflare Workers. The projects featured below may use different stacks; those dependencies are not required to run the portfolio.
 
@@ -109,11 +110,11 @@ flowchart LR
 
 **Conclusion.** ResoAgent demonstrates how to pair conversational answers with traceable evidence. The company flow deliberately keeps access at the workspace level; it is not per-document permissioning, and deployment still requires a configured identity provider, protected storage, and an approved model.
 
-### API to MCP Generator
+### MCP API Bridge: OpenAPI to MCP Generator
 
-[Read the full case study](https://iamreyansh.online/projects/api-to-mcp-generator/)
+[Read the full case study](https://iamreyansh.online/projects/mcp-api-bridge) · [Public work-in-progress repository](https://github.com/rriyansh/mcp-api-bridge)
 
-A portfolio demo showing how an OpenAPI endpoint can become a typed MCP tool. It walks through endpoint selection, argument validation, and an illustrative structured response.
+A planned OpenAPI-to-MCP generator and MCP-to-REST bridge. The concept preview shows one direction: mapping an OpenAPI invoice endpoint to a typed tool without calling a live API.
 
 **Problem.** A REST endpoint describes an HTTP call; a model-facing tool also needs a clear name, typed inputs, and an output the client can use.
 
@@ -129,7 +130,7 @@ flowchart LR
 3. **Build the tool definition.** Give the tool a name and a typed input schema.
 4. **Validate and return.** Validate sample arguments and show a simulated structured result.
 
-**Verification.** The linked GitHub repository returned 404 with the available access. No upstream revision or runtime was verified. The portfolio preview is the reviewed source for this case study.
+**Verification.** The public GitHub repo and its starter files were reviewed. The reverse flow, runtime bridge and code generation are design goals, not verified implementations.
 
 **Conclusion.** The portfolio shows the interface contract and the shape of the conversion. It is not evidence of a deployed MCP server or a real invoice request.
 
