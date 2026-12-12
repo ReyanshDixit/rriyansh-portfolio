@@ -23,6 +23,15 @@ const previewDocuments = {
   invoiceJson: withPreviewFonts(invoiceJsonPreview),
 };
 
+const developerTools = [
+  {
+    name: "JUnit Triage",
+    summary: "Compare two JUnit XML runs to separate new failures from known ones, even across CI shards. The dependency-free Python CLI and GitHub Action produce readable Markdown or structured JSON for build gates.",
+    repository: "https://github.com/rriyansh/junit-triage",
+    release: "https://github.com/rriyansh/junit-triage/releases/tag/v0.2.0",
+  },
+];
+
 type PreviewAnimation = { document: string; title: string; description: string };
 
 function WorkflowPreview({ animation }: { animation: PreviewAnimation }) {
@@ -103,6 +112,17 @@ export function Projects({ title = "Projects" }: { title?: string }) {
     <section id="projects" className="text-projects" aria-labelledby="text-projects-title">
       <h2 id="text-projects-title">{title}</h2>
       <ul className="text-projects-list">
+        {developerTools.map((tool) => (
+          <li className="text-project" key={tool.repository}>
+            <h3>{tool.name}</h3>
+            <p>{tool.summary}</p>
+            <div className="text-project-actions">
+              <a className="project-study-link" href={tool.release}
+                aria-label={`View Release: ${tool.name}`}>View Release</a>
+              <ProjectSourceLink project={{ ...tool, repositoryAvailable: true }} />
+            </div>
+          </li>
+        ))}
         {projectNotes.map((project) => (
           <li className="text-project" key={project.slug}>
             <h3>{project.name}</h3>

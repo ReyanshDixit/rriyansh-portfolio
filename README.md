@@ -90,6 +90,14 @@ The verification command checks TypeScript, runs the production build, validates
 
 ## Project walkthroughs
 
+### JUnit Triage: Compare JUnit XML Reports in CI
+
+[Source and quickstart](https://github.com/rriyansh/junit-triage#readme) · [v0.2.0 release](https://github.com/rriyansh/junit-triage/releases/tag/v0.2.0)
+
+A dependency-free Python CLI and GitHub Action that compares baseline and current JUnit XML reports to identify new failures, including sharded test runs. It normalizes common noise in failure signatures, can gate a build on new failures, and emits Markdown or JSON. Start with the GitHub Actions recipe in the repository or use its GitLab CI, Jenkins, and CircleCI examples.
+
+JUnit Triage compares reported results. It does not run tests or infer that a test is flaky from one comparison.
+
 The audit started from portfolio commit [`00be817`](https://github.com/rriyansh/rriyansh-portfolio/commit/00be817e660c73107d09fea2222ddfe8ea8f0e70). Upstream revisions below are the default-branch heads observed during the audit, not a claim that those repositories still point at the same commit. A source review is not an end-to-end runtime test.
 
 ### ResoAgent

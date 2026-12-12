@@ -1,8 +1,10 @@
 import React from "react";
 import type { ProjectNote } from "../../data/projectNotes";
 
-export function ProjectSourceLink({ project }: { project: ProjectNote }) {
-  // A confirmed public scaffold can be linked without claiming reviewed application code.
+type SourceProject = Pick<ProjectNote, "name" | "repository" | "repositoryAvailable" | "source">;
+
+export function ProjectSourceLink({ project }: { project: SourceProject }) {
+  // A public repository can be linked without claiming reviewed application code.
   if (!project.source && !project.repositoryAvailable) return null;
   const label = `${project.source ? "GitHub source" : "GitHub repository"}: ${project.name}`;
   return <a className="project-github-icon" href={project.repository} aria-label={label} title={label}>
