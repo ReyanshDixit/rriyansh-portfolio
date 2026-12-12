@@ -6,6 +6,12 @@ A portfolio for my work on retrieval, AI tools and model routing. The main list 
 
 The animations are local HTML presentations, not embedded live dashboards. Example outputs and metrics are illustrative unless a case study says otherwise. Separate project repositories own their own code and deployment instructions.
 
+## Browser preview
+
+[![Portfolio introduction at desktop and mobile widths](docs/media/portfolio-preview.webp)](https://iamreyansh.online/)
+
+These are local Chromium captures at 1,440 px and 393 px. Open the [live portfolio](https://iamreyansh.online/), the [project directory](https://iamreyansh.online/projects), or the [animated brand player](https://iamreyansh.online/logo-embed.html).
+
 ## Contents
 
 - [How the portfolio works](#how-the-portfolio-works)
@@ -27,6 +33,8 @@ The case study has ten crawlable static URLs. The on-page selector changes langu
 - [Crawler-oriented site guide](https://iamreyansh.online/llms.txt)
 
 ## How the portfolio works
+
+![Build, request handling and browser interactions in the portfolio](docs/media/portfolio-architecture.svg)
 
 
 ```mermaid
@@ -70,7 +78,7 @@ The verification command checks TypeScript, runs the production build, validates
 
 | Path | Responsibility |
 | --- | --- |
-| `src/App.tsx` | Portfolio routes, page composition and project-detail routing |
+| `src/main.tsx`, `src/App.tsx` | Route selection, shared branding and page composition |
 | `src/components/hero/` | Introduction, profile actions and linked brand marks |
 | `src/components/projects/Projects.tsx` | Text project directory and on-demand sandboxed previews |
 | `src/components/projects/ProjectStudy.tsx` | Project explanations, workflows and evidence links |
