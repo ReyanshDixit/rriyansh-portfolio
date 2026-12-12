@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import "./project-list.css";
+import { ProjectSourceLink } from "./ProjectSourceLink";
 import { projectNotes, type ProjectNote } from "@/data/projectNotes";
 import localPreview from "./local-rag-preview.html?raw";
 import hybridPreview from "./hybrid-rag-preview.html?raw";
@@ -90,7 +90,7 @@ function ProjectPreviewDialog({
           <button type="button" aria-label="Close preview" onClick={() => dialog.current?.close()}>×</button>
         </div>
         <WorkflowPreview animation={animation} />
-        <a className="project-study-link" href={`/projects/${project.slug}`}>View Case Study</a>
+        <div className="text-project-actions preview-actions"><a className="project-study-link" href={`/projects/${project.slug}`}>View Case Study</a><ProjectSourceLink project={project} /></div>
       </div>
     </dialog>
   );
@@ -117,6 +117,7 @@ export function Projects({ title = "Projects" }: { title?: string }) {
               )}
               <a className="project-study-link" href={`/projects/${project.slug}`}
                 aria-label={`View Case Study: ${project.name}`}>View Case Study</a>
+              <ProjectSourceLink project={project} />
             </div>
           </li>
         ))}

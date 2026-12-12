@@ -1,35 +1,55 @@
-import { modelStudyHome } from "../../seo/model-paths";
-import type { ProjectNote } from "@/data/projectNotes";
+import React from "react";
+import { projectStudyCopy, projectStudyLocaleLabels } from "../../data/projectStudyCopy";
+import { projectStudyPath, projectLocales, type ProjectLocale } from "../../seo/project-paths";
+import { modelLanguage, modelStudyPath } from "../../seo/model-paths";
 
-export function ProjectStudy({ project }: { project: ProjectNote }) {
-  const evidence = project.source;
+const invoiceLinks = {
+  en:"Read the full invoice model fine-tuning study", fr:"Lire l’étude complète sur l’ajustement du modèle de factures",
+  "hi-Latn":"Invoice model ki full fine-tuning study padhein",
+};
+
+export function ProjectStudy({ slug, locale = "en", selector }: {
+  slug: string; locale?: ProjectLocale; selector?: React.ReactNode;
+}) {
+  const copy = projectStudyCopy[slug][locale];
+  const previewLabels = { en:"Find the illustrated demo in Projects", fr:"Voir la démonstration dans les projets", "hi-Latn":"Projects mein illustrated demo dekhein" };
+  const sources = copy.sources.map(link => link.href.startsWith("https://github.com/rriyansh/rriyansh-portfolio/")
+    ? { href:"/#projects", label:previewLabels[locale] } : link);
   return (
-    <main className="content-page project-study">
-      <nav className="content-breadcrumb" aria-label="Breadcrumb"><a href="/#projects">Projects</a></nav>
-      <header>
-        <h1>{project.name}</h1>
-        <p>{project.summary}</p>
-      </header>
+    <main className="model-study model-study-wide project-editorial">
+      <div className="model-study-tools">
+        {selector ?? <nav className="model-static-languages" aria-label={copy.languageLabel}>
+          {projectLocales.map(lang => <a key={lang} href={projectStudyPath(slug, lang)} hrefLang={modelLanguage(lang)}
+            lang={modelLanguage(lang)} aria-current={lang === locale ? "page" : undefined}>{projectStudyLocaleLabels[lang]}</a>)}
+        </nav>}
+      </div>
       <article>
-        <h2>The problem</h2><p>{project.problem}</p>
-        <h2>How it works</h2><p>{project.process}</p>
-        <ol className="project-flow" aria-label="Project workflow">
-          {project.flow.map((step) => <li key={step.label}><strong>{step.label}</strong><span>{step.detail}</span></li>)}
-        </ol>
-        <h2>Verification</h2><p>{project.verification}</p>
-        {evidence && (
-          <>
-            <p>Reviewed commit: <a href={`${project.repository}/commit/${evidence.commit}`}><code>{evidence.commit.slice(0, 7)}</code></a>
-              {evidence.check && <> · <a href={evidence.check}>GitHub Actions result</a></>}
-            </p>
-            <ul className="project-source-files" aria-label="Reviewed files">
-              {evidence.files.map((path) => <li key={path}><a href={`${project.repository}/blob/${evidence.commit}/${path}`}><code>{path}</code></a></li>)}
+        <div className="model-study-intro">
+          <h1>{copy.title}</h1>
+          <p className="model-study-lead">{copy.lead}</p>
+          <p className="model-study-meta">{copy.byline}</p>
+          <p className="model-study-status">{copy.status}</p>
+        </div>
+        <div className="model-study-columns">
+          <nav className="model-study-contents" aria-label={copy.tocLabel}>
+            <h2>{copy.tocLabel}</h2>
+            <ul>
+              {copy.sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}
+              {sources.length > 0 && <li><a href="#sources">{copy.sourcesLabel}</a></li>}
             </ul>
-          </>
-        )}
-        <h2>Conclusion</h2><p>{project.result}</p>
-        {project.slug === 'slm-invoice-json-extractor' && <p><a href={modelStudyHome}>Read the end-to-end invoice model fine-tuning case study</a></p>}
-        {evidence && <a href={project.repository}>Source code on GitHub</a>}
+          </nav>
+          <div className="model-study-main">
+            {copy.sections.map(section => <section key={section.id} id={section.id}>
+              <h2>{section.title}</h2><p>{section.summary}</p>
+              {section.points.length > 0 && <ul>{section.points.map((point, i) => <li key={i}>{point}</li>)}</ul>}
+            </section>)}
+            {sources.length > 0 && <section id="sources" className="project-editorial-sources">
+              <h2>{copy.sourcesLabel}</h2>
+              <ul>{sources.map(({ label, href }, i) => <li key={i}><a href={href}>{label}</a></li>)}</ul>
+            </section>}
+            {slug === "slm-invoice-json-extractor" && <p><a href={modelStudyPath(locale)}>{invoiceLinks[locale]}</a></p>}
+          </div>
+        </div>
       </article>
     </main>
   );

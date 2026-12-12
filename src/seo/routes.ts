@@ -1,3 +1,5 @@
+import { projectStudyCopy } from "../data/projectStudyCopy";
+import { projectLocales, projectStudyForPath, projectStudyPath } from "./project-paths";
 import { routeDescriptions } from "./route-descriptions";
 import { modelStudy } from "../data/allModelStudies";
 import { editorialPath, modelLanguage, modelLocaleForPath, modelStudyPath, studyLocales, type StudyLocale } from "./model-paths";
@@ -39,7 +41,13 @@ const rawRoutes: SeoRoute[] = [
   { path: editorialPath, title: "Editorial Standards and Site Index | Reyansh Dixit", description: "Read how Reyansh Dixit reviews technical sources, verifies project claims and handles corrections. Browse the portfolio’s complete index of pages and guides.", type: "legal", modified: "2026-12-12" },
   { path: "/skills", title: "Technical Skills | Reyansh Dixit", description: "Explore the frontend, backend, cloud, AI, and automation tools Reyansh Dixit uses to build practical software.", type: "collection" },
   { path: "/projects", title: "AI and Full-Stack Projects | Reyansh Dixit", description: "Explore RAG, MCP, local AI, model routing, and full-stack projects built by Reyansh Dixit.", type: "collection" },
-  ...projectNotes.map((project): SeoRoute => ({ path: `/projects/${project.slug}`, title: `${project.name} | Reyansh Dixit`, description: project.summary, type: "article" })),
+  ...projectNotes.flatMap(project => projectLocales.map((locale): SeoRoute => {
+    const copy = projectStudyCopy[project.slug][locale];
+    return {
+      path: projectStudyPath(project.slug, locale), title: `${copy.title} | ${{ en:"Case Study", fr:"Étude de cas", "hi-Latn":"Hinglish case study" }[locale]}`, description: copy.description,
+      type: "article", locale, modified: "2026-12-12",
+    };
+  })),
   ...caseStudies.filter((x) => x.publishPermission && x.slug).map((x): SeoRoute => ({ path: `/projects/${x.slug}`, title: `${(x.client || x.role).slice(0, 42)} | Case Study`, description: (x.problem || "Technical case study with architecture, constraints, measurement method, and evidence status.").slice(0, 155), type: "article" })),
   { path: "/services", title: "AI and Full-Stack Services | Reyansh Dixit", description: "Explore available AI engineering, RAG, automation, MCP and full-stack development services, deliverables, eligibility and pricing status.", type: "collection" },
   ...services.filter((x) => x.slug && x.name).map((x): SeoRoute => ({ path: `/services/${x.slug}`, title: `${x.name.slice(0, 42)} | Reyansh Dixit`, description: x.shortDescription.slice(0, 155), type: "profile" })),
@@ -64,6 +72,9 @@ function fitTitle(title: string) {
 const canonicalRoutes = new Map(rawRoutes.map(route => [route.path, route]));
 export const seoRoutes = [...canonicalRoutes.values()].map(route => ({ ...route, title: fitTitle(route.title), description: routeDescriptions[route.path] ?? route.description.trim() }));
 export function routeAlternates(route: SeoRoute) {
+  const project = projectStudyForPath(route.path);
+  if (project) return [...projectLocales.map(locale => ({ language: modelLanguage(locale), path: projectStudyPath(project.slug, locale) })),
+    { language: "x-default", path: projectStudyPath(project.slug) }];
   if (!route.locale) return [{ language: "en-IN", path: route.path }, { language: "x-default", path: route.path }];
   return [...studyLocales.map(locale => ({ language: modelLanguage(locale), path: modelStudyPath(locale) })),
     { language: "x-default", path: modelStudyPath("en") }];
@@ -82,7 +93,8 @@ export function schemaForRoute(route: SeoRoute) {
   const url = canonicalUrl(route.path);
   const language = route.locale ? modelLanguage(route.locale) : "en-IN";
   const modelLocale = modelLocaleForPath(route.path);
-  const breadcrumbItems = modelLocale ? [
+  const projectLocale = projectStudyForPath(route.path);
+  const breadcrumbItems = modelLocale || projectLocale ? [
     { "@type": "ListItem", position: 2, name: "Projects", item: canonicalUrl("/projects") },
     { "@type": "ListItem", position: 3, name: route.title, item: url },
   ] : route.path === "/" ? [] : route.path.split("/").filter(Boolean).map((part, index, parts) => ({
@@ -102,8 +114,8 @@ export function schemaForRoute(route: SeoRoute) {
     { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "Reyansh Dixit Portfolio", url: `${SITE_URL}/`, publisher: { "@id": `${SITE_URL}/#person` }, inLanguage: "en-IN" },
     { "@type": "ProfessionalService", "@id": `${SITE_URL}/#business`, name: "Reyansh Dixit — AI and Full-Stack Development", url: `${SITE_URL}/`, founder: { "@id": `${SITE_URL}/#person` }, areaServed: [{ "@type": "City", name: "Faridabad" }, { "@type": "AdministrativeArea", name: "Delhi NCR" }, { "@type": "Country", name: "India" }], serviceType: ["AI engineering", "RAG development", "MCP implementation", "Workflow automation", "Full-stack web development"], hasOfferCatalog: { "@type": "OfferCatalog", name: "Services", itemListElement: services.filter((item) => item.name && item.slug).map((item) => ({ "@type": "Offer", itemOffered: { "@type": "Service", "@id": `${SITE_URL}/services/${item.slug}#service`, name: item.name } })) } },
   ];
-  const pageType = modelLocale ? "WebPage" : route.type === "article" ? "TechArticle" : route.type === "home" || route.type === "profile" ? "ProfilePage" : route.type === "collection" ? "CollectionPage" : route.type === "tool" ? "WebApplication" : "WebPage";
-  graph.push({ "@type": pageType, "@id": `${url}#page`, url, name: route.title, description: route.description, inLanguage: language, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#person` }, author: { "@id": `${SITE_URL}/#person` }, ...(route.modified ? { dateModified: route.modified } : {}), ...(modelLocale ? { mainEntity: { "@id": `${url}#article` } } : {}) });
+  const pageType = modelLocale || projectLocale ? "WebPage" : route.type === "article" ? "TechArticle" : route.type === "home" || route.type === "profile" ? "ProfilePage" : route.type === "collection" ? "CollectionPage" : route.type === "tool" ? "WebApplication" : "WebPage";
+  graph.push({ "@type": pageType, "@id": `${url}#page`, url, name: route.title, description: route.description, inLanguage: language, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#person` }, author: { "@id": `${SITE_URL}/#person` }, ...(route.modified ? { dateModified: route.modified } : {}), ...(modelLocale || projectLocale ? { mainEntity: { "@id": `${url}#article` } } : {}) });
   if (route.path !== "/") graph.push({ "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`, itemListElement: [{ "@type": "ListItem", position: 1, name: "Portfolio", item: `${SITE_URL}/` }, ...breadcrumbItems] });
   const project = caseStudies.find((item) => route.path === `/projects/${item.slug}`);
   const service = services.find((item) => route.path === `/services/${item.slug}`);
@@ -111,6 +123,16 @@ export function schemaForRoute(route: SeoRoute) {
   const nodes = [project ? articleSchema(project) : null, service ? serviceSchema(service) : null, service ? faqSchema(faqMaster.filter((item) => item.pageContext.includes(route.path))) : null, insight ? insightSchema(insight) : null, insight ? howToSchema(insight) : null, (project || service || insight) ? { "@type": "WebPageElement", "@id": `${url}#answer-first`, speakable: speakableSchema(url) } : null];
   for (const node of nodes) if (node) graph.push(node);
   if (route.path === "/tools/rag-chunk-estimator") graph.push({ "@type": "SoftwareApplication", "@id": `${url}#app`, name: "RAG Chunk-Count Estimator", applicationCategory: "DeveloperApplication", operatingSystem: "Web", isAccessibleForFree: true, url, author: { "@id": `${SITE_URL}/#person` } });
+  if (projectLocale) {
+    const copy = projectStudyCopy[projectLocale.slug][projectLocale.locale];
+    graph.push({
+      "@type": ["Article", "TechArticle"], "@id": `${url}#article`, headline: copy.title,
+      description: route.description, inLanguage: language, image: `${SITE_URL}/og-preview.jpg`,
+      mainEntityOfPage: { "@id": `${url}#page` }, dateModified: route.modified,
+      author: { "@id": `${SITE_URL}/#person` }, publisher: { "@id": `${SITE_URL}/#person` },
+      citation: copy.sources.filter(link => /^https:\/\//.test(link.href) && !link.href.startsWith("https://github.com/rriyansh/rriyansh-portfolio/")).map(link => link.href),
+    });
+  }
   if (modelLocale) {
     const copy = modelStudy[modelLocale];
     graph.push({

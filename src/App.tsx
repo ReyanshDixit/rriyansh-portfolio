@@ -4,8 +4,6 @@ import { Workflow } from "@/components/hero/Workflow";
 import { Hero } from "@/components/hero/Hero";
 import { SocialDock } from "@/components/hero/SocialDock";
 import { Certificates } from "@/components/certificates/Certificates";
-import { projectNotes } from "@/data/projectNotes";
-import { ProjectStudy } from "@/components/projects/ProjectStudy";
 import { Projects, WorkingProjects } from "@/components/projects/Projects";
 import { Contact } from "@/components/contact/Contact";
 import { Footer } from "@/components/footer/Footer";
@@ -27,8 +25,6 @@ export default function App() {
   if (insightBySlug.has(insightSlug) && !insights.some(item => `${item.pillar}/${item.slug}` === insightSlug)) {
     return <InsightsPage slug={insightSlug} />;
   }
-  const project = projectNotes.find(item => path === `/projects/${item.slug}`);
-  if (project) return <ProjectStudy project={project} />;
   if (contentRoute) return <ContentRoutes path={path} />;
   if (path === "/terms" || path === "/terms-of-service" || path === "/tos") {
     return <LegalPage type="terms" />;

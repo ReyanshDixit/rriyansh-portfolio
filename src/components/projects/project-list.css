@@ -82,28 +82,30 @@
 }
 #root :is(.text-projects, .working-preview) .project-study-link:hover { background:#29242c; }
 .working-preview .project-study-link { margin-top:.65rem; }
-#root .project-study > article { max-inline-size:66ch; }
-#root .project-study .project-flow {
-  list-style:none;
-  margin:1.2rem 0 1.8rem;
-  padding:0;
-  display:grid;
-  gap:1.4rem;
+
+#root :is(.text-projects,.working-preview) :is(.text-project-button,.project-study-link) {
+  padding:.32rem .56rem;
+  font-size:.77rem;
+  border-color:#393939;
+  background:#1b1b1b;
+  color:#e6e6e6;
 }
-#root .project-flow li {
-  position:relative;
-  display:grid;
-  gap:.25rem;
-  border:1px solid var(--theme-border);
-  border-radius:.65rem;
-  background:var(--theme-panel);
-  padding:.7rem .85rem;
+#root :is(.text-projects,.working-preview) :is(.text-project-button,.project-study-link):hover { background:#272727; }
+@media (min-width:760px) and (pointer:fine) {
+  #root :is(.text-projects,.working-preview) :is(.text-project-button,.project-study-link) { min-block-size:36px; }
 }
-.project-flow li:not(:last-child)::after {
-  content:"↓";
-  position:absolute;
-  inset:auto auto -1.32rem .85rem;
-  color:var(--theme-accent);
+#root :is(.text-projects,.working-preview) .project-github-icon {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-inline-size:44px;
+  min-block-size:44px;
+  text-decoration:none;
+  color:#cbbaff;
+  background:none;
+  border:0;
 }
-.project-flow li strong { color:var(--theme-strong); }
-.project-source-files code { overflow-wrap:anywhere; }
+#root .project-github-icon:hover { color:#f2edff; }
+#root .project-github-icon:focus-visible { outline:2px solid #e7dfec; outline-offset:-3px; }
+#root .working-preview .preview-actions { margin-top:.65rem; }
+#root .working-preview .preview-actions .project-study-link { margin-top:0; }
