@@ -28,7 +28,32 @@ try {
   const page = await browser.newPage();
   page.setDefaultTimeout(10_000);
   await page.emulate(KnownDevices['Pixel 5']);
-  await page.evaluateOnNewDocument(() => localStorage.setItem('portfolio-consent', 'rejected'));
+  await page.evaluateOnNewDocument((selector) => {
+    localStorage.setItem('portfolio-consent', 'rejected');
+    const probe = window.__portfolioInpProbe = { longTasks: [], events: [], click: null };
+    const isTrigger = (element) => element instanceof Element && Boolean(element.closest(selector));
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        probe.longTasks.push({ start: entry.startTime, duration: entry.duration });
+      }
+    }).observe({ type: 'longtask', buffered: true });
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        if (!entry.interactionId) continue;
+        probe.events.push({
+          type: entry.name,
+          profileTrigger: isTrigger(entry.target),
+          duration: entry.duration,
+          inputDelay: entry.processingStart - entry.startTime,
+          processing: entry.processingEnd - entry.processingStart,
+          presentation: Math.max(0, entry.startTime + entry.duration - entry.processingEnd),
+        });
+      }
+    }).observe({ type: 'event', durationThreshold: 16 });
+    document.addEventListener('click', (event) => {
+      if (event.isTrusted && isTrigger(event.target)) probe.click = event.timeStamp;
+    }, { capture: true });
+  }, trigger);
   await page.setRequestInterception(true);
   page.on('request', (request) => {
     const requestUrl = new URL(request.url());
@@ -44,6 +69,19 @@ try {
   // model the measured interaction itself.
   const session = await page.createCDPSession();
   await session.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  // Exercise the menu in its loaded state. Fail rather than wait indefinitely
+  // for a page that never settles, and don't disable its ordinary animations.
+  await page.waitForFunction(() => document.fonts.status === 'loaded', { timeout: 5_000 });
+  const waitForQuietMainThread = async () => {
+    const started = await page.evaluate(() => performance.now());
+    await page.waitForFunction((when) => {
+      const lastTask = window.__portfolioInpProbe.longTasks.at(-1);
+      const lastEnd = lastTask ? lastTask.start + lastTask.duration : 0;
+      return performance.now() - Math.max(when, lastEnd) >= 300;
+    }, { timeout: 5_000, polling: 50 }, started);
+  };
+  await waitForQuietMainThread();
+
   const flow = await startFlow(page, {
     config: { extends: 'lighthouse:default', settings: {
       onlyAudits: ['interaction-to-next-paint'],
@@ -52,11 +90,19 @@ try {
     } },
   });
   await flow.startTimespan({ name: 'Open profile actions' });
+  await waitForQuietMainThread();
   await page.tap(trigger);
   await page.waitForSelector(menu + '[open]');
   // Keep recording through the frame presenting the updated menu.
   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   await flow.endTimespan();
+
+  const { click, events, longTasks } = await page.evaluate(() => window.__portfolioInpProbe);
+  if (click === null) throw new Error('No trusted click reached the profile menu trigger');
+  const nearbyLongTasks = longTasks
+    .filter(({ start, duration }) => start + duration >= click - 100 && start <= click + 1_000)
+    .map(({ start, duration }) => ({ offsetMs: Math.round(start - click), durationMs: Math.round(duration) }));
+  console.log('Profile menu timing:', JSON.stringify({ events, nearbyLongTasks }));
 
   const { steps } = await flow.createFlowResult();
   const inp = steps[0]?.lhr.audits['interaction-to-next-paint']?.numericValue;
