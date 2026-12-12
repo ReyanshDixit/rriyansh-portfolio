@@ -120,7 +120,7 @@ Use `npm run verify` to validate the build. For external work, obtain authorized
 | 112 | **Secure Cookie Flags** | No auth/session cookies are issued by this portfolio; consent preference is not authentication. |
 | 113 | **Cookie Consent Management Platform (CMP)** | Consent UI already present. Not a GDPR/CCPA compliance certification. |
 | 114 | **Web Application Firewall (WAF) & DDoS Protection** | Cloudflare is the host; account-level WAF rule configuration needs dashboard permissions. |
-| 115 | **Regular Vulnerability Scanning & Patch Management** | Daily repository dependency audit; immediate patch deployment and a 48-hour SLA are not asserted. |
+| 115 | **Regular Vulnerability Scanning & Patch Management** | Daily repository dependency audit. Patched high and critical findings in the current lockfile; the latest audit still reports nine moderate and two low findings. No 48-hour SLA is asserted. |
 | 116 | **Full Keyboard Navigation Support** | New native selector and links support keyboard focus and activation. |
 | 117 | **Color Contrast Compliance** | New case-study contrast designed for dark surfaces; not a sitewide WCAG certification. |
 | 118 | **ARIA Landmarks & Semantic Roles** | Native semantic landmarks instead of redundant ARIA roles. |
