@@ -1,12 +1,32 @@
 name: Accessibility CI
 on: [pull_request]
+
+permissions:
+  contents: read
+
 jobs:
   axe:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {node-version: 22, cache: npm}
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            scripts/accessibility/package-lock.json
       - run: npm ci && npm run build
-      - run: npx vite preview --host 0.0.0.0 &
-      - run: npx --yes wait-on http://127.0.0.1:4173 && npx --yes @axe-core/cli http://127.0.0.1:4173 --exit
+      - run: npm ci --prefix scripts/accessibility --ignore-scripts
+      - name: Install Playwright's matching Chromium
+        working-directory: scripts/accessibility
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Scan the portfolio homepage with axe
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          node scripts/accessibility/check.mjs
