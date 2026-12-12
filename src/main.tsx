@@ -1,4 +1,4 @@
-import { StrictMode, useLayoutEffect, type ReactNode } from 'react';
+import { StrictMode, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { modelLocaleForPath, editorialPath } from './seo/model-paths';
 import { projectStudyForPath } from './seo/project-paths';
@@ -22,7 +22,6 @@ const element = document.getElementById('root')!;
 const locale = modelLocaleForPath(window.location.pathname);
 const projectStudy = projectStudyForPath(window.location.pathname);
 function BrandedPage({ children }: { children: ReactNode }) {
-  useLayoutEffect(() => { document.getElementById('site-boot-logo')?.remove(); }, []);
   if (window.location.pathname === '/') return children;
   return <>
     <header className="site-inner-brand"><BrandHome compact /></header>

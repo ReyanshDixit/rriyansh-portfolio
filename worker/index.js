@@ -5,9 +5,7 @@ const ALIASES = new Map([
   ["/hi-latn/projects/api-to-mcp-generator", "/hi-latn/projects/mcp-api-bridge"],
   ["/terms", "/terms-of-service"], ["/tos", "/terms-of-service"], ["/privacy", "/privacy-policy"],
 ]);
-const LOGO_PLAYER = "/logo-embed.html";
-const LOGO_FILES = new Set(["/assets/stacked-r.svg", "/assets/logo-preview.png", "/assets/logo-animation.mp4", "/assets/logo-player.js", "/assets/logo-poster.png", "/favicon.ico", "/favicon.svg", "/apple-touch-icon.png"]);
-const PLAYER_CSP = "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; media-src 'self'; frame-ancestors 'self' https://x.com https://*.x.com https://twitter.com https://*.twitter.com; base-uri 'none'; form-action 'none'";
+const BRAND_FILES = new Set(["/favicon.ico", "/assets/reyansh-tab-r.png", "/assets/portfolio-share-editorial.png"]);
 const APIS = new Set(["/api/health", "/api/visit"]);
 const DOWNLOAD = /\.(?:pdf|zip|csv|xlsx?|docx?|pptx?)$/i;
 const IMMUTABLE = /^\/assets\/[^/]+-[A-Za-z0-9_-]{8,}\.(?:css|js|woff2|svg|webp|avif)$/;
@@ -26,24 +24,19 @@ function headersFor(response, url, path) {
   if (url.protocol === "https:" && url.hostname === HOST) {
     headers.set("Strict-Transport-Security", "max-age=31536000");
   }
-  if (path === LOGO_PLAYER && response.ok && headers.get("content-type")?.includes("text/html")) {
-    headers.delete("X-Frame-Options");
-    headers.set("Content-Security-Policy", PLAYER_CSP);
-    headers.delete("Content-Security-Policy-Report-Only");
-    headers.set("Permissions-Policy", 'autoplay=(self "https://x.com" "https://twitter.com")');
-  } else if (headers.get("content-type")?.includes("text/html")) {
+  if (headers.get("content-type")?.includes("text/html")) {
     headers.set("X-Frame-Options", "DENY");
     headers.set("Content-Security-Policy", "frame-ancestors 'none'; object-src 'none'; base-uri 'self'");
     headers.set("Content-Security-Policy-Report-Only", CSP_REPORT_ONLY);
   }
   if (response.status >= 400 || path.startsWith("/api/") || DOWNLOAD.test(path) ||
-      [LOGO_PLAYER, "/cymatic", "/cymatic.html", "/404", "/404.html"].includes(path)) {
+      ["/cymatic", "/cymatic.html", "/404", "/404.html"].includes(path)) {
     headers.set("X-Robots-Tag", "noindex, follow");
   }
   if ([200, 206, 304].includes(response.status) && IMMUTABLE.test(path)) {
     headers.set("Cache-Control", "public, max-age=31536000, immutable");
   }
-  if ([200, 206, 304].includes(response.status) && LOGO_FILES.has(path)) {
+  if ([200, 206, 304].includes(response.status) && BRAND_FILES.has(path)) {
     headers.set("Cache-Control", "public, max-age=3600, stale-while-revalidate=86400");
   }
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
@@ -53,7 +46,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, "") || "/";
-    const clean = path === "/logo-embed" ? LOGO_PLAYER : ALIASES.get(path) || path;
+    const clean = ALIASES.get(path) || path;
     const canonicalHost = url.hostname === HOST || url.hostname === "www." + HOST;
     const redirectHost = canonicalHost && (url.hostname !== HOST || url.protocol !== "https:");
     const isRead = request.method === "GET" || request.method === "HEAD";
@@ -81,10 +74,6 @@ export default {
       });
     } else if (path === "/api" || path.startsWith("/api/")) {
       response = new Response(null, { status: 404, headers: { "cache-control": "no-store" } });
-    } else if (path === LOGO_PLAYER && isRead) {
-      // The asset binding normalizes .html paths. Expose the exact social-player URL.
-      const assetUrl = new URL("/logo-embed", url);
-      response = await env.ASSETS.fetch(new Request(assetUrl, request));
     } else {
       // All generated routes, including translations, are served by the asset binding.
       // Wrangler's 404-page fallback preserves genuine 404 status at any URL depth.

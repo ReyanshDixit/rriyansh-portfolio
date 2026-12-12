@@ -47,6 +47,13 @@ for (const file of walk(root)) {
   const title = decode(head.match(/<title\b[^>]*>([^<]*)<\/title>/i)?.[1] || "").trim();
   const description = metas.find(meta => meta.name === "description")?.content?.trim();
   const canonical = links.filter(link => link.rel === "canonical");
+  const body = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1] || "";
+  if (!links.some(link => link.rel === "icon" && link.href === "/assets/reyansh-tab-r.png")) {
+    failures.push(`${label}: static browser-tab icon is missing`);
+  }
+  if (/(?:site-boot-logo|stacked-r\.svg|reyansh-tab-r\.png|logo-embed|logo-animation\.mp4)/i.test(body)) {
+    failures.push(`${label}: retired branding or a tab-only logo is present in page content`);
+  }
   const lang = supportedLanguage(attrs(html.match(/<html\b[^>]*>/i)?.[0] || "").lang || "");
   const json = head.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i)?.[1];
   const h1Count = (html.match(/<h1(?:\s|>)/gi) ?? []).length;
@@ -60,9 +67,9 @@ for (const file of walk(root)) {
   }
   if (canonical.length !== 1 || canonical[0]?.href !== url) failures.push(`${label}: expected one self-canonical: ${url}`);
   for (const [key, value] of Object.entries({
-    "og:url": url, "og:image": site + "/assets/portfolio-share-silver-r.png", "og:image:type": "image/png",
-    "og:image:secure_url": site + "/assets/portfolio-share-silver-r.png", "og:image:width": "1200", "og:image:height": "630",
-    "twitter:card": "summary_large_image", "twitter:image": site + "/assets/portfolio-share-silver-r.png",
+    "og:url": url, "og:image": site + "/assets/portfolio-share-editorial.png", "og:image:type": "image/png",
+    "og:image:secure_url": site + "/assets/portfolio-share-editorial.png", "og:image:width": "1200", "og:image:height": "630",
+    "twitter:card": "summary_large_image", "twitter:image": site + "/assets/portfolio-share-editorial.png",
   })) {
     const values = metas.filter(meta => (meta.property || meta.name) === key);
     if (values.length !== 1 || values[0].content !== value) failures.push(`${label}: invalid ${key}`);
@@ -114,8 +121,11 @@ for (const url of pages.keys()) if (!listed.has(url)) failures.push(`sitemap: mi
 for (const url of listed) if (!pages.has(url)) failures.push(`sitemap: noncanonical or missing page ${url}`);
 if (!existsSync(resolve(root, "image-sitemap.xml"))) failures.push("image sitemap is missing");
 if (!existsSync(resolve(root, "llms.txt"))) failures.push("llms.txt is missing");
-for (const file of ["logo-embed.html", "favicon.ico", "favicon.svg", "apple-touch-icon.png", "assets/stacked-r.svg", "assets/logo-preview.png", "assets/portfolio-share-silver-r.png", "assets/logo-poster.png", "assets/logo-animation.mp4", "assets/logo-player.js"]) {
+for (const file of ["favicon.ico", "assets/reyansh-tab-r.png", "assets/portfolio-share-editorial.png"]) {
   if (!existsSync(resolve(root, file))) failures.push(`missing brand asset: ${file}`);
+}
+for (const file of ["logo-embed.html", "favicon.svg", "apple-touch-icon.png", "assets/stacked-r.svg", "assets/logo-preview.png", "assets/logo-poster.png", "assets/logo-animation.mp4", "assets/logo-player.js", "assets/portfolio-share-silver-r.png"]) {
+  if (existsSync(resolve(root, file))) failures.push(`retired brand asset is still published: ${file}`);
 }
 if (sizing.length) console.warn(`Editorial metadata length review (target: title ≤60, description 150–160):\n${sizing.join("\n")}`);
 if (failures.length) {
