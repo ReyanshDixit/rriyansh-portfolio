@@ -60,14 +60,15 @@ for (const file of walk(root)) {
   }
   if (canonical.length !== 1 || canonical[0]?.href !== url) failures.push(`${label}: expected one self-canonical: ${url}`);
   for (const [key, value] of Object.entries({
-    "og:url": url, "og:image": site + "/assets/logo-preview.png", "og:image:type": "image/png",
-    "og:video": site + "/assets/logo-animation.mp4", "og:video:type": "video/mp4",
-    "og:video:width": "1080", "og:video:height": "1080",
-    "twitter:card": "player", "twitter:player": site + "/logo-embed.html",
-    "twitter:player:width": "1080", "twitter:player:height": "1080",
+    "og:url": url, "og:image": site + "/assets/portfolio-share-silver-r.png", "og:image:type": "image/png",
+    "og:image:secure_url": site + "/assets/portfolio-share-silver-r.png", "og:image:width": "1200", "og:image:height": "630",
+    "twitter:card": "summary_large_image", "twitter:image": site + "/assets/portfolio-share-silver-r.png",
   })) {
     const values = metas.filter(meta => (meta.property || meta.name) === key);
     if (values.length !== 1 || values[0].content !== value) failures.push(`${label}: invalid ${key}`);
+  }
+  if (metas.some(meta => /^og:video(?::|$)/.test(meta.property || "") || /^twitter:player(?::|$)/.test(meta.name || ""))) {
+    failures.push(`${label}: legacy video tags compete with the static share preview`);
   }
   if (!lang) failures.push(`${label}: missing or invalid HTML language`);
   if (!metas.some(meta => meta.name === "viewport" && /width\s*=\s*device-width/.test(meta.content || ""))) {
@@ -113,7 +114,7 @@ for (const url of pages.keys()) if (!listed.has(url)) failures.push(`sitemap: mi
 for (const url of listed) if (!pages.has(url)) failures.push(`sitemap: noncanonical or missing page ${url}`);
 if (!existsSync(resolve(root, "image-sitemap.xml"))) failures.push("image sitemap is missing");
 if (!existsSync(resolve(root, "llms.txt"))) failures.push("llms.txt is missing");
-for (const file of ["logo-embed.html", "favicon.ico", "favicon.svg", "apple-touch-icon.png", "assets/stacked-r.svg", "assets/logo-preview.png", "assets/logo-poster.png", "assets/logo-animation.mp4", "assets/logo-player.js"]) {
+for (const file of ["logo-embed.html", "favicon.ico", "favicon.svg", "apple-touch-icon.png", "assets/stacked-r.svg", "assets/logo-preview.png", "assets/portfolio-share-silver-r.png", "assets/logo-poster.png", "assets/logo-animation.mp4", "assets/logo-player.js"]) {
   if (!existsSync(resolve(root, file))) failures.push(`missing brand asset: ${file}`);
 }
 if (sizing.length) console.warn(`Editorial metadata length review (target: title ≤60, description 150–160):\n${sizing.join("\n")}`);
