@@ -50,7 +50,7 @@ flowchart TD
   J --> K["Cloudflare Workers serves the portfolio"]
 ```
 
-The project notes drive both project listings. Six editorial case studies have English, French, and Hinglish editions with direct URLs and a no-reload language switcher. A GitHub mark links to the reviewed source where the repository is available; MCP API Bridge links to the public work-in-progress repo without implying that its runtime is ready. The site builds prerendered HTML for each published route so core content and case-study links are available without relying on the preview scripts. React adds the interactive preview dialog; the iframe is mounted only when requested and removed again on close.
+The project notes drive both project listings. Six editorial case studies have English, French, and Hinglish editions with direct URLs and a no-reload language switcher. A GitHub mark links to reviewed source where available. The MCP API Bridge browser preview is illustrative; its separate repository now ships a working local CLI and stdio server. The site builds prerendered HTML for each published route so core content and case-study links are available without relying on the preview scripts. React adds the interactive preview dialog; the iframe is mounted only when requested and removed again on close.
 
 **Stack:** React, TypeScript, Vite, HTML/CSS and Cloudflare Workers. The projects featured below may use different stacks; those dependencies are not required to run the portfolio.
 
@@ -120,27 +120,13 @@ flowchart LR
 
 ### MCP API Bridge: OpenAPI to MCP Generator
 
-[Read the full case study](https://iamreyansh.online/projects/mcp-api-bridge) · [Public work-in-progress repository](https://github.com/rriyansh/mcp-api-bridge)
+[Read the case study](https://iamreyansh.online/projects/mcp-api-bridge) · [MCP API Bridge v0.1.1](https://github.com/rriyansh/mcp-api-bridge/releases/tag/v0.1.1)
 
-A planned OpenAPI-to-MCP generator and MCP-to-REST bridge. The concept preview shows one direction: mapping an OpenAPI invoice endpoint to a typed tool without calling a live API.
+The bridge turns local OpenAPI, Swagger, Postman, REST, and GraphQL definitions into Model Context Protocol tools. `inspect` prints a reviewable catalog; `serve` exposes it to a client over stdio. Compilation does not need an LLM API key. A configured upstream service may still require its own credentials.
 
-**Problem.** A REST endpoint describes an HTTP call; a model-facing tool also needs a clear name, typed inputs, and an output the client can use.
+**Preview.** The browser animation shows an example invoice endpoint and a simulated response. It does not connect to live services.
 
-**Implementation.** The animation starts with an OpenAPI 3.1 invoice example, extracts route parameters, and assembles an illustrated create_invoice tool. It then validates sample arguments and displays mock fields from the API response.
-
-```mermaid
-flowchart LR
-  A["Read the API schema"] --> B["Select an endpoint"] --> C["Build the tool definition"] --> D["Validate and return"]
-```
-
-1. **Read the API schema.** Inspect the example routes and input types.
-2. **Select an endpoint.** Choose the invoice-creation endpoint and map its parameters.
-3. **Build the tool definition.** Give the tool a name and a typed input schema.
-4. **Validate and return.** Validate sample arguments and show a simulated structured result.
-
-**Verification.** The public GitHub repo and its starter files were reviewed. The reverse flow, runtime bridge and code generation are design goals, not verified implementations.
-
-**Conclusion.** The portfolio shows the interface contract and the shape of the conversion. It is not evidence of a deployed MCP server or a real invoice request.
+**Verification.** [Release CI](https://github.com/rriyansh/mcp-api-bridge/actions/runs/48995689407) passed on v0.1.1, including local stdio fixtures.
 
 ### LLM Cost Router
 
@@ -265,3 +251,5 @@ flowchart LR
 ## Conclusion
 
 The projects share a practical goal: make it clear what happens between input and output. Citations help a reader check an answer, routing explanations make cost decisions legible, and typed validation gives downstream code a predictable boundary. The portfolio keeps the visual demos separate from source evidence so you can distinguish a design concept, checked-in implementation and verified runtime behavior.
+
+The **Broken links** workflow runs weekly and can also be started manually from GitHub Actions.
