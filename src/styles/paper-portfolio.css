@@ -267,10 +267,7 @@ body:has(.paper-projects) { overflow-x:clip; }
 }
 #root .portfolio-policy a:hover { color:#fff; }
 #root .portfolio-policy {
-  --font-body: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: var(--font-body);
-  --font-ui: var(--font-body);
-  --font-inter: var(--font-body);
+  font-family: var(--font-body);
 }
 html:has(#root .portfolio-policy),
 body:has(#root .portfolio-policy) { background:#100e12; }

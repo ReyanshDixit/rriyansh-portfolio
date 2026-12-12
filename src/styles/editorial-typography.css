@@ -212,7 +212,7 @@ main:has(.sky-hero)>#contact {
 }
 html { font-variant-numeric: tabular-nums; }
 #root :is(h1,h2,.type-section), #root #workflow h2, #root #contact :is(h1,h2) {
-  font: 700 var(--section-size)/1.25 var(--font-display);
+  font: var(--portfolio-title-weight) var(--section-size)/var(--portfolio-type-leading) var(--font-display);
   letter-spacing: var(--portfolio-heading-tracking);
 }
 #root .sky-hero h1, #root .sky-hero h1 span, #root .type-banner {
@@ -221,7 +221,7 @@ html { font-variant-numeric: tabular-nums; }
   letter-spacing: .02em;
 }
 #root :is(h3,h4,.type-header,.compact-footer strong,.type-price) {
-  font: 700 var(--copy-size)/1.2 var(--font-display);
+  font: 400 var(--copy-size)/var(--portfolio-type-leading) var(--font-display);
   letter-spacing: -.01em;
 }
 #root .content-page :is(h1,h2,h3,h4,h5,h6) a {
@@ -251,7 +251,7 @@ html { font-variant-numeric: tabular-nums; }
 #root :is(p,li,dd,.text-body,.type-body,.editorial-feature-copy,.editorial-subhead,.type-support,
   .project-description,.sky-hero p,.sketch .cert-row p,.skills-catalog .skill-use-row p,
   .content-page :is(p,li),main.legal-sheet p,.consent-banner p):not(.editorial-caption,.editorial-kicker,.content-kicker,.type-caption,.type-meta) {
-  font: 400 var(--portfolio-body-size)/1.47 var(--font-body);
+  font: var(--portfolio-copy-weight) var(--portfolio-body-size)/var(--portfolio-type-leading) var(--font-body);
   font-stretch: 100%;
   letter-spacing: var(--portfolio-tracking);
   word-spacing: normal;
@@ -267,4 +267,8 @@ html { font-variant-numeric: tabular-nums; }
   word-spacing: normal;
 }
 #root :is(.type-badge,.editorial-kicker,.content-kicker,.editorial-badge) { text-transform: uppercase; }
-#root :is(p,li,dd,figcaption,small,label,.editorial-badge) :is(strong,b) { font-weight: 700; }
+#root :is(.editorial-kicker,.content-kicker,.type-badge) {
+  font: var(--portfolio-copy-weight) var(--portfolio-eyebrow-size)/var(--portfolio-type-leading) var(--font-ui);
+  letter-spacing: var(--portfolio-eyebrow-tracking);
+}
+#root :is(p,li,dd,figcaption,small,label,.editorial-badge) :is(strong,b) { font-weight: 500; }

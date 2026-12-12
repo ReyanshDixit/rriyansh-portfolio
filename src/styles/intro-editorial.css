@@ -1,14 +1,6 @@
-@font-face {
-  font-family: Inter;
-  src: url("/fonts/inter-latin.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-}
-
 /* Match the page-owned safe areas and the existing header without moving its links. */
 html:has(#root .intro-editorial) {
-  --intro-font: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  --intro-font: var(--font-body);
   --intro-canvas: #100e12;
   --intro-surface: #18181b;
   --intro-border: #2e2e32;
@@ -17,12 +9,6 @@ html:has(#root .intro-editorial) {
 }
 html:has(#root .intro-editorial) body { background: var(--intro-canvas); }
 body:has(#root .intro-editorial)::before { display: none; }
-#root:has(.intro-editorial) {
-  --font-body: var(--intro-font);
-  --font-display: var(--intro-font);
-  --font-ui: var(--intro-font);
-  --font-inter: var(--intro-font);
-}
 #root:has(.intro-editorial) .social-dock {
   background: var(--intro-canvas);
   box-shadow: none;
@@ -121,15 +107,15 @@ body:has(#root .intro-editorial)::before { display: none; }
 #root #home.intro-editorial h1 {
   margin:0;
   color:#e9e5eb;
-  font:550 clamp(2.43rem,14.6vw,4.45rem)/1.04 var(--intro-font);
-  letter-spacing:-.062em;
+  font:var(--portfolio-title-weight) var(--portfolio-title-size)/var(--portfolio-type-leading) var(--intro-font);
+  letter-spacing:var(--portfolio-heading-tracking);
   overflow-wrap:anywhere;
 }
 #root #home.intro-editorial .intro-editorial-lead {
-  margin:clamp(.95rem,3.7vw,1.35rem) 0 0;
+  margin:2rem 0 0;
   color:#aca7b0;
-  font:400 clamp(1rem,4.65vw,1.1875rem)/1.53 var(--intro-font);
-  letter-spacing:-.012em;
+  font:var(--portfolio-copy-weight) var(--portfolio-lead-size)/var(--portfolio-type-leading) var(--intro-font);
+  letter-spacing:var(--portfolio-tracking);
   text-wrap:pretty;
 }
 .intro-editorial-actions {
@@ -150,7 +136,7 @@ body:has(#root .intro-editorial)::before { display: none; }
   border-radius:0;
   background:transparent;
   color:#e0dce3;
-  font:500 14px/18px var(--intro-font);
+  font:var(--portfolio-copy-weight) var(--portfolio-nav-size)/var(--portfolio-type-leading) var(--intro-font);
   text-decoration:none;
 }
 #root #home .intro-copy-more { border-inline-start:1px solid #2e2a32; }
@@ -161,7 +147,7 @@ body:has(#root .intro-editorial)::before { display: none; }
 #root #home.intro-editorial .intro-editorial-body p {
   margin:0;
   color:#b6b1bb;
-  font:400 clamp(.95rem,4.4vw,1.125rem)/1.65 var(--intro-font);
+  font:var(--portfolio-copy-weight) var(--portfolio-body-size)/var(--portfolio-type-leading) var(--intro-font);
   text-wrap:pretty;
 }
 
