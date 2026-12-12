@@ -1,9 +1,12 @@
-import { BrandLogo } from "@/components/ui/BrandLogo";
-import { PERSONAL } from "@/lib/constants";
+import React from "react";
+import { BrandLogo } from "../ui/BrandLogo";
+import { BrandHome } from "../ui/StackedLogo";
+import { PERSONAL } from "../../lib/constants";
 
 export function Footer() {
   return (
     <footer className="paper-footer">
+      <BrandHome />
       <div className="paper-footer-row">
         <nav aria-label="Footer links">
           <a href="/">Home</a>

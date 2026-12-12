@@ -4,6 +4,9 @@ import { ProjectStudy } from './src/components/projects/ProjectStudy';
 import { ProjectSourceLink } from './src/components/projects/ProjectSourceLink';
 import { projectStudyForPath } from './src/seo/project-paths';
 import { ModelStudyArticle } from './src/components/projects/ModelStudyArticle';
+import { BrandHome } from './src/components/ui/StackedLogo';
+import { SocialDock } from './src/components/hero/SocialDock';
+import { Footer } from './src/components/footer/Footer';
 import { ModelStudyTeaser } from './src/components/projects/ModelStudyTeaser';
 import { EditorialStandards } from './src/components/projects/EditorialStandards';
 import { editorialPath, modelLanguage, modelLocaleForPath, modelOgLocale, modelStudyHome } from './src/seo/model-paths';
@@ -42,7 +45,7 @@ function staticBody(path: string) {
   const dataInsight = insights.find((item)=>path===`/insights/${item.pillar}/${item.slug}`);
   if (dataInsight) return `<main>${homeLink}<article><h1>${escapeHtml(dataInsight.title)}</h1><p>By ${escapeHtml(dataInsight.author)} · Published ${escapeHtml(dataInsight.publishedAt)} · Updated ${escapeHtml(dataInsight.updatedAt)}</p><section class="answer-first"><p>${escapeHtml(dataInsight.summary)}</p></section><p>${escapeHtml(dataInsight.body)}</p></article><p><a href="/insights/${dataInsight.pillar}">Parent pillar</a></p></main>`;
   const workflow = `<section id="how-i-work" aria-labelledby="work-process-title"><h2 id="work-process-title">How I Work</h2><article><h3>${escapeHtml(workCopy.architecture.title)}</h3><p>${escapeHtml(workCopy.architecture.heading)}: ${escapeHtml(workCopy.architecture.detail)}</p></article><article><h3>${escapeHtml(workCopy.build.title)}</h3><p>${workCopy.build.steps.map(({ title, detail }) => `${escapeHtml(title)}: ${escapeHtml(detail)}`).join(" ")}</p></article><article><h3>${escapeHtml(workCopy.resilience.title)}</h3><dl>${workCopy.resilience.modes.map(({title, detail}) => `<dt>${escapeHtml(title)}</dt><dd>${escapeHtml(detail)}</dd>`).join('')}</dl></article></section>`;
-  if (path === '/') return `<main><section id="home" class="intro-editorial" aria-labelledby="intro-title"><div id="about" class="intro-editorial-column"><h1 id="intro-title">Introduction</h1><p class="intro-editorial-lead">${escapeHtml(landingIntro.lead)}</p><div class="intro-editorial-actions"><a class="intro-editorial-action" href="${escapeHtml(PERSONAL.github)}">Open GitHub</a></div><div class="intro-editorial-body"><p>${escapeHtml(landingIntro.bio)}</p></div></div></section><nav class="prerender-home-links" aria-label="Main navigation"><a href="/projects">Projects</a> · <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms-of-service">Terms of Service</a></nav><section id="projects" class="text-projects" aria-labelledby="text-projects-title"><h2 id="text-projects-title">Working On This Project</h2><ul class="text-projects-list">${projectList}</ul></section>${workflow}${renderToStaticMarkup(createElement(ModelStudyTeaser))}</main><footer class="paper-footer"><div class="paper-footer-row"><nav aria-label="Footer links"><a href="/">Home</a><a href="/#projects">Projects</a><a href="/terms-of-service">Terms of Service</a><a href="/privacy-policy">Privacy Policy</a></nav><a class="paper-footer-chat" aria-label="Direct Chat on WhatsApp" href="${escapeHtml(PERSONAL.whatsapp)}">Direct Chat</a></div><small>© All Rights Reserved</small></footer>`;
+  if (path === '/') return `${renderToStaticMarkup(createElement(SocialDock))}<main><section id="home" class="intro-editorial" aria-labelledby="intro-title"><div id="about" class="intro-editorial-column"><h1 id="intro-title">Introduction</h1><p class="intro-editorial-lead">${escapeHtml(landingIntro.lead)}</p><div class="intro-editorial-actions"><a class="intro-editorial-action" href="${escapeHtml(PERSONAL.github)}">Open GitHub</a></div><div class="intro-editorial-body"><p>${escapeHtml(landingIntro.bio)}</p></div></div></section><nav class="prerender-home-links" aria-label="Main navigation"><a href="/projects">Projects</a> · <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms-of-service">Terms of Service</a></nav><section id="projects" class="text-projects" aria-labelledby="text-projects-title"><h2 id="text-projects-title">Working On This Project</h2><ul class="text-projects-list">${projectList}</ul></section>${workflow}${renderToStaticMarkup(createElement(ModelStudyTeaser))}</main>${renderToStaticMarkup(createElement(Footer))}`;
   if (path === '/skills') return `<main>${homeLink}<h1>Technical skills</h1><p>Tools used to build websites, AI agents, retrieval systems, and automation.</p>${skillCategories.map((group) => `<section><h2>${escapeHtml(group.title)}</h2><ul>${group.skills.map((skill) => `<li><strong>${escapeHtml(skill.name)}</strong> — ${escapeHtml(skill.description)}</li>`).join('')}</ul></section>`).join('')}</main>`;
   if (path === '/projects') return `<main>${homeLink}<h1>Projects</h1><section class="text-projects" aria-labelledby="text-projects-title"><h2 id="text-projects-title">Project directory</h2><ul class="text-projects-list">${projectList}</ul></section></main>`;
   if (path === '/certificates') return `<main>${homeLink}<h1>Certificates</h1><ul><li>Introduction of LLMs — Google</li><li>RAG and Agentic AI — IBM</li><li>Machine Learning Operations — Duke University</li><li>Python Programming — Udemy</li><li>Claude with the Anthropic API — Anthropic</li></ul></main>`;
@@ -83,6 +86,8 @@ function routePages(env: Record<string, string | undefined>): Plugin {
         if (!format.test(value)) throw new Error(`Invalid portfolio setting for ${name}`);
         return `<meta name="${name}" content="${escapeHtml(value)}" />`;
       }).join("\n    ");
+      const innerBrandHead = `<header class="site-inner-brand">${renderToStaticMarkup(createElement(BrandHome, { compact: true }))}</header>`;
+      const innerBrandFoot = `<footer class="site-inner-brand">${renderToStaticMarkup(createElement(BrandHome))}</footer>`;
       const home = readFileSync('dist/index.html', 'utf8').replace('</head>', () => tags + '\n  </head>');
       for (const route of seoRoutes) {
         const { path, title: name, description } = route;
@@ -107,7 +112,7 @@ function routePages(env: Record<string, string | undefined>): Plugin {
           .replace(/(rel="canonical" href="|property="og:url" content=")[^"]+/g, '$1' + url)
           .replace(/<link rel="alternate" hreflang="en-IN"[^>]*>\s*<link rel="alternate" hreflang="x-default"[^>]*>/, () => alternates)
           .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">${jsonLd}</script>`)
-          .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, () => `<div id="root">${path === '/' || route.locale || path === editorialPath ? staticBody(path) : staticBody(path).replace('<main>', path === '/privacy-policy' || path === '/terms-of-service' ? '<main class="content-page portfolio-policy">' : '<main class="prerender-grid">')}</div>`);
+          .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, () => `<div id="root">${path === '/' ? '' : innerBrandHead}${path === '/' || route.locale || path === editorialPath ? staticBody(path) : staticBody(path).replace('<main>', path === '/privacy-policy' || path === '/terms-of-service' ? '<main class="content-page portfolio-policy">' : '<main class="prerender-grid">')}${path === '/' ? '' : innerBrandFoot}</div>`);
         if (path === '/') writeFileSync('dist/index.html', html);
         else {
           mkdirSync(`dist${path}`, { recursive: true });
@@ -116,7 +121,7 @@ function routePages(env: Record<string, string | undefined>): Plugin {
       }
       const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${seoRoutes.map((route) => `  <url><loc>${escapeXml(canonicalUrl(route.path))}</loc>${route.modified ? `<lastmod>${route.modified}</lastmod>` : ""}${route.locale ? routeAlternates(route).map(item => `<xhtml:link rel="alternate" hreflang="${item.language}" href="${canonicalUrl(item.path)}"/>`).join("") : ""}</url>`).join('\n')}\n</urlset>\n`;
       const imageEntries = [
-        { loc: `${canonicalUrl('/')}#home`, image: `${SITE_URL}/og-preview.jpg`, caption: 'Reyansh Dixit AI engineering and full-stack development portfolio' },
+        { loc: `${canonicalUrl('/')}#home`, image: `${SITE_URL}/assets/logo-preview.png`, caption: 'Reyansh Dixit AI engineering and full-stack development portfolio' },
         { loc: canonicalUrl('/projects'), image: `${SITE_URL}/logos/reso.svg`, caption: 'ResoAgent project identity' },
         { loc: canonicalUrl('/projects'), image: `${SITE_URL}/logos/api-to-mcp.svg`, caption: 'MCP API Bridge project identity' },
         { loc: canonicalUrl('/projects'), image: `${SITE_URL}/logos/llm-router.svg`, caption: 'LLM Cost Router project identity' },

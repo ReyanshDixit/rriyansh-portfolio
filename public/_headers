@@ -21,3 +21,15 @@
   ! Content-Security-Policy
   X-Frame-Options: SAMEORIGIN
   Content-Security-Policy: default-src 'self' https://embed.sliderrevolution.com; script-src 'self' https://embed.sliderrevolution.com; style-src 'self' 'unsafe-inline' https://embed.sliderrevolution.com; img-src 'self' data: blob: https://embed.sliderrevolution.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'
+
+/logo-embed
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  X-Robots-Tag: noindex, follow
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; media-src 'self'; frame-ancestors 'self' https://x.com https://*.x.com https://twitter.com https://*.twitter.com; base-uri 'none'; form-action 'none'
+
+/logo-embed.html
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  X-Robots-Tag: noindex, follow
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; media-src 'self'; frame-ancestors 'self' https://x.com https://*.x.com https://twitter.com https://*.twitter.com; base-uri 'none'; form-action 'none'

@@ -6,6 +6,8 @@ const assets = new Map([
   ["/fr/projects/invoice-model-fine-tuning", ["French article", "text/html", 200]],
   ["/assets/portfolio-CFzjvtap.css", ["CSS", "text/css", 200]],
   ["/downloads/example.pdf", ["PDF", "application/pdf", 200]],
+  ["/logo-embed", ["Player", "text/html", 200]],
+  ["/assets/logo-animation.mp4", ["Video", "video/mp4", 200]],
   ["/cymatic", ["Visual demo", "text/html", 200]],
 ]);
 let assetCalls = 0;
@@ -54,4 +56,11 @@ assert.equal((await run("/not-found.png")).status, 404);
 assert.equal((await run("/downloads/example.pdf")).headers.get("X-Robots-Tag"), "noindex, follow");
 assert.equal((await run("/cymatic")).headers.get("X-Robots-Tag"), "noindex, follow");
 assert.equal((await run("/assets/portfolio-CFzjvtap.css")).headers.get("Cache-Control"), "public, max-age=31536000, immutable");
+const player = await run("/logo-embed.html");
+assert.equal(player.status, 200);
+assert.equal(player.headers.get("X-Frame-Options"), null);
+assert.match(player.headers.get("Content-Security-Policy"), /frame-ancestors 'self' https:\/\/x\.com/);
+assert.equal(player.headers.get("X-Robots-Tag"), "noindex, follow");
+assert.equal((await run("/logo-embed")).status, 301);
+assert.match((await run("/assets/logo-animation.mp4")).headers.get("Cache-Control"), /max-age=3600/);
 console.log("Verified API contracts, canonical redirects, localized assets, real 404s, and response headers.");

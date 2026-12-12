@@ -1,5 +1,7 @@
-import { BrandLogo } from "@/components/ui/BrandLogo";
-import { PERSONAL } from "@/lib/constants";
+import React from "react";
+import { BrandLogo } from "../ui/BrandLogo";
+import { BrandHome } from "../ui/StackedLogo";
+import { PERSONAL } from "../../lib/constants";
 
 type Network = "github" | "linkedin" | "whatsapp" | "gmail";
 
@@ -15,6 +17,7 @@ export function SocialDock() {
   return (
     <header className="social-dock">
       <nav className="social-dock-inner" aria-label="Social links">
+        <BrandHome />
         <SocialLink brand="github" label="GitHub" href={PERSONAL.github} />
         <SocialLink brand="linkedin" label="LinkedIn" href={PERSONAL.linkedin} />
         <SocialLink brand="whatsapp" label="WhatsApp" href={PERSONAL.whatsapp} />
