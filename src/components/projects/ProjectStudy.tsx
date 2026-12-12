@@ -30,14 +30,16 @@ export function ProjectStudy({ slug, locale = "en", selector }: {
           <p className="model-study-meta">{copy.byline}</p>
           <p className="model-study-status">{copy.status}</p>
         </div>
-        <div className="model-study-columns">
-          <nav className="model-study-contents" aria-label={copy.tocLabel}>
-            <h2>{copy.tocLabel}</h2>
-            <ul>
-              {copy.sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}
-              {sources.length > 0 && <li><a href="#sources">{copy.sourcesLabel}</a></li>}
-            </ul>
-          </nav>
+        <div className="model-study-flow">
+          <details className="model-study-contents">
+            <summary>{copy.tocLabel}</summary>
+            <nav aria-label={copy.tocLabel}>
+              <ul>
+                {copy.sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}
+                {sources.length > 0 && <li><a href="#sources">{copy.sourcesLabel}</a></li>}
+              </ul>
+            </nav>
+          </details>
           <div className="model-study-main">
             {copy.sections.map(section => <section key={section.id} id={section.id}>
               <h2>{section.title}</h2><p>{section.summary}</p>

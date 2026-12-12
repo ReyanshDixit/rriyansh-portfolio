@@ -26,20 +26,22 @@ export function ModelStudyArticle({ locale, selector }: { locale: StudyLocale; s
         <p className="model-study-status">{copy.status}</p>
         {copy.evidence[0] && <a className="model-study-action" href={copy.evidence[0].href} data-measure="source_open">{sourceLabels[locale]}</a>}
         </div>
-        <div className="model-study-columns">
-        <nav className="model-study-contents" aria-label={copy.tocLabel}>
-          <h2>{copy.tocLabel}</h2>
-          <ol>
-            {copy.steps.map(step => <li key={step.id}><a href={`#${step.id}`}>{step.title}</a></li>)}
-          </ol>
-          <ul>
-            <li><a href="#production">{copy.productionTitle}</a></li>
-            <li><a href="#comparison">{copy.comparisonTitle}</a></li>
-            <li><a href="#evidence">{copy.evidenceTitle}</a></li>
-            <li><a href="#questions">{copy.faqTitle}</a></li>
-            <li><a href="#glossary">{copy.glossaryTitle}</a></li>
-          </ul>
-        </nav>
+        <div className="model-study-flow">
+        <details className="model-study-contents">
+          <summary>{copy.tocLabel}</summary>
+          <nav aria-label={copy.tocLabel}>
+            <ol>
+              {copy.steps.map(step => <li key={step.id}><a href={`#${step.id}`}>{step.title}</a></li>)}
+            </ol>
+            <ul>
+              <li><a href="#comparison">{copy.comparisonTitle}</a></li>
+              <li><a href="#production">{copy.productionTitle}</a></li>
+              <li><a href="#evidence">{copy.evidenceTitle}</a></li>
+              <li><a href="#questions">{copy.faqTitle}</a></li>
+              <li><a href="#glossary">{copy.glossaryTitle}</a></li>
+            </ul>
+          </nav>
+        </details>
         <div className="model-study-main">
         <section>
           <h2>{copy.stepsTitle}</h2>
@@ -49,10 +51,6 @@ export function ModelStudyArticle({ locale, selector }: { locale: StudyLocale; s
             <ul>{step.checks.map(check => <li key={check}>{check}</li>)}</ul>
           </section>)}
         </section>
-        <section id="production">
-          <h2>{copy.productionTitle}</h2>
-          <ul>{copy.production.map(item => <li key={item}>{item}</li>)}</ul>
-        </section>
         <section id="comparison">
           <h2>{copy.comparisonTitle}</h2>
           <table>
@@ -61,6 +59,10 @@ export function ModelStudyArticle({ locale, selector }: { locale: StudyLocale; s
               {row.map((cell, column) => column === 0 ? <th scope="row" key={column}>{cell}</th> : <td key={column}>{cell}</td>)}
             </tr>)}</tbody>
           </table>
+        </section>
+        <section id="production">
+          <h2>{copy.productionTitle}</h2>
+          <ul>{copy.production.map(item => <li key={item}>{item}</li>)}</ul>
         </section>
         <section id="evidence">
           <h2>{copy.evidenceTitle}</h2>
