@@ -121,7 +121,7 @@ function routePages(env: Record<string, string | undefined>): Plugin {
       }
       const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${seoRoutes.map((route) => `  <url><loc>${escapeXml(canonicalUrl(route.path))}</loc>${route.modified ? `<lastmod>${route.modified}</lastmod>` : ""}${route.locale ? routeAlternates(route).map(item => `<xhtml:link rel="alternate" hreflang="${item.language}" href="${canonicalUrl(item.path)}"/>`).join("") : ""}</url>`).join('\n')}\n</urlset>\n`;
       const imageEntries = [
-        { loc: `${canonicalUrl('/')}#home`, image: `${SITE_URL}/assets/logo-preview.png`, caption: 'Reyansh Dixit AI engineering and full-stack development portfolio' },
+        { loc: `${canonicalUrl('/')}#home`, image: `${SITE_URL}/assets/portfolio-share-editorial.png`, caption: 'Reyansh Dixit AI engineering and full-stack development portfolio' },
         { loc: canonicalUrl('/projects'), image: `${SITE_URL}/logos/reso.svg`, caption: 'ResoAgent project identity' },
         { loc: canonicalUrl('/projects'), image: `${SITE_URL}/logos/api-to-mcp.svg`, caption: 'MCP API Bridge project identity' },
         { loc: canonicalUrl('/projects'), image: `${SITE_URL}/logos/llm-router.svg`, caption: 'LLM Cost Router project identity' },

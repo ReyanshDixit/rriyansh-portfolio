@@ -10,7 +10,7 @@ The animations are local HTML presentations, not embedded live dashboards. Examp
 
 [![Portfolio introduction at desktop and mobile widths](docs/media/portfolio-preview.webp)](https://iamreyansh.online/)
 
-These are local Chromium captures at 1,440 px and 393 px. Open the [live portfolio](https://iamreyansh.online/), the [project directory](https://iamreyansh.online/projects), or the [animated brand player](https://iamreyansh.online/logo-embed.html).
+These are local Chromium captures at 1,440 px and 393 px. Open the [live portfolio](https://iamreyansh.online/) or the [project directory](https://iamreyansh.online/projects).
 
 ## Contents
 
