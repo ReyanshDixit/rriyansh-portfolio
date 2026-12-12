@@ -28,7 +28,15 @@ const developerTools = [
     name: "JUnit Triage",
     summary: "Compare two JUnit XML runs to separate new failures from known ones, even across CI shards. The dependency-free Python CLI and GitHub Action produce readable Markdown or structured JSON for build gates.",
     repository: "https://github.com/rriyansh/junit-triage",
-    release: "https://github.com/rriyansh/junit-triage/releases/tag/v0.2.0",
+    details: "https://github.com/rriyansh/junit-triage/releases/tag/v0.2.0",
+    action: "View Release",
+  },
+  {
+    name: "Packgate",
+    summary: "Check what actually ships in a wheel, ZIP or tar archive before publishing. The dependency-free Python CLI compares artifact contents and applies explicit packaging rules in CI.",
+    repository: "https://github.com/rriyansh/packgate",
+    details: "https://github.com/rriyansh/packgate#quickstart",
+    action: "View Quickstart",
   },
 ];
 
@@ -117,8 +125,8 @@ export function Projects({ title = "Projects" }: { title?: string }) {
             <h3>{tool.name}</h3>
             <p>{tool.summary}</p>
             <div className="text-project-actions">
-              <a className="project-study-link" href={tool.release}
-                aria-label={`View Release: ${tool.name}`}>View Release</a>
+              <a className="project-study-link" href={tool.details}
+                aria-label={`${tool.action}: ${tool.name}`}>{tool.action}</a>
               <ProjectSourceLink project={{ ...tool, repositoryAvailable: true }} />
             </div>
           </li>

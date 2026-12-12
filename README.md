@@ -98,6 +98,14 @@ A dependency-free Python CLI and GitHub Action that compares baseline and curren
 
 JUnit Triage compares reported results. It does not run tests or infer that a test is flaky from one comparison.
 
+### Packgate: Check Release Archive Contents
+
+[Source and quickstart](https://github.com/rriyansh/packgate#quickstart) · [Implementation and CI](https://github.com/rriyansh/packgate/pull/2)
+
+A dependency-free Python CLI that inspects the files and metadata in built wheels, ZIPs and tar archives. It checks an artifact against explicit packaging rules or compares two archives before publication. It reads the built artifact, not just files in the source tree, and does not unpack it into the workspace.
+
+The implementation passed its GitHub Actions checks. Use the source quickstart; this entry does not assume a package registry release.
+
 The audit started from portfolio commit [`00be817`](https://github.com/rriyansh/rriyansh-portfolio/commit/00be817e660c73107d09fea2222ddfe8ea8f0e70). Upstream revisions below are the default-branch heads observed during the audit, not a claim that those repositories still point at the same commit. A source review is not an end-to-end runtime test.
 
 ### ResoAgent
@@ -128,7 +136,7 @@ flowchart LR
 
 ### MCP API Bridge: OpenAPI to MCP Generator
 
-[Read the case study](https://iamreyansh.online/projects/mcp-api-bridge) · [Source and local quickstart](https://github.com/rriyansh/mcp-api-bridge/tree/79420c8bed45450a17963ff7066d3dca6879495f) · [Implementation and CI](https://github.com/rriyansh/mcp-api-bridge/pull/1)
+[Read the case study](https://iamreyansh.online/projects/mcp-api-bridge) · [Source and local quickstart](https://github.com/rriyansh/mcp-api-bridge/tree/79420c8bed45450a17963ff7066d3dca6879495f) · [v0.1.0 release](https://github.com/rriyansh/mcp-api-bridge/releases/tag/v0.1.0) · [Implementation and CI](https://github.com/rriyansh/mcp-api-bridge/pull/1)
 
 Compile local OpenAPI, Swagger, Postman, REST manifests and GraphQL SDL into typed MCP tools. No model endpoint or model API key is needed. After open-source dependencies are installed, `inspect` runs offline; `serve` exposes an MCP stdio server whose tool calls go only to the configured backend.
 
