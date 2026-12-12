@@ -2,9 +2,15 @@ name: Broken links
 on:
   push: {branches: [main]}
   schedule: [{cron: '17 3 * * 1'}]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   links:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
