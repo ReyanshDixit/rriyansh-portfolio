@@ -1,3 +1,4 @@
+import { modelStudyHome } from "../../seo/model-paths";
 import type { ProjectNote } from "@/data/projectNotes";
 
 export function ProjectStudy({ project }: { project: ProjectNote }) {
@@ -27,6 +28,7 @@ export function ProjectStudy({ project }: { project: ProjectNote }) {
           </>
         )}
         <h2>Conclusion</h2><p>{project.result}</p>
+        {project.slug === 'slm-invoice-json-extractor' && <p><a href={modelStudyHome}>Read the end-to-end invoice model fine-tuning case study</a></p>}
         {evidence && <a href={project.repository}>Source code on GitHub</a>}
       </article>
     </main>

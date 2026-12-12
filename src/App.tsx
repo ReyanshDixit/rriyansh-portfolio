@@ -1,4 +1,7 @@
 import { useEffect } from "react";
+import { EditorialStandards } from "@/components/projects/EditorialStandards";
+import { editorialPath } from "@/seo/model-paths";
+import { ModelStudyTeaser } from "@/components/projects/ModelStudyTeaser";
 import { Workflow } from "@/components/hero/Workflow";
 import { Hero } from "@/components/hero/Hero";
 import { SocialDock } from "@/components/hero/SocialDock";
@@ -20,6 +23,7 @@ import { insightBySlug } from "@/seo/content";
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  if (path === editorialPath) return <EditorialStandards />;
   const contentRoute = path === "/services" || path.startsWith("/services/") || path.startsWith("/projects/") || /^\/insights\/(local-first-ai|rag-pipelines|mcp|workflow-automation)(\/|$)/.test(path);
   // Published guides without a CMS entry still render their built-in content.
   const insightSlug = path.startsWith("/insights/") ? path.slice("/insights/".length) : "";
@@ -86,6 +90,7 @@ function Portfolio() {
             <Hero />
             <WorkingProjects />
             <Workflow />
+            <ModelStudyTeaser />
           </main>
 
           <Footer />

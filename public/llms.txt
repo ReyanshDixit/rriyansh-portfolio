@@ -17,9 +17,19 @@ React, TypeScript, Tailwind CSS, Node.js, Python, Supabase, cloud deployment, RA
 - [Projects index](https://iamreyansh.online/projects)
 
 - [ResoAgent](https://github.com/rriyansh/RAG-Assistant)
-- [API to MCP Generator](https://github.com/rriyansh/api-to-mcp-generator)
+- [API to MCP Generator demo](https://iamreyansh.online/projects/api-to-mcp-generator)
 - [LLM Cost Router](https://github.com/rriyansh/llm-cost-router)
 - [Local RAG Pipeline Visualizer](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer)
+
+## Invoice model fine-tuning
+
+- [English: invoice model fine-tuning case study](https://iamreyansh.online/projects/invoice-model-fine-tuning)
+- [Français: étude de cas](https://iamreyansh.online/fr/projects/invoice-model-fine-tuning)
+- [Español: caso práctico](https://iamreyansh.online/es/projects/invoice-model-fine-tuning)
+- [Hinglish: fine-tuning case study](https://iamreyansh.online/hi-latn/projects/invoice-model-fine-tuning)
+- [Editorial standards and site index](https://iamreyansh.online/editorial-standards)
+
+The case study covers adapting pretrained Llama 3.2 with LoRA for invoice text-to-JSON, not training a base model from scratch. It distinguishes the checked-in training and inference code from unverified model quality or production readiness.
 
 ## Technical guides
 

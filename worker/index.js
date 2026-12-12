@@ -1,19 +1,77 @@
-const REDIRECTS = new Map([["/terms", "/terms-of-service"], ["/tos", "/terms-of-service"], ["/privacy", "/privacy-policy"]]);
-const STATIC_ROUTES = new Set(["/", "/skills", "/projects", "/services", "/certificates", "/contact", "/insights", "/tools/rag-chunk-estimator", "/privacy-policy", "/terms-of-service", "/accessibility"]);
+const HOST = "iamreyansh.online";
+const ALIASES = new Map([
+  ["/terms", "/terms-of-service"], ["/tos", "/terms-of-service"], ["/privacy", "/privacy-policy"],
+]);
+const APIS = new Set(["/api/health", "/api/visit"]);
+const DOWNLOAD = /\.(?:pdf|zip|csv|xlsx?|docx?|pptx?)$/i;
+const IMMUTABLE = /^\/assets\/[^/]+-[A-Za-z0-9_-]{8,}\.(?:css|js|woff2|svg|webp|avif)$/;
+
+// A strict proposal stays report-only until third-party and sandboxed previews are audited.
+const CSP_REPORT_ONLY = [
+  "default-src 'self'", "base-uri 'self'", "object-src 'none'", "frame-ancestors 'none'",
+  "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: https:",
+  "font-src 'self' data:", "connect-src 'self'", "media-src 'self' blob:", "frame-src 'self' blob:",
+].join("; ");
+
+function headersFor(response, url, path) {
+  const headers = new Headers(response.headers);
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  if (url.protocol === "https:" && url.hostname === HOST) {
+    headers.set("Strict-Transport-Security", "max-age=31536000");
+  }
+  if (headers.get("content-type")?.includes("text/html")) {
+    headers.set("X-Frame-Options", "DENY");
+    headers.set("Content-Security-Policy", "frame-ancestors 'none'; object-src 'none'; base-uri 'self'");
+    headers.set("Content-Security-Policy-Report-Only", CSP_REPORT_ONLY);
+  }
+  if (response.status >= 400 || path.startsWith("/api/") || DOWNLOAD.test(path) ||
+      ["/cymatic", "/cymatic.html", "/404", "/404.html"].includes(path)) {
+    headers.set("X-Robots-Tag", "noindex, follow");
+  }
+  if ([200, 206, 304].includes(response.status) && IMMUTABLE.test(path)) {
+    headers.set("Cache-Control", "public, max-age=31536000, immutable");
+  }
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const cleanPath = url.pathname.replace(/\/+$/, "") || "/";
-    const redirect = REDIRECTS.get(cleanPath);
-    if (redirect) return Response.redirect(new URL(redirect, url), 301);
-    if (url.pathname === "/api/health") return Response.json({ status: "ok", buildSha: env.BUILD_SHA || "unknown", timestamp: new Date().toISOString() }, { headers: { "cache-control": "no-store" } });
-    if (url.pathname === "/api/visit") return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
-    const dynamicContent = cleanPath.startsWith("/services/") || cleanPath.startsWith("/projects/") || cleanPath.startsWith("/insights/");
-    if (request.method === "GET" && !url.pathname.includes(".") && !STATIC_ROUTES.has(cleanPath) && !dynamicContent) {
-      const notFound = await env.ASSETS.fetch(new Request(new URL("/404.html", url), request));
-      return new Response(notFound.body, { status: 404, headers: notFound.headers });
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+    const clean = ALIASES.get(path) || path;
+    const canonicalHost = url.hostname === HOST || url.hostname === "www." + HOST;
+    const redirectHost = canonicalHost && (url.hostname !== HOST || url.protocol !== "https:");
+    const isRead = request.method === "GET" || request.method === "HEAD";
+    if (redirectHost || (isRead && clean !== url.pathname)) {
+      const target = new URL(url);
+      if (canonicalHost) {
+        target.hostname = HOST;
+        target.protocol = "https:";
+        target.port = "";
+      }
+      if (isRead) target.pathname = clean;
+      return Response.redirect(target, isRead ? 301 : 308);
     }
-    return env.ASSETS.fetch(request);
+    let response;
+    if (path === "/api/health" && isRead) {
+      const opts = { headers: { "cache-control": "no-store", "content-type": "application/json" } };
+      response = request.method === "HEAD" ? new Response(null, opts) : Response.json({
+        status: "ok", buildSha: env.BUILD_SHA || "unknown", timestamp: new Date().toISOString(),
+      }, opts);
+    } else if (path === "/api/visit" && request.method === "POST") {
+      response = new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
+    } else if (APIS.has(path)) {
+      response = new Response(null, {
+        status: 405, headers: { "cache-control": "no-store", allow: path === "/api/health" ? "GET, HEAD" : "POST" },
+      });
+    } else if (path === "/api" || path.startsWith("/api/")) {
+      response = new Response(null, { status: 404, headers: { "cache-control": "no-store" } });
+    } else {
+      // All generated routes, including translations, are served by the asset binding.
+      // Wrangler's 404-page fallback preserves genuine 404 status at any URL depth.
+      response = await env.ASSETS.fetch(request);
+    }
+    return headersFor(response, url, path);
   },
 };

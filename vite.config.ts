@@ -1,3 +1,9 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { ModelStudyArticle } from './src/components/projects/ModelStudyArticle';
+import { ModelStudyTeaser } from './src/components/projects/ModelStudyTeaser';
+import { EditorialStandards } from './src/components/projects/EditorialStandards';
+import { editorialPath, modelLanguage, modelLocaleForPath, modelStudyHome } from './src/seo/model-paths';
 import { workCopy } from './src/data/workflow';
 import { legalCopy, policyUpdated } from './src/data/legalCopy';
 import { PERSONAL } from './src/lib/constants';
@@ -9,7 +15,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, URL } from 'node:url';
 import { skillCategories } from './src/lib/skills';
 import { insightBySlug, pillarPages, relatedInsights } from './src/seo/content';
-import { canonicalUrl, schemaForRoute, seoRoutes, SITE_URL } from './src/seo/routes';
+import { canonicalUrl, routeAlternates, schemaForRoute, seoRoutes, SITE_URL } from './src/seo/routes';
 import { services } from './src/data/services';
 import { caseStudies } from './src/data/caseStudies';
 import { insights } from './src/data/insights';
@@ -18,12 +24,15 @@ const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (character) => (
 const escapeXml = (value: string) => escapeHtml(value);
 
 function staticBody(path: string) {
+  const locale = modelLocaleForPath(path);
+  if (locale) return renderToStaticMarkup(createElement(ModelStudyArticle, { locale }));
+  if (path === editorialPath) return renderToStaticMarkup(createElement(EditorialStandards));
   const homeLink = '<nav aria-label="Breadcrumb"><a href="/">Portfolio</a></nav>';
   const note = projectNotes.find(project => path === `/projects/${project.slug}`);
   if (note) {
     const flow = note.flow.map(step => `<li><strong>${escapeHtml(step.label)}</strong> <span>${escapeHtml(step.detail)}</span></li>`).join('');
     const evidence = note.source ? `<p>Reviewed commit: <a href="${escapeHtml(note.repository)}/commit/${escapeHtml(note.source.commit)}">${escapeHtml(note.source.commit.slice(0, 7))}</a></p>` : '';
-    return `<main>${homeLink}<article><h1>${escapeHtml(note.name)}</h1><p>${escapeHtml(note.summary)}</p><h2>The problem</h2><p>${escapeHtml(note.problem)}</p><h2>How it works</h2><p>${escapeHtml(note.process)}</p><ol>${flow}</ol><h2>Verification</h2><p>${escapeHtml(note.verification)}</p>${evidence}<h2>Conclusion</h2><p>${escapeHtml(note.result)}</p></article></main>`;
+    return `<main>${homeLink}<article><h1>${escapeHtml(note.name)}</h1><p>${escapeHtml(note.summary)}</p><h2>The problem</h2><p>${escapeHtml(note.problem)}</p><h2>How it works</h2><p>${escapeHtml(note.process)}</p><ol>${flow}</ol><h2>Verification</h2><p>${escapeHtml(note.verification)}</p>${evidence}<h2>Conclusion</h2><p>${escapeHtml(note.result)}</p>${note.slug === "slm-invoice-json-extractor" ? `<p><a href="${modelStudyHome}">Read the end-to-end invoice model fine-tuning case study</a></p>` : ""}</article></main>`;
   }
   const projectList = projectNotes.map(item => `<li><a href="/projects/${item.slug}">${escapeHtml(item.name)}</a><p>${escapeHtml(item.summary)}</p></li>`).join("");
   const caseStudy = caseStudies.find((item) => path === `/projects/${item.slug}` && item.publishPermission);
@@ -34,7 +43,7 @@ function staticBody(path: string) {
   const dataInsight = insights.find((item)=>path===`/insights/${item.pillar}/${item.slug}`);
   if (dataInsight) return `<main>${homeLink}<article><h1>${escapeHtml(dataInsight.title)}</h1><p>By ${escapeHtml(dataInsight.author)} · Published ${escapeHtml(dataInsight.publishedAt)} · Updated ${escapeHtml(dataInsight.updatedAt)}</p><section class="answer-first"><p>${escapeHtml(dataInsight.summary)}</p></section><p>${escapeHtml(dataInsight.body)}</p></article><p><a href="/insights/${dataInsight.pillar}">Parent pillar</a></p></main>`;
   const workflow = `<section id="how-i-work" aria-labelledby="work-process-title"><h2 id="work-process-title">How I Work</h2><article><h3>${escapeHtml(workCopy.architecture.title)}</h3><p>${escapeHtml(workCopy.architecture.heading)}: ${escapeHtml(workCopy.architecture.detail)}</p></article><article><h3>${escapeHtml(workCopy.build.title)}</h3><p>${workCopy.build.steps.map(({ title, detail }) => `${escapeHtml(title)}: ${escapeHtml(detail)}`).join(" ")}</p></article><article><h3>${escapeHtml(workCopy.resilience.title)}</h3><dl>${workCopy.resilience.modes.map(({title, detail}) => `<dt>${escapeHtml(title)}</dt><dd>${escapeHtml(detail)}</dd>`).join('')}</dl></article></section>`;
-  if (path === '/') return `<main><section id="home" class="intro-editorial" aria-labelledby="intro-title"><div id="about" class="intro-editorial-column"><h1 id="intro-title">Introduction</h1><p class="intro-editorial-lead">${escapeHtml(landingIntro.lead)}</p><div class="intro-editorial-actions"><a class="intro-editorial-action" href="${escapeHtml(PERSONAL.github)}">Open GitHub</a></div><div class="intro-editorial-body"><p>${escapeHtml(landingIntro.bio)}</p></div></div></section><nav class="prerender-home-links" aria-label="Main navigation"><a href="/projects">Projects</a> · <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms-of-service">Terms of Service</a></nav><section id="projects" aria-label="Projects"><ul>${projectList}</ul></section>${workflow}</main><footer class="paper-footer"><div class="paper-footer-row"><nav aria-label="Footer links"><a href="/">Home</a><a href="/#projects">Projects</a><a href="/terms-of-service">Terms of Service</a><a href="/privacy-policy">Privacy Policy</a></nav><a class="paper-footer-chat" aria-label="Direct Chat on WhatsApp" href="${escapeHtml(PERSONAL.whatsapp)}">Direct Chat</a></div><small>© All Rights Reserved</small></footer>`;
+  if (path === '/') return `<main><section id="home" class="intro-editorial" aria-labelledby="intro-title"><div id="about" class="intro-editorial-column"><h1 id="intro-title">Introduction</h1><p class="intro-editorial-lead">${escapeHtml(landingIntro.lead)}</p><div class="intro-editorial-actions"><a class="intro-editorial-action" href="${escapeHtml(PERSONAL.github)}">Open GitHub</a></div><div class="intro-editorial-body"><p>${escapeHtml(landingIntro.bio)}</p></div></div></section><nav class="prerender-home-links" aria-label="Main navigation"><a href="/projects">Projects</a> · <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms-of-service">Terms of Service</a></nav><section id="projects" aria-label="Projects"><ul>${projectList}</ul></section>${workflow}${renderToStaticMarkup(createElement(ModelStudyTeaser))}</main><footer class="paper-footer"><div class="paper-footer-row"><nav aria-label="Footer links"><a href="/">Home</a><a href="/#projects">Projects</a><a href="/terms-of-service">Terms of Service</a><a href="/privacy-policy">Privacy Policy</a></nav><a class="paper-footer-chat" aria-label="Direct Chat on WhatsApp" href="${escapeHtml(PERSONAL.whatsapp)}">Direct Chat</a></div><small>© All Rights Reserved</small></footer>`;
   if (path === '/skills') return `<main>${homeLink}<h1>Technical skills</h1><p>Tools used to build websites, AI agents, retrieval systems, and automation.</p>${skillCategories.map((group) => `<section><h2>${escapeHtml(group.title)}</h2><ul>${group.skills.map((skill) => `<li><strong>${escapeHtml(skill.name)}</strong> — ${escapeHtml(skill.description)}</li>`).join('')}</ul></section>`).join('')}</main>`;
   if (path === '/projects') return `<main>${homeLink}<h1>Projects</h1><ul>${projectList}</ul></main>`;
   if (path === '/certificates') return `<main>${homeLink}<h1>Certificates</h1><ul><li>Introduction of LLMs — Google</li><li>RAG and Agentic AI — IBM</li><li>Machine Learning Operations — Duke University</li><li>Python Programming — Udemy</li><li>Claude with the Anthropic API — Anthropic</li></ul></main>`;
@@ -67,27 +76,33 @@ function routePages(): Plugin {
         const { path, title: name, description } = route;
         const url = canonicalUrl(path);
         const jsonLd = JSON.stringify(schemaForRoute(route)).replace(/</g, '\\u003c');
-        const source = path === '/' || path === '/privacy-policy' || path === '/terms-of-service' ? home : home
+        const language = route.locale ? modelLanguage(route.locale) : 'en-IN';
+        const alternates = routeAlternates(route).map(item =>
+          `<link rel="alternate" hreflang="${item.language}" href="${canonicalUrl(item.path)}" />`
+        ).join('\n    ');
+        const localeTag = { fr: 'fr_FR', es: 'es_ES', 'hi-Latn': 'hi_IN', 'en-IN': 'en_IN' }[language] ?? 'en_IN';
+        const source = path === '/' || path === '/privacy-policy' || path === '/terms-of-service' || route.locale || path === editorialPath ? home : home
           .replace('name="theme-color" content="#100e12"', 'name="theme-color" content="#191919"')
           .replace('background-color: #100e12;', 'background-color: #191919;')
           .replace('/fonts/inter-latin.woff2', '/fonts/google-sans-latin.woff2');
         const html = source
-          .replace('<html lang="en-IN">', '<html lang="en-IN">')
-          .replace(/<title>.*?<\/title>/, `<title>${name}</title>`)
-          .replace(/((?:name|property)="(?:og:title|twitter:title)" content=")[^"]*/g, '$1' + name)
-          .replace(/((?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*/g, '$1' + description)
+          .replace('<html lang="en-IN">', `<html lang="${language}">`)
+          .replace(/(<meta property="og:locale" content=")[^"]*/g, (_, prefix) => prefix + localeTag)
+          .replace(/(<meta property="og:type" content=")[^"]*/g, (_, prefix) => prefix + (route.type === 'article' ? 'article' : 'website'))
+          .replace(/<title>.*?<\/title>/, () => `<title>${escapeHtml(name)}</title>`)
+          .replace(/((?:name|property)="(?:og:title|twitter:title)" content=")[^"]*/g, (_, prefix) => prefix + escapeHtml(name))
+          .replace(/((?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*/g, (_, prefix) => prefix + escapeHtml(description))
           .replace(/(rel="canonical" href="|property="og:url" content=")[^"]+/g, '$1' + url)
-          .replace(/rel="alternate" hreflang="en-IN" href="[^"]+"/g, `rel="alternate" hreflang="en-IN" href="${url}"`)
-          .replace(/rel="alternate" hreflang="x-default" href="[^"]+"/g, `rel="alternate" hreflang="x-default" href="${url}"`)
-          .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${jsonLd}</script>`)
-          .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, `<div id="root">${path === '/' ? staticBody(path) : staticBody(path).replace('<main>', path === '/privacy-policy' || path === '/terms-of-service' ? '<main class="content-page portfolio-policy">' : '<main class="prerender-grid">')}</div>`);
+          .replace(/<link rel="alternate" hreflang="en-IN"[^>]*>\s*<link rel="alternate" hreflang="x-default"[^>]*>/, () => alternates)
+          .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">${jsonLd}</script>`)
+          .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, () => `<div id="root">${path === '/' || route.locale || path === editorialPath ? staticBody(path) : staticBody(path).replace('<main>', path === '/privacy-policy' || path === '/terms-of-service' ? '<main class="content-page portfolio-policy">' : '<main class="prerender-grid">')}</div>`);
         if (path === '/') writeFileSync('dist/index.html', html);
         else {
           mkdirSync(`dist${path}`, { recursive: true });
           writeFileSync(`dist${path}/index.html`, html);
         }
       }
-      const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${seoRoutes.map((route) => `  <url><loc>${escapeXml(canonicalUrl(route.path))}</loc><lastmod>2026-11-27</lastmod></url>`).join('\n')}\n</urlset>\n`;
+      const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${seoRoutes.map((route) => `  <url><loc>${escapeXml(canonicalUrl(route.path))}</loc>${route.modified ? `<lastmod>${route.modified}</lastmod>` : ""}${route.locale ? routeAlternates(route).map(item => `<xhtml:link rel="alternate" hreflang="${item.language}" href="${canonicalUrl(item.path)}"/>`).join("") : ""}</url>`).join('\n')}\n</urlset>\n`;
       const imageEntries = [
         { loc: `${canonicalUrl('/')}#home`, image: `${SITE_URL}/og-preview.jpg`, caption: 'Reyansh Dixit AI engineering and full-stack development portfolio' },
         { loc: canonicalUrl('/projects'), image: `${SITE_URL}/logos/reso.svg`, caption: 'ResoAgent project identity' },

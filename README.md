@@ -1,6 +1,6 @@
 # Reyansh Dixit | Engineering Portfolio
 
-[Open the portfolio](https://iamreyansh.online/) · [Browse projects](https://iamreyansh.online/projects/)
+[Open the portfolio](https://iamreyansh.online/) · [Browse projects](https://iamreyansh.online/projects)
 
 A portfolio for my work on retrieval, AI tools and model routing. The main list is deliberately text-only: read what a project does, open an animated preview when you want the visual walkthrough, or go straight to the case study for the implementation, source revision and limitations.
 
@@ -13,6 +13,16 @@ The animations are local HTML presentations, not embedded live dashboards. Examp
 - [Repository map](#repository-map)
 - [Project walkthroughs](#project-walkthroughs)
 - [Conclusion](#conclusion)
+
+## Invoice model fine-tuning
+
+[Read the complete case study](https://iamreyansh.online/projects/invoice-model-fine-tuning) in English, French, Spanish, or Hinglish. It follows the invoice extraction project from schema and dataset design through LoRA training configuration, baseline comparison, GGUF export, local Ollama inference, and release gates. The project uses a pretrained Llama base; no production deployment or benchmark is claimed without evidence.
+
+The case study has four crawlable static URLs. The on-page selector changes language without reloading or adding a history entry, while direct links remain available without JavaScript. Route metadata, reciprocal language alternates, JSON-LD, the sitemap, and the public AI-content directories point to the same canonical pages.
+
+- [Editorial standards and site index](https://iamreyansh.online/editorial-standards)
+- [SEO implementation ledger](docs/seo-checklist.md)
+- [Crawler-oriented site guide](https://iamreyansh.online/llms.txt)
 
 ## How the portfolio works
 

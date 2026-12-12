@@ -1,45 +1,111 @@
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { resolve, relative } from "node:path";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { posix, relative, resolve, sep } from "node:path";
 
 const root = resolve("dist");
+const site = "https://iamreyansh.online";
 if (!existsSync(root)) throw new Error("dist is missing. Run npm run build first.");
 
-const htmlFiles = [];
 function walk(directory) {
-  for (const name of readdirSync(directory)) {
-    const path = resolve(directory, name);
-    if (statSync(path).isDirectory()) walk(path);
-    else if (name === "index.html") htmlFiles.push(path);
-  }
+  return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+    const path = resolve(directory, entry.name);
+    return entry.isDirectory() ? walk(path) : entry.name === "index.html" ? [path] : [];
+  });
 }
-walk(root);
+
+function decode(value) {
+  const entities = { amp: "&", quot: '"', apos: "'", lt: "<", gt: ">" };
+  return value.replace(/&(#x[\da-f]+|#\d+|amp|quot|apos|lt|gt);/gi, (text, key) => {
+    if (!key.startsWith("#")) return entities[key.toLowerCase()] || text;
+    const hex = key[1].toLowerCase() === "x";
+    const code = Number.parseInt(key.slice(hex ? 2 : 1), hex ? 16 : 10);
+    return code <= 0x10ffff ? String.fromCodePoint(code) : text;
+  });
+}
+
+function attrs(tag) {
+  return Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)]
+    .map(([, key, d, s]) => [key.toLowerCase(), decode(d ?? s)]));
+}
+function supportedLanguage(tag) {
+  try { return Intl.getCanonicalLocales(tag)[0]?.toLowerCase(); }
+  catch { return undefined; }
+}
 
 const failures = [];
-const canonicalUrls = new Set();
-for (const file of htmlFiles) {
+const sizing = [];
+const pages = new Map();
+const titles = new Set();
+const descriptions = new Set();
+for (const file of walk(root)) {
   const html = readFileSync(file, "utf8");
-  const label = relative(root, file);
-  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
-  const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
-  const description = html.match(/name="description" content="([^"]+)"/)?.[1];
-  const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
-  const h1Count = (html.match(/<h1(?:\s|>)/g) ?? []).length;
-  if (!title) failures.push(`${label}: missing title`);
-  if (!canonical) failures.push(`${label}: missing canonical`);
-  if (!description) failures.push(`${label}: missing description`);
-  if (!html.includes('<html lang="en-IN">')) failures.push(`${label}: missing en-IN language`);
+  const label = relative(root, file).split(sep).join("/");
+  const path = label === "index.html" ? "/" : "/" + posix.dirname(label);
+  const url = site + path;
+  const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] || "";
+  const links = [...head.matchAll(/<link\b[^>]*>/gi)].map(([tag]) => attrs(tag));
+  const metas = [...head.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => attrs(tag));
+  const title = decode(head.match(/<title\b[^>]*>([^<]*)<\/title>/i)?.[1] || "").trim();
+  const description = metas.find(meta => meta.name === "description")?.content?.trim();
+  const canonical = links.filter(link => link.rel === "canonical");
+  const lang = supportedLanguage(attrs(html.match(/<html\b[^>]*>/i)?.[0] || "").lang || "");
+  const json = head.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i)?.[1];
+  const h1Count = (html.match(/<h1(?:\s|>)/gi) ?? []).length;
+
+  if (!title || titles.has(title.toLowerCase())) failures.push(`${label}: empty or duplicate title: ${title}`);
+  else titles.add(title.toLowerCase());
+  if (!description || descriptions.has(description.toLowerCase())) failures.push(`${label}: empty or duplicate description`);
+  else descriptions.add(description.toLowerCase());
+  if (title.length > 60 || (description && (description.length < 150 || description.length > 160))) {
+    sizing.push(`${path}: title ${title.length}, description ${description?.length || 0}`);
+  }
+  if (canonical.length !== 1 || canonical[0]?.href !== url) failures.push(`${label}: expected one self-canonical: ${url}`);
+  if (!lang) failures.push(`${label}: missing or invalid HTML language`);
+  if (!metas.some(meta => meta.name === "viewport" && /width\s*=\s*device-width/.test(meta.content || ""))) {
+    failures.push(`${label}: missing responsive viewport`);
+  }
+  if (metas.some(meta => meta.name === "robots" && /\bnoindex\b/i.test(meta.content || ""))) {
+    failures.push(`${label}: noindex page is in the generated searchable route set`);
+  }
   if (h1Count !== 1) failures.push(`${label}: expected one H1, found ${h1Count}`);
   if (!json) failures.push(`${label}: missing JSON-LD`);
   else { try { JSON.parse(json); } catch { failures.push(`${label}: invalid JSON-LD`); } }
-  if (canonical && canonicalUrls.has(canonical)) failures.push(`${label}: duplicate canonical ${canonical}`);
-  if (canonical) canonicalUrls.add(canonical);
+  const alternates = new Map();
+  for (const link of links.filter(link => link.rel === "alternate" && link.hreflang)) {
+    const language = link.hreflang === "x-default" ? "x-default" : supportedLanguage(link.hreflang);
+    if (!language || !link.href?.startsWith(site + "/") || alternates.has(language)) {
+      failures.push(`${label}: invalid or duplicate hreflang ${link.hreflang}`);
+    } else {
+      alternates.set(language, link.href);
+    }
+  }
+  if (!alternates.has("x-default") || alternates.get(lang) !== url) {
+    failures.push(`${label}: expected x-default and a self-referencing ${lang} alternate`);
+  }
+  pages.set(url, { label, lang, alternates });
+}
+
+for (const [url, page] of pages) {
+  for (const [language, href] of page.alternates) {
+    const target = pages.get(href);
+    if (!target) {
+      failures.push(`${page.label}: hreflang points to a noncanonical or missing route: ${href}`);
+    } else if ((language !== "x-default" && target.lang !== language) || target.alternates.get(page.lang) !== url) {
+      failures.push(`${page.label}: mismatched or nonreciprocal hreflang: ${language} -> ${href}`);
+    }
+  }
 }
 
 const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
-for (const canonical of canonicalUrls) if (!sitemap.includes(`<loc>${canonical}</loc>`)) failures.push(`sitemap: missing ${canonical}`);
+const locations = [...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].map(([, value]) => decode(value));
+const listed = new Set(locations);
+if (locations.length !== listed.size) failures.push("sitemap: contains duplicate canonical URLs");
+for (const url of pages.keys()) if (!listed.has(url)) failures.push(`sitemap: missing ${url}`);
+for (const url of listed) if (!pages.has(url)) failures.push(`sitemap: noncanonical or missing page ${url}`);
 if (!existsSync(resolve(root, "image-sitemap.xml"))) failures.push("image sitemap is missing");
+if (!existsSync(resolve(root, "llms.txt"))) failures.push("llms.txt is missing");
+if (sizing.length) console.warn(`Editorial metadata length review (target: title ≤60, description 150–160):\n${sizing.join("\n")}`);
 if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);
 }
-console.log(`Verified ${htmlFiles.length} static HTML routes, metadata, JSON-LD, and sitemaps.`);
+console.log(`Verified ${pages.size} HTML routes, unique metadata, reciprocal language links, schema, and sitemap parity.`);
