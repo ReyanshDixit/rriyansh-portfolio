@@ -14,6 +14,44 @@ export interface ProjectNote {
 
 export const projectNotes: ProjectNote[] = [
   {
+    "slug": "mcp-api-bridge",
+    "name": "MCP API Bridge",
+    "repository": "https://github.com/rriyansh/mcp-api-bridge",
+    "summary": "Turn local OpenAPI, Swagger, Postman, REST and GraphQL definitions into typed MCP tools. The Python CLI compiles an offline catalog and serves it over stdio without a model API key.",
+    "problem": "A saved API definition describes requests, but an MCP tool also needs a stable name, typed arguments and a clear execution boundary.",
+    "process": "Parse a supported local definition into shared operation objects, validate input schemas, and inspect the catalog offline or serve through MCP stdio. A tool call validates arguments before reaching a single operator-configured backend.",
+    "result": "The bridge ships a runnable compiler and read-only-by-default MCP server. The invoice animation illustrates the mapping, not a live invoice request. Reverse MCP-to-REST and code generation are not included.",
+    "flow": [
+      {
+        "label": "Read a local definition",
+        "detail": "Choose the OpenAPI, Swagger, Postman, REST manifest or GraphQL SDL adapter."
+      },
+      {
+        "label": "Validate the tool catalog",
+        "detail": "Reject unsupported input shapes and review the result with inspect."
+      },
+      {
+        "label": "Serve the selected tools",
+        "detail": "Start stdio serve with an explicit backend URL; REST writes stay disabled by default."
+      },
+      {
+        "label": "Call the configured backend",
+        "detail": "Validate tool arguments and return a bounded response from the backend."
+      }
+    ],
+    "verification": "The implementation PR passed CI on Linux, macOS and Windows, with wheel, npm launcher and Docker smoke checks. Runtime integration tests used a controlled local backend.",
+    "source": {
+      "commit": "79420c8bed45450a17963ff7066d3dca6879495f",
+      "files": [
+        "mcp_api_bridge/__main__.py",
+        "mcp_api_bridge/parsers/__init__.py",
+        "mcp_api_bridge/runtime/api_gateway_runtime.py",
+        "tests/test_stdio.py"
+      ],
+      "check": "https://github.com/rriyansh/mcp-api-bridge/pull/1/checks"
+    }
+  },
+  {
     "slug": "resoagent",
     "name": "ResoAgent",
     "repository": "https://github.com/rriyansh/RAG-Assistant",
@@ -50,35 +88,6 @@ export const projectNotes: ProjectNote[] = [
       ],
       "check": "https://github.com/rriyansh/RAG-Assistant/actions/runs/47683489002/job/146189698154"
     }
-  },
-  {
-    "slug": "mcp-api-bridge",
-    "name": "MCP API Bridge",
-    "repository": "https://github.com/rriyansh/mcp-api-bridge",
-    "summary": "A work-in-progress OpenAPI-to-MCP generator and MCP-to-REST bridge. The concept preview walks through mapping a REST operation into a typed tool without calling a live API.",
-    "problem": "An OpenAPI operation describes HTTP, while an MCP tool needs a typed, discoverable contract. The opposite direction needs an HTTP interface for selected local tools.",
-    "process": "The proposed design uses BridgeIR as a shared format for OpenAPI operations and tools exposed by local stdio MCP servers. The current portfolio preview demonstrates the OpenAPI-to-MCP direction with a mock invoice request.",
-    "result": "The preview illustrates the proposed contract. The public repo has a design README and source scaffolding, not a verified runnable release.",
-    "flow": [
-      {
-        "label": "Read the API schema",
-        "detail": "Inspect the example routes and input types."
-      },
-      {
-        "label": "Select an endpoint",
-        "detail": "Choose the invoice-creation endpoint and map its parameters."
-      },
-      {
-        "label": "Build the tool definition",
-        "detail": "Give the tool a name and a typed input schema."
-      },
-      {
-        "label": "Validate and return",
-        "detail": "Validate sample arguments and show a simulated structured result."
-      }
-    ],
-    "verification": "The MCP API Bridge GitHub repo and its scaffold were reviewed. The visual preview is illustrative, and runtime, code generation, and live API behavior have not been verified.",
-    "repositoryAvailable": true
   },
   {
     "slug": "llm-cost-router",

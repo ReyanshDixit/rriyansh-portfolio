@@ -1039,255 +1039,242 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
   "mcp-api-bridge": {
     "en": {
       "title": "MCP API Bridge: OpenAPI to MCP Generator",
-      "description": "Explore MCP API Bridge, a work-in-progress OpenAPI-to-MCP generator and MCP-to-REST bridge. See the proposed design and an illustrated invoice example.",
-      "lead": "MCP API Bridge is a work-in-progress OpenAPI-to-MCP generator and MCP-to-REST bridge. Its proposed shared format, BridgeIR, connects REST endpoints with tools from a local stdio MCP server. The portfolio preview illustrates one direction with a mock invoice response, not a live billing call.",
-      "status": "Public repository and source scaffold reviewed. The runtime bridge, code generator and real API calls are not verified.",
+      "description": "Turn local OpenAPI, Swagger, Postman, REST and GraphQL definitions into typed MCP tools without a model API key. See the keyless compiler and stdio runtime.",
+      "lead": "Compile OpenAPI, Swagger, Postman, an explicit REST manifest or GraphQL SDL into typed MCP tools. The compiler runs locally without a model, a paid API key or a cloud account. A private backend can still require its own credentials.",
+      "status": "The runnable CLI and stdio bridge are merged. The portfolio’s invoice animation illustrates a mapping, not a live billing request.",
       "byline": "Reyansh Dixit",
       "languageLabel": "Language",
       "tocLabel": "On this page",
       "sections": [
         {
           "id": "problem",
-          "title": "Why an HTTP endpoint is not yet a model tool",
-          "summary": "An OpenAPI operation describes the details of an HTTP request. A tool also needs a meaningful name, a brief decision-oriented description, well-defined arguments and predictable results.",
+          "title": "Why compile API definitions into tools?",
+          "summary": "An HTTP method and URL are not an agent-facing contract. A tool needs an explicit name, typed arguments and clear limits on where requests go.",
           "points": [
-            "Separate what the tool does from how it connects: an agent supplies invoice arguments, while a server owns connection settings, authorization and request execution.",
-            "Good descriptions identify when the tool is appropriate, what is required and whether the operation changes data."
+            "Compile from the specification rather than guessing fields or behavior with a model."
           ]
         },
         {
           "id": "architecture",
-          "title": "How the invoice example maps to a tool",
-          "summary": "The preview displays an OpenAPI 3.1 billing file with GET /v2/invoices/{id} and POST /v2/invoices, and illustrates create_invoice for the POST operation.",
+          "title": "From a local spec to an MCP server",
+          "summary": "A source adapter normalizes operations into a shared representation. The compiler validates tool names, paths and input schemas. Run inspect to review the catalog offline, or serve to expose validated operations to an MCP host over stdio.",
           "points": [
-            "Illustrated flow: choose an approved operation → map arguments into an input schema → validate sample values → display the sample result. The preview does not fetch an API, generate a runnable server, or execute this operation.",
-            "A real mapper would resolve permitted schema references, preserve required fields and types, and retain the original HTTP method, path, query and body separately from the visible tool name."
+            "The runtime groups HTTP arguments into path, query, headers and body; GraphQL uses variables.",
+            "Only an actual tool call sends an HTTP request, to the backend URL selected by the operator."
           ]
         },
         {
           "id": "reverse-flow",
-          "title": "What is the reverse MCP-to-REST flow?",
-          "summary": "The proposed reverse mode would discover available tools from a local stdio MCP server, select a permitted subset, and expose typed HTTP endpoints for existing applications.",
-          "points": [
-            "Normalize both directions into BridgeIR so tool selection, field mapping and transport handling can be tested separately.",
-            "Validate error mapping, session lifecycle and reuse before promising a real gateway. The current preview does not implement the reverse flow."
-          ]
+          "title": "Which direction is implemented?",
+          "summary": "The bridge exposes API operations as MCP tools. It does not expose an existing MCP server as REST endpoints or generate standalone server code.",
+          "points": []
         },
         {
           "id": "contracts",
-          "title": "How to handle schemas and results",
-          "summary": "A robust implementation should define what subset of OpenAPI it supports and reject unsupported or ambiguous operations rather than silently creating a broken tool.",
+          "title": "What the adapters support",
+          "summary": "OpenAPI 3.0/3.1 and Swagger 2.0 support JSON or YAML and local schema references. Postman v2 imports saved request definitions; raw REST needs an explicit manifest. GraphQL compiles queries from local SDL, with typed variables and a fixed selection.",
           "points": [
-            "Test required and optional inputs, nested objects, enums, nullable values and string/number differences. Validate again on the server so a client-supplied schema is not the only contract.",
-            "Map success and error outcomes deliberately. Keep stable machine-readable fields for downstream code and concise errors for the client; a successful HTTP status alone does not guarantee the payload matches the contract."
+            "Remote schema references, multipart bodies, GraphQL mutations, subscriptions and endpoint introspection are outside the supported scope.",
+            "A URL alone cannot describe an arbitrary REST API. Review the source file before enabling any tool."
           ]
         },
         {
           "id": "use-cases",
-          "title": "Where this pattern fits and where it does not",
-          "summary": "Read-only lookup tools, internal report retrieval and sandbox operations make suitable first integrations. The mock invoice example is useful for explaining a write without touching real billing data.",
+          "title": "Read-only by default",
+          "summary": "Start with one lookup in a controlled backend. REST writes are disabled unless the operator explicitly supplies --allow-write. If the backend needs a bearer token, configure it outside the model’s arguments.",
           "points": [
-            "Prefer a small allowlist of well-named operations over exposing all routes from a large API. Test whether a client chooses the right tool, including when it should not invoke any.",
-            "Keep authentication outside agent-provided arguments. For real invoices, require authorized human confirmation, documented permissions and an idempotency policy before allowing writes."
+            "The bridge is not a substitute for upstream authorization, request audit or human approval of consequential writes."
           ]
         },
         {
           "id": "validation",
-          "title": "What evidence is available?",
-          "summary": "The public repository contains a design README and starter files. The separate portfolio animation demonstrates the mapping with mock data. Neither shows that the bridge can run yet.",
+          "title": "What was verified?",
+          "summary": "The implementation PR passed Linux, macOS and Windows checks. The distribution job verified the wheel, npm source launcher and Docker entry points. Integration tests exercised the stdio call path against a controlled local backend.",
           "points": [
-            "A production test should inspect tool discovery, input schema, missing and invalid values, response parsing, API failures and permissions against a sandbox with fixed fixtures.",
-            "Run read-only integration checks first, then verify that repeated writes do not create duplicate objects and that no mutation happens without confirmation. No such server or upstream run was verified here."
+            "Those tests do not validate a particular third-party API. The separate invoice animation uses example data."
           ]
         },
         {
           "id": "limits",
-          "title": "What would a release require?",
-          "summary": "An actual service needs an MCP client/server integration, a controlled credential source and per-operation access rules. The animation does not implement these.",
+          "title": "Run it locally before connecting a real API",
+          "summary": "Start with the repository’s books example. Inspect the local schema first, then serve it with an explicit backend URL. Pin a reviewed revision for team use.",
           "points": [
-            "Constrain outbound destinations, use timeouts and least-privilege credentials, and audit the selected operation and outcome without recording sensitive payloads.",
-            "Publish example configurations, an explicit scope and a dated compatibility test. Do not present a mock invoice result as proof of a live API integration."
+            "Installation fetches open-source dependencies. The compiler itself does not call a model provider."
           ]
         }
       ],
       "sourcesLabel": "Sources and verification",
       "sources": [
         {
-          "label": "MCP API Bridge on GitHub (work in progress)",
-          "href": "https://github.com/rriyansh/mcp-api-bridge"
+          "label": "Merged source at 79420c8",
+          "href": "https://github.com/rriyansh/mcp-api-bridge/tree/79420c8bed45450a17963ff7066d3dca6879495f"
         },
         {
-          "label": "Verified portfolio demo source",
+          "label": "Implementation PR and checks",
+          "href": "https://github.com/rriyansh/mcp-api-bridge/pull/1"
+        },
+        {
+          "label": "Portfolio illustration",
           "href": "https://github.com/rriyansh/rriyansh-portfolio/blob/0bbe27a1295d58ce83b0c8b9aff86894a92fb6d7/src/components/projects/api-to-mcp-preview.html"
         }
       ]
     },
     "fr": {
       "title": "MCP API Bridge : générateur OpenAPI vers MCP",
-      "description": "Découvrez MCP API Bridge, un projet de générateur OpenAPI vers MCP et de passerelle MCP vers REST, avec une architecture proposée et une simulation de facture.",
-      "lead": "MCP API Bridge est un projet de générateur OpenAPI vers MCP et de passerelle MCP vers REST. Le format commun envisagé, BridgeIR, relie des opérations REST à des outils d’un serveur MCP local sur stdio. L’aperçu illustre une direction avec une facture fictive, sans appel de facturation réel.",
-      "status": "Le dépôt public et son squelette ont été examinés. L’exécution, la génération de code et les appels d’API réels n’ont pas été vérifiés.",
+      "description": "Transformez des définitions OpenAPI, Swagger, Postman, REST ou GraphQL en outils MCP typés, sans clé de modèle. Compilation locale et exécution sur stdio.",
+      "lead": "MCP API Bridge transforme OpenAPI, Swagger, Postman, un manifeste REST ou un schéma GraphQL SDL en outils MCP typés. La compilation locale ne nécessite ni modèle, ni clé payante, ni compte cloud. Une API privée peut toujours exiger ses propres identifiants.",
+      "status": "La CLI et la passerelle stdio sont intégrées. L’animation de facture illustre la conversion ; elle ne contacte aucun service de facturation.",
       "byline": "Reyansh Dixit",
       "languageLabel": "Langue",
       "tocLabel": "Sur cette page",
       "sections": [
         {
           "id": "problem",
-          "title": "Pourquoi un point d’accès n’est-il pas encore un outil ?",
-          "summary": "Une opération OpenAPI décrit un appel HTTP. Un outil a aussi besoin d’un nom explicite, d’une description orientée décision, d’arguments typés et de résultats prévisibles.",
+          "title": "Pourquoi compiler une API en outils ?",
+          "summary": "Une méthode HTTP et une URL ne suffisent pas. L’outil doit avoir un nom explicite, des arguments typés et une destination définie.",
           "points": [
-            "Séparer fonction et connexion : le client fournit les données de facture, le serveur gère la configuration, les permissions et l’appel.",
-            "Décrire quand l’outil convient, quels champs sont requis et si l’opération modifie des données."
+            "La compilation suit la spécification au lieu de laisser un modèle deviner le contrat."
           ]
         },
         {
           "id": "architecture",
-          "title": "Comment la facture devient-elle un exemple d’outil ?",
-          "summary": "L’aperçu affiche GET /v2/invoices/{id} et POST /v2/invoices dans un document OpenAPI 3.1. Il illustre create_invoice à partir du POST.",
+          "title": "De la spécification locale au serveur MCP",
+          "summary": "L’adaptateur normalise les opérations. Le compilateur valide noms, chemins et schémas. La commande inspect affiche le catalogue hors ligne ; serve expose les outils au client sur stdio.",
           "points": [
-            "Flux illustré : choisir une opération approuvée → mapper les arguments → valider des valeurs d’exemple → afficher une réponse fictive. L’aperçu ne contacte pas un service et ne produit ni n’exécute de serveur.",
-            "Une véritable conversion devrait résoudre les références autorisées, conserver les types et champs requis, et distinguer le nom visible de la méthode, du chemin, des paramètres et du corps HTTP."
+            "Seul un véritable appel d’outil contacte l’API configurée par l’opérateur."
           ]
         },
         {
           "id": "reverse-flow",
-          "title": "Comment fonctionnerait le trajet inverse, de MCP vers REST ?",
-          "summary": "Le mode inverse envisagé découvrirait les outils d’un serveur MCP local sur stdio, en choisirait un sous-ensemble autorisé et les exposerait sous forme de points d’accès HTTP typés.",
-          "points": [
-            "Normaliser les deux directions dans BridgeIR pour tester séparément la sélection, le mappage et le transport.",
-            "Valider les erreurs et le cycle de vie des sessions avant de présenter la passerelle comme utilisable. L’aperçu ne montre pas le trajet inverse."
-          ]
+          "title": "Quel sens est pris en charge ?",
+          "summary": "La passerelle transforme des opérations d’API en outils MCP. Elle n’expose pas un serveur MCP sous forme d’API REST et ne génère pas de code serveur autonome.",
+          "points": []
         },
         {
           "id": "contracts",
-          "title": "Comment traiter schémas et résultats ?",
-          "summary": "Définir précisément le sous-ensemble OpenAPI accepté et rejeter explicitement les opérations ambiguës ou non prises en charge.",
+          "title": "Formats pris en charge",
+          "summary": "OpenAPI 3.0/3.1 et Swagger 2.0 acceptent JSON ou YAML avec références locales. Postman v2 utilise les requêtes enregistrées, REST exige un manifeste et GraphQL utilise un SDL local avec une sélection fixe.",
           "points": [
-            "Tester champs requis et facultatifs, objets imbriqués, énumérations, valeurs nulles et types. Vérifier les arguments côté serveur et non uniquement côté client.",
-            "Prévoir succès et erreurs : champs stables pour le code, erreurs concises pour le client. Un statut HTTP de succès ne garantit pas la conformité du résultat."
+            "Les références distantes, les corps multipart, les mutations et abonnements GraphQL et l’introspection réseau ne sont pas pris en charge."
           ]
         },
         {
           "id": "use-cases",
-          "title": "Quand utiliser ce modèle d’intégration ?",
-          "summary": "Les recherches en lecture seule, rapports internes et opérations de bac à sable sont de bons premiers outils. La facture fictive illustre une écriture sans toucher à la comptabilité.",
+          "title": "Lecture seule par défaut",
+          "summary": "Commencez avec une recherche dans une API contrôlée. Les écritures REST nécessitent --allow-write ; les identifiants restent hors des arguments proposés au modèle.",
           "points": [
-            "Choisir une petite liste autorisée d’opérations claires. Vérifier que le client sait sélectionner l’outil ou n’en appeler aucun.",
-            "Ne pas accepter des identifiants fournis par le modèle. Pour une vraie facturation, exiger une confirmation humaine autorisée, des permissions documentées et une politique d’idempotence."
+            "La passerelle ne remplace pas les autorisations du service ni l’approbation humaine d’une action sensible."
           ]
         },
         {
           "id": "validation",
-          "title": "Quelles preuves sont disponibles ?",
-          "summary": "Le dépôt public contient une documentation de conception et des fichiers de départ. L’animation distincte illustre la conversion avec des données fictives ; aucun de ces éléments ne prouve qu’un service fonctionne.",
+          "title": "Qu’a-t-on vérifié ?",
+          "summary": "La demande de fusion a passé les vérifications Linux, macOS et Windows, ainsi que les essais wheel, npm et Docker. Les tests couvrent un appel MCP vers une API locale de test.",
           "points": [
-            "Pour vérifier un service, tester découverte des outils, schéma, valeurs invalides, interprétation des réponses, pannes et permissions dans un bac à sable contrôlé.",
-            "Commencer par des appels en lecture seule, puis vérifier l’absence de doublons et la confirmation obligatoire pour les écritures. Aucun serveur ni lancement amont n’a été vérifié."
+            "La démonstration de facture reste illustrative ; aucune API de facturation réelle n’a été testée."
           ]
         },
         {
           "id": "limits",
-          "title": "Que faudrait-il avant une publication ?",
-          "summary": "Un service réel exige une intégration client-serveur MCP, un stockage contrôlé des identifiants et des droits définis par opération. L’animation ne fournit pas ces fonctions.",
+          "title": "Tester localement avant l’intégration",
+          "summary": "Commencez avec l’exemple de livres du dépôt. Inspectez le schéma, puis lancez le serveur avec une URL d’API explicite. Pour une équipe, épinglez une révision vérifiée.",
           "points": [
-            "Limiter les destinations réseau, imposer des délais et des droits minimaux, et ne pas enregistrer de données sensibles dans les audits.",
-            "Publier des exemples de configuration, les limites de prise en charge et une vérification de compatibilité datée. Ne pas prendre la fausse facture pour une preuve de fonctionnement."
+            "L’installation télécharge des dépendances libres ; la compilation n’appelle aucun fournisseur de modèles."
           ]
         }
       ],
       "sourcesLabel": "Sources et vérification",
       "sources": [
         {
-          "label": "MCP API Bridge sur GitHub (en cours)",
-          "href": "https://github.com/rriyansh/mcp-api-bridge"
+          "label": "Code intégré à la révision 79420c8",
+          "href": "https://github.com/rriyansh/mcp-api-bridge/tree/79420c8bed45450a17963ff7066d3dca6879495f"
         },
         {
-          "label": "Code de la démonstration du portfolio",
+          "label": "Demande de fusion et vérifications",
+          "href": "https://github.com/rriyansh/mcp-api-bridge/pull/1"
+        },
+        {
+          "label": "Illustration du portfolio",
           "href": "https://github.com/rriyansh/rriyansh-portfolio/blob/0bbe27a1295d58ce83b0c8b9aff86894a92fb6d7/src/components/projects/api-to-mcp-preview.html"
         }
       ]
     },
     "hi-Latn": {
       "title": "MCP API Bridge: OpenAPI se MCP Tools",
-      "description": "MCP API Bridge ka planned OpenAPI se MCP tools aur MCP se REST endpoint flow dekhein, saath hi typed inputs aur mock invoice preview ko samjhein.",
-      "lead": "MCP API Bridge ek work-in-progress OpenAPI-to-MCP generator aur MCP-to-REST bridge hai. Proposed BridgeIR format REST operations aur local stdio MCP server ke tools ko ek common structure mein laata hai. Portfolio preview mock invoice se ek direction samjhata hai; real billing call nahi karta.",
-      "status": "Public repo aur scaffold review hua. Runtime, code generation aur live API calls verify nahi hui hain.",
+      "description": "Local OpenAPI, Swagger, Postman, REST aur GraphQL definitions ko typed MCP tools mein badlo, bina model API key ke. CLI aur stdio workflow dekho.",
+      "lead": "MCP API Bridge OpenAPI, Swagger, Postman, explicit REST manifest ya local GraphQL SDL se typed MCP tools banata hai. Compile karne ke liye cloud account, paid model key ya LLM nahi chahiye. Private upstream API phir bhi apne credentials maang sakti hai.",
+      "status": "Runnable CLI aur stdio bridge merge ho gaye hain. Portfolio ki invoice animation sirf mapping samjhati hai; real billing call nahi karti.",
       "byline": "Reyansh Dixit",
       "languageLabel": "Language",
       "tocLabel": "Is page par",
       "sections": [
         {
           "id": "problem",
-          "title": "HTTP endpoint abhi model tool kyon nahi hai?",
-          "summary": "OpenAPI operation HTTP call describe karta hai. Tool ko meaningful naam, decision-friendly description, typed arguments aur predictable output bhi chahiye.",
+          "title": "API se typed tool kyon banayein?",
+          "summary": "HTTP method aur URL agent-facing contract nahi hote. Tool ko clear naam, typed arguments aur fixed request destination chahiye.",
           "points": [
-            "Tool ka purpose aur connection alag rakho. Client invoice fields de, server config, credentials aur execution sambhale.",
-            "Tool description bataye kab use karna hai, kya required hai aur data badlega ya nahi."
+            "Compiler specification follow karta hai; model ko arguments guess nahi karne deta."
           ]
         },
         {
           "id": "architecture",
-          "title": "Invoice example tool mein kaise map hota hai?",
-          "summary": "Preview OpenAPI 3.1 mein GET /v2/invoices/{id} aur POST /v2/invoices dikhata hai. POST se create_invoice tool illustrate kiya gaya hai.",
+          "title": "Local spec se MCP server tak",
+          "summary": "Adapter operations ko ek common format mein laata hai. Compiler naam, path aur schema check karta hai. inspect se offline tool catalog dekho; serve se MCP host ko stdio par tools do.",
           "points": [
-            "Demo flow: approved operation select karo → arguments map karo → sample values validate karo → mock result dikhao. Yeh API fetch nahi karta, runnable server generate nahi karta aur call execute nahi karta.",
-            "Real mapper ko allowed schema references resolve karne, required fields aur types preserve karne aur visible tool name ko method, path, query aur body se alag rakhne ki zaroorat hogi."
+            "Actual tool call hi operator-configured backend ko HTTP request bhejti hai."
           ]
         },
         {
           "id": "reverse-flow",
-          "title": "MCP se REST ka reverse flow kya hoga?",
-          "summary": "Planned reverse mode local stdio MCP server ke tools discover karega, approved tools select karega aur unhe typed HTTP endpoints ke roop mein expose karega.",
-          "points": [
-            "BridgeIR mein dono directions ko normalize karne se mapping, tool selection aur transport alag test ho sakte hain.",
-            "Gateway release se pehle error handling aur session reuse test karo. Current preview reverse direction implement nahi karta."
-          ]
+          "title": "Kaun si direction available hai?",
+          "summary": "Bridge API operations se MCP tools banata hai. MCP server se REST endpoints ya standalone server code generation is version mein nahi hain.",
+          "points": []
         },
         {
           "id": "contracts",
-          "title": "Input schema aur response kaise handle hon?",
-          "summary": "OpenAPI ka supported subset define karo. Unsupported ya ambiguous operations par clear error do, broken tool silently create mat karo.",
+          "title": "Kaun se inputs supported hain?",
+          "summary": "OpenAPI 3.0/3.1 aur Swagger 2.0 JSON/YAML aur local references lete hain. Postman v2 saved requests leta hai; REST ko manifest chahiye aur GraphQL local SDL se fixed query banata hai.",
           "points": [
-            "Required/optional fields, nested objects, enums, null values aur string/number types test karo. Client validation ke baad server par dobara validate karo.",
-            "Success aur failure outputs alag handle karo. Code ke liye stable fields aur client ke liye clear errors do; successful HTTP status se response shape prove nahi hoti."
+            "Remote references, multipart bodies, GraphQL mutations, subscriptions aur network introspection supported nahi hain."
           ]
         },
         {
           "id": "use-cases",
-          "title": "Yeh pattern kahan use karna chahiye?",
-          "summary": "Read-only lookup, internal reports aur sandbox calls achhe first tools hain. Mock invoice write flow ko explain karta hai bina real billing badle.",
+          "title": "Default read-only rakho",
+          "summary": "Controlled API mein ek lookup se start karo. REST write ke liye operator ko --allow-write dena hoga. Backend credentials model arguments mein mat rakho.",
           "points": [
-            "Badi API ki sab routes expose mat karo. Chhoti, clearly named allowlist rakho aur test karo ki client kab tool call nahi karna chahiye.",
-            "Credentials agent arguments mein mat lo. Real invoice write se pehle authorized human confirmation, permissions aur duplicate prevent karne ki policy chahiye."
+            "Bridge API ki authorization ya sensitive write ke liye human approval ko replace nahi karta."
           ]
         },
         {
           "id": "validation",
-          "title": "Kya evidence available hai?",
-          "summary": "Public repo mein design README aur starter files hain. Portfolio animation mock data se mapping dikhata hai. Dono mein se koi bhi working runtime ka proof nahi hai.",
+          "title": "Kya verify hua?",
+          "summary": "Implementation PR ne Linux, macOS aur Windows checks pass kiye. Wheel, npm launcher aur Docker entry point bhi CI mein chale. Integration test mein stdio tool ne local test backend ko call kiya.",
           "points": [
-            "Real service ko controlled sandbox mein discovery, schema, invalid inputs, response parsing, API failure aur permissions ke against test karo.",
-            "Pehle read-only checks karo; phir confirm karo repeated write duplicate objects na banaye aur approval ke bina mutation na ho. Yahan server ya upstream run verify nahi hua."
+            "Isse public invoice API verify nahi hoti. Portfolio animation mock data dikhati hai."
           ]
         },
         {
           "id": "limits",
-          "title": "Production release ke liye kya chahiye?",
-          "summary": "Actual service mein MCP client-server integration, controlled credentials aur har operation ke access rules chahiye. Animation yeh implement nahi karta.",
+          "title": "Real API se pehle local example chalao",
+          "summary": "Repository ke books example mein pehle schema inspect karo. Phir explicit backend URL ke saath serve chalao. Team install ke liye reviewed revision pin karo.",
           "points": [
-            "Outbound destinations limit karo, timeouts aur least privilege lagao, aur sensitive payload ke bina outcome audit karo.",
-            "Example config, supported scope aur dated compatibility test publish karo. Mock invoice result ko live integration ka proof mat samjho."
+            "Install ke time open-source dependencies download hoti hain; compilation model provider ko call nahi karta."
           ]
         }
       ],
       "sourcesLabel": "Sources aur verification",
       "sources": [
         {
-          "label": "MCP API Bridge ka GitHub repo (work in progress)",
-          "href": "https://github.com/rriyansh/mcp-api-bridge"
+          "label": "Merged source 79420c8",
+          "href": "https://github.com/rriyansh/mcp-api-bridge/tree/79420c8bed45450a17963ff7066d3dca6879495f"
         },
         {
-          "label": "Portfolio demo ka source",
+          "label": "Implementation PR aur checks",
+          "href": "https://github.com/rriyansh/mcp-api-bridge/pull/1"
+        },
+        {
+          "label": "Portfolio illustration",
           "href": "https://github.com/rriyansh/rriyansh-portfolio/blob/0bbe27a1295d58ce83b0c8b9aff86894a92fb6d7/src/components/projects/api-to-mcp-preview.html"
         }
       ]

@@ -22,7 +22,7 @@ export const routeDescriptions: Record<string, string> = {
   "/insights/workflow-automation/retry-troubleshooting": "Find why automation retries produce duplicate records, messages, or API actions. Trace concurrent runs and use event identifiers to prevent repeat writes.",
   "/insights/workflow-automation/webhook-reliability": "Build reliable webhook receivers that validate senders, acknowledge quickly, and deduplicate deliveries. Plan safe retries and recovery after a failed request.",
   "/privacy-policy": "Read how iamreyansh.online handles hosting traffic, contact messages, consent preferences, and visit data. Learn how to make a privacy request or opt out.",
-  "/projects/mcp-api-bridge": "Explore MCP API Bridge, a work-in-progress OpenAPI-to-MCP generator and MCP-to-REST bridge. See the proposed design and an illustrated invoice example.",
+  "/projects/mcp-api-bridge": "Turn local OpenAPI, Swagger, Postman, REST and GraphQL definitions into typed MCP tools without a model API key. See the keyless compiler and stdio runtime.",
   "/projects/hybrid-rag-with-reranking": "Explore a FastAPI RAG workbench with Qdrant vectors, BM25 keyword retrieval, and passage reranking. See how it indexes PDFs and produces answers with citations.",
   "/projects": "Browse Reyansh Dixit’s projects in RAG, MCP, model routing, local AI, and invoice extraction. Open previews or read case studies with source evidence.",
   "/projects/llm-cost-router": "Explore a Python LLM router that checks a semantic cache before choosing a fast or reasoning model. See how the dashboard explains routes and estimates cost.",

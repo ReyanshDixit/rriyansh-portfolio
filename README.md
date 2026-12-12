@@ -50,7 +50,7 @@ flowchart TD
   J --> K["Cloudflare Workers serves the portfolio"]
 ```
 
-The project notes drive both project listings. Six editorial case studies have English, French, and Hinglish editions with direct URLs and a no-reload language switcher. A GitHub mark links to the reviewed source where the repository is available; MCP API Bridge links to the public work-in-progress repo without implying that its runtime is ready. The site builds prerendered HTML for each published route so core content and case-study links are available without relying on the preview scripts. React adds the interactive preview dialog; the iframe is mounted only when requested and removed again on close.
+The project notes drive both project listings. Six editorial case studies have English, French, and Hinglish editions with direct URLs and a no-reload language switcher. A GitHub mark links to the reviewed source where the repository is available; MCP API Bridge links to its merged implementation; its portfolio animation remains illustrative. The site builds prerendered HTML for each published route so core content and case-study links are available without relying on the preview scripts. React adds the interactive preview dialog; the iframe is mounted only when requested and removed again on close.
 
 **Stack:** React, TypeScript, Vite, HTML/CSS and Cloudflare Workers. The projects featured below may use different stacks; those dependencies are not required to run the portfolio.
 
@@ -128,27 +128,27 @@ flowchart LR
 
 ### MCP API Bridge: OpenAPI to MCP Generator
 
-[Read the full case study](https://iamreyansh.online/projects/mcp-api-bridge) · [Public work-in-progress repository](https://github.com/rriyansh/mcp-api-bridge)
+[Read the case study](https://iamreyansh.online/projects/mcp-api-bridge) · [Source and local quickstart](https://github.com/rriyansh/mcp-api-bridge/tree/79420c8bed45450a17963ff7066d3dca6879495f) · [Implementation and CI](https://github.com/rriyansh/mcp-api-bridge/pull/1)
 
-A planned OpenAPI-to-MCP generator and MCP-to-REST bridge. The concept preview shows one direction: mapping an OpenAPI invoice endpoint to a typed tool without calling a live API.
-
-**Problem.** A REST endpoint describes an HTTP call; a model-facing tool also needs a clear name, typed inputs, and an output the client can use.
-
-**Implementation.** The animation starts with an OpenAPI 3.1 invoice example, extracts route parameters, and assembles an illustrated create_invoice tool. It then validates sample arguments and displays mock fields from the API response.
+Compile local OpenAPI, Swagger, Postman, REST manifests and GraphQL SDL into typed MCP tools. No model endpoint or model API key is needed. After open-source dependencies are installed, `inspect` runs offline; `serve` exposes an MCP stdio server whose tool calls go only to the configured backend.
 
 ```mermaid
 flowchart LR
-  A["Read the API schema"] --> B["Select an endpoint"] --> C["Build the tool definition"] --> D["Validate and return"]
+  A["Local API definition"] --> B["Parse and validate"]
+  B --> C["Inspect the tool catalog"]
+  B --> D["Serve with MCP stdio"] --> E["Call the configured API"]
 ```
 
-1. **Read the API schema.** Inspect the example routes and input types.
-2. **Select an endpoint.** Choose the invoice-creation endpoint and map its parameters.
-3. **Build the tool definition.** Give the tool a name and a typed input schema.
-4. **Validate and return.** Validate sample arguments and show a simulated structured result.
+For a first run, clone the source and use its included books example. With Python 3.11+ and an active virtual environment:
 
-**Verification.** The public GitHub repo and its starter files were reviewed. The reverse flow, runtime bridge and code generation are design goals, not verified implementations.
+```sh
+python -m pip install .
+mcp-api-bridge inspect examples/openapi.yaml
+```
 
-**Conclusion.** The portfolio shows the interface contract and the shape of the conversion. It is not evidence of a deployed MCP server or a real invoice request.
+**Verification.** Linux, macOS and Windows CI passed for the implementation PR. The distribution job tested wheel, npm and Docker entry points. The runtime test uses a local test API, not a third-party provider.
+
+**Scope.** REST writes are off by default, GraphQL emits queries only, and some source constructs are intentionally unsupported. The original invoice animation is still a mock presentation, not a live billing call. The bridge does not turn MCP tools into REST routes.
 
 ### LLM Cost Router
 
