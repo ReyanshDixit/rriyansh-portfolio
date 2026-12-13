@@ -123,10 +123,10 @@ export const projectNotes: ProjectNote[] = [
     "slug": "mcp-api-bridge",
     "name": "MCP API Bridge",
     "repository": "https://github.com/rriyansh/mcp-api-bridge",
-    "summary": "A work-in-progress OpenAPI-to-MCP generator and MCP-to-REST bridge. The concept preview walks through mapping a REST operation into a typed tool without calling a live API.",
+    "summary": "Turn selected OpenAPI and Swagger endpoints into local MCP tools. Inspect the tool schema, then try a working stdio demo without an LLM key.",
     "problem": "An OpenAPI operation describes HTTP, while an MCP tool needs a typed, discoverable contract. The opposite direction needs an HTTP interface for selected local tools.",
-    "process": "The proposed design uses BridgeIR as a shared format for OpenAPI operations and tools exposed by local stdio MCP servers. The current portfolio preview demonstrates the OpenAPI-to-MCP direction with a mock invoice request.",
-    "result": "The preview illustrates the proposed contract. The public repo has a design README and source scaffolding, not a verified runnable release.",
+    "process": "The CLI parses local API descriptions, filters operations, generates argument schemas, and validates tool calls through a local MCP stdio gateway. The portfolio animation is a separate mock.",
+    "result": "A local stdio demo calls a synthetic HTTP backend and returns one sample book. It does not call a third-party API.",
     "flow": [
       {
         "label": "Read the API schema",
@@ -145,7 +145,7 @@ export const projectNotes: ProjectNote[] = [
         "detail": "Validate sample arguments and show a simulated structured result."
       }
     ],
-    "verification": "The MCP API Bridge GitHub repo and its scaffold were reviewed. The visual preview is illustrative, and runtime, code generation, and live API behavior have not been verified.",
+    "verification": "The cited source passed 55 tests, including a real local stdio request. No external API, billing workflow, or deployment was verified.",
     "repositoryAvailable": true
   },
   {

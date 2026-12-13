@@ -1452,9 +1452,9 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
   "mcp-api-bridge": {
     "en": {
       "title": "MCP API Bridge: OpenAPI to MCP Generator",
-      "description": "Explore MCP API Bridge, a work-in-progress OpenAPI-to-MCP generator and MCP-to-REST bridge. See the proposed design and an illustrated invoice example.",
-      "lead": "MCP API Bridge is a work-in-progress OpenAPI-to-MCP generator and MCP-to-REST bridge. Its proposed shared format, BridgeIR, connects REST endpoints with tools from a local stdio MCP server. The portfolio preview illustrates one direction with a mock invoice response, not a live billing call.",
-      "status": "Public repository and source scaffold reviewed. The runtime bridge, code generator and real API calls are not verified.",
+      "description": "Turn OpenAPI and Swagger operations into local MCP tools. Inspect and serve the same selected endpoints without a model key, then try the verified stdio demo.",
+      "lead": "MCP API Bridge turns local OpenAPI and Swagger definitions into typed Model Context Protocol tools. Use the same endpoint selection for offline inspection and the local stdio server, without an LLM key. The invoice animation is a separate mock; the runnable demo calls a synthetic API on your machine.",
+      "status": "Verified on the source revision: 55 tests passed, including real MCP stdio and loopback HTTP. No external billing API or remote deployment was tested.",
       "byline": "Reyansh Dixit",
       "languageLabel": "Language",
       "tocLabel": "On this page",
@@ -1470,20 +1470,19 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         },
         {
           "id": "architecture",
-          "title": "How the invoice example maps to a tool",
-          "summary": "The preview displays an OpenAPI 3.1 billing file with GET /v2/invoices/{id} and POST /v2/invoices, and illustrates create_invoice for the POST operation.",
+          "title": "How selected endpoints become MCP tools",
+          "summary": "The CLI filters the specification by method, path or tag before building tool schemas. The stdio gateway validates tool input and sends permitted calls to the configured API.",
           "points": [
-            "Illustrated flow: choose an approved operation → map arguments into an input schema → validate sample values → display the sample result. The preview does not fetch an API, generate a runnable server, or execute this operation.",
-            "A real mapper would resolve permitted schema references, preserve required fields and types, and retain the original HTTP method, path, query and body separately from the visible tool name."
+            "Preview the same tool set with inspect before using serve. The GitHub source documents supported inputs and limits.",
+            "The included demo starts a synthetic library API on loopback. The invoice animation remains illustrative and cannot execute a billing request."
           ]
         },
         {
           "id": "reverse-flow",
-          "title": "What is the reverse MCP-to-REST flow?",
-          "summary": "The proposed reverse mode would discover available tools from a local stdio MCP server, select a permitted subset, and expose typed HTTP endpoints for existing applications.",
+          "title": "What this case study verifies",
+          "summary": "The tested workflow is API-to-MCP over stdio. This write-up does not establish production readiness or verify a general-purpose reverse MCP-to-REST gateway.",
           "points": [
-            "Normalize both directions into BridgeIR so tool selection, field mapping and transport handling can be tested separately.",
-            "Validate error mapping, session lifecycle and reuse before promising a real gateway. The current preview does not implement the reverse flow."
+            "Review the repository docs for current scope before integrating a remote service."
           ]
         },
         {
@@ -1506,28 +1505,27 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         },
         {
           "id": "validation",
-          "title": "What evidence is available?",
-          "summary": "The public repository contains a design README and starter files. The separate portfolio animation demonstrates the mapping with mock data. Neither shows that the bridge can run yet.",
+          "title": "Run the local MCP demo",
+          "summary": "With the CLI installed from the tested source, run the demo to make a real stdio tool call against a synthetic HTTP backend on loopback.",
           "points": [
-            "A production test should inspect tool discovery, input schema, missing and invalid values, response parsing, API failures and permissions against a sandbox with fixed fixtures.",
-            "Run read-only integration checks first, then verify that repeated writes do not create duplicate objects and that no mutation happens without confirmation. No such server or upstream run was verified here."
-          ]
+            "The result contains one synthetic book, The Local Library. This proves a local request path, not access to a third-party API."
+          ],
+          "command": "mcp-api-bridge demo"
         },
         {
           "id": "limits",
-          "title": "What would a release require?",
-          "summary": "An actual service needs an MCP client/server integration, a controlled credential source and per-operation access rules. The animation does not implement these.",
+          "title": "Deployment limits",
+          "summary": "Writes remain off by default. The demo is local, uses synthetic data, and does not prove the availability or security of any external API.",
           "points": [
-            "Constrain outbound destinations, use timeouts and least-privilege credentials, and audit the selected operation and outcome without recording sensitive payloads.",
-            "Publish example configurations, an explicit scope and a dated compatibility test. Do not present a mock invoice result as proof of a live API integration."
+            "Review authentication and supported OpenAPI features before connecting a real service."
           ]
         }
       ],
       "sourcesLabel": "Sources and verification",
       "sources": [
         {
-          "label": "MCP API Bridge on GitHub (work in progress)",
-          "href": "https://github.com/rriyansh/mcp-api-bridge"
+          "label": "MCP API Bridge: tested source revision",
+          "href": "https://github.com/rriyansh/mcp-api-bridge/tree/a6eb7e18599aeeae279170cd87117c8c707aff2f"
         },
         {
           "label": "Verified portfolio demo source",
@@ -1537,9 +1535,9 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
     },
     "fr": {
       "title": "MCP API Bridge : générateur OpenAPI vers MCP",
-      "description": "Découvrez MCP API Bridge, un projet de générateur OpenAPI vers MCP et de passerelle MCP vers REST, avec une architecture proposée et une simulation de facture.",
-      "lead": "MCP API Bridge est un projet de générateur OpenAPI vers MCP et de passerelle MCP vers REST. Le format commun envisagé, BridgeIR, relie des opérations REST à des outils d’un serveur MCP local sur stdio. L’aperçu illustre une direction avec une facture fictive, sans appel de facturation réel.",
-      "status": "Le dépôt public et son squelette ont été examinés. L’exécution, la génération de code et les appels d’API réels n’ont pas été vérifiés.",
+      "description": "Convertissez des opérations OpenAPI et Swagger en outils MCP locaux. Inspectez les points d’accès sélectionnés et essayez la démo stdio sans clé de modèle.",
+      "lead": "MCP API Bridge transforme des spécifications OpenAPI et Swagger locales en outils MCP typés. Les mêmes filtres servent à l’inspection hors ligne et au serveur stdio local, sans clé de modèle. L’animation de facturation reste une simulation distincte.",
+      "status": "Révision vérifiée : 55 tests réussis, dont un appel MCP stdio et une requête HTTP locale. Aucun service de facturation externe n’a été testé.",
       "byline": "Reyansh Dixit",
       "languageLabel": "Langue",
       "tocLabel": "Sur cette page",
@@ -1555,20 +1553,19 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         },
         {
           "id": "architecture",
-          "title": "Comment la facture devient-elle un exemple d’outil ?",
-          "summary": "L’aperçu affiche GET /v2/invoices/{id} et POST /v2/invoices dans un document OpenAPI 3.1. Il illustre create_invoice à partir du POST.",
+          "title": "Transformer les opérations sélectionnées en outils MCP",
+          "summary": "Le CLI sélectionne les opérations par méthode, chemin ou tag. Le serveur stdio valide les arguments avant de transmettre les requêtes autorisées.",
           "points": [
-            "Flux illustré : choisir une opération approuvée → mapper les arguments → valider des valeurs d’exemple → afficher une réponse fictive. L’aperçu ne contacte pas un service et ne produit ni n’exécute de serveur.",
-            "Une véritable conversion devrait résoudre les références autorisées, conserver les types et champs requis, et distinguer le nom visible de la méthode, du chemin, des paramètres et du corps HTTP."
+            "Les commandes inspect et serve utilisent la même sélection.",
+            "La démo exécutable utilise une bibliothèque fictive ; l’animation n’envoie aucune facture."
           ]
         },
         {
           "id": "reverse-flow",
-          "title": "Comment fonctionnerait le trajet inverse, de MCP vers REST ?",
-          "summary": "Le mode inverse envisagé découvrirait les outils d’un serveur MCP local sur stdio, en choisirait un sous-ensemble autorisé et les exposerait sous forme de points d’accès HTTP typés.",
+          "title": "Périmètre vérifié",
+          "summary": "Le test couvre le sens API vers MCP sur stdio, sans établir la disponibilité d’une passerelle MCP vers REST en production.",
           "points": [
-            "Normaliser les deux directions dans BridgeIR pour tester séparément la sélection, le mappage et le transport.",
-            "Valider les erreurs et le cycle de vie des sessions avant de présenter la passerelle comme utilisable. L’aperçu ne montre pas le trajet inverse."
+            "Consultez la documentation source avant de connecter un service distant."
           ]
         },
         {
@@ -1591,28 +1588,27 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         },
         {
           "id": "validation",
-          "title": "Quelles preuves sont disponibles ?",
-          "summary": "Le dépôt public contient une documentation de conception et des fichiers de départ. L’animation distincte illustre la conversion avec des données fictives ; aucun de ces éléments ne prouve qu’un service fonctionne.",
+          "title": "Essayer la démo MCP",
+          "summary": "Depuis le CLI installé à partir de la révision testée, lancez la démo. Elle démarre une API HTTP locale fictive et l’appelle sur stdio.",
           "points": [
-            "Pour vérifier un service, tester découverte des outils, schéma, valeurs invalides, interprétation des réponses, pannes et permissions dans un bac à sable contrôlé.",
-            "Commencer par des appels en lecture seule, puis vérifier l’absence de doublons et la confirmation obligatoire pour les écritures. Aucun serveur ni lancement amont n’a été vérifié."
-          ]
+            "Le résultat contient un seul livre fictif, The Local Library. Il ne prouve pas l’accès à une API tierce."
+          ],
+          "command": "mcp-api-bridge demo"
         },
         {
           "id": "limits",
-          "title": "Que faudrait-il avant une publication ?",
-          "summary": "Un service réel exige une intégration client-serveur MCP, un stockage contrôlé des identifiants et des droits définis par opération. L’animation ne fournit pas ces fonctions.",
+          "title": "Limites avant déploiement",
+          "summary": "Les écritures sont désactivées par défaut. La démo locale n’établit ni la disponibilité ni la sécurité d’une API externe.",
           "points": [
-            "Limiter les destinations réseau, imposer des délais et des droits minimaux, et ne pas enregistrer de données sensibles dans les audits.",
-            "Publier des exemples de configuration, les limites de prise en charge et une vérification de compatibilité datée. Ne pas prendre la fausse facture pour une preuve de fonctionnement."
+            "Vérifiez les permissions et les fonctions OpenAPI prises en charge avant toute intégration."
           ]
         }
       ],
       "sourcesLabel": "Sources et vérification",
       "sources": [
         {
-          "label": "MCP API Bridge sur GitHub (en cours)",
-          "href": "https://github.com/rriyansh/mcp-api-bridge"
+          "label": "Révision testée de MCP API Bridge",
+          "href": "https://github.com/rriyansh/mcp-api-bridge/tree/a6eb7e18599aeeae279170cd87117c8c707aff2f"
         },
         {
           "label": "Code de la démonstration du portfolio",
@@ -1622,9 +1618,9 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
     },
     "hi-Latn": {
       "title": "MCP API Bridge: OpenAPI se MCP Tools",
-      "description": "MCP API Bridge ka planned OpenAPI se MCP tools aur MCP se REST endpoint flow dekhein, saath hi typed inputs aur mock invoice preview ko samjhein.",
-      "lead": "MCP API Bridge ek work-in-progress OpenAPI-to-MCP generator aur MCP-to-REST bridge hai. Proposed BridgeIR format REST operations aur local stdio MCP server ke tools ko ek common structure mein laata hai. Portfolio preview mock invoice se ek direction samjhata hai; real billing call nahi karta.",
-      "status": "Public repo aur scaffold review hua. Runtime, code generation aur live API calls verify nahi hui hain.",
+      "description": "OpenAPI aur Swagger endpoints ko local MCP tools banao. Wahi selected routes inspect aur serve karo, aur bina model key ke verified stdio demo try karo.",
+      "lead": "MCP API Bridge local OpenAPI aur Swagger specs ko typed MCP tools mein badalta hai. Wahi filters offline inspect aur local stdio serve dono mein chalte hain. Invoice animation sirf illustration hai; runnable demo ek synthetic local API call karta hai.",
+      "status": "Tested revision par 55 tests pass hue, including real MCP stdio aur loopback HTTP. External billing API ya remote deployment test nahi hua.",
       "byline": "Reyansh Dixit",
       "languageLabel": "Language",
       "tocLabel": "Is page par",
@@ -1640,20 +1636,19 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         },
         {
           "id": "architecture",
-          "title": "Invoice example tool mein kaise map hota hai?",
-          "summary": "Preview OpenAPI 3.1 mein GET /v2/invoices/{id} aur POST /v2/invoices dikhata hai. POST se create_invoice tool illustrate kiya gaya hai.",
+          "title": "Selected endpoints MCP tools kaise bante hain?",
+          "summary": "CLI method, path ya tag se routes select karti hai. Stdio gateway arguments validate karne ke baad permitted API call karta hai.",
           "points": [
-            "Demo flow: approved operation select karo → arguments map karo → sample values validate karo → mock result dikhao. Yeh API fetch nahi karta, runnable server generate nahi karta aur call execute nahi karta.",
-            "Real mapper ko allowed schema references resolve karne, required fields aur types preserve karne aur visible tool name ko method, path, query aur body se alag rakhne ki zaroorat hogi."
+            "Inspect aur serve dono mein same selection use kar sakte ho.",
+            "Runnable demo fictitious library use karta hai. Invoice animation real billing request nahi bhejti."
           ]
         },
         {
           "id": "reverse-flow",
-          "title": "MCP se REST ka reverse flow kya hoga?",
-          "summary": "Planned reverse mode local stdio MCP server ke tools discover karega, approved tools select karega aur unhe typed HTTP endpoints ke roop mein expose karega.",
+          "title": "Is case study mein kya verify hua?",
+          "summary": "Verified flow API se MCP tak stdio par hai. Is test se reverse MCP-to-REST gateway ki production readiness prove nahi hoti.",
           "points": [
-            "BridgeIR mein dono directions ko normalize karne se mapping, tool selection aur transport alag test ho sakte hain.",
-            "Gateway release se pehle error handling aur session reuse test karo. Current preview reverse direction implement nahi karta."
+            "Real integration se pehle supported scope repository mein dekho."
           ]
         },
         {
@@ -1676,28 +1671,27 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         },
         {
           "id": "validation",
-          "title": "Kya evidence available hai?",
-          "summary": "Public repo mein design README aur starter files hain. Portfolio animation mock data se mapping dikhata hai. Dono mein se koi bhi working runtime ka proof nahi hai.",
+          "title": "Local MCP demo try karo",
+          "summary": "Tested source se CLI install karke demo run karo. Ye synthetic HTTP backend loopback par start karke ek real MCP stdio lookup karta hai.",
           "points": [
-            "Real service ko controlled sandbox mein discovery, schema, invalid inputs, response parsing, API failure aur permissions ke against test karo.",
-            "Pehle read-only checks karo; phir confirm karo repeated write duplicate objects na banaye aur approval ke bina mutation na ho. Yahan server ya upstream run verify nahi hua."
-          ]
+            "Result mein ek synthetic book milti hai: The Local Library. Ye third-party API access ka proof nahi hai."
+          ],
+          "command": "mcp-api-bridge demo"
         },
         {
           "id": "limits",
-          "title": "Production release ke liye kya chahiye?",
-          "summary": "Actual service mein MCP client-server integration, controlled credentials aur har operation ke access rules chahiye. Animation yeh implement nahi karta.",
+          "title": "Deployment ki limits",
+          "summary": "Writes default se off hain. Local demo external API reliability ya security verify nahi karta.",
           "points": [
-            "Outbound destinations limit karo, timeouts aur least privilege lagao, aur sensitive payload ke bina outcome audit karo.",
-            "Example config, supported scope aur dated compatibility test publish karo. Mock invoice result ko live integration ka proof mat samjho."
+            "Real API connect karne se pehle permissions aur supported OpenAPI inputs check karo."
           ]
         }
       ],
       "sourcesLabel": "Sources aur verification",
       "sources": [
         {
-          "label": "MCP API Bridge ka GitHub repo (work in progress)",
-          "href": "https://github.com/rriyansh/mcp-api-bridge"
+          "label": "MCP API Bridge ka tested source revision",
+          "href": "https://github.com/rriyansh/mcp-api-bridge/tree/a6eb7e18599aeeae279170cd87117c8c707aff2f"
         },
         {
           "label": "Portfolio demo ka source",

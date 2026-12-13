@@ -45,7 +45,7 @@ const rawRoutes: SeoRoute[] = [
     const copy = projectStudyCopy[project.slug][locale];
     return {
       path: projectStudyPath(project.slug, locale), title: `${copy.title} | ${{ en:"Case Study", fr:"Étude de cas", "hi-Latn":"Hinglish case study" }[locale]}`, description: copy.description,
-      type: "article", locale, modified: ["motionweb", "junit-triage"].includes(project.slug) ? "2026-12-13" : "2026-12-12",
+      type: "article", locale, modified: ["motionweb", "junit-triage", "mcp-api-bridge"].includes(project.slug) ? "2026-12-13" : "2026-12-12",
     };
   })),
   ...caseStudies.filter((x) => x.publishPermission && x.slug).map((x): SeoRoute => ({ path: `/projects/${x.slug}`, title: `${(x.client || x.role).slice(0, 42)} | Case Study`, description: (x.problem || "Technical case study with architecture, constraints, measurement method, and evidence status.").slice(0, 155), type: "article" })),
@@ -114,8 +114,8 @@ export function schemaForRoute(route: SeoRoute) {
     { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "Reyansh Dixit Portfolio", url: `${SITE_URL}/`, publisher: { "@id": `${SITE_URL}/#person` }, inLanguage: "en-IN" },
     { "@type": "ProfessionalService", "@id": `${SITE_URL}/#business`, name: "Reyansh Dixit — AI and Full-Stack Development", url: `${SITE_URL}/`, founder: { "@id": `${SITE_URL}/#person` }, areaServed: [{ "@type": "City", name: "Faridabad" }, { "@type": "AdministrativeArea", name: "Delhi NCR" }, { "@type": "Country", name: "India" }], serviceType: ["AI engineering", "RAG development", "MCP implementation", "Workflow automation", "Full-stack web development"], hasOfferCatalog: { "@type": "OfferCatalog", name: "Services", itemListElement: services.filter((item) => item.name && item.slug).map((item) => ({ "@type": "Offer", itemOffered: { "@type": "Service", "@id": `${SITE_URL}/services/${item.slug}#service`, name: item.name } })) } },
   ];
-  const pageType = modelLocale || projectLocale ? "WebPage" : route.type === "article" ? "TechArticle" : route.type === "home" || route.type === "profile" ? "ProfilePage" : route.type === "collection" ? "CollectionPage" : route.type === "tool" ? "WebApplication" : "WebPage";
-  graph.push({ "@type": pageType, "@id": `${url}#page`, url, name: route.title, description: route.description, inLanguage: language, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#person` }, author: { "@id": `${SITE_URL}/#person` }, ...(route.modified ? { dateModified: route.modified } : {}), ...(modelLocale || projectLocale ? { mainEntity: { "@id": `${url}#article` } } : {}) });
+  const pageType = modelLocale || projectLocale ? "WebPage" : route.type === "article" ? "TechArticle" : route.type === "home" ? "ProfilePage" : route.type === "collection" ? "CollectionPage" : route.type === "tool" ? "WebApplication" : "WebPage";
+  graph.push({ "@type": pageType, "@id": `${url}#page`, url, name: route.title, description: route.description, inLanguage: language, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#person` }, author: { "@id": `${SITE_URL}/#person` }, ...(route.modified ? { dateModified: route.modified } : {}), ...(modelLocale || projectLocale ? { mainEntity: { "@id": `${url}#article` } } : route.type === "home" ? { mainEntity: { "@id": `${SITE_URL}/#person` } } : {}) });
   if (route.path !== "/") graph.push({ "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`, itemListElement: [{ "@type": "ListItem", position: 1, name: "Portfolio", item: `${SITE_URL}/` }, ...breadcrumbItems] });
   const project = caseStudies.find((item) => route.path === `/projects/${item.slug}`);
   const service = services.find((item) => route.path === `/services/${item.slug}`);

@@ -87,7 +87,25 @@ for (const file of walk(root)) {
   }
   if (h1Count !== 1) failures.push(`${label}: expected one H1, found ${h1Count}`);
   if (!json) failures.push(`${label}: missing JSON-LD`);
-  else { try { JSON.parse(json); } catch { failures.push(`${label}: invalid JSON-LD`); } }
+  else {
+    try {
+      const graph = JSON.parse(json)["@graph"] ?? [];
+      if (path === "/") {
+        const profile = graph.find(node => node["@type"] === "ProfilePage" && node.url === site + "/");
+        const owner = graph.find(node => node["@type"] === "Person" && node["@id"] === profile?.mainEntity?.["@id"]);
+        if (owner?.name !== "Reyansh Dixit") failures.push(`${label}: profile schema must identify Reyansh Dixit as the main entity`);
+      }
+      if (/^(?:\/(?:fr|hi-latn))?\/projects\/mcp-api-bridge$/.test(path)) {
+        const article = graph.find(node => Array.isArray(node["@type"]) && node["@type"].includes("TechArticle"));
+        if (!article?.citation?.some(href => /^https:\/\/github\.com\/rriyansh\/mcp-api-bridge\/tree\/[a-f0-9]{40}$/.test(href) &&
+          body.includes(`href="${href}"`))) failures.push(`${label}: missing crawlable link and citation to a tested public source revision`);
+        if (!body.includes("mcp-api-bridge demo")) failures.push(`${label}: missing tested local demo command`);
+        if (/work.in.progress|scaffold|non.{0,8}vérifié/i.test(description ?? "")) failures.push(`${label}: stale MCP project description`);
+      }
+    } catch {
+      failures.push(`${label}: invalid JSON-LD`);
+    }
+  }
   const alternates = new Map();
   for (const link of links.filter(link => link.rel === "alternate" && link.hreflang)) {
     const language = link.hreflang === "x-default" ? "x-default" : supportedLanguage(link.hreflang);
@@ -114,7 +132,7 @@ for (const [url, page] of pages) {
   }
 }
 
-for (const slug of ["junit-triage", "motionweb"]) {
+for (const slug of ["junit-triage", "motionweb", "mcp-api-bridge"]) {
   const projectPath = "/projects/" + slug;
   for (const prefix of ["", "/fr", "/hi-latn"]) {
     if (!pages.has(site + prefix + projectPath)) failures.push(`missing study: ${prefix}${projectPath}`);
