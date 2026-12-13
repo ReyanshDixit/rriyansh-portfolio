@@ -15,7 +15,7 @@ These are local Chromium captures at 1,440 px and 393 px. Open the [live portfol
 ## Contents
 
 - [How the portfolio works](#how-the-portfolio-works)
-- [Run and verify locally](#run-and-verify-locally)
+- [Quickstart & Run Commands](#quickstart--run-commands)
 - [Repository map](#repository-map)
 - [Project walkthroughs](#project-walkthroughs)
 - [Conclusion](#conclusion)
@@ -54,25 +54,22 @@ The project notes drive both project listings. Six editorial case studies have E
 
 **Stack:** React, TypeScript, Vite, HTML/CSS and Cloudflare Workers. The projects featured below may use different stacks; those dependencies are not required to run the portfolio.
 
-## Run and verify locally
+## Quickstart & Run Commands
 
-Use a current Node.js LTS release and npm. If the GitHub repository requires sign-in, authenticate with the account that has access.
+Node.js 22 and npm; GitHub access to the private repository.
 
-```bash
-git clone https://github.com/rriyansh/rriyansh-portfolio.git
-cd rriyansh-portfolio
-npm ci
-npm run dev
-```
-
-Open the local URL printed by Vite. This starts the portfolio, not the separate project backends. You do not need model API credentials to view the portfolio previews.
+None for local use. Optional `.env.example` names: `INDEXNOW_KEY`, `VITE_GA4_ID`, `BUILD_SHA`, `SENTRY_DSN`. Keep placeholder/example credentials out of version control. `BUILD_SHA` is optional Worker metadata; analytics, IndexNow and monitoring are not needed for local viewing.
 
 ```bash
-npm run verify
-npm run preview
+git clone --branch main https://github.com/rriyansh/rriyansh-portfolio.git &&
+cd rriyansh-portfolio &&
+npm ci &&
+npm run dev:worker
 ```
 
-The verification command checks TypeScript, runs the production build, validates static routes and metadata, checks internal links and structured data, and runs the Worker contract check. Before shipping a visual change, also open and close a preview at phone and desktop widths, check keyboard focus returns, and check the case-study link works from both the row and the dialog.
+Open http://127.0.0.1:8787/; the same process serves `/api/health` and the built portfolio. No Cloudflare sign-in is needed in local mode. For Vite hot reload without the Worker, use `npm run dev`. For static routes, schema, links, and Worker contract validation, use `npm run verify`. Re-run the Worker command after changing a bundled frontend source file.
+
+Before shipping a visual change, open and close the preview at phone and desktop widths, confirm focus returns, and check the case-study links.
 
 ## Repository map
 
