@@ -2,7 +2,7 @@
 
 [Open the portfolio](https://iamreyansh.online/) · [Browse projects](https://iamreyansh.online/projects)
 
-A portfolio for my work on retrieval, AI tools and model routing. The main list is deliberately text-only: read what a project does, open an animated preview when you want the visual walkthrough, or go straight to the case study for the implementation, source revision and limitations.
+A portfolio for my work on retrieval, AI tools, model routing, local assistants, and motion graphics. The main list is deliberately text-only: read what a project does, open an animated preview when you want the visual walkthrough, or go straight to the case study for the implementation, source revision and limitations.
 
 The animations are local HTML presentations, not embedded live dashboards. Example outputs and metrics are illustrative unless a case study says otherwise. Separate project repositories own their own code and deployment instructions.
 
@@ -50,13 +50,13 @@ flowchart TD
   J --> K["Cloudflare Workers serves the portfolio"]
 ```
 
-The project notes drive both project listings. Six editorial case studies have English, French, and Hinglish editions with direct URLs and a no-reload language switcher. A GitHub mark links to reviewed source where available. The MCP API Bridge browser preview is illustrative; its separate repository now ships a working local CLI and stdio server. The site builds prerendered HTML for each published route so core content and case-study links are available without relying on the preview scripts. React adds the interactive preview dialog; the iframe is mounted only when requested and removed again on close.
+The project notes drive both project listings. Eight project case studies have English, French, and Hinglish editions with direct URLs and a no-reload language switcher. A GitHub mark links to reviewed source where available. The MCP API Bridge browser preview is illustrative; its separate repository now ships a working local CLI and stdio server. The site builds prerendered HTML for each published route so core content and case-study links are available without relying on the preview scripts. React adds the interactive preview dialog; the iframe is mounted only when requested and removed again on close.
 
 **Stack:** React, TypeScript, Vite, HTML/CSS and Cloudflare Workers. The projects featured below may use different stacks; those dependencies are not required to run the portfolio.
 
 ## Run and verify locally
 
-Use a current Node.js LTS release and npm. If the GitHub repository requires sign-in, authenticate with the account that has access.
+Use Node.js 22 and npm, matching the CI environment. The portfolio repository is private; sign in to GitHub with an account that has access before cloning.
 
 ```bash
 git clone https://github.com/rriyansh/rriyansh-portfolio.git
@@ -83,14 +83,15 @@ The verification command checks TypeScript, runs the production build, validates
 | `src/components/projects/Projects.tsx` | Text project directory and on-demand sandboxed previews |
 | `src/components/projects/ProjectStudy.tsx` | Project explanations, workflows and evidence links |
 | `src/components/projects/*-preview.html` | The six self-contained visual walkthroughs |
-| `src/data/projectNotes.ts` | Shared project descriptions, workflow steps and audit notes |
+| `src/data/projectNotes.ts` | Shared project descriptions, workflow steps and pinned evidence |
+| `src/data/projectStudyCopy.ts`, `src/seo/project-paths.ts` | English, French and Hinglish case-study copy and static paths |
 | `src/seo/`, `vite.config.ts` | Static routes, metadata, structured data and sitemaps |
 | `worker/index.js`, `wrangler.jsonc` | Cloudflare asset serving, redirects and Worker configuration |
 | `scripts/`, `.github/workflows/` | Build, route, SEO and deployment checks |
 
 ## Project walkthroughs
 
-The audit started from portfolio commit [`00be817`](https://github.com/rriyansh/rriyansh-portfolio/commit/00be817e660c73107d09fea2222ddfe8ea8f0e70). Upstream revisions below are the default-branch heads observed during the audit, not a claim that those repositories still point at the same commit. A source review is not an end-to-end runtime test.
+The audit started from portfolio commit [`00be817`](https://github.com/rriyansh/rriyansh-portfolio/commit/00be817e660c73107d09fea2222ddfe8ea8f0e70). Each entry links to a reviewed commit or PR and identifies whether the feature was merged. A green PR is not a release. A source review is not an end-to-end runtime test.
 
 ### ResoAgent
 
@@ -130,36 +131,16 @@ The bridge turns local OpenAPI, Swagger, Postman, REST, and GraphQL definitions 
 
 ### LLM Cost Router
 
-[Read the full case study](https://iamreyansh.online/projects/llm-cost-router/) · [Reviewed commit `64dfdf2`](https://github.com/rriyansh/llm-cost-router/commit/64dfdf27f5b1ea6401365d511b7f4f51c40571d0)
+[Case study](https://iamreyansh.online/projects/llm-cost-router) · [Verified source](https://github.com/rriyansh/llm-cost-router/tree/2481c672f40ccfee743089402f72533868c7306d) · [CI](https://github.com/rriyansh/llm-cost-router/actions/runs/49054625238) · [PR #4](https://github.com/rriyansh/llm-cost-router/pull/4)
 
-A Python service that checks a semantic cache before choosing between a fast model and a reasoning model. Its dashboard shows why a route was selected and reports estimated spend and savings.
+A Python service that routes prompts to fast or reasoning models and measures provider usage. The tested upgrade streams the route decision before generation and skips provider calls for eligible exact-cache hits.
 
-**Problem.** Repeated prompts can incur repeated model charges, and many straightforward prompts do not need an expensive reasoning model.
+1. **Check request and cache policy.** Expired entries, forced routes and unsuitable prompts do not reuse cache; approximate matching is opt-in.
+2. **Choose and emit a route.** FastAPI streams the selected route and reason before the provider answer. Embeddings are loaded lazily when Auto needs them.
+3. **Limit low-cost generation.** The fast route has a configurable output cap. A truncated reply is flagged and not cached.
+4. **Report usage separately.** Provider-reported tokens, missing counts, cache hits and estimated costs stay distinguishable.
 
-**Implementation.** The router validates and rate-limits inputs, embeds the prompt, and checks the local cache for a close match. A cache hit returns without a provider call. On a miss, the service uses its lightweight classifier or the user’s manual route, calls the selected model, and records the outcome. FastAPI provides an optional token-protected interface, while Streamlit exposes the workflow and statistics.
-
-```mermaid
-flowchart TD
-  A["Prompt"] --> B["Validate, rate-limit and embed"]
-  B --> C{"Usable cache hit?"}
-  C -->|Yes| D["Reuse cached answer"]
-  C -->|No| E["Classify complexity or apply manual route"]
-  E --> F["Call fast or reasoning model"]
-  F --> G["Cache eligible result"]
-  D --> H["Return answer and estimated metrics"]
-  G --> H
-```
-
-1. **Validate and embed.** Check input and rate limits before generating a query embedding.
-2. **Check the semantic cache.** On a close match, return the cached answer without calling a model.
-3. **Route cache misses.** Use the classifier or explicit override to choose the fast or reasoning model.
-4. **Return answer and route metrics.** Report the selected route, timing and estimated cost; eligible responses enter the cache.
-
-**Verification.** Read the README, API and routing implementation. Test files exist; no hosted checks were listed for this revision, and this review did not call real providers or measure cost savings.
-
-**Source files.** [`README.md`](https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/README.md) · [`src/service.py`](https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/src/service.py) · [`src/router.py`](https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/src/router.py) · [`src/cache.py`](https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/src/cache.py) · [`api.py`](https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/api.py) · [`tests/test_api.py`](https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/tests/test_api.py)
-
-**Conclusion.** The system makes model-selection tradeoffs visible. Savings depend on the actual prompt mix, model prices, and cache settings; portfolio dashboard figures are examples, not production measurements.
+With the same simulated workload, the tested branch used 2 instead of 9 provider attempts and 180 instead of 1,170 reported fixture tokens. That is repeatable test evidence, not a claim about real invoices, usage, or savings. PR #4 passed CI; not merged. The savings figures are from a deterministic fixture, not provider billing.
 
 ### Local RAG Pipeline Visualizer
 
@@ -224,29 +205,41 @@ flowchart TD
 
 ### SLM Invoice JSON Extractor
 
-[Read the full case study](https://iamreyansh.online/projects/slm-invoice-json-extractor/) · [Reviewed commit `e21d189`](https://github.com/rriyansh/slm-invoice-json-extractor-lora/commit/e21d189b271f5aa9fd30510438d2c06485b3f2fd)
+[Case study](https://iamreyansh.online/projects/slm-invoice-json-extractor) · [Verified source](https://github.com/rriyansh/slm-invoice-json-extractor-lora/tree/3bf3780415cb152cf2c8c8c9efb369214611d00e) · [CI](https://github.com/rriyansh/slm-invoice-json-extractor-lora/actions/runs/49054667502) · [PR #1](https://github.com/rriyansh/slm-invoice-json-extractor-lora/pull/1)
 
-An experimental invoice-to-JSON pipeline. It sends supplied invoice text to an Ollama model and uses Pydantic to validate fields such as invoice number, vendor, date, and total.
+An invoice-to-JSON prototype using local Ollama inference and a Pydantic schema. The tested OCR upgrade accepts scans and mixed PDFs, uses embedded page text where available and runs local OCR on scanned pages.
 
-**Problem.** Invoice text can be messy and layouts vary. Downstream code needs predictable field names and types rather than prose.
+1. **Read the PDF text layer.** Poppler extracts embedded text page by page where available.
+2. **Use OCR only where needed.** Tesseract handles scanned pages and supported images locally. The CLI supports language and OCR mode options.
+3. **Review the extracted text.** OCR-only mode reports page order, extraction method and available OCR confidence without calling a model.
+4. **Validate structured output.** The configured Ollama model receives extracted text, then Pydantic verifies field types before returning JSON.
 
-**Implementation.** The training script configures LoRA on a 4-bit Llama 3.2 3B base and defines a GGUF export. Inference is separate: raw text is sent to the configured Ollama model in JSON mode; its response is parsed and validated by InvoiceSchema. Invalid JSON or schema values return an error instead of being reported as successful extraction.
+Real OCR tests recognized a synthetic scan and preserved page order in a mixed PDF. Mocked model tests check the JSON contract, not extraction accuracy, a trained artifact, or production readiness. OCR PR #1 passed CI; not merged. Local model inference was mocked and extraction accuracy was not benchmarked.
 
-```mermaid
-flowchart LR
-  A["Receive invoice text"] --> B["Generate JSON with Ollama"] --> C["Parse and validate"] --> D["Return data or an error"]
-```
+### MotionWeb
 
-1. **Receive invoice text.** Provide already-extracted text to inference.
-2. **Generate JSON with Ollama.** Ask the configured local model for structured fields.
-3. **Parse and validate.** Check the JSON and field types with Pydantic.
-4. **Return data or an error.** Only parsed and validated records are returned as successful.
+[Case study](https://iamreyansh.online/projects/motionweb) · [Verified source](https://github.com/rriyansh/MotionWeb/tree/6acf29626bd7dc9ad158c37a60ec0abb89fd11b5) · [CI](https://github.com/rriyansh/MotionWeb/actions/runs/49050908478)
 
-**Verification.** Reviewed training, inference, schema and Modelfile. No hosted checks were listed for this commit; training, local model calls, and OCR were not run.
+A local motion-graphics editor that turns a brief or imported reference clip into an editable scene. Released timeline work shares frame timing between preview and export using TypeScript and Rust/WebAssembly.
 
-**Source files.** [`src/train.py`](https://github.com/rriyansh/slm-invoice-json-extractor-lora/blob/e21d189b271f5aa9fd30510438d2c06485b3f2fd/src/train.py) · [`src/inference.py`](https://github.com/rriyansh/slm-invoice-json-extractor-lora/blob/e21d189b271f5aa9fd30510438d2c06485b3f2fd/src/inference.py) · [`src/schema.py`](https://github.com/rriyansh/slm-invoice-json-extractor-lora/blob/e21d189b271f5aa9fd30510438d2c06485b3f2fd/src/schema.py) · [`Modelfile`](https://github.com/rriyansh/slm-invoice-json-extractor-lora/blob/e21d189b271f5aa9fd30510438d2c06485b3f2fd/Modelfile)
+1. **Build or edit a scene.** Start from an offline preset, a locally analyzed clip or a brief, then edit the scene in the browser.
+2. **Inspect timeline timing.** The typed frame clock coordinates preview stepping and export timestamps. The Rust/WebAssembly kernel has a fallback.
+3. **Export frames into a deliverable.** Chromium renders the frames and FFmpeg encodes media formats where required. The timeline upgrade does not prove faster video encoding.
 
-**Conclusion.** The source shows a text-to-validated-record proof of concept. The preview illustrates a potential OCR front end, but the checked-in inference script accepts text and does not implement PDF or image OCR. A trained artifact and extraction accuracy were not verified.
+The merged timeline is verified. Real online reference search, 4K photo import, editable CSS 3D shapes, plain-text chat progress and the fading export gradient are tested in a follow-up patch and are not available on the public default branch. TypeScript and Rust/WebAssembly timing is merged and verified. The media tools, reference search, chat refresh and export gradient are not published.
+
+### Mac Agent
+
+[Case study](https://iamreyansh.online/projects/macagent) · [Verified source](https://github.com/rriyansh/macagent/tree/803e91139b941e510d9068b721b9bd6092888078) · [CI](https://github.com/rriyansh/macagent/actions/runs/49054661136) · [PR #1](https://github.com/rriyansh/macagent/pull/1)
+
+A Mac-local assistant with a tested iPhone companion branch. Pair over private HTTPS to launch approved Mac apps, preview dedicated workspace text files and save edits only after approval.
+
+1. **Pair a trusted phone.** A separate companion listens on Mac loopback; expose only that port through a private HTTPS connection and use the pairing token.
+2. **Launch registered apps.** The phone can request exact Mac bundle IDs in the owner’s allowlist. There is no remote shell or in-app control.
+3. **Approve a workspace edit.** Preview small existing text files from a single dedicated folder, review the change and approve the save. Stale previews are rejected.
+4. **Stream text replies.** Ollama runs locally by default; NVIDIA is opt-in via server environment settings. Chat does not gain access to workspace files or Mac tools.
+
+The companion was verified in a mobile-size Chromium smoke test with a mocked provider. Native app launches, physical iPhone Safari and live Ollama or NVIDIA calls have not been verified. iPhone companion PR #1 passed CI; not merged. Browser smoke test only; no physical iPhone, native macOS app launch, or live models verified.
 
 ## Conclusion
 
