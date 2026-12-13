@@ -12,7 +12,33 @@ export interface ProjectNote {
   source?: { commit: string; files: string[]; check?: string };
 }
 
+export const workingProjectsTitle = "Working on this project";
+
 export const projectNotes: ProjectNote[] = [
+  {
+    "slug": "motionweb",
+    "name": "MotionWeb",
+    "repository": "https://github.com/rriyansh/MotionWeb",
+    "summary": "A browser-based motion graphics editor. Turn an HTML/CSS animation or a reference clip into an editable scene, scrub the timeline, and export video or standalone code. Templates and manual editing do not require an API key.",
+    "problem": "Short animations are harder to revise when the output is only a video. The motion, timing and layout should stay editable.",
+    "process": "MotionWeb keeps scene source and playback together in the browser. It can analyze a reference clip locally, then render approved frames with Chromium and encode supported video formats with FFmpeg.",
+    "result": "A published example includes landscape and portrait exports and the editable scene, so viewers can compare the finished render with its source.",
+    "flow": [
+      {
+        "label": "Start a scene",
+        "detail": "Choose a template, edit HTML/CSS, or analyze a local reference clip."
+      },
+      {
+        "label": "Review timing and layout",
+        "detail": "Scrub the preview and check for collisions or clipped content."
+      },
+      {
+        "label": "Render and export",
+        "detail": "Use Chromium for frame capture and FFmpeg for MP4, WebM and GIF."
+      }
+    ],
+    "verification": "The release includes sample renders and an editable scene. Results are specific to that example, not a general performance benchmark."
+  },
   {
     "slug": "resoagent",
     "name": "ResoAgent",

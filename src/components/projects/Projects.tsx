@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ProjectSourceLink } from "./ProjectSourceLink";
-import { projectNotes, type ProjectNote } from "@/data/projectNotes";
+import { projectNotes, workingProjectsTitle, type ProjectNote } from "@/data/projectNotes";
 import localPreview from "./local-rag-preview.html?raw";
 import hybridPreview from "./hybrid-rag-preview.html?raw";
 import resoPreview from "./resoagent-preview.html?raw";
@@ -131,5 +131,5 @@ export function Projects({ title = "Projects" }: { title?: string }) {
 }
 
 export function WorkingProjects() {
-  return <Projects title="Working On This Project" />;
+  return <Projects title={workingProjectsTitle} />;
 }

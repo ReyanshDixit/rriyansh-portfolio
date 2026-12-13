@@ -3,6 +3,159 @@ export type ProjectStudyLocale = typeof projectStudyLocales[number];
 export const projectStudyLocaleLabels: Record<ProjectStudyLocale, string> = { en: 'English', fr: 'Français', 'hi-Latn': 'Hinglish' };
 export type ProjectStudyCopy = { title: string; description: string; lead: string; status: string; byline: string; languageLabel: string; tocLabel: string; sections: { id: string; title: string; summary: string; points: string[] }[]; sourcesLabel: string; sources: { label: string; href: string }[] };
 export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, ProjectStudyCopy>> = {
+  "motionweb": {
+    "en": {
+      "title": "MotionWeb",
+      "description": "Explore how MotionWeb turns HTML/CSS or a reference clip into editable motion, with browser previews, layout checks, and frame-by-frame video export.",
+      "lead": "MotionWeb is a browser-based studio for short motion graphics. The editable scene is the source of truth, so copy, layout and timing stay changeable after the first preview.",
+      "status": "The linked release candidate includes sample videos and an editable scene. This case study does not claim that all scenes play at 60 fps or that a model is required.",
+      "byline": "Reyansh Dixit",
+      "languageLabel": "Language",
+      "tocLabel": "On this page",
+      "sections": [
+        {
+          "id": "problem",
+          "title": "Keep the scene editable",
+          "summary": "A flattened video is easy to share but hard to revise. MotionWeb keeps the HTML/CSS beside a live preview so a title change or timing adjustment does not require starting over.",
+          "points": [
+            "Start from a template, use the offline composer, or edit a scene directly."
+          ]
+        },
+        {
+          "id": "architecture",
+          "title": "From reference to timeline",
+          "summary": "Reference analysis samples frames in the browser to estimate cuts, palette and motion. Those cues can become an editable draft; they do not reconstruct the original clip.",
+          "points": [
+            "Scrub the timeline before export. Layout diagnostics flag overlaps and clipping for review.",
+            "Optional model-assisted generation is separate from the key-free editing workflow."
+          ]
+        },
+        {
+          "id": "export",
+          "title": "Render and inspect the result",
+          "summary": "Playwright launches Chromium to validate and capture the scene. FFmpeg encodes MP4, WebM and GIF. Standalone HTML preserves the editable source.",
+          "points": [
+            "The 12-second MCP API Bridge example provides landscape and portrait MP4s and an editable download."
+          ]
+        }
+      ],
+      "sourcesLabel": "Sources and verification",
+      "sources": [
+        {
+          "label": "MotionWeb source on GitHub",
+          "href": "https://github.com/rriyansh/MotionWeb"
+        },
+        {
+          "label": "Standalone demo instructions and source",
+          "href": "https://github.com/rriyansh/MotionWeb/blob/main/public/try.html"
+        },
+        {
+          "label": "Release candidate and sample exports",
+          "href": "https://github.com/rriyansh/MotionWeb/releases/tag/v1.0.1-rc.1"
+        }
+      ]
+    },
+    "fr": {
+      "title": "MotionWeb",
+      "description": "Découvrez comment MotionWeb transforme du HTML/CSS ou une vidéo de référence en animation modifiable, avec aperçu dans le navigateur et export image par image.",
+      "lead": "MotionWeb est un studio de motion design dans le navigateur. Le texte, la mise en page et le rythme restent modifiables après le premier aperçu.",
+      "status": "La version candidate contient des vidéos d’exemple et une scène modifiable. Les performances de cet exemple ne sont pas une garantie pour toutes les scènes.",
+      "byline": "Reyansh Dixit",
+      "languageLabel": "Langue",
+      "tocLabel": "Sur cette page",
+      "sections": [
+        {
+          "id": "problem",
+          "title": "Garder la scène modifiable",
+          "summary": "Une vidéo aplatie se partage facilement, mais se retouche mal. Le code HTML/CSS reste visible à côté de l’aperçu.",
+          "points": [
+            "Commencez avec un modèle, le composeur hors ligne ou votre propre scène."
+          ]
+        },
+        {
+          "id": "architecture",
+          "title": "De la référence à la timeline",
+          "summary": "L’analyse locale échantillonne la vidéo pour estimer les coupes, les couleurs et le mouvement. Elle produit des repères, sans reconstruire la vidéo d’origine.",
+          "points": [
+            "Parcourez la timeline et examinez les chevauchements et les éléments rognés. La génération par IA reste facultative."
+          ]
+        },
+        {
+          "id": "export",
+          "title": "Vérifier le rendu et l’export",
+          "summary": "Chromium capture les images via Playwright ; FFmpeg encode les formats MP4, WebM et GIF. L’export HTML conserve une scène modifiable.",
+          "points": [
+            "La démo MCP API Bridge de 12 secondes propose des MP4 horizontaux et verticaux et le fichier modifiable."
+          ]
+        }
+      ],
+      "sourcesLabel": "Sources et vérification",
+      "sources": [
+        {
+          "label": "Code source de MotionWeb",
+          "href": "https://github.com/rriyansh/MotionWeb"
+        },
+        {
+          "label": "Démo autonome et instructions",
+          "href": "https://github.com/rriyansh/MotionWeb/blob/main/public/try.html"
+        },
+        {
+          "label": "Version candidate et exports",
+          "href": "https://github.com/rriyansh/MotionWeb/releases/tag/v1.0.1-rc.1"
+        }
+      ]
+    },
+    "hi-Latn": {
+      "title": "MotionWeb",
+      "description": "MotionWeb mein HTML/CSS ya reference clip se editable motion scene kaise banta hai: browser preview, layout checks aur frame-by-frame video export.",
+      "lead": "MotionWeb browser mein chalne wala motion graphics studio hai. Pehle preview ke baad bhi text, layout aur timing edit kar sakte hain.",
+      "status": "Release candidate mein sample videos aur editable scene hai. Ek sample ka result har scene ki performance guarantee nahi karta.",
+      "byline": "Reyansh Dixit",
+      "languageLabel": "Language",
+      "tocLabel": "Is page par",
+      "sections": [
+        {
+          "id": "problem",
+          "title": "Scene ko editable rakhein",
+          "summary": "Video share karna aasan hai, par usme title ya timing revise karna mushkil hota hai. MotionWeb mein HTML/CSS aur live preview saath rehte hain.",
+          "points": [
+            "Template, offline composer ya direct source editing se shuru karein."
+          ]
+        },
+        {
+          "id": "architecture",
+          "title": "Reference se timeline tak",
+          "summary": "Reference clip browser mein analyze hoti hai. Sampled frames se cuts, colors aur motion ke cues milte hain, original video recreate nahi hoti.",
+          "points": [
+            "Timeline scrub karein aur overlap ya clipping diagnostics dekhein. AI generation optional hai."
+          ]
+        },
+        {
+          "id": "export",
+          "title": "Render aur export check karein",
+          "summary": "Playwright ke through Chromium frames capture karta hai. FFmpeg MP4, WebM aur GIF encode karta hai. Standalone HTML source ko editable rakhta hai.",
+          "points": [
+            "12-second MCP API Bridge demo mein landscape aur portrait MP4 ke saath editable scene bhi hai."
+          ]
+        }
+      ],
+      "sourcesLabel": "Sources aur verification",
+      "sources": [
+        {
+          "label": "GitHub par MotionWeb source",
+          "href": "https://github.com/rriyansh/MotionWeb"
+        },
+        {
+          "label": "Standalone demo aur instructions",
+          "href": "https://github.com/rriyansh/MotionWeb/blob/main/public/try.html"
+        },
+        {
+          "label": "Release candidate aur sample exports",
+          "href": "https://github.com/rriyansh/MotionWeb/releases/tag/v1.0.1-rc.1"
+        }
+      ]
+    }
+  },
   "llm-cost-router": {
     "en": {
       "title": "LLM Cost Router",

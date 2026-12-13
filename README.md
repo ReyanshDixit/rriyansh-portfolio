@@ -50,7 +50,7 @@ flowchart TD
   J --> K["Cloudflare Workers serves the portfolio"]
 ```
 
-The project notes drive both project listings. Six editorial case studies have English, French, and Hinglish editions with direct URLs and a no-reload language switcher. A GitHub mark links to reviewed source where available. The MCP API Bridge browser preview is illustrative; its separate repository now ships a working local CLI and stdio server. The site builds prerendered HTML for each published route so core content and case-study links are available without relying on the preview scripts. React adds the interactive preview dialog; the iframe is mounted only when requested and removed again on close.
+The project notes drive both project listings. Seven editorial case studies have English, French, and Hinglish editions with direct URLs and a no-reload language switcher. A GitHub mark links to reviewed source where available. The MCP API Bridge browser preview is illustrative; its separate repository now ships a working local CLI and stdio server. The site builds prerendered HTML for each published route so core content and case-study links are available without relying on the preview scripts. React adds the interactive preview dialog; the iframe is mounted only when requested and removed again on close.
 
 **Stack:** React, TypeScript, Vite, HTML/CSS and Cloudflare Workers. The projects featured below may use different stacks; those dependencies are not required to run the portfolio.
 
@@ -79,13 +79,19 @@ Before shipping a visual change, open and close the preview at phone and desktop
 | `src/components/hero/` | Introduction, profile actions and linked brand marks |
 | `src/components/projects/Projects.tsx` | Text project directory and on-demand sandboxed previews |
 | `src/components/projects/ProjectStudy.tsx` | Project explanations, workflows and evidence links |
-| `src/components/projects/*-preview.html` | The six self-contained visual walkthroughs |
+| `src/components/projects/*-preview.html` | Self-contained visual walkthroughs for selected projects |
 | `src/data/projectNotes.ts` | Shared project descriptions, workflow steps and audit notes |
 | `src/seo/`, `vite.config.ts` | Static routes, metadata, structured data and sitemaps |
 | `worker/index.js`, `wrangler.jsonc` | Cloudflare asset serving, redirects and Worker configuration |
 | `scripts/`, `.github/workflows/` | Build, route, SEO and deployment checks |
 
 ## Project walkthroughs
+
+### MotionWeb
+
+[Read the MotionWeb case study](https://iamreyansh.online/projects/motionweb) · [Source and quickstart](https://github.com/rriyansh/MotionWeb)
+
+MotionWeb pairs an editable HTML/CSS scene with a timeline and frame-by-frame rendering. The case study covers local reference analysis, layout diagnostics, and video or standalone source export. The [release candidate](https://github.com/rriyansh/MotionWeb/releases/tag/v1.0.1-rc.1) includes the landscape and portrait demo exports and their editable scene.
 
 The audit started from portfolio commit [`00be817`](https://github.com/rriyansh/rriyansh-portfolio/commit/00be817e660c73107d09fea2222ddfe8ea8f0e70). Upstream revisions below are the default-branch heads observed during the audit, not a claim that those repositories still point at the same commit. A source review is not an end-to-end runtime test.
 
