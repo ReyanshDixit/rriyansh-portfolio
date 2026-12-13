@@ -1,6 +1,6 @@
 # Selected work — three case-study drafts
 
-Private review copy for the proposed `/work` page. All three are independent engineering projects, not client engagements. Results are build or test evidence rather than user growth, revenue, or production speed claims.
+Private review copy for the proposed `/work` page. These are independent engineering projects, not client engagements. Results are build or test evidence rather than user growth, revenue, or production speed claims.
 
 ## MotionWeb — recovering a browser-to-video pipeline
 
@@ -32,6 +32,30 @@ Private review copy for the proposed `/work` page. All three are independent eng
 
 **Result.** The local demo exposed the fixture’s `get_book` operation and returned **1 synthetic book**, “The Local Library,” through MCP stdio. This validates one local execution path, not public API reliability or a generic performance gain. [Demo source revision](https://github.com/rriyansh/mcp-api-bridge/tree/1aac5982d319b2502f3f76012edb96fe116e8250).
 
+## JUnit Triage — don't let a skipped test hide a regression
+
+**Problem.** A formerly failing test can be present but skipped in a pull request. The existing missing-test check doesn't catch that state. A reviewer could see green CI with no evidence the failure was fixed.
+
+**Constraints.** Preserve default gate behavior and `--exit-zero`. A real passing attempt must not be treated as a skip, and skipped tests unrelated to baseline failures should not block existing workflows.
+
+**Architecture.** Separate a missing test from one found in the report but not executed. Offer an opt-in gate for the latter and expose explicit, machine-readable reasons in CLI JSON and Action outputs, so CI consumers don't have to parse text.
+
+**Result.** **128 local tests** passed on the gate-reasons revision; this is automated test evidence, not a production CI time-savings claim. [Verified revision](https://github.com/rriyansh/junit-triage/commit/8563f53f88bdef736f5dacf22bc78b344265928f).
+
+## Mac Agent — a paired iPhone launcher that tracks installed apps
+
+**Problem.** The phone could list Mac apps it couldn't launch, forcing users to copy bundle identifiers into configuration. Removed apps could also leave a stale tile.
+
+**Constraints.** Use private pairing, preserve explicit allowlists for app data and preview, and never treat app discovery as permission for remote input or screen access.
+
+**Architecture.** An opt-in launcher resolves installed bundles in known macOS Applications folders. It rechecks bundle metadata and uses the discovered path when opening newly allowed apps. The refreshed catalog owns dynamic entries; the static allowlist remains a separate fallback.
+
+**Result.** **162 tests** passed on Linux, including simulated bundle discovery, app removal, and phone authorization. Physical Mac, iPhone, and Tailscale operation were not independently verified for this revision. [Verified revision](https://github.com/rriyansh/macagent/commit/132f51d05ca0f09bbef4a7a9c4eb48e013293ff9).
+
+### MCP API Bridge follow-up: serve the subset you inspected
+
+A later integration test used identical selectors for offline inspection and the live MCP stdio server, then made a real loopback call from the selected subset. The test suite passed **53 tests** on this revision. Local fixtures don't establish third-party API reliability. [Verified revision](https://github.com/rriyansh/mcp-api-bridge/commit/40d58016c34dfe74aaff1bb4e2d26bc66a52f659).
+
 ## On approval
 
-Add a `/work` index to browse the three stories without replacing the existing project detail routes. Keep the result qualifiers next to the numbers. Prerender the index, add its canonical and sitemap entry, and verify it against the existing site checks before any live deployment.
+Add a `/work` index to browse the approved stories without replacing the existing project detail routes. Keep the result qualifiers next to the numbers. Prerender the index, add its canonical and sitemap entry, and verify it against the existing site checks before any live deployment.
