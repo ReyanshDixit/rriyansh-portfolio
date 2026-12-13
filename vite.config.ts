@@ -136,8 +136,27 @@ function routePages(env: Record<string, string | undefined>): Plugin {
   };
 }
 
+// Cloudflare serves extensionless prerendered pages. Match that behavior in local QA
+// instead of letting Vite return the home HTML for a case study or service route.
+function previewCleanRoutes(): Plugin {
+  const paths = new Set(seoRoutes.map(({ path }) => path));
+  return {
+    name: 'portfolio-preview-clean-routes',
+    configurePreviewServer(server) {
+      server.middlewares.use((request, _response, next) => {
+        const [pathname, ...query] = (request.url || '').split('?');
+        if ((request.method === 'GET' || request.method === 'HEAD') &&
+            pathname && pathname !== '/' && paths.has(pathname)) {
+          request.url = `${pathname}/index.html${query.length ? '?' + query.join('?') : ''}`;
+        }
+        next();
+      });
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwindcss(), routePages({ ...loadEnv(mode, process.cwd(), ''), ...process.env })],
+  plugins: [react(), tailwindcss(), previewCleanRoutes(), routePages({ ...loadEnv(mode, process.cwd(), ''), ...process.env })],
   build: { rolldownOptions: { input: { portfolio: 'index.html', cymatic: 'cymatic.html' } } },
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   optimizeDeps: { exclude: ['lucide-react'] },
