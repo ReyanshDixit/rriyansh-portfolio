@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-ui)', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        body: ['var(--font-body)', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        sans: ['var(--font-sans)'],
+        body: ['var(--font-body)'],
         display: ['var(--font-display)', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         editorial: ['var(--font-editorial)', 'Georgia', 'serif'],
         ui: ['var(--font-ui)', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
@@ -23,7 +23,7 @@ export default {
         subtitle: ['var(--type-subtitle-size, clamp(12px, 0.75rem + 0.1vw, 13px))', { lineHeight: '1.3', fontWeight: '500' }],
         'bottom-nav': ['var(--type-bottom-nav-size, clamp(10px, 0.625rem + 0.1vw, 11px))', { lineHeight: '1.2', letterSpacing: '0.01em', fontWeight: '500' }],
         price: ['clamp(1.5rem, 3.125vw, 2rem)', { lineHeight: '1.2', letterSpacing: '-0.02em', fontWeight: '700' }],
-        body: ['var(--type-body-size, clamp(14px, 0.85rem + 0.1vw, 15px))', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '400' }],
+        body: ['var(--portfolio-body-size)', { lineHeight: '1.6', letterSpacing: 'var(--portfolio-tracking)', fontWeight: '400' }],
         secondary: ['0.875rem', { lineHeight: '1.5', fontWeight: '400' }],
         nav: ['0.875rem', { lineHeight: '1.4', fontWeight: '500' }],
         btn: ['0.9375rem', { lineHeight: '1.25', letterSpacing: '0.01em', fontWeight: '600' }],

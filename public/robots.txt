@@ -45,9 +45,15 @@ User-agent: ClaudeBot
 User-agent: Claude-SearchBot
 User-agent: Claude-User
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /search
 
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /search
 
 Sitemap: https://iamreyansh.online/sitemap.xml
 Sitemap: https://iamreyansh.online/image-sitemap.xml

@@ -1,0 +1,2 @@
+export interface ErrorContext { route?:string; component?:string; action?:string; extra?:Record<string,string|number|boolean|null> }
+export function logError(error:unknown,context:ErrorContext={}){const value=error instanceof Error?{name:error.name,message:error.message,stack:error.stack}:{name:'UnknownError',message:String(error)};console.error(JSON.stringify({level:'error',timestamp:new Date().toISOString(),...value,context}));}

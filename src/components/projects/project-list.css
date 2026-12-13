@@ -1,0 +1,115 @@
+/* A static editorial project directory. Motion lives only in the open preview. */
+#root .text-projects {
+  --projects-gutter:max(24px, env(safe-area-inset-left), env(safe-area-inset-right));
+  inline-size:min(calc(100% - 2 * var(--projects-gutter)), 680px);
+  margin-inline:auto;
+  padding-block:clamp(12px,3vw,24px) clamp(48px,7vw,76px);
+  scroll-margin-top:calc(68px + env(safe-area-inset-top));
+}
+#root .text-projects #text-projects-title {
+  margin:0 0 .45rem;
+  color:#e9e5eb;
+  font:var(--portfolio-title-weight) var(--portfolio-title-size)/var(--portfolio-type-leading) var(--font-display);
+  letter-spacing:var(--portfolio-heading-tracking);
+}
+#root .text-projects-list {
+  display:grid;
+  gap:clamp(1.55rem,5vw,2.35rem);
+  list-style:none;
+  padding:0;
+  margin:.95rem 0 0;
+}
+#root .text-projects .text-project {
+  list-style:none;
+  padding:0;
+}
+#root .text-projects .text-project h3 {
+  margin:0;
+  color:#e9e5eb;
+  font:400 var(--portfolio-card-title-size)/var(--portfolio-type-leading) var(--font-display);
+  letter-spacing:var(--portfolio-tracking);
+}
+#root .text-projects .text-project p {
+  margin:.5rem 0 .5rem;
+  color:#b6b1bb;
+  font:var(--portfolio-copy-weight) var(--portfolio-body-size)/var(--portfolio-type-leading) var(--font-body);
+  text-wrap:pretty;
+}
+#root .text-projects .text-project-button {
+  display:inline-flex;
+  align-items:center;
+  min-block-size:44px;
+  padding:.4rem .68rem;
+  border:1px solid #37323b;
+  border-radius:7px;
+  background:#1c191e;
+  color:#e9e5eb;
+  font:var(--portfolio-copy-weight) var(--portfolio-nav-size)/var(--portfolio-type-leading) var(--font-ui);
+  text-decoration:none;
+}
+#root .text-projects .text-project-button:hover { background:#29242c; }
+
+.working-preview {
+  inline-size:min(44rem, calc(100vw - 1.5rem));
+  max-block-size:calc(100dvh - max(1.5rem, env(safe-area-inset-top)) - env(safe-area-inset-bottom));
+  margin:auto;
+  overflow:auto;
+  border:1px solid #37323b;
+  border-radius:1.1rem;
+  background:#18161a;
+  color:#fff;
+}
+.working-preview::backdrop { background:#000b; }
+.working-preview-content { padding:clamp(.7rem, 3vw, 1.25rem); }
+.working-preview-heading { display:flex; align-items:center; justify-content:space-between; gap:.85rem; margin-bottom:.5rem; }
+#root .working-preview-heading h2 { margin:0; font-size:clamp(1rem, 4vw, 1.45rem); }
+#root .working-preview-heading button { min-inline-size:44px; min-block-size:44px; font-size:1.45rem; background:#ffffff12; }
+.working-preview iframe { border-radius:.65rem; background:#10131b; }
+#root .working-preview a { display:inline-flex; align-items:center; min-block-size:44px; color:var(--theme-accent); }
+
+.text-project-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem; }
+#root :is(.text-projects, .working-preview) .project-study-link {
+  display:inline-flex;
+  align-items:center;
+  min-block-size:44px;
+  padding:.4rem .68rem;
+  border:1px solid #37323b;
+  border-radius:7px;
+  background:#1c191e;
+  color:#e9e5eb;
+  font:var(--portfolio-copy-weight) var(--portfolio-nav-size)/var(--portfolio-type-leading) var(--font-ui);
+  text-decoration:none;
+}
+#root :is(.text-projects, .working-preview) .project-study-link:hover { background:#29242c; }
+.working-preview .project-study-link { margin-top:.65rem; }
+
+#root :is(.text-projects,.working-preview) :is(.text-project-button,.project-study-link) {
+  padding:.32rem .56rem;
+  border-color:#393939;
+  background:#1b1b1b;
+  color:#e6e6e6;
+}
+#root :is(.text-projects,.working-preview) :is(.text-project-button,.project-study-link):hover { background:#272727; }
+@media (min-width:760px) and (pointer:fine) {
+  #root :is(.text-projects,.working-preview) :is(.text-project-button,.project-study-link) { min-block-size:36px; }
+}
+#root :is(.text-projects,.working-preview) .project-github-icon {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-inline-size:44px;
+  min-block-size:44px;
+  text-decoration:none;
+  color:#cbbaff;
+  background:none;
+  border:0;
+}
+#root .project-github-icon:hover { color:#f2edff; }
+@media (hover:none) and (pointer:coarse) {
+  #root :is(.text-projects,.working-preview) .project-github-icon {
+    color:#fff;
+  }
+}
+#root .project-github-icon:focus-visible { outline:2px solid #e7dfec; outline-offset:-3px; }
+#root .working-preview .preview-actions { margin-top:.65rem; }
+#root .working-preview .preview-actions .project-study-link { margin-top:0; }

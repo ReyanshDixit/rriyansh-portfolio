@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hybrid RAG with Reranking — 14s SaaS Motion Presentation</title>
+  <style>
+    :root {
+      --u: min(calc(100vw / 1280), calc(100vh / 720));
+      --dur: 14s;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --navy-deep: #07193f;
+      --navy-mid: #10327a;
+      --cobalt: #1d5cff;
+      --violet: #7b4dff;
+      --ink: #121829;
+      --slate: #5c6882;
+      --border: #e3e9f5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background: #081229;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* 1280x720 16:9 Stage */
+    .stage {
+      position: relative;
+      width: calc(1280 * var(--u));
+      height: calc(720 * var(--u));
+      overflow: hidden;
+      background: #0a245c;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      will-change: opacity, transform;
+    }
+
+    /* ==========================================================
+       SCENE 1 (0.0s – 3.1s): DEEP BLUE BACKDROP + RISING DASHBOARD
+       Reference 00:00 – 00:01: Headline + Crisp White SaaS App
+       ========================================================== */
+    .s1 {
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: calc(46 * var(--u)) calc(102 * var(--u)) 0;
+      background:
+        radial-gradient(calc(680 * var(--u)) calc(420 * var(--u)) at 50% 18%, rgba(54, 122, 255, 0.44), transparent 72%),
+        linear-gradient(180deg, #0b2660 0%, #103582 55%, #091d4a 100%);
+      animation: s1Life var(--dur) var(--ease) infinite;
+    }
+
+    .s1-headline {
+      font-size: calc(46 * var(--u));
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #cfe0ff;
+      text-align: center;
+      margin-bottom: calc(24 * var(--u));
+      animation: s1Title var(--dur) var(--ease) infinite;
+      will-change: transform, opacity;
+    }
+
+    .s1-headline span {
+      color: #ffffff;
+    }
+
+    .dash-window {
+      width: calc(1040 * var(--u));
+      height: calc(556 * var(--u));
+      border-radius: calc(22 * var(--u)) calc(22 * var(--u)) 0 0;
+      background: #ffffff;
+      border: calc(1 * var(--u)) solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 calc(32 * var(--u)) calc(70 * var(--u)) calc(-18 * var(--u)) rgba(4, 14, 42, 0.58);
+      display: grid;
+      grid-template-columns: calc(204 * var(--u)) 1fr;
+      overflow: hidden;
+      animation: dashRise var(--dur) var(--ease) infinite;
+      will-change: transform, opacity;
+    }
+
+    .dash-side {
+      background: #f8faff;
+      border-right: calc(1 * var(--u)) solid var(--border);
+      padding: calc(22 * var(--u)) calc(16 * var(--u));
+      display: flex;
+      flex-direction: column;
+      gap: calc(20 * var(--u));
+    }
+
+    .dash-logo {
+      display: flex;
+      align-items: center;
+      gap: calc(9 * var(--u));
+      font-size: calc(16 * var(--u));
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .dash-logo-mark {
+      width: calc(24 * var(--u));
+      height: calc(24 * var(--u));
+      border-radius: calc(7 * var(--u));
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+    }
+
+    .dash-nav {
+      display: flex;
+      flex-direction: column;
+      gap: calc(6 * var(--u));
+    }
+
+    .nav-item {
+      padding: calc(10 * var(--u)) calc(12 * var(--u));
+      border-radius: calc(10 * var(--u));
+      font-size: calc(12.5 * var(--u));
+      font-weight: 600;
+      color: var(--slate);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-item.active {
+      background: #145cff;
+      color: #ffffff;
+      box-shadow: 0 calc(8 * var(--u)) calc(18 * var(--u)) calc(-8 * var(--u)) rgba(20, 92, 255, 0.55);
+    }
+
+    .dash-main {
+      padding: calc(22 * var(--u)) calc(26 * var(--u));
+      display: flex;
+      flex-direction: column;
+      gap: calc(16 * var(--u));
+    }
+
+    .dash-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: calc(14 * var(--u));
+      border-bottom: calc(1 * var(--u)) solid var(--border);
+    }
+
+    .dash-title {
+      font-size: calc(18 * var(--u));
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .dash-query-pill {
+      padding: calc(7 * var(--u)) calc(14 * var(--u));
+      border-radius: calc(999 * var(--u));
+      background: #f1f5ff;
+      border: calc(1 * var(--u)) solid #d5e2ff;
+      font-size: calc(12 * var(--u));
+      font-weight: 600;
+      color: #1648b8;
+    }
+
+    /* Dual Hybrid Retrieval Lanes inside Dashboard */
+    .hybrid-lanes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: calc(14 * var(--u));
+    }
+
+    .lane-box {
+      padding: calc(15 * var(--u)) calc(16 * var(--u));
+      border-radius: calc(14 * var(--u));
+      background: #f8faff;
+      border: calc(1 * var(--u)) solid #e1e9f8;
+      display: flex;
+      flex-direction: column;
+      gap: calc(8 * var(--u));
+    }
+
+    .lane-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: calc(12.5 * var(--u));
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .lane-badge {
+      padding: calc(3 * var(--u)) calc(9 * var(--u));
+      border-radius: calc(999 * var(--u));
+      font-size: calc(10.5 * var(--u));
+      font-weight: 700;
+    }
+
+    .lb-sem { background: #e6efff; color: #1652e0; }
+    .lb-kw  { background: #f0e9ff; color: #6436d8; }
+
+    .lane-desc {
+      font-size: calc(11.5 * var(--u));
+      color: var(--slate);
+      font-weight: 500;
+    }
+
+    /* Clean Activity / Chunks Table matching reference video */
+    .chunk-table {
+      border: calc(1 * var(--u)) solid var(--border);
+      border-radius: calc(14 * var(--u));
+      overflow: hidden;
+    }
+
+    .ct-head,
+    .ct-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1.6fr 1fr 0.7fr;
+      align-items: center;
+      padding: calc(11 * var(--u)) calc(16 * var(--u));
+      font-size: calc(12 * var(--u));
+    }
+
+    .ct-head {
+      background: #f6f9fe;
+      font-weight: 700;
+      color: var(--slate);
+      border-bottom: calc(1 * var(--u)) solid var(--border);
+    }
+
+    .ct-row {
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: calc(1 * var(--u)) solid #eef2f9;
+    }
+
+    .ct-row:last-child { border-bottom: none; }
+
+    .status-chip {
+      width: fit-content;
+      padding: calc(4 * var(--u)) calc(10 * var(--u));
+      border-radius: calc(999 * var(--u));
+      font-size: calc(11 * var(--u));
+      font-weight: 700;
+    }
+
+    .sc-both { background: #e6f0ff; color: #124fd6; }
+    .sc-sem  { background: #ede9fe; color: #6232d6; }
+    .sc-kw   { background: #e6f7ff; color: #0b6ea8; }
+
+    /* ==========================================================
+       SCENE 2 (3.1s – 8.8s): STUDIO MONITOR + LIVE CURVE CHART
+       + FLOATING SPARKLE WORDS -> FLANKING "HYBRID | RERANK"
+       Reference 00:01 – 00:04.5
+       ========================================================== */
+    .s2 {
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(calc(560 * var(--u)) calc(560 * var(--u)) at 8% 34%, rgba(22, 92, 255, 0.85), transparent 66%),
+        radial-gradient(calc(560 * var(--u)) calc(560 * var(--u)) at 94% 72%, rgba(124, 58, 237, 0.9), transparent 64%),
+        linear-gradient(180deg, #061332 0%, #09183e 76%, #050c1f 100%);
+      animation: s2Life var(--dur) var(--ease) infinite;
+    }
+
+    /* Ribbed Studio Desk at bottom matching reference video */
+    .studio-desk {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(116 * var(--u));
+      background:
+        linear-gradient(180deg, rgba(16, 36, 82, 0.72) 0%, rgba(5, 11, 26, 0.96) 24%),
+        repeating-linear-gradient(
+          90deg,
+          #0a1530 calc(0 * var(--u)),
+          #0a1530 calc(6 * var(--u)),
+          #040916 calc(6 * var(--u)),
+          #040916 calc(12 * var(--u))
+        );
+      border-top: calc(2 * var(--u)) solid rgba(118, 162, 255, 0.34);
+      z-index: 1;
+    }
+
+    /* Sleek Studio Display Monitor */
+    .monitor-rig {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: calc(18 * var(--u));
+      animation: monitorScale var(--dur) var(--ease) infinite;
+      will-change: transform, opacity;
+    }
+
+    .monitor-bezel {
+      width: calc(660 * var(--u));
+      height: calc(416 * var(--u));
+      border-radius: calc(16 * var(--u));
+      padding: calc(16 * var(--u));
+      background: #0a0c12;
+      border: calc(2 * var(--u)) solid #202636;
+      box-shadow:
+        0 calc(34 * var(--u)) calc(70 * var(--u)) calc(-14 * var(--u)) rgba(2, 6, 20, 0.78),
+        0 0 0 calc(1 * var(--u)) rgba(255, 255, 255, 0.08);
+      display: flex;
+    }
+
+    .monitor-screen {
+      flex: 1;
+      border-radius: calc(6 * var(--u));
+      padding: calc(26 * var(--u)) calc(28 * var(--u));
+      background:
+        radial-gradient(calc(420 * var(--u)) calc(300 * var(--u)) at 85% 88%, rgba(124, 92, 255, 0.45), transparent 65%),
+        radial-gradient(calc(420 * var(--u)) calc(300 * var(--u)) at 15% 15%, rgba(45, 134, 255, 0.55), transparent 65%),
+        linear-gradient(145deg, #2b6be6 0%, #3d6be8 52%, #6256e8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .monitor-stand {
+      width: calc(112 * var(--u));
+      height: calc(76 * var(--u));
+      background: linear-gradient(180deg, #1b2844 0%, #3a4f78 52%, #1a243d 100%);
+      border-bottom: calc(4 * var(--u)) solid #6b88bd;
+      border-radius: 0 0 calc(6 * var(--u)) calc(6 * var(--u));
+      box-shadow: 0 calc(14 * var(--u)) calc(28 * var(--u)) rgba(0, 0, 0, 0.55);
+    }
+
+    /* White Chart Card inside Monitor (Exact reference look) */
+    .chart-card {
+      width: 100%;
+      height: 100%;
+      border-radius: calc(18 * var(--u));
+      background: #ffffff;
+      padding: calc(24 * var(--u)) calc(26 * var(--u)) calc(20 * var(--u));
+      box-shadow: 0 calc(22 * var(--u)) calc(44 * var(--u)) calc(-18 * var(--u)) rgba(10, 24, 68, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chart-title {
+      font-size: calc(18 * var(--u));
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .chart-pill {
+      padding: calc(4 * var(--u)) calc(11 * var(--u));
+      border-radius: calc(999 * var(--u));
+      background: #eef4ff;
+      color: #1652e0;
+      font-size: calc(11.5 * var(--u));
+      font-weight: 700;
+    }
+
+    .chart-svg-wrap {
+      position: relative;
+      width: 100%;
+      height: calc(224 * var(--u));
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .grid-line {
+      stroke: #edf1f8;
+      stroke-width: 1.5;
+    }
+
+    .axis-label {
+      fill: #9aa6be;
+      font-size: calc(11 * var(--u));
+      font-weight: 600;
+    }
+
+    .curve-area {
+      fill: url(#ragGrad);
+      clip-path: inset(0 100% 0 0);
+      animation: curveReveal var(--dur) var(--ease) infinite;
+    }
+
+    .curve-line {
+      fill: none;
+      stroke: url(#lineGrad);
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-dasharray: 560;
+      stroke-dashoffset: 560;
+      animation: lineDraw var(--dur) var(--ease) infinite;
+    }
+
+    /* Floating Blue Score Pill riding up the chart */
+    .score-callout {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: calc(6 * var(--u));
+      animation: calloutClimb var(--dur) var(--ease) infinite;
+      will-change: transform, opacity;
+    }
+
+    .score-tag {
+      padding: calc(6 * var(--u)) calc(12 * var(--u));
+      border-radius: calc(8 * var(--u));
+      background: #1b6dff;
+      color: #ffffff;
+      font-size: calc(12.5 * var(--u));
+      font-weight: 700;
+      box-shadow: 0 calc(10 * var(--u)) calc(20 * var(--u)) calc(-6 * var(--u)) rgba(27, 109, 255, 0.65);
+      white-space: nowrap;
+    }
+
+    .score-dot {
+      width: calc(13 * var(--u));
+      height: calc(13 * var(--u));
+      border-radius: 50%;
+      background: #1b6dff;
+      border: calc(3 * var(--u)) solid #ffffff;
+      box-shadow: 0 0 0 calc(4 * var(--u)) rgba(27, 109, 255, 0.28);
+    }
+
+    /* Floating Sparkle Labels around Monitor (Design / Deploy / Scale -> Semantic / Keyword / Rerank) */
+    .spark-label {
+      position: absolute;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: calc(10 * var(--u));
+      font-size: calc(40 * var(--u));
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-shadow: 0 calc(8 * var(--u)) calc(28 * var(--u)) rgba(4, 12, 36, 0.65);
+      will-change: transform, opacity;
+    }
+
+    .spark-icon {
+      width: calc(28 * var(--u));
+      height: calc(28 * var(--u));
+      fill: #ffffff;
+      filter: drop-shadow(0 0 calc(12 * var(--u)) rgba(154, 198, 255, 0.9));
+    }
+
+    .sl-1 { left: calc(74 * var(--u)); top: calc(274 * var(--u)); animation: sl1Pop var(--dur) var(--ease) infinite; }
+    .sl-2 { right: calc(92 * var(--u)); top: calc(108 * var(--u)); animation: sl2Pop var(--dur) var(--ease) infinite; }
+    .sl-3 { right: calc(112 * var(--u)); bottom: calc(162 * var(--u)); animation: sl3Pop var(--dur) var(--ease) infinite; }
+
+    /* Big Flanking Words ("Smart | Agents" -> "Hybrid | Rerank") */
+    .flank-word {
+      position: absolute;
+      z-index: 6;
+      top: 50%;
+      font-size: calc(62 * var(--u));
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(4, 12, 36, 0.55);
+      will-change: transform, opacity;
+    }
+
+    .fw-left  { left: calc(78 * var(--u)); animation: flankLeft var(--dur) var(--ease) infinite; }
+    .fw-right { right: calc(78 * var(--u)); animation: flankRight var(--dur) var(--ease) infinite; }
+
+    /* ==========================================================
+       SCENE 3 (7.8s – 9.2s): SIGNATURE PORTAL FRAME -> NAVY BAR COLLAPSE
+       Reference 00:04.5 – 00:05.8
+       ========================================================== */
+    .portal-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(calc(640 * var(--u)) calc(420 * var(--u)) at 20% 80%, rgba(232, 206, 255, 0.9), transparent 70%),
+        radial-gradient(calc(640 * var(--u)) calc(420 * var(--u)) at 84% 20%, rgba(196, 218, 255, 0.92), transparent 70%),
+        linear-gradient(135deg, #dfe9ff 0%, #f4eaff 52%, #dce8ff 100%);
+      animation: portalBg var(--dur) var(--ease) infinite;
+      will-change: opacity;
+    }
+
+    .portal-window {
+      width: calc(920 * var(--u));
+      height: calc(510 * var(--u));
+      border-radius: calc(36 * var(--u));
+      background: linear-gradient(135deg, #071738 0%, #102d6e 50%, #241957 100%);
+      border: calc(14 * var(--u)) solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 calc(30 * var(--u)) calc(60 * var(--u)) calc(-20 * var(--u)) rgba(34, 48, 108, 0.35);
+      animation: portalCollapse var(--dur) var(--ease) infinite;
+      will-change: transform, opacity, border-radius;
+    }
+
+    /* ==========================================================
+       SCENE 4 (8.8s – 11.7s): PASTEL STAGE + FROSTED RERANK CARD
+       + TILTED FLOATING PASSAGE CARD CARRIED BY HAND CURSOR
+       Reference 00:06.0 – 00:07.8
+       ========================================================== */
+    .s4 {
+      z-index: 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(calc(640 * var(--u)) calc(420 * var(--u)) at 18% 82%, rgba(235, 210, 255, 0.85), transparent 70%),
+        radial-gradient(calc(640 * var(--u)) calc(420 * var(--u)) at 86% 18%, rgba(194, 218, 255, 0.9), transparent 70%),
+        linear-gradient(135deg, #e0ebff 0%, #f5ecff 52%, #dce8ff 100%);
+      animation: s4Life var(--dur) var(--ease) infinite;
+    }
+
+    .pastel-card {
+      position: relative;
+      width: calc(616 * var(--u));
+      border-radius: calc(28 * var(--u));
+      padding: calc(28 * var(--u)) calc(30 * var(--u)) calc(30 * var(--u));
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(244, 247, 255, 0.88));
+      border: calc(2 * var(--u)) solid #ffffff;
+      box-shadow:
+        0 calc(28 * var(--u)) calc(60 * var(--u)) calc(-22 * var(--u)) rgba(48, 62, 128, 0.22),
+        inset 0 calc(1 * var(--u)) 0 #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: calc(20 * var(--u));
+      animation: pastelCardIn var(--dur) var(--ease) infinite;
+      will-change: transform, opacity;
+    }
+
+    .pastel-header-pill {
+      padding: calc(11 * var(--u)) calc(28 * var(--u));
+      border-radius: calc(999 * var(--u));
+      background: linear-gradient(135deg, #eef2ff, #f5efff);
+      border: calc(1.5 * var(--u)) solid rgba(154, 146, 255, 0.35);
+      box-shadow: inset 0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(102, 114, 200, 0.1);
+      display: inline-flex;
+      align-items: center;
+      gap: calc(10 * var(--u));
+      font-size: calc(24 * var(--u));
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #1c2440;
+    }
+
+    .drop-zone {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: calc(10 * var(--u));
+    }
+
+    .dz-kicker {
+      font-size: calc(11 * var(--u));
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7c87a6;
+    }
+
+    .dz-box {
+      position: relative;
+      width: 100%;
+      min-height: calc(186 * var(--u));
+      border-radius: calc(18 * var(--u));
+      padding: calc(14 * var(--u));
+      border: calc(1.8 * var(--u)) dashed #b9c4e6;
+      background: rgba(244, 247, 255, 0.72);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: calc(10 * var(--u));
+    }
+
+    .weak-row {
+      padding: calc(12 * var(--u)) calc(16 * var(--u));
+      border-radius: calc(12 * var(--u));
+      background: rgba(255, 255, 255, 0.75);
+      border: calc(1 * var(--u)) solid #e2e8f6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: calc(13 * var(--u));
+      font-weight: 600;
+      color: #5b6782;
+      animation: weakFade var(--dur) var(--ease) infinite;
+    }
+
+    .weak-score {
+      padding: calc(3 * var(--u)) calc(9 * var(--u));
+      border-radius: calc(999 * var(--u));
+      background: #edf1fb;
+      font-size: calc(11.5 * var(--u));
+      font-weight: 700;
+      color: #7582a0;
+    }
+
+    /* Signature Tilted Floating Card + Hand Cursor (Matching Business_Info.txt beat) */
+    .floating-top-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: calc(556 * var(--u));
+      padding: calc(20 * var(--u)) calc(24 * var(--u));
+      border-radius: calc(20 * var(--u));
+      background: #ffffff;
+      border: calc(2 * var(--u)) solid #9d8cff;
+      box-shadow:
+        0 calc(26 * var(--u)) calc(52 * var(--u)) calc(-16 * var(--u)) rgba(62, 54, 150, 0.34),
+        0 0 0 calc(4 * var(--u)) rgba(157, 140, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(16 * var(--u));
+      z-index: 12;
+      animation: floatingCardDrop var(--dur) var(--ease) infinite;
+      will-change: transform, opacity;
+    }
+
+    .ftc-left {
+      display: flex;
+      align-items: center;
+      gap: calc(16 * var(--u));
+    }
+
+    .doc-icon-box {
+      width: calc(44 * var(--u));
+      height: calc(52 * var(--u));
+      border-radius: calc(10 * var(--u));
+      border: calc(2 * var(--u)) solid #232b45;
+      background: #f6f8ff;
+      display: grid;
+      place-items: center;
+      font-size: calc(10 * var(--u));
+      font-weight: 800;
+      color: #232b45;
+      flex-shrink: 0;
+    }
+
+    .ftc-title {
+      font-size: calc(18 * var(--u));
+      font-weight: 700;
+      color: #161d36;
+      letter-spacing: -0.02em;
+    }
+
+    .ftc-sub {
+      margin-top: calc(3 * var(--u));
+      font-size: calc(12.5 * var(--u));
+      font-weight: 600;
+      color: #6b7694;
+    }
+
+    .ftc-score {
+      padding: calc(7 * var(--u)) calc(13 * var(--u));
+      border-radius: calc(999 * var(--u));
+      background: linear-gradient(135deg, #1b6dff, #744dff);
+      color: #ffffff;
+      font-size: calc(12.5 * var(--u));
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hand-pointer {
+      position: absolute;
+      right: calc(92 * var(--u));
+      bottom: calc(-28 * var(--u));
+      width: calc(46 * var(--u));
+      height: calc(46 * var(--u));
+      filter: drop-shadow(0 calc(8 * var(--u)) calc(14 * var(--u)) rgba(20, 24, 52, 0.28));
+      animation: handGrab var(--dur) var(--ease) infinite;
+    }
+
+    /* ==========================================================
+       SCENE 5 (11.6s – 14.0s): CITED ANSWER FINALE ON PASTEL STAGE
+       ========================================================== */
+    .s5 {
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(calc(640 * var(--u)) calc(420 * var(--u)) at 18% 82%, rgba(235, 210, 255, 0.85), transparent 70%),
+        radial-gradient(calc(640 * var(--u)) calc(420 * var(--u)) at 86% 18%, rgba(194, 218, 255, 0.9), transparent 70%),
+        linear-gradient(135deg, #e0ebff 0%, #f5ecff 52%, #dce8ff 100%);
+      animation: s5Life var(--dur) var(--ease) infinite;
+    }
+
+    .answer-card {
+      width: calc(680 * var(--u));
+      border-radius: calc(28 * var(--u));
+      padding: calc(32 * var(--u)) calc(34 * var(--u)) calc(28 * var(--u));
+      background: rgba(255, 255, 255, 0.95);
+      border: calc(2 * var(--u)) solid #ffffff;
+      box-shadow: 0 calc(30 * var(--u)) calc(64 * var(--u)) calc(-22 * var(--u)) rgba(48, 62, 128, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: calc(20 * var(--u));
+      animation: answerPop var(--dur) var(--ease) infinite;
+      will-change: transform, opacity;
+    }
+
+    .ans-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ans-badge {
+      padding: calc(8 * var(--u)) calc(18 * var(--u));
+      border-radius: calc(999 * var(--u));
+      background: linear-gradient(135deg, #eef3ff, #f3ecff);
+      border: calc(1.5 * var(--u)) solid rgba(130, 124, 255, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: calc(8 * var(--u));
+      font-size: calc(14 * var(--u));
+      font-weight: 700;
+      color: #1c2440;
+    }
+
+    .ans-verified {
+      font-size: calc(12 * var(--u));
+      font-weight: 700;
+      color: #1b6dff;
+      padding: calc(6 * var(--u)) calc(12 * var(--u));
+      border-radius: calc(999 * var(--u));
+      background: #e9f2ff;
+    }
+
+    .ans-query {
+      font-size: calc(13.5 * var(--u));
+      font-weight: 600;
+      color: #677391;
+    }
+
+    .ans-copy {
+      font-size: calc(21 * var(--u));
+      line-height: 1.52;
+      font-weight: 600;
+      color: #141b30;
+      letter-spacing: -0.015em;
+    }
+
+    .ans-copy strong {
+      color: #1858e6;
+      font-weight: 800;
+    }
+
+    .ans-cites {
+      display: flex;
+      gap: calc(12 * var(--u));
+      padding-top: calc(16 * var(--u));
+      border-top: calc(1 * var(--u)) solid #e6ecf8;
+    }
+
+    .cite-pill {
+      padding: calc(9 * var(--u)) calc(15 * var(--u));
+      border-radius: calc(12 * var(--u));
+      background: #f2f6ff;
+      border: calc(1.5 * var(--u)) solid #c5d9ff;
+      font-size: calc(13 * var(--u));
+      font-weight: 700;
+      color: #154ac4;
+      display: inline-flex;
+      align-items: center;
+      gap: calc(8 * var(--u));
+    }
+
+    .cite-pill::before {
+      content: "";
+      width: calc(7 * var(--u));
+      height: calc(7 * var(--u));
+      border-radius: 50%;
+      background: #1b6dff;
+    }
+
+    /* ==========================================================
+       14-SECOND SEAMLESS TIMELINE KEYFRAMES
+       0s=0% | 3.1s=22% | 6.7s=48% | 8.4s=60% | 9.2s=66%
+       11.6s=83% | 14.0s=100%
+       ========================================================== */
+
+    /* Scene 1: 0% – 22.5% */
+    @keyframes s1Life {
+      0% { opacity: 0; }
+      3.5%, 20% { opacity: 1; }
+      23%, 100% { opacity: 0; pointer-events: none; }
+    }
+
+    @keyframes s1Title {
+      0% { opacity: 0; transform: translateY(calc(22 * var(--u))); }
+      5%, 20% { opacity: 1; transform: translateY(0); }
+      23%, 100% { opacity: 0; transform: translateY(calc(-16 * var(--u))); }
+    }
+
+    @keyframes dashRise {
+      0% { opacity: 0; transform: translateY(calc(90 * var(--u))) scale(0.96); }
+      6.5%, 20% { opacity: 1; transform: translateY(0) scale(1); }
+      23%, 100% { opacity: 0; transform: translateY(calc(-20 * var(--u))) scale(1.04); }
+    }
+
+    /* Scene 2: 21.5% – 62.5% */
+    @keyframes s2Life {
+      0%, 21% { opacity: 0; }
+      24%, 60% { opacity: 1; }
+      63%, 100% { opacity: 0; pointer-events: none; }
+    }
+
+    @keyframes monitorScale {
+      0%, 21.5% { transform: scale(1.22) translateY(calc(20 * var(--u))); opacity: 0; }
+      26.5% { transform: scale(1) translateY(0); opacity: 1; }
+      48% { transform: scale(1) translateY(0); opacity: 1; }
+      54%, 61% { transform: scale(0.84) translateY(calc(6 * var(--u))); opacity: 1; }
+      63%, 100% { transform: scale(0.72); opacity: 0; }
+    }
+
+    @keyframes lineDraw {
+      0%, 25% { stroke-dashoffset: 560; }
+      46%, 100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes curveReveal {
+      0%, 25% { clip-path: inset(0 100% 0 0); }
+      46%, 100% { clip-path: inset(0 0 0 0); }
+    }
+
+    @keyframes calloutClimb {
+      0%, 25% { opacity: 0; transform: translate(calc(34 * var(--u)), calc(148 * var(--u))); }
+      28% { opacity: 1; transform: translate(calc(92 * var(--u)), calc(118 * var(--u))); }
+      35% { opacity: 1; transform: translate(calc(236 * var(--u)), calc(98 * var(--u))); }
+      42% { opacity: 1; transform: translate(calc(374 * var(--u)), calc(84 * var(--u))); }
+      46.5%, 100% { opacity: 1; transform: translate(calc(448 * var(--u)), calc(16 * var(--u))); }
+    }
+
+    @keyframes sl1Pop {
+      0%, 29% { opacity: 0; transform: translateX(calc(-24 * var(--u))); }
+      32.5%, 45.5% { opacity: 1; transform: translateX(0); }
+      48.5%, 100% { opacity: 0; transform: translateX(calc(-20 * var(--u))); }
+    }
+
+    @keyframes sl2Pop {
+      0%, 34% { opacity: 0; transform: translate(calc(24 * var(--u)), calc(-12 * var(--u))); }
+      37.5%, 45.5% { opacity: 1; transform: translate(0, 0); }
+      48.5%, 100% { opacity: 0; transform: translate(calc(20 * var(--u)), calc(-10 * var(--u))); }
+    }
+
+    @keyframes sl3Pop {
+      0%, 39% { opacity: 0; transform: translate(calc(24 * var(--u)), calc(14 * var(--u))); }
+      42.5%, 45.5% { opacity: 1; transform: translate(0, 0); }
+      48.5%, 100% { opacity: 0; transform: translate(calc(20 * var(--u)), calc(12 * var(--u))); }
+    }
+
+    @keyframes flankLeft {
+      0%, 48.5% { opacity: 0; transform: translate(calc(-36 * var(--u)), -50%); }
+      52.5%, 58.5% { opacity: 1; transform: translate(0, -50%); }
+      61.5%, 100% { opacity: 0; transform: translate(calc(-24 * var(--u)), -50%); }
+    }
+
+    @keyframes flankRight {
+      0%, 48.5% { opacity: 0; transform: translate(calc(36 * var(--u)), -50%); }
+      52.5%, 58.5% { opacity: 1; transform: translate(0, -50%); }
+      61.5%, 100% { opacity: 0; transform: translate(calc(24 * var(--u)), -50%); }
+    }
+
+    /* Scene 3: Signature Portal Frame -> Horizontal Navy Pill Bar (58% – 66.5%) */
+    @keyframes portalBg {
+      0%, 57.5% { opacity: 0; }
+      60.5%, 65.5% { opacity: 1; }
+      68%, 100% { opacity: 0; }
+    }
+
+    @keyframes portalCollapse {
+      0%, 57.5% { opacity: 0; transform: scale(1.22, 1.18); border-radius: calc(40 * var(--u)); }
+      60.5% { opacity: 1; transform: scale(1, 1); border-radius: calc(36 * var(--u)); }
+      64.5% { opacity: 1; transform: scale(0.84, 0.068); border-radius: calc(999 * var(--u)); }
+      67%, 100% { opacity: 0; transform: scale(0.6, 0.04); border-radius: calc(999 * var(--u)); }
+    }
+
+    /* Scene 4: Pastel Rerank Card + Hand-Cursor Floating Card Drop (65% – 83.5%) */
+    @keyframes s4Life {
+      0%, 64.5% { opacity: 0; }
+      67%, 81.5% { opacity: 1; }
+      84%, 100% { opacity: 0; pointer-events: none; }
+    }
+
+    @keyframes pastelCardIn {
+      0%, 65% { opacity: 0; transform: scale(0.86); }
+      68.5%, 82% { opacity: 1; transform: scale(1); }
+      84.5%, 100% { opacity: 0; transform: scale(0.95); }
+    }
+
+    @keyframes weakFade {
+      0%, 73.5% { opacity: 1; }
+      77.5%, 100% { opacity: 0.42; }
+    }
+
+    @keyframes floatingCardDrop {
+      0%, 70.5% {
+        opacity: 0;
+        transform: translate(-34%, 135%) rotate(-8deg) scale(1.04);
+      }
+      74.5% {
+        opacity: 1;
+        transform: translate(-44%, 22%) rotate(-6deg) scale(1.03);
+      }
+      78.5%, 82% {
+        opacity: 1;
+        transform: translate(-50%, -18%) rotate(0deg) scale(1);
+      }
+      84.5%, 100% {
+        opacity: 0;
+        transform: translate(-50%, -26%) rotate(0deg) scale(0.96);
+      }
+    }
+
+    @keyframes handGrab {
+      0%, 71% { transform: translate(calc(18 * var(--u)), calc(18 * var(--u))) scale(1); }
+      75% { transform: translate(0, 0) scale(0.92); }
+      79%, 100% { transform: translate(calc(4 * var(--u)), calc(6 * var(--u))) scale(1); }
+    }
+
+    /* Scene 5: Cited Answer Finale (82.5% – 100%) */
+    @keyframes s5Life {
+      0%, 82% { opacity: 0; }
+      85%, 96.5% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes answerPop {
+      0%, 82.5% { opacity: 0; transform: translateY(calc(24 * var(--u))) scale(0.95); }
+      86%, 96.5% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(calc(-10 * var(--u))) scale(0.98); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation:none !important; }
+      .scene:not(.s5) { display:none; }
+      .s5, .answer-card { opacity:1; transform:none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="Hybrid RAG with Reranking 14-second presentation">
+    <!-- SCENE 1 (0.0s – 3.1s): Deep Blue Headline + Rising Hybrid RAG Dashboard -->
+    <section class="scene s1">
+      <h1 class="s1-headline">The <span>Hybrid RAG</span> Platform</h1>
+
+      <div class="dash-window">
+        <aside class="dash-side">
+          <div class="dash-logo">
+            <span class="dash-logo-mark" aria-hidden="true"></span>
+            HybridRAG
+          </div>
+          <nav class="dash-nav">
+            <div class="nav-item active">Hybrid Search</div>
+            <div class="nav-item">Documents</div>
+            <div class="nav-item">Vector Index</div>
+            <div class="nav-item">BM25 Lexical</div>
+            <div class="nav-item">Reranker</div>
+            <div class="nav-item">Cited Answers</div>
+          </nav>
+        </aside>
+
+        <div class="dash-main">
+          <div class="dash-top">
+            <div class="dash-title">Semantic + Keyword Retrieval</div>
+            <div class="dash-query-pill">Query: Q4 P99 latency targets &amp; SLA</div>
+          </div>
+
+          <div class="hybrid-lanes">
+            <div class="lane-box">
+              <div class="lane-head">
+                Semantic Search
+                <span class="lane-badge lb-sem">Dense Vectors</span>
+              </div>
+              <div class="lane-desc">Matches meaning &amp; context across report.pdf chunks</div>
+            </div>
+            <div class="lane-box">
+              <div class="lane-head">
+                Keyword Search
+                <span class="lane-badge lb-kw">BM25 Exact</span>
+              </div>
+              <div class="lane-desc">Locks onto exact terms: "P99", "Q4", "99.95% SLA"</div>
+            </div>
+          </div>
+
+          <div class="chunk-table">
+            <div class="ct-head">
+              <span>Source Chunk</span>
+              <span>Matched Passage</span>
+              <span>Retrieval Path</span>
+              <span>Score</span>
+            </div>
+            <div class="ct-row">
+              <span>report.pdf · P.06</span>
+              <span>P99 latency stays under 180 ms</span>
+              <td><span class="status-chip sc-both">Merged Both</span></td>
+              <span>0.98</span>
+            </div>
+            <div class="ct-row">
+              <span>report.pdf · P.14</span>
+              <span>Contractual 99.95% uptime SLA</span>
+              <td><span class="status-chip sc-kw">Keyword</span></td>
+              <span>0.94</span>
+            </div>
+            <div class="ct-row">
+              <span>report.pdf · P.19</span>
+              <span>Regional routing overview</span>
+              <td><span class="status-chip sc-sem">Semantic</span></td>
+              <span>0.54</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2 (3.1s – 8.8s): Studio Monitor + Live Accuracy Curve + Sparkle Words -> Hybrid | Rerank -->
+    <section class="scene s2">
+      <div class="studio-desk" aria-hidden="true"></div>
+
+      <!-- Floating Sparkle Labels around Monitor -->
+      <div class="spark-label sl-1">
+        <svg class="spark-icon" viewBox="0 0 28 28"><path d="M14 2L17 11L26 14L17 17L14 26L11 17L2 14L11 11L14 2Z" /></svg>
+        Semantic
+      </div>
+      <div class="spark-label sl-2">
+        <svg class="spark-icon" viewBox="0 0 28 28"><path d="M14 2L17 11L26 14L17 17L14 26L11 17L2 14L11 11L14 2Z" /></svg>
+        Keyword
+      </div>
+      <div class="spark-label sl-3">
+        <svg class="spark-icon" viewBox="0 0 28 28"><path d="M14 2L17 11L26 14L17 17L14 26L11 17L2 14L11 11L14 2Z" /></svg>
+        Rerank
+      </div>
+
+      <!-- Flanking Big Words -->
+      <div class="flank-word fw-left">Hybrid</div>
+      <div class="flank-word fw-right">Rerank</div>
+
+      <!-- Sleek Studio Monitor -->
+      <div class="monitor-rig">
+        <div class="monitor-bezel">
+          <div class="monitor-screen">
+            <div class="chart-card">
+              <div class="chart-head">
+                <div class="chart-title">Retrieval Precision</div>
+                <span class="chart-pill">Cross-Encoder Active</span>
+              </div>
+
+              <div class="chart-svg-wrap">
+                <svg class="chart-svg" viewBox="0 0 520 220" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="ragGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#7c5cff" stop-opacity="0.34" />
+                      <stop offset="100%" stop-color="#1b6dff" stop-opacity="0.02" />
+                    </linearGradient>
+                    <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#8b5cf6" />
+                      <stop offset="100%" stop-color="#1b6dff" />
+                    </linearGradient>
+                  </defs>
+
+                  <line class="grid-line" x1="20" y1="36" x2="500" y2="36" />
+                  <line class="grid-line" x1="20" y1="88" x2="500" y2="88" />
+                  <line class="grid-line" x1="20" y1="140" x2="500" y2="140" />
+                  <line class="grid-line" x1="20" y1="192" x2="500" y2="192" />
+
+                  <path
+                    class="curve-area"
+                    d="M 28 192 C 88 128, 170 116, 250 132 C 330 148, 412 118, 476 42 L 476 192 Z"
+                  />
+                  <path
+                    class="curve-line"
+                    d="M 28 192 C 88 128, 170 116, 250 132 C 330 148, 412 118, 476 42"
+                  />
+
+                  <text class="axis-label" x="28" y="214">Keyword</text>
+                  <text class="axis-label" x="172" y="214">Semantic</text>
+                  <text class="axis-label" x="316" y="214">Merged</text>
+                  <text class="axis-label" x="438" y="214">Reranked</text>
+                </svg>
+
+                <div class="score-callout">
+                  <span class="score-tag">98.4% Top-1</span>
+                  <span class="score-dot"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="monitor-stand" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- SCENE 3 (7.8s – 9.2s): Portal Frame Collapse Transition -->
+    <div class="portal-overlay" aria-hidden="true">
+      <div class="portal-window"></div>
+    </div>
+
+    <!-- SCENE 4 (8.8s – 11.7s): Pastel Stage + Frosted Rerank Card + Hand-Cursor Floating Card -->
+    <section class="scene s4">
+      <div class="pastel-card">
+        <div class="pastel-header-pill">
+          <svg width="20" height="20" viewBox="0 0 28 28" fill="#1c2440" aria-hidden="true">
+            <path d="M14 2L17 11L26 14L17 17L14 26L11 17L2 14L11 11L14 2Z" />
+          </svg>
+          Rerank &amp; Promote
+        </div>
+
+        <div class="drop-zone">
+          <div class="dz-kicker">MERGED CANDIDATE PASSAGES</div>
+          <div class="dz-box">
+            <div class="weak-row">
+              <span>report.pdf · Page 19 — Regional routing overview</span>
+              <span class="weak-score">0.54</span>
+            </div>
+            <div class="weak-row">
+              <span>report.pdf · Page 23 — Q4 appendix note</span>
+              <span class="weak-score">0.42</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Signature Tilted Floating Top Passage carried by Hand Cursor -->
+      <div class="floating-top-card">
+        <div class="ftc-left">
+          <div class="doc-icon-box">PDF</div>
+          <div>
+            <div class="ftc-title">report.pdf · Page 06</div>
+            <div class="ftc-sub">P99 latency target under 180 ms · Rank #1</div>
+          </div>
+        </div>
+        <span class="ftc-score">Score 0.98</span>
+
+        <svg class="hand-pointer" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path
+            d="M14 5.5C14 4.1 15.1 3 16.5 3C17.9 3 19 4.1 19 5.5V15.5H20.5C21.9 15.5 23 16.6 23 18V19H24.5C25.9 19 27 20.1 27 21.5V24.5C27 29.2 23.2 33 18.5 33H15.8C12.7 33 9.9 31.1 8.7 28.2L6.2 22.3C5.6 21 6.2 19.4 7.6 18.8C8.9 18.2 10.5 18.8 11.1 20.1L12.5 22.8V12.5C12.5 11.1 13.2 10 14 10V5.5Z"
+            fill="#FFFFFF"
+            stroke="#161D36"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- SCENE 5 (11.6s – 14.0s): Grounded Cited Answer Finale -->
+    <section class="scene s5">
+      <div class="answer-card">
+        <div class="ans-top">
+          <span class="ans-badge">
+            <svg width="16" height="16" viewBox="0 0 28 28" fill="#1b6dff" aria-hidden="true">
+              <path d="M14 2L17 11L26 14L17 17L14 26L11 17L2 14L11 11L14 2Z" />
+            </svg>
+            Cited Answer
+          </span>
+          <span class="ans-verified">Reranked Top-2 Sources</span>
+        </div>
+
+        <div class="ans-query">Query: What are the Q4 P99 latency targets and SLA?</div>
+
+        <p class="ans-copy">
+          Production services maintain a <strong>P99 latency under 180 ms</strong> during peak
+          traffic, backed by a contractual <strong>99.95% uptime SLA</strong>.
+        </p>
+
+        <div class="ans-cites">
+          <span class="cite-pill">report.pdf · Page 06</span>
+          <span class="cite-pill">report.pdf · Page 14</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

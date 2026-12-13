@@ -2,12 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Outfit by Rodrigo Fuenzalida, distributed under the SIL Open Font License. */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200 500;
+  font-display: swap;
+  src: url("/fonts/outfit-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200 500;
+  font-display: swap;
+  src: url("/fonts/outfit-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @layer base {
   :root {
     color-scheme: light;
-    --font-display: "Anton", "Arial Narrow", sans-serif;
-    --font-ui: "Plus Jakarta Sans", system-ui, sans-serif;
-    --font-body: "DM Sans", system-ui, sans-serif;
+    --font-body: 'Outfit', 'Helvetica Neue', Arial, system-ui, sans-serif;
+    --font-inter: var(--font-body);
+    --font-display: var(--font-body);
+    --font-ui: var(--font-display);
+    --portfolio-body-size: 1rem;
+    --portfolio-title-size: clamp(1.8rem, 4vw, 2.8rem);
+    --portfolio-title-weight: 300;
+    --portfolio-copy-weight: 300;
+    --portfolio-type-leading: 1.6;
+    --portfolio-lead-size: 1.2rem;
+    --portfolio-card-title-size: 1.3rem;
+    --portfolio-eyebrow-size: .85rem;
+    --portfolio-eyebrow-tracking: .14em;
+    --portfolio-nav-size: .95rem;
+    --portfolio-tracking: normal;
+    --portfolio-heading-tracking: .02em;
+    --font-editorial: var(--font-inter);
     --font-sans: var(--font-body);
     --font-sans--font-feature-settings: "liga" on, "calt" on;
     --container-max: 1200px;
@@ -45,6 +77,10 @@
     --accent-dark: 51 51 51;
     --accent-glow: 217 217 217;
     --text-inverse: 255 255 255;
+  }
+
+  @media (max-width: 760px) {
+    :root { --portfolio-nav-size: .9rem; }
   }
 
   @media (min-width: 810px) {
@@ -86,10 +122,12 @@
     font-family: var(--font-body);
     font-feature-settings: var(--font-sans--font-feature-settings);
     font-optical-sizing: auto;
-    font-weight: 400;
-    font-size: 16px;
+    font-weight: var(--portfolio-copy-weight);
+    font-size: var(--portfolio-body-size);
     font-stretch: 100%;
-    line-height: 1.6;
+    letter-spacing: var(--portfolio-tracking);
+    word-spacing: normal;
+    line-height: var(--portfolio-type-leading);
     overflow-x: hidden;
   }
 
@@ -107,7 +145,7 @@
   .font-display, h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     font-feature-settings: var(--font-sans--font-feature-settings);
-    font-weight: 700;
+    font-weight: 400;
     font-stretch: 100%;
   }
 
@@ -134,7 +172,7 @@
 
   p, .text-body, .project-description, .about-note > p {
     font-family: var(--font-body);
-    line-height: 1.6;
+    line-height: var(--portfolio-type-leading);
   }
 
   p { max-width: var(--readable-max); }
@@ -2423,14 +2461,14 @@ aside[aria-label="Cookie notice"] a {
   .legal-doc-toc { position: sticky; top: 5.5rem; }
 }
 
-body { font-weight: 250; background: linear-gradient(160deg,#FFFFFF 0%,#D9D9D9); }
+body { background: linear-gradient(160deg,#FFFFFF 0%,#D9D9D9); }
 #home { background: radial-gradient(ellipse at 50% 33%,#FFFFFF 32%,#D9D9D9 100%); }
 .glass-monogram { position: relative; display: grid; place-items: center; width: clamp(130px,20vw,205px); aspect-ratio: 1; background: #FFFFFF; border-radius: 24%; overflow: hidden; box-shadow: 0 14px 38px #0b0b0b14; }
 .glass-monogram img { width: 70%; height: auto; }
 .glass-monogram canvas, .particle-square canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-name { margin: 1.25rem 0 .45rem; font-family: "League Spartan", sans-serif; font-optical-sizing: auto; font-size: clamp(1.35rem, 7.2vw, 4rem); font-weight: 500; font-style: normal; line-height: 1; letter-spacing: -.045em; white-space: nowrap; color: #0B0B0B; }
-.hero-role { max-width: 100%; margin-top: 1.25rem; color: #1A1A1A; font-family: "Roboto Serif", serif; font-size: clamp(.95rem,2.3vw,1.15rem); font-optical-sizing: auto; font-weight: 200; font-style: normal; font-variation-settings: "wdth" 150, "GRAD" 72; line-height: 1.45; text-align: center; text-wrap: balance; }
-.hero-headline { max-width: 100%; margin: 1.35rem 0 0; color: #1A1A1A; font-family: "Roboto Serif", serif; font-size: clamp(1.45rem, 4.4vw, 3.15rem); font-optical-sizing: auto; font-weight: 300; font-style: normal; font-variation-settings: "wdth" 150, "GRAD" 72; letter-spacing: -.045em; line-height: 1.12; text-align: center; text-wrap: balance; }
+.hero-name { margin: 1.25rem 0 .45rem; font-family: var(--font-inter); font-optical-sizing: auto; font-size: clamp(1.35rem, 7.2vw, 4rem); font-weight: 500; font-style: normal; line-height: 1; letter-spacing: -.045em; white-space: nowrap; color: #0B0B0B; }
+.hero-role { max-width: 100%; margin-top: 1.25rem; color: #1A1A1A; font-family: var(--font-inter); font-size: clamp(.95rem,2.3vw,1.15rem); font-optical-sizing: auto; font-weight: 200; font-style: normal; line-height: 1.45; text-align: center; text-wrap: balance; }
+.hero-headline { max-width: 100%; margin: 1.35rem 0 0; color: #1A1A1A; font-family: var(--font-inter); font-size: clamp(1.45rem, 4.4vw, 3.15rem); font-optical-sizing: auto; font-weight: 300; font-style: normal; letter-spacing: -.045em; line-height: 1.12; text-align: center; text-wrap: balance; }
 .hero-project-button { border: none; outline: 1px dotted #252525; outline-offset: -4px; cursor: pointer; background: hsl(0 0% 75%); box-shadow: inset -1px -1px #292929, inset 1px 1px #fff, inset -2px -2px #9e9e9e, inset 2px 2px #fff; padding: 7px 20px; color: #0B0B0B; font: 500 12px/1.3 var(--font-ui); letter-spacing: 1.5px; text-transform: uppercase; transition: background-color 160ms ease; }
 .hero-project-button:hover { background: #D9D9D9; }
 .hero-project-button:active { box-shadow: inset -1px -1px #fff, inset 1px 1px #292929, inset -2px -2px #fff, inset 2px 2px #9e9e9e; }
@@ -2447,7 +2485,7 @@ body { font-weight: 250; background: linear-gradient(160deg,#FFFFFF 0%,#D9D9D9);
   color: #1A1A1A;
   box-shadow: 0 3px 0 #6B6B6B, 0 7px 14px rgb(11 11 11 / 0.12);
   cursor: pointer;
-  font-family: "Roboto Serif", serif;
+  font-family: var(--font-inter);
   font-size: 0.9rem;
   font-optical-sizing: auto;
   font-weight: 200;
@@ -2553,36 +2591,13 @@ body { color: #0B0B0B; }
 }
 
 :root {
-  --font-display: "Anton", "Arial Narrow", Impact, sans-serif;
-  --font-body: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-ui: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
-  --font-editorial: "Anton", "Arial Narrow", sans-serif;
   --ink-bright: #f7fbff;
   --ink-deep: #07111c;
 }
 
 body {
-  font-family: "DM Sans", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
-  font-size: 18px;
-  line-height: 1.65;
   color: var(--ink-bright);
   background: transparent;
-}
-
-p,
-li,
-.text-body,
-.about-note > p,
-dd {
-  font-family: "DM Sans", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
-  font-size: 18px;
-  line-height: 1.65;
 }
 
 h1, h2, h3, h4, h5, h6,
@@ -2599,7 +2614,7 @@ h1, h2, h3, h4, h5, h6,
 .project-card-title,
 .skills-catalog-body h1,
 .legal-doc-article :is(h1, h2) {
-  font-family: "Anton", sans-serif;
+  font-family: var(--font-inter);
   font-weight: 400;
   font-style: normal;
   font-synthesis: none;
@@ -2649,7 +2664,7 @@ h3,
 .flagship-summary,
 .project-stack-tagline,
 .skills-catalog-group h2 {
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-inter);
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
@@ -2660,7 +2675,7 @@ h3,
 }
 
 .hero-role {
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-inter);
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
@@ -2670,7 +2685,7 @@ h3,
 }
 
 .case-study-content :is(h3, h4, h5) {
-  font-family: "Anton", sans-serif;
+  font-family: var(--font-inter);
   font-weight: 400;
   font-style: normal;
   font-synthesis: none;
@@ -2682,7 +2697,7 @@ h3,
 .case-study-content :is(p, li, blockquote, td, dd),
 .project-overview-copy > p,
 .project-metadata :is(dt, dd) {
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-inter);
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
@@ -2691,7 +2706,7 @@ h3,
 }
 
 .faq-item summary {
-  font-family: "Anton", sans-serif;
+  font-family: var(--font-inter);
   font-weight: 400;
   font-synthesis: none;
   font-size: clamp(1.2rem, 2vw, 1.5rem);
@@ -2719,7 +2734,7 @@ input,
 select,
 textarea,
 .hero-project-button {
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-inter);
   font-optical-sizing: auto;
 }
 /* Reusable multi-stop gradient bars. Apply .gradient-bar plus one palette class. */
@@ -2891,7 +2906,7 @@ footer {
 /* The catalogue is intentionally a simple list: clear hierarchy, genuine brand marks, no cards. */
 .skills-catalog-body :is(h1, h2, h3),
 .skill-use-row h3 {
-  font-family: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: var(--font-inter);
   font-weight: 650;
   font-style: normal;
   letter-spacing: -0.015em;
@@ -2965,8 +2980,8 @@ footer {
 .legal-doc-layout { width: min(1120px, calc(100% - 2rem)); margin-block: clamp(1.5rem, 4vw, 3.5rem); gap: clamp(1.5rem, 4vw, 3.5rem); }
 .legal-doc-toc { border: 0; border-radius: 0.75rem; background: rgb(255 255 255 / 0.7); box-shadow: 0 8px 28px rgb(19 43 68 / 0.08); }
 .legal-doc-article { max-width: 46rem; }
-.legal-doc-article h1 { font-family: "DM Sans", "Plus Jakarta Sans", sans-serif; font-weight: 700; letter-spacing: -0.035em; }
-.legal-doc-article h2 { font-family: "DM Sans", "Plus Jakarta Sans", sans-serif; font-weight: 650; }
+.legal-doc-article h1 { font-family: var(--font-inter); font-weight: 700; letter-spacing: -0.035em; }
+.legal-doc-article h2 { font-family: var(--font-inter); font-weight: 650; }
 .legal-doc-article section { border-top-color: rgb(11 11 11 / 0.12); }
 .legal-doc-article :is(.legal-doc-intro, section p) { color: #263544; }
 .legal-doc-foot { border-top-color: rgb(11 11 11 / 0.12); }
@@ -3003,7 +3018,7 @@ html { background: #dfe8f2; }
   .portfolio-copy { font-size: 100%; }
 }
 .skill-watch-button {
-  font-family: "DM Sans", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-inter);
   font-weight: 600;
 }
 
@@ -3144,8 +3159,8 @@ html { background: #dfe8f2; }
 .content-page a { color: #0c4a6e; text-decoration: underline; text-underline-offset: .18em; }
 .content-page ul { padding-left: 1.3rem; }
 .content-breadcrumb { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: .86rem; }
-.content-kicker { margin: 0 0 .55rem; color: #526b84 !important; font-size: .8rem !important; font-weight: 700 !important; letter-spacing: .08em; text-transform: uppercase; }
-.answer-first { margin-block: 1rem 2.5rem !important; padding-left: 1rem; border-left: 3px solid #3d6f99; font-size: 1.1rem !important; }
+.content-kicker { margin: 0 0 .55rem; color: #526b84 !important; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.answer-first { margin-block: 1rem 2.5rem !important; padding-left: 1rem; border-left: 3px solid #3d6f99; font-size: var(--copy-size); }
 .content-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; width: min(100%, 58rem); margin: 1rem auto; }
 .content-index article { padding: 1rem 0; border-top: 1px solid rgb(23 32 43 / .18); }
 .related-insights { margin-top: 3rem; padding-top: .5rem; border-top: 1px solid rgb(23 32 43 / .18); }

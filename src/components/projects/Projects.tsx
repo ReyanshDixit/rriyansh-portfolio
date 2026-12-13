@@ -1,56 +1,135 @@
-import { ExternalLink } from "lucide-react";
-import { BrandLogo } from "@/components/ui/BrandLogo";
+import { useEffect, useRef, useState } from "react";
+import { ProjectSourceLink } from "./ProjectSourceLink";
+import { projectNotes, type ProjectNote } from "@/data/projectNotes";
+import localPreview from "./local-rag-preview.html?raw";
+import hybridPreview from "./hybrid-rag-preview.html?raw";
+import resoPreview from "./resoagent-preview.html?raw";
+import apiToMcpPreview from "./api-to-mcp-preview.html?raw";
+import invoiceJsonPreview from "./invoice-json-preview.html?raw";
+import costRouterPreview from "./llm-cost-router-preview.html?raw";
+import previewFonts from "./preview-fonts.css?raw";
 
-export function Projects() {
-  const projects = [
-    {
-      name: "ResoAgent",
-      logo: "/logos/reso.svg",
-      description: "A RAG assistant that answers questions based on 20–50 private PDFs, providing citations at the page level. Built using FastAPI, Chroma, and LangChain; documents remain local, and only the retrieved, relevant context is sent to the LLM.",
-      github: "https://github.com/rriyansh/RAG-Assistant",
-      live: "https://resoagent-five.vercel.app",
-    },
-    {
-      name: "API to MCP Generator",
-      logo: "/logos/api-to-mcp.svg",
-      description: "A developer utility for turning REST API endpoint configurations into ready-to-run Model Context Protocol server tools, with safer environment-based credential handling.",
-      github: "https://github.com/rriyansh/api-to-mcp-generator",
-    },
-    {
-      name: "LLM Cost Router",
-      logo: "/logos/llm-router.svg",
-      description: "A cost-aware LLM routing starter that sends each request to a suitable model tier, helping balance response quality, latency, and API spend.",
-      github: "https://github.com/rriyansh/llm-cost-router",
-    },
-    {
-      name: "Local RAG Pipeline Visualizer",
-      logo: "/logos/rag-visualizer.svg",
-      description: "A local-first visual workspace concept for making every step of a RAG pipeline easier to understand: ingestion, chunking, embeddings, retrieval, and grounded answers.",
-      github: "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer",
-    },
-  ];
+function withPreviewFonts(document: string) {
+  // Sandbox keeps preview styles isolated; each frame needs its own font faces.
+  return document.replace("</head>", () => "<style>" + previewFonts + "</style></head>");
+}
 
+const previewDocuments = {
+  costRouter: costRouterPreview,
+  reso: withPreviewFonts(resoPreview),
+  hybrid: withPreviewFonts(hybridPreview),
+  local: withPreviewFonts(localPreview),
+  apiToMcp: withPreviewFonts(apiToMcpPreview),
+  invoiceJson: withPreviewFonts(invoiceJsonPreview),
+};
+
+type PreviewAnimation = { document: string; title: string; description: string };
+
+function WorkflowPreview({ animation }: { animation: PreviewAnimation }) {
   return (
-    <section id="projects" className="site-section">
-      <div className="portfolio-copy">
-        <h2>Projects</h2>
-        <p>Here are some projects I’ve built—feel free to explore and use them.</p>
-        <div className="project-list">
-          {projects.map((project) => (
-            <article className="reso-project" key={project.name}>
-              <div className="project-card-copy">
-                <h3><img src={project.logo} alt="" width="48" height="48" />{project.name}</h3>
-                <p>{project.description}</p>
-                <div className="project-destinations">
-                  <a className="icon-link" href={project.github} target="_blank" rel="noreferrer"><BrandLogo brand="github" className="link-mark" />Source Code</a>
-                  {project.live && <a className="icon-link" href={project.live} target="_blank" rel="noreferrer"><ExternalLink size={18} aria-hidden="true" />Visit</a>}
-                </div>
-              </div>
-              <div className="project-visual" aria-hidden="true"><img src={project.logo} alt="" width="112" height="112" loading="lazy" decoding="async" /></div>
-            </article>
-          ))}
+    <iframe
+      aria-label={animation.description}
+      srcDoc={animation.document}
+      title={animation.title}
+      sandbox=""
+      tabIndex={-1}
+      style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", border: 0, pointerEvents: "none" }}
+    />
+  );
+}
+
+const animations: Record<string, PreviewAnimation> = {
+  resoagent: {
+    document: previewDocuments.reso,
+    title: "ResoAgent workflow animation",
+    description: "Sample prompt, document results, connected apps, and cited answers",
+  },
+  "mcp-api-bridge": {
+    document: previewDocuments.apiToMcp,
+    title: "MCP API Bridge concept preview",
+    description: "Illustrated OpenAPI schema mapping into an MCP tool with a simulated result",
+  },
+  "llm-cost-router": {
+    document: previewDocuments.costRouter,
+    title: "LLM Cost Router workflow animation",
+    description: "Illustrative dashboard showing semantic caching, routing policy, and model tier changes",
+  },
+  "local-rag-pipeline-visualizer": {
+    document: previewDocuments.local,
+    title: "Local RAG Pipeline workflow animation",
+    description: "Files, chunks, embeddings, vector store, retrieval, and a grounded answer",
+  },
+  "hybrid-rag-with-reranking": {
+    document: previewDocuments.hybrid,
+    title: "Hybrid RAG workflow animation",
+    description: "Semantic and keyword search, reranking, and a cited answer",
+  },
+  "slm-invoice-json-extractor": {
+    document: previewDocuments.invoiceJson,
+    title: "SLM Invoice JSON workflow animation",
+    description: "Invoice upload, OCR, local model processing, and structured JSON",
+  },
+};
+
+function ProjectPreviewDialog({
+  project, animation, onClose,
+}: { project: ProjectNote; animation: PreviewAnimation; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const element = dialog.current;
+    if (element && !element.open) element.showModal();
+  }, []);
+  return (
+    <dialog ref={dialog} className="working-preview" aria-labelledby="preview-title"
+      onClose={onClose} onClick={(event) => {
+        if (event.target === event.currentTarget) event.currentTarget.close();
+      }}>
+      <div className="working-preview-content">
+        <div className="working-preview-heading">
+          <h2 id="preview-title">{project.name}</h2>
+          <button type="button" aria-label="Close preview" onClick={() => dialog.current?.close()}>×</button>
         </div>
+        <WorkflowPreview animation={animation} />
+        <div className="text-project-actions preview-actions"><a className="project-study-link" href={`/projects/${project.slug}`}>View Case Study</a><ProjectSourceLink project={project} /></div>
       </div>
+    </dialog>
+  );
+}
+
+export function Projects({ title = "Projects" }: { title?: string }) {
+  const [active, setActive] = useState<ProjectNote | null>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
+  return (
+    <section id="projects" className="text-projects" aria-labelledby="text-projects-title">
+      <h2 id="text-projects-title">{title}</h2>
+      <ul className="text-projects-list">
+        {projectNotes.map((project) => (
+          <li className="text-project" key={project.slug}>
+            <h3>{project.name}</h3>
+            <p>{project.summary}</p>
+            <div className="text-project-actions">
+              {animations[project.slug] && (
+                <button type="button" className="text-project-button" aria-haspopup="dialog"
+                  aria-label={`View Preview: ${project.name}`}
+                  onClick={(event) => { trigger.current = event.currentTarget; setActive(project); }}>
+                  View Preview
+                </button>
+              )}
+              <a className="project-study-link" href={`/projects/${project.slug}`}
+                aria-label={`View Case Study: ${project.name}`}>View Case Study</a>
+              <ProjectSourceLink project={project} />
+            </div>
+          </li>
+        ))}
+      </ul>
+      {active && <ProjectPreviewDialog project={active} animation={animations[active.slug]} onClose={() => {
+        setActive(null);
+        trigger.current?.focus({ preventScroll: true });
+      }} />}
     </section>
   );
+}
+
+export function WorkingProjects() {
+  return <Projects title="Working On This Project" />;
 }

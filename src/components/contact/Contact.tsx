@@ -1,31 +1,16 @@
 import { PERSONAL } from "@/lib/constants";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { SectionWrapper } from "@/components/ui/SectionHeading";
 
 const contacts = [
   ["linkedin", "LinkedIn Connect", PERSONAL.linkedin],
   ["github", "GitHub Connect", PERSONAL.github],
   ["gmail", "Email", `mailto:${PERSONAL.email}`],
+  ["whatsapp", PERSONAL.phone, PERSONAL.whatsapp],
 ] as const;
 
 export function Contact({ standalone = false }: { standalone?: boolean }) {
-  return (
-    <SectionWrapper id="contact">
-      <div className="portfolio-copy">
-        {standalone ? <h1>Here are the options to connect with me.</h1> :
-          <h2><a className="contact-heading-link" href="/contact">Here are the options to connect with me.</a></h2>}
-        <ul className="contact-lines">
-          {contacts.map(([brand, label, href]) => (
-            <li key={brand}>
-              <a className="icon-link contact-link" href={href}>
-                <span className="contact-icon-shell"><BrandLogo brand={brand} className="link-mark" /></span>
-                <span className="contact-label">{label}</span>
-                <span className="contact-tap" aria-hidden="true">Tap me</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </SectionWrapper>
-  );
+  const Heading = standalone ? "h1" : "h2";
+  return <section id="contact" className="sketch"><Heading>Connect <span>with me</span></Heading><div className="social-strip">{contacts.map(([brand,label,href]) =>
+    <a key={brand} href={href} aria-label={brand === "whatsapp" ? "WhatsApp Business "+label : label}><BrandLogo brand={brand} className="brand-mark"/></a>
+  )}</div></section>;
 }

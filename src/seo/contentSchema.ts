@@ -1,0 +1,12 @@
+import type { CaseStudy } from '@/data/caseStudies';
+import type { Service } from '@/data/services';
+import type { Insight } from '@/data/insights';
+import type { MasterFaq } from '@/data/faqMaster';
+const SITE_URL='https://iamreyansh.online';
+const compact=<T extends Record<string,unknown>>(node:T)=>Object.fromEntries(Object.entries(node).filter(([,v])=>v!==''&&v!==null&&v!==undefined));
+export const articleSchema=(item:CaseStudy)=>item.slug&&item.problem?compact({'@type':'Article','@id':`${SITE_URL}/projects/${item.slug}#article`,headline:item.client||item.role,description:item.problem,author:{'@id':`${SITE_URL}/#person`},publisher:{'@id':`${SITE_URL}/#business`},mainEntityOfPage:`${SITE_URL}/projects/${item.slug}`}):null;
+export const serviceSchema=(item:Service)=>item.slug&&item.name&&item.shortDescription?compact({'@type':'Service','@id':`${SITE_URL}/services/${item.slug}#service`,name:item.name,description:item.shortDescription,provider:{'@id':`${SITE_URL}/#business`},url:`${SITE_URL}/services/${item.slug}`}):null;
+export const insightSchema=(item:Insight)=>item.slug&&item.title&&item.summary&&item.author?compact({'@type':'TechArticle','@id':`${SITE_URL}/insights/${item.pillar}/${item.slug}#article`,headline:item.title,description:item.summary,datePublished:item.publishedAt,dateModified:item.updatedAt,author:{'@id':`${SITE_URL}/#person`},publisher:{'@id':`${SITE_URL}/#business`} }):null;
+export const faqSchema=(items:MasterFaq[])=>{const valid=items.filter(x=>x.question&&x.answer);return valid.length?{'@type':'FAQPage',mainEntity:valid.map(x=>({'@type':'Question',name:x.question,acceptedAnswer:{'@type':'Answer',text:x.answer}}))}:null};
+export const speakableSchema=(url:string)=>({'@type':'SpeakableSpecification',cssSelector:['.answer-first']});
+export const howToSchema=(item:Insight)=>/Step 1/i.test(item.body)?{'@type':'HowTo','name':item.title,'description':item.summary,'step':item.body.split(/(?=Step \d+)/i).filter(x=>/^Step \d+/i.test(x.trim())).map((text,index)=>({'@type':'HowToStep','position':index+1,'text':text.trim()}))}:null;

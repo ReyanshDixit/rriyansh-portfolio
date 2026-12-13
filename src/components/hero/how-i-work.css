@@ -1,0 +1,275 @@
+/* Portfolio process: editorial type, contained motion and no nested surfaces. */
+#root .work-process {
+  --work-gutter: max(24px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --work-ink: #e9e5eb;
+  --work-muted: #b6b1bb;
+  --work-line: #37323b;
+  --work-ease: cubic-bezier(.22, 1, .36, 1);
+  inline-size: min(calc(100% - 2 * var(--work-gutter)), 680px);
+  margin-inline: auto;
+  padding-block-end: clamp(36px, 6vw, 64px);
+  scroll-margin-top: calc(68px + env(safe-area-inset-top));
+  color: var(--work-ink);
+  font-family: var(--font-body);
+}
+#root .work-process #work-process-title {
+  margin: 0 0 .85rem;
+  color: var(--work-ink);
+  font: var(--portfolio-title-weight) var(--portfolio-title-size)/var(--portfolio-type-leading) var(--font-display);
+  letter-spacing: var(--portfolio-heading-tracking);
+}
+.work-process-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 760px) {
+  .work-process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.work-process-card {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-inline-size: 0;
+  min-block-size: 302px;
+  border: 1px solid var(--work-line);
+  border-radius: 16px;
+  background: #1c191e;
+  box-shadow: inset 0 1px 0 #ffffff0b;
+}
+.work-process-photo {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: saturate(.55) brightness(.78);
+}
+.work-process-card::before, .work-process-card::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+}
+.work-process-card::before {
+  background: radial-gradient(#f3e8f31c .65px, transparent .85px) 0 0 / 4px 4px;
+}
+.work-process-card::after {
+  background: linear-gradient(180deg, #1b171edb, #19151bb9 54%, #151217f5);
+}
+.work-process-content {
+  z-index: 1;
+  position: relative;
+  min-inline-size: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+#root .work-process .work-process-content h3 {
+  margin: 0;
+  color: var(--work-ink);
+  font: 400 var(--portfolio-card-title-size)/var(--portfolio-type-leading) var(--font-display);
+  letter-spacing: var(--portfolio-tracking);
+}
+#root .work-process :is(p,dd) {
+  margin: .2rem 0 0;
+  color: var(--work-muted);
+  font: 400 .77rem/1.4 var(--font-body);
+}
+#root .work-process :is(strong,dt) {
+  color: var(--work-ink);
+  font: 600 .83rem/1.3 var(--font-ui);
+}
+.work-process-architecture { margin-block: auto; }
+.work-process-logos {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  place-items: center;
+  list-style: none;
+}
+.work-process-logos li {
+  min-inline-size: 0;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: var(--work-ink);
+  font: 500 .63rem/1.2 var(--font-ui);
+  white-space: nowrap;
+}
+.work-process-brand {
+  display: block;
+  inline-size: 25px;
+  block-size: 25px;
+  background: var(--work-brand);
+  -webkit-mask: var(--work-logo) center / contain no-repeat;
+  mask: var(--work-logo) center / contain no-repeat;
+}
+.work-process-brand-python { --work-logo: url("/logos/python.svg"); --work-brand: linear-gradient(142deg,#8dcaff 38%,#ffd657 66%); }
+.work-process-brand-fastapi { --work-logo: url("/logos/fastapi.svg"); --work-brand: #67ead0; }
+.work-process-brand-openai { --work-logo: url("/logos/openai.svg"); --work-brand: #f5f5f5; }
+.work-process-brand-react { --work-logo: url("/logos/react.svg"); --work-brand: #61dafb; }
+.work-process-conduit { display: block; inline-size: 100%; block-size: 74px; margin-block: 8px 5px; }
+.work-process-conduit path { fill: none; }
+.work-process-track { stroke: #b6aabd55; stroke-width: 1; }
+.work-process-pulse {
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-dasharray: 23 77;
+  animation: portfolio-work-flow 2.8s linear infinite;
+}
+@keyframes portfolio-work-flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.work-process-hub {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 4px 0;
+}
+.work-process-hub svg { margin-block-end: 5px; }
+.work-process-demo {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  flex: 1;
+}
+.work-process-options {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  border-block-end: 1px solid #b6aabd45;
+}
+#root .work-process .work-process-options button {
+  flex: 1;
+  min-block-size: 44px;
+  padding: 0 clamp(3px, 1vw, 8px);
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: transparent;
+  color: var(--work-muted);
+  font: 500 .78rem/1.2 var(--font-ui);
+  cursor: pointer;
+}
+#root .work-process .work-process-options button[aria-pressed="true"] {
+  border-block-end-color: #e6d8eb;
+  color: var(--work-ink);
+}
+#root .work-process .work-process-options button:focus-visible {
+  outline: 2px solid var(--work-ink);
+  outline-offset: -3px;
+}
+.work-process-trace { display: block; inline-size: 100%; block-size: 66px; }
+.work-process-trace path { fill: none; vector-effect: non-scaling-stroke; }
+.work-process-trace-active {
+  stroke: #e6d8eb;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  animation: portfolio-work-trace .72s var(--work-ease) both;
+}
+@keyframes portfolio-work-trace {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+.work-process-trace-signal {
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 14 86;
+  opacity: .8;
+  animation: portfolio-work-flow 3s linear infinite;
+}
+.work-process-state { min-block-size: 6rem; }
+.work-process:not(.work-process-running) :is(.work-process-pulse, .work-process-trace-signal) { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .work-process :is(.work-process-pulse, .work-process-trace-active, .work-process-trace-signal) { animation: none; }
+  :is(.work-process-pulse, .work-process-trace-signal) { display: none; }
+}
+
+/* The release card uses a vertical circuit texture instead of a photo. */
+.work-process-card.work-release {
+  --release-accent: #a5f4e1;
+  background:
+    radial-gradient(ellipse at 8% 48%, #184341 0%, transparent 64%),
+    linear-gradient(145deg, #14272c, #11151c 76%);
+  border-color: #33504f;
+}
+.work-process-card.work-release::before {
+  background: repeating-linear-gradient(90deg, transparent 0 17px, #9befd912 17px 18px);
+  mask-image: linear-gradient(90deg, #000, transparent 94%);
+}
+.work-process-card.work-release::after {
+  background: linear-gradient(180deg, transparent 25%, #0e1118b3);
+}
+.work-release .work-process-content { gap: 8px; }
+.work-release-demo { margin-block: auto; display: grid; gap: 9px; }
+.work-release-line { list-style: none; padding: 0; margin: 0; }
+.work-release-line li { position: relative; }
+.work-release-line li:not(:last-child)::before,
+.work-release-line li:not(:last-child)::after {
+  position: absolute;
+  z-index: 0;
+  inset-inline-start: 7px;
+  inset-block-start: 27px;
+  inline-size: 1px;
+  block-size: 34px;
+  content: "";
+  pointer-events: none;
+}
+.work-release-line li:not(:last-child)::before { background: #719c9966; }
+.work-release-line li:not(:last-child)::after {
+  background: var(--release-accent);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+.work-release-line li[data-step="complete"]::after { transform: scaleY(1); }
+.work-release[data-playing="true"] .work-release-line li[data-step="active"]::after {
+  animation: portfolio-release-charge 2.4s linear both;
+}
+@keyframes portfolio-release-charge {
+  0%, 18% { transform: scaleY(0); }
+  92%, 100% { transform: scaleY(1); }
+}
+#root .work-release-line button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--work-muted);
+  cursor: pointer;
+  font: 500 .8rem/1.25 var(--font-ui);
+}
+#root .work-release-line button { inline-size: 100%; text-align: start; }
+#root .work-release-line button[aria-pressed="true"] { color: var(--release-accent); }
+#root .work-release .work-release-line button:focus-visible {
+  outline: 2px solid var(--release-accent);
+  outline-offset: -2px;
+}
+.work-release-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 15px;
+  block-size: 16px;
+  color: var(--release-accent);
+}
+.work-release-mark span { inline-size: 5px; block-size: 5px; background: #91b5b4; transform: rotate(45deg); }
+.work-release-check { inline-size: 15px; block-size: 16px; }
+.work-release-check path {
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+.work-release-line li[data-step="active"] .work-release-check path { animation: portfolio-release-check .52s ease-out both; }
+@keyframes portfolio-release-check { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.work-release-detail { display: grid; min-block-size: 4.25rem; }
+.work-release-detail > div { grid-area: 1 / 1; visibility: hidden; }
+.work-release-detail > div[data-active="true"] { visibility: visible; }
+@media (prefers-reduced-motion: reduce) {
+  .work-release .work-release-line li[data-step="active"]::after,
+  .work-release .work-release-line li[data-step="active"] .work-release-check path { animation: none; }
+}

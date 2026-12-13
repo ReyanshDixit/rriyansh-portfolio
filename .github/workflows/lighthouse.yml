@@ -1,0 +1,31 @@
+name: Lighthouse CI
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: {node-version: 22, cache: npm}
+      - run: npm ci && npm run build
+      - name: Install audit tools
+        id: audit_tools
+        run: >-
+          npm install --prefix "$RUNNER_TEMP/portfolio-audits" --no-save --no-package-lock
+          --no-audit --no-fund @lhci/cli@0.15.1 lighthouse@12.6.1 puppeteer-core@24.31.0
+      - name: Check navigation LCP and CLS
+        run: |
+          "$RUNNER_TEMP/portfolio-audits/node_modules/.bin/lhci" collect
+          "$RUNNER_TEMP/portfolio-audits/node_modules/.bin/lhci" assert
+      - name: Check interaction INP
+        if: ${{ !cancelled() && steps.audit_tools.outcome == 'success' }}
+        run: |
+          cp scripts/check-inp.mjs "$RUNNER_TEMP/portfolio-audits/"
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
+          trap 'kill "$!" 2>/dev/null || true' EXIT
+          node "$RUNNER_TEMP/portfolio-audits/check-inp.mjs"
