@@ -226,6 +226,8 @@ A local motion-graphics editor that turns a brief or imported reference clip int
 2. **Inspect timeline timing.** The typed frame clock coordinates preview stepping and export timestamps. The Rust/WebAssembly kernel has a fallback.
 3. **Export frames into a deliverable.** Chromium renders the frames and FFmpeg encodes media formats where required. The timeline upgrade does not prove faster video encoding.
 
+**Prerelease:** [MotionWeb v1.0.1-rc.1](https://github.com/rriyansh/MotionWeb/releases/tag/v1.0.1-rc.1) adds one repair attempt for incomplete scenes, configurable model output limits, and complete-scene-only editor updates. Its assets include the separate editable 12-second MCP API Bridge demo and portrait and landscape MP4s, each verified frame by frame at 60 fps. The generator changes are still under review in [PR #29](https://github.com/rriyansh/MotionWeb/pull/29).
+
 The merged timeline is verified. Real online reference search, 4K photo import, editable CSS 3D shapes, plain-text chat progress and the fading export gradient are tested in a follow-up patch and are not available on the public default branch. TypeScript and Rust/WebAssembly timing is merged and verified. The media tools, reference search, chat refresh and export gradient are not published.
 
 ### Mac Agent
