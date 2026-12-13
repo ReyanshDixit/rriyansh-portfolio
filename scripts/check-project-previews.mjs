@@ -18,11 +18,7 @@ try {
     const title = page.locator("#text-projects-title");
     assert.equal(await title.innerText(), "Working on this project");
     assert.equal(await page.locator("#model-diagrams svg").count(), 5);
-    if (reducedMotion === "no-preference") {
-      await page.getByRole("button", { name: "Pause diagrams" }).click();
-      assert.equal(await page.locator(".model-step-flow").first().evaluate(el => getComputedStyle(el).animationPlayState), "paused");
-      await page.getByRole("button", { name: "Play diagrams" }).click();
-    }
+    assert.equal(await page.locator("#model-work button").count(), 0);
     for (const [name, slug] of projects) {
       const trigger = page.getByRole("button", { name: "View Preview: " + name, exact: true });
       await trigger.click();

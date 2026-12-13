@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { modelStudyHome } from "../../seo/model-paths";
 
 const steps = [
@@ -31,16 +31,12 @@ function FlowDiagram({ step }: { step: typeof steps[number] }) {
 }
 
 export function ModelStudyTeaser() {
-  const [paused, setPaused] = useState(false);
   return <section id="model-work" className="model-teaser" aria-labelledby="model-work-title">
     <header className="model-teaser-heading">
       <h2 id="model-work-title">Fine-tuning an invoice model</h2>
       <p className="model-teaser-lead">I’m working on a small model that converts invoice text into structured JSON. Here’s how I plan to test it before release.</p>
-      <button type="button" className="model-motion-control" aria-controls="model-diagrams" onClick={() => setPaused(!paused)}>
-        {paused ? "Play diagrams" : "Pause diagrams"}
-      </button>
     </header>
-    <ol id="model-diagrams" className="model-step-grid" data-paused={paused}>{steps.map((step, index) =>
+    <ol id="model-diagrams" className="model-step-grid">{steps.map((step, index) =>
       <li key={step.title} className="model-step-card">
         <h3><span>{String(index + 1).padStart(2, "0")}</span> {step.title}</h3>
         <FlowDiagram step={step} />
