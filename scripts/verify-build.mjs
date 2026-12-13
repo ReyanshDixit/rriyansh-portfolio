@@ -114,6 +114,21 @@ for (const [url, page] of pages) {
   }
 }
 
+for (const slug of ["junit-triage", "motionweb"]) {
+  const projectPath = "/projects/" + slug;
+  for (const prefix of ["", "/fr", "/hi-latn"]) {
+    if (!pages.has(site + prefix + projectPath)) failures.push(`missing study: ${prefix}${projectPath}`);
+  }
+  for (const file of ["index.html", "projects/index.html"]) {
+    if (!readFileSync(resolve(root, file), "utf8").includes(`href="${projectPath}"`)) {
+      failures.push(`${file}: missing link to ${projectPath}`);
+    }
+  }
+}
+if (!readFileSync(resolve(root, "index.html"), "utf8").includes('id="text-projects-title">Working on this project</h2>')) {
+  failures.push("Incorrect working projects headline");
+}
+
 const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
 const locations = [...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].map(([, value]) => decode(value));
 const listed = new Set(locations);

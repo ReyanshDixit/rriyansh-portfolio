@@ -8,6 +8,7 @@
 }
 #root .text-projects #text-projects-title {
   margin:0 0 .45rem;
+  text-transform:none;
   color:#e9e5eb;
   font:var(--portfolio-title-weight) var(--portfolio-title-size)/var(--portfolio-type-leading) var(--font-display);
   letter-spacing:var(--portfolio-heading-tracking);
@@ -50,20 +51,27 @@
 #root .text-projects .text-project-button:hover { background:#29242c; }
 
 .working-preview {
-  inline-size:min(44rem, calc(100vw - 1.5rem));
+  inline-size:min(64rem, calc(100vw - 1.5rem), max(34rem, (100dvh - 11rem) * 16 / 9));
+  max-inline-size:calc(100vw - 1.5rem);
+  padding:0;
+  overscroll-behavior:contain;
   max-block-size:calc(100dvh - max(1.5rem, env(safe-area-inset-top)) - env(safe-area-inset-bottom));
   margin:auto;
   overflow:auto;
-  border:1px solid #37323b;
-  border-radius:1.1rem;
-  background:#18161a;
+  border:1px solid #ffffff26;
+  border-radius:1.25rem;
+  background:#18181b;
+  box-shadow:0 30px 95px #0007;
   color:#fff;
 }
-.working-preview::backdrop { background:#000b; }
-.working-preview-content { padding:clamp(.7rem, 3vw, 1.25rem); }
-.working-preview-heading { display:flex; align-items:center; justify-content:space-between; gap:.85rem; margin-bottom:.5rem; }
+body:has(.working-preview[open]) { overflow:hidden; }
+.working-preview::backdrop { background:#08080ac9; }
+.working-preview-content { padding:clamp(.625rem, 2vw, 1.25rem); }
+.working-preview-heading { display:flex; align-items:center; justify-content:space-between; gap:.85rem; margin-bottom:.8rem; }
 #root .working-preview-heading h2 { margin:0; font-size:clamp(1rem, 4vw, 1.45rem); }
-#root .working-preview-heading button { min-inline-size:44px; min-block-size:44px; font-size:1.45rem; background:#ffffff12; }
+#root .working-preview-heading button { min-inline-size:44px; min-block-size:44px; display:grid; place-items:center; border:none; border-radius:50%; padding:0; font:400 1.55rem/1 var(--font-body); color:#fafafa; background:#ffffff12; cursor:pointer; }
+#root .working-preview-heading button:hover { background:#ffffff24; }
+.working-preview :is(button,input,a):focus-visible { outline:2px solid #fff; outline-offset:2px; }
 .working-preview iframe { border-radius:.65rem; background:#10131b; }
 #root .working-preview a { display:inline-flex; align-items:center; min-block-size:44px; color:var(--theme-accent); }
 
@@ -111,5 +119,5 @@
   }
 }
 #root .project-github-icon:focus-visible { outline:2px solid #e7dfec; outline-offset:-3px; }
-#root .working-preview .preview-actions { margin-top:.65rem; }
+#root .working-preview .preview-actions { margin-top:.8rem; }
 #root .working-preview .preview-actions .project-study-link { margin-top:0; }

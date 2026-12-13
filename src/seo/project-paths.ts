@@ -1,7 +1,7 @@
 export const projectLocales = ["en", "fr", "hi-Latn"] as const;
 export type ProjectLocale = typeof projectLocales[number];
 export const projectSlugs = [
-  "motionweb", "resoagent", "mcp-api-bridge", "llm-cost-router", "local-rag-pipeline-visualizer",
+  "junit-triage", "motionweb", "resoagent", "mcp-api-bridge", "llm-cost-router", "local-rag-pipeline-visualizer",
   "hybrid-rag-with-reranking", "slm-invoice-json-extractor",
 ] as const;
 

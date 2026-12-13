@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ProjectDemo, type DemoKind } from "./ProjectDemo";
 import { ProjectSourceLink } from "./ProjectSourceLink";
 import { projectNotes, workingProjectsTitle, type ProjectNote } from "@/data/projectNotes";
 import localPreview from "./local-rag-preview.html?raw";
@@ -23,9 +24,12 @@ const previewDocuments = {
   invoiceJson: withPreviewFonts(invoiceJsonPreview),
 };
 
-type PreviewAnimation = { document: string; title: string; description: string };
+type PreviewAnimation =
+  | { demo: DemoKind }
+  | { document: string; title: string; description: string };
 
 function WorkflowPreview({ animation }: { animation: PreviewAnimation }) {
+  if ("demo" in animation) return <ProjectDemo kind={animation.demo} />;
   return (
     <iframe
       aria-label={animation.description}
@@ -39,6 +43,8 @@ function WorkflowPreview({ animation }: { animation: PreviewAnimation }) {
 }
 
 const animations: Record<string, PreviewAnimation> = {
+  "junit-triage": { demo: "junit" },
+  motionweb: { demo: "motion" },
   resoagent: {
     document: previewDocuments.reso,
     title: "ResoAgent workflow animation",

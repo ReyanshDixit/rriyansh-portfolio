@@ -56,7 +56,7 @@ The project notes drive both project listings. Seven editorial case studies have
 
 ## Quickstart & Run Commands
 
-Node.js 22 and npm; GitHub access to the private repository.
+Node.js 22.13+ or 24 and npm; GitHub access to the private repository.
 
 None for local use. Optional `.env.example` names: `INDEXNOW_KEY`, `VITE_GA4_ID`, `BUILD_SHA`, `SENTRY_DSN`. Keep placeholder/example credentials out of version control. `BUILD_SHA` is optional Worker metadata; analytics, IndexNow and monitoring are not needed for local viewing.
 
@@ -86,6 +86,12 @@ Before shipping a visual change, open and close the preview at phone and desktop
 | `scripts/`, `.github/workflows/` | Build, route, SEO and deployment checks |
 
 ## Project walkthroughs
+
+### JUnit Triage
+
+[Read the JUnit Triage case study](https://iamreyansh.online/projects/junit-triage) · [Source and quickstart](https://github.com/rriyansh/junit-triage)
+
+The preview follows the checkout XML fixtures. Both runs have two failures, but only one is new. The case study explains retry handling, missing tests and the difference between writing a report and blocking CI.
 
 ### MotionWeb
 

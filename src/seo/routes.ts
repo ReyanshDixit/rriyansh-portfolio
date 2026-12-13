@@ -36,16 +36,16 @@ const modelTitles: Record<StudyLocale, string> = {
   hi: "LoRA से इनवॉइस मॉडल की फ़ाइन-ट्यूनिंग",
 };
 const rawRoutes: SeoRoute[] = [
-  { path: "/", title: "Reyansh Dixit | AI Engineer & Full-Stack Developer", description: "Portfolio of Reyansh Dixit, a Faridabad-based AI engineer and full-stack developer building RAG assistants, MCP tools, websites, and workflow automation.", type: "home", modified: "2026-12-12" },
+  { path: "/", title: "Reyansh Dixit | AI Engineer & Full-Stack Developer", description: "Portfolio of Reyansh Dixit, a Faridabad-based AI engineer and full-stack developer building RAG assistants, MCP tools, websites, and workflow automation.", type: "home", modified: "2026-12-13" },
   ...studyLocales.map((locale): SeoRoute => ({ path: modelStudyPath(locale), locale, title: modelTitles[locale], description: modelStudy[locale].description, type: "article", modified: "2026-12-12" })),
   { path: editorialPath, title: "Editorial Standards and Site Index | Reyansh Dixit", description: "Read how Reyansh Dixit reviews technical sources, verifies project claims and handles corrections. Browse the portfolio’s complete index of pages and guides.", type: "legal", modified: "2026-12-12" },
   { path: "/skills", title: "Technical Skills | Reyansh Dixit", description: "Explore the frontend, backend, cloud, AI, and automation tools Reyansh Dixit uses to build practical software.", type: "collection" },
-  { path: "/projects", title: "AI and Full-Stack Projects | Reyansh Dixit", description: "Explore RAG, MCP, local AI, model routing, and full-stack projects built by Reyansh Dixit.", type: "collection" },
+  { path: "/projects", title: "AI and Full-Stack Projects | Reyansh Dixit", description: "Explore RAG, MCP, local AI, model routing, and full-stack projects built by Reyansh Dixit.", type: "collection", modified: "2026-12-13" },
   ...projectNotes.flatMap(project => projectLocales.map((locale): SeoRoute => {
     const copy = projectStudyCopy[project.slug][locale];
     return {
       path: projectStudyPath(project.slug, locale), title: `${copy.title} | ${{ en:"Case Study", fr:"Étude de cas", "hi-Latn":"Hinglish case study" }[locale]}`, description: copy.description,
-      type: "article", locale, modified: "2026-12-12",
+      type: "article", locale, modified: ["motionweb", "junit-triage"].includes(project.slug) ? "2026-12-13" : "2026-12-12",
     };
   })),
   ...caseStudies.filter((x) => x.publishPermission && x.slug).map((x): SeoRoute => ({ path: `/projects/${x.slug}`, title: `${(x.client || x.role).slice(0, 42)} | Case Study`, description: (x.problem || "Technical case study with architecture, constraints, measurement method, and evidence status.").slice(0, 155), type: "article" })),

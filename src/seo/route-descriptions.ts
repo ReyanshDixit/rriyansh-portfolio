@@ -24,7 +24,7 @@ export const routeDescriptions: Record<string, string> = {
   "/privacy-policy": "Read how iamreyansh.online handles hosting traffic, contact messages, consent preferences, and visit data. Learn how to make a privacy request or opt out.",
   "/projects/mcp-api-bridge": "Explore MCP API Bridge, a work-in-progress OpenAPI-to-MCP generator and MCP-to-REST bridge. See the proposed design and an illustrated invoice example.",
   "/projects/hybrid-rag-with-reranking": "Explore a FastAPI RAG workbench with Qdrant vectors, BM25 keyword retrieval, and passage reranking. See how it indexes PDFs and produces answers with citations.",
-  "/projects": "Browse Reyansh Dixit’s projects in RAG, MCP, model routing, local AI, and invoice extraction. Open previews or read case studies with source evidence.",
+  "/projects": "Browse Reyansh Dixit’s projects in JUnit testing, motion graphics, RAG, MCP and local AI. See animated examples and case studies with source code and tests.",
   "/projects/llm-cost-router": "Explore a Python LLM router that checks a semantic cache before choosing a fast or reasoning model. See how the dashboard explains routes and estimates cost.",
   "/projects/local-rag-pipeline-visualizer": "Follow document ingestion, chunking, embeddings, retrieval, and cited answers in a local RAG visualizer. Read how a TypeScript starter represents each stage.",
   "/projects/resoagent": "Explore ResoAgent, a document assistant with source citations and a company workspace. See how it indexes a corpus and keeps team access scoped by role.",

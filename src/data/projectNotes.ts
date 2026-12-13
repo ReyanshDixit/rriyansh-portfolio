@@ -16,10 +16,44 @@ export const workingProjectsTitle = "Working on this project";
 
 export const projectNotes: ProjectNote[] = [
   {
+    "slug": "junit-triage",
+    "name": "JUnit Triage",
+    "repository": "https://github.com/rriyansh/junit-triage",
+    "summary": "Compare two JUnit XML reports to see which tests a change broke, which were already failing and which disappeared. The same comparison powers a local HTML report and a CI check.",
+    "problem": "Two runs can have the same failure count even if one regression replaces a fixed test.",
+    "process": "Match cases by suite or class and name, aggregate retries, then compare outcomes and failure signatures.",
+    "result": "The checkout example separates a new coupon failure from an existing timeout, a fixed cart test and a missing receipt test.",
+    "flow": [
+      {
+        "label": "Read reports",
+        "detail": "Load matching baseline and current XML files."
+      },
+      {
+        "label": "Compare tests",
+        "detail": "Group retries and compare outcomes for each test identity."
+      },
+      {
+        "label": "Report changes",
+        "detail": "Save the report and return the configured CI exit code."
+      }
+    ],
+    "verification": "Both fixtures have two failures. The default gate exits 1 for the new regression. HTML export with --exit-zero exits 0.",
+    "source": {
+      "commit": "841ea0f00079eb4187891de437e5b18e64da8dc6",
+      "files": [
+        "examples/baseline.xml",
+        "examples/current.xml",
+        "src/junit_triage/compare.py",
+        "src/junit_triage/cli.py"
+      ],
+      "check": "junit-triage --base examples/baseline.xml --head examples/current.xml"
+    }
+  },
+  {
     "slug": "motionweb",
     "name": "MotionWeb",
     "repository": "https://github.com/rriyansh/MotionWeb",
-    "summary": "A browser-based motion graphics editor. Turn an HTML/CSS animation or a reference clip into an editable scene, scrub the timeline, and export video or standalone code. Templates and manual editing do not require an API key.",
+    "summary": "Edit an HTML/CSS animation on a timeline, preview the motion and export a video. MotionWeb keeps the scene editable so a change to the copy or timing never requires rebuilding the clip.",
     "problem": "Short animations are harder to revise when the output is only a video. The motion, timing and layout should stay editable.",
     "process": "MotionWeb keeps scene source and playback together in the browser. It can analyze a reference clip locally, then render approved frames with Chromium and encode supported video formats with FFmpeg.",
     "result": "A published example includes landscape and portrait exports and the editable scene, so viewers can compare the finished render with its source.",
@@ -37,7 +71,15 @@ export const projectNotes: ProjectNote[] = [
         "detail": "Use Chromium for frame capture and FFmpeg for MP4, WebM and GIF."
       }
     ],
-    "verification": "The release includes sample renders and an editable scene. Results are specific to that example, not a general performance benchmark."
+    "verification": "The release includes sample renders and an editable scene. Results are specific to that example, not a general performance benchmark.",
+    "source": {
+      "commit": "e7f1201e597c26bacfa1397ba6f4b1f5e2131bd9",
+      "files": [
+        "src/timeline.mts",
+        "public/try.html"
+      ],
+      "check": "scheduleFrames(12, 60)"
+    }
   },
   {
     "slug": "resoagent",

@@ -1,12 +1,206 @@
 export const projectStudyLocales = ['en', 'fr', 'hi-Latn'] as const;
 export type ProjectStudyLocale = typeof projectStudyLocales[number];
 export const projectStudyLocaleLabels: Record<ProjectStudyLocale, string> = { en: 'English', fr: 'Français', 'hi-Latn': 'Hinglish' };
-export type ProjectStudyCopy = { title: string; description: string; lead: string; status: string; byline: string; languageLabel: string; tocLabel: string; sections: { id: string; title: string; summary: string; points: string[] }[]; sourcesLabel: string; sources: { label: string; href: string }[] };
+export type ProjectStudyCopy = { title: string; description: string; lead: string; status: string; byline: string; languageLabel: string; tocLabel: string; sections: { id: string; title: string; summary: string; points: string[]; command?: string }[]; sourcesLabel: string; sources: { label: string; href: string }[] };
 export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, ProjectStudyCopy>> = {
+  "junit-triage": {
+    "en": {
+      "title": "JUnit Triage",
+      "description": "See how JUnit Triage finds a new regression in two equally red CI runs, handles passing retries and missing tests, and writes a local, offline HTML report.",
+      "lead": "The checkout suite reported two failures before the change and two after it. The totals hid a regression. A cart test recovered, but the test for expired coupons started failing.",
+      "status": "I ran the checked-in checkout reports through the Python CLI. The counts below describe those files only.",
+      "byline": "Reyansh Dixit",
+      "languageLabel": "Language",
+      "tocLabel": "On this page",
+      "sections": [
+        {
+          "id": "problem",
+          "title": "Why a failure count missed the bug",
+          "summary": "I wanted a reviewer to see what changed without reading two full build logs. Comparing totals loses the link between a test and its outcome.",
+          "points": [
+            "The timeout was already failing. Restoring the cart now passed. The receipt export test disappeared, so I could not count it as fixed."
+          ]
+        },
+        {
+          "id": "architecture",
+          "title": "Matching a test across runs",
+          "summary": "JUnit Triage pairs the class with the full test name, including parameters. If there is no class, it uses the named suite path. Retries stay grouped under the same identity.",
+          "points": [
+            "The coupon test failed once and passed on retry. The report keeps both observations and still flags the new failure. One mixed run alone cannot establish flakiness.",
+            "When both reports include diagnostics, the comparison ignores volatile details such as timestamps but retains changes to assertion values. Without comparable evidence, a repeated failure stays known."
+          ]
+        },
+        {
+          "id": "results",
+          "title": "What the example actually returned",
+          "summary": "The comparison found one new failure, one known failure, one fix, one missing case and one new passing case. The default gate returned exit code 1.",
+          "points": [
+            "The CLI can write an HTML report even when the gate blocks the build. Adding --exit-zero produces a report-only run. The report stays local and may include test names."
+          ]
+        },
+        {
+          "id": "reproduce",
+          "title": "Reproduce the comparison",
+          "summary": "Install the source revision linked below with Python 3.10 or newer. Run the comparison from the repository root.",
+          "points": [
+            "For real CI jobs, compare the same test selection and platform. A missing case may reflect a different job or shard."
+          ],
+          "command": "junit-triage --base examples/baseline.xml --head examples/current.xml"
+        }
+      ],
+      "sourcesLabel": "Sources and verification",
+      "sources": [
+        {
+          "label": "Source and installation",
+          "href": "https://github.com/rriyansh/junit-triage/tree/841ea0f00079eb4187891de437e5b18e64da8dc6"
+        },
+        {
+          "label": "Baseline XML",
+          "href": "https://github.com/rriyansh/junit-triage/blob/841ea0f00079eb4187891de437e5b18e64da8dc6/examples/baseline.xml"
+        },
+        {
+          "label": "Current XML",
+          "href": "https://github.com/rriyansh/junit-triage/blob/841ea0f00079eb4187891de437e5b18e64da8dc6/examples/current.xml"
+        },
+        {
+          "label": "Comparison logic",
+          "href": "https://github.com/rriyansh/junit-triage/blob/841ea0f00079eb4187891de437e5b18e64da8dc6/src/junit_triage/compare.py"
+        }
+      ]
+    },
+    "fr": {
+      "title": "JUnit Triage",
+      "description": "Comment JUnit Triage détecte une régression malgré un nombre d’échecs inchangé, compare les relances et produit un rapport HTML local pour la revue de code.",
+      "lead": "Deux échecs avant la modification, deux après. Le total masquait une régression. Le test de restauration du panier passait à nouveau, mais celui des coupons expirés échouait.",
+      "status": "J’ai exécuté la commande Python sur les deux rapports fournis dans le dépôt. Les chiffres concernent uniquement cet exemple.",
+      "byline": "Reyansh Dixit",
+      "languageLabel": "Langue",
+      "tocLabel": "Sur cette page",
+      "sections": [
+        {
+          "id": "problem",
+          "title": "Ce que le total ne dit pas",
+          "summary": "Pour relire une modification, il faut savoir quels tests ont changé. Le total des échecs ne permet pas de les identifier.",
+          "points": [
+            "Le délai d’attente échouait déjà. Le panier était réparé. Le test d’export du reçu manquait dans le second rapport, ce qui ne prouve aucune correction."
+          ]
+        },
+        {
+          "id": "architecture",
+          "title": "Retrouver un test et ses relances",
+          "summary": "La clé associe la classe au nom complet du test, paramètres compris. Sans classe, le chemin de la suite nommée sert de repère. Toutes les tentatives sont regroupées.",
+          "points": [
+            "Le test du coupon échoue puis réussit. La relance ne masque pas la régression. Ces deux observations ne suffisent pas à conclure que le test est instable.",
+            "Si les deux diagnostics sont disponibles, la comparaison ignore les horodatages mais conserve les valeurs des assertions. Sans détails comparables, un échec répété reste connu."
+          ]
+        },
+        {
+          "id": "results",
+          "title": "Résultat de la comparaison",
+          "summary": "Le rapport distingue une régression, un échec connu, une correction, un test absent et un nouveau test réussi. Le contrôle par défaut renvoie le code 1.",
+          "points": [
+            "Le rapport HTML peut être écrit même si le contrôle échoue. Avec --exit-zero, la commande produit le rapport sans bloquer la CI. Les noms des tests peuvent y figurer."
+          ]
+        },
+        {
+          "id": "reproduce",
+          "title": "Reproduire le résultat",
+          "summary": "Installez la révision indiquée ci-dessous avec Python 3.10 ou plus récent. Lancez la commande à la racine du dépôt.",
+          "points": [
+            "Comparez la même sélection de tests sur la même plateforme. Un lot différent peut expliquer une absence."
+          ],
+          "command": "junit-triage --base examples/baseline.xml --head examples/current.xml"
+        }
+      ],
+      "sourcesLabel": "Sources et vérification",
+      "sources": [
+        {
+          "label": "Code et installation",
+          "href": "https://github.com/rriyansh/junit-triage/tree/841ea0f00079eb4187891de437e5b18e64da8dc6"
+        },
+        {
+          "label": "XML de référence",
+          "href": "https://github.com/rriyansh/junit-triage/blob/841ea0f00079eb4187891de437e5b18e64da8dc6/examples/baseline.xml"
+        },
+        {
+          "label": "XML actuel",
+          "href": "https://github.com/rriyansh/junit-triage/blob/841ea0f00079eb4187891de437e5b18e64da8dc6/examples/current.xml"
+        },
+        {
+          "label": "Logique de comparaison",
+          "href": "https://github.com/rriyansh/junit-triage/blob/841ea0f00079eb4187891de437e5b18e64da8dc6/src/junit_triage/compare.py"
+        }
+      ]
+    },
+    "hi-Latn": {
+      "title": "JUnit Triage",
+      "description": "Dono CI runs mein do failures the. Dekhein JUnit Triage ne nayi regression, passing retry aur missing test kaise alag kiye aur local HTML report kaise banayi.",
+      "lead": "Checkout suite mein change se pehle bhi do failures the aur baad mein bhi do. Cart restore ka test theek hua, lekin expired coupon ka test fail hone laga. Sirf count dekhne par yeh regression chhoot jaati.",
+      "status": "Maine repository ki dono XML files Python CLI se compare ki. Ye results sirf us example ke hain.",
+      "byline": "Reyansh Dixit",
+      "languageLabel": "Language",
+      "tocLabel": "Is page par",
+      "sections": [
+        {
+          "id": "problem",
+          "title": "Failure count se kya chhoot gaya",
+          "summary": "Code review mein poore logs padhne se pehle mujhe dekhna tha ki kaunsa test badla. Sirf total se yeh pata nahi chalta.",
+          "points": [
+            "Timeout pehle se fail tha. Cart restore ab pass hua. Receipt export ka test current report mein tha hi nahi, isliye use fix nahi maana."
+          ]
+        },
+        {
+          "id": "architecture",
+          "title": "Har test aur uske retries ko match karna",
+          "summary": "CLI class aur poore test name ko saath rakhti hai, parameters bhi. Class na ho to named suite ka path use hota hai. Ek test ke saare retries saath compare hote hain.",
+          "points": [
+            "Coupon test fail hua aur retry par pass hua. Report ne dono results rakhe aur nayi failure dikhayi. Ek run se test flaky hona prove nahi hota.",
+            "Dono reports mein details milne par timestamps ignore hote hain, par assertion ki value badle to farq dikhta hai. Details na milne par repeat failure known rehti hai."
+          ]
+        },
+        {
+          "id": "results",
+          "title": "Example ka result",
+          "summary": "Ek nayi failure, ek purani failure, ek fix, ek missing test aur ek naya passing test mila. Default CI check ne exit code 1 diya.",
+          "points": [
+            "CI fail ho tab bhi HTML report save ho sakti hai. Sirf report chahiye to --exit-zero use karein. Local report mein test names aa sakte hain."
+          ]
+        },
+        {
+          "id": "reproduce",
+          "title": "Khud compare karein",
+          "summary": "Neeche linked revision ko Python 3.10 ya usse naye version ke saath install karein. Repo ki root se command chalayein.",
+          "points": [
+            "Dono runs mein platform aur test selection same rakhein. Alag shard ki wajah se bhi test missing dikh sakta hai."
+          ],
+          "command": "junit-triage --base examples/baseline.xml --head examples/current.xml"
+        }
+      ],
+      "sourcesLabel": "Sources aur verification",
+      "sources": [
+        {
+          "label": "Source aur installation",
+          "href": "https://github.com/rriyansh/junit-triage/tree/841ea0f00079eb4187891de437e5b18e64da8dc6"
+        },
+        {
+          "label": "Baseline XML",
+          "href": "https://github.com/rriyansh/junit-triage/blob/841ea0f00079eb4187891de437e5b18e64da8dc6/examples/baseline.xml"
+        },
+        {
+          "label": "Current XML",
+          "href": "https://github.com/rriyansh/junit-triage/blob/841ea0f00079eb4187891de437e5b18e64da8dc6/examples/current.xml"
+        },
+        {
+          "label": "Comparison ka code",
+          "href": "https://github.com/rriyansh/junit-triage/blob/841ea0f00079eb4187891de437e5b18e64da8dc6/src/junit_triage/compare.py"
+        }
+      ]
+    }
+  },
   "motionweb": {
     "en": {
       "title": "MotionWeb",
-      "description": "Explore how MotionWeb turns HTML/CSS or a reference clip into editable motion, with browser previews, layout checks, and frame-by-frame video export.",
+      "description": "Explore how MotionWeb turns HTML/CSS or a reference clip into editable motion, with browser previews, layout checks, and precise frame-by-frame video export.",
       "lead": "MotionWeb is a browser-based studio for short motion graphics. The editable scene is the source of truth, so copy, layout and timing stay changeable after the first preview.",
       "status": "The linked release candidate includes sample videos and an editable scene. This case study does not claim that all scenes play at 60 fps or that a model is required.",
       "byline": "Reyansh Dixit",
@@ -31,11 +225,29 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
           ]
         },
         {
+          "id": "timeline",
+          "title": "One clock for preview and export",
+          "summary": "A browser can skip a repaint while the editor is busy. Recording those repaints would bake the stutter into the video. MotionWeb schedules each frame at its own time and lets the renderer capture that instant.",
+          "points": [
+            "For the 12-second, 60 fps example, the scheduler returns 720 timestamps. Frame 0 starts at 0 ms and frame 719 starts at 11,983.33 ms. Capturing the endpoint again would duplicate the first frame of a loop.",
+            "The optional WebAssembly path returns a copy of the schedule. If the accelerator is unavailable, JavaScript produces the timestamps directly."
+          ]
+        },
+        {
           "id": "export",
           "title": "Render and inspect the result",
           "summary": "Playwright launches Chromium to validate and capture the scene. FFmpeg encodes MP4, WebM and GIF. Standalone HTML preserves the editable source.",
           "points": [
             "The 12-second MCP API Bridge example provides landscape and portrait MP4s and an editable download."
+          ]
+        },
+        {
+          "id": "verification",
+          "title": "What I checked",
+          "summary": "I ran the frame scheduler for the published MCP API Bridge example. The release pairs a 1280 × 720 render with a 720 × 1280 version and the editable scene.",
+          "points": [
+            "Compare the title and tool labels in both frames. A scene that fits in landscape can clip in portrait, which is why the layout check runs on the target dimensions.",
+            "The local check verified the timestamps. The linked release documents the video renders and layout checks."
           ]
         }
       ],
@@ -47,11 +259,15 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         },
         {
           "label": "Standalone demo instructions and source",
-          "href": "https://github.com/rriyansh/MotionWeb/blob/main/public/try.html"
+          "href": "https://github.com/rriyansh/MotionWeb/blob/e7f1201e597c26bacfa1397ba6f4b1f5e2131bd9/public/try.html"
         },
         {
           "label": "Release candidate and sample exports",
           "href": "https://github.com/rriyansh/MotionWeb/releases/tag/v1.0.1-rc.1"
+        },
+        {
+          "label": "Frame scheduling code",
+          "href": "https://github.com/rriyansh/MotionWeb/blob/e7f1201e597c26bacfa1397ba6f4b1f5e2131bd9/src/timeline.mts"
         }
       ]
     },
@@ -81,11 +297,29 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
           ]
         },
         {
+          "id": "timeline",
+          "title": "Une horloge commune",
+          "summary": "Le navigateur peut sauter un rafraîchissement. Pour éviter de figer cet à-coup dans la vidéo, le moteur calcule un instant précis pour chaque image.",
+          "points": [
+            "À 60 images par seconde pendant 12 secondes, on obtient 720 instants. Le premier est à 0 ms et le dernier à 11 983,33 ms. La boucle évite ainsi de doubler sa première image.",
+            "Le module WebAssembly renvoie une copie des instants. Sans accélération, JavaScript effectue le calcul."
+          ]
+        },
+        {
           "id": "export",
           "title": "Vérifier le rendu et l’export",
           "summary": "Chromium capture les images via Playwright ; FFmpeg encode les formats MP4, WebM et GIF. L’export HTML conserve une scène modifiable.",
           "points": [
             "La démo MCP API Bridge de 12 secondes propose des MP4 horizontaux et verticaux et le fichier modifiable."
+          ]
+        },
+        {
+          "id": "verification",
+          "title": "Vérification du résultat",
+          "summary": "J’ai exécuté le calcul pour la démo MCP API Bridge. La publication associe une vidéo de 1280 × 720 à une version de 720 × 1280 et à la scène modifiable.",
+          "points": [
+            "Comparer le titre dans les deux formats permet de repérer un texte tronqué en portrait. La validation porte sur les dimensions de sortie.",
+            "Le test local vérifie les instants. La publication documente le rendu vidéo et les contrôles de mise en page."
           ]
         }
       ],
@@ -97,17 +331,21 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         },
         {
           "label": "Démo autonome et instructions",
-          "href": "https://github.com/rriyansh/MotionWeb/blob/main/public/try.html"
+          "href": "https://github.com/rriyansh/MotionWeb/blob/e7f1201e597c26bacfa1397ba6f4b1f5e2131bd9/public/try.html"
         },
         {
           "label": "Version candidate et exports",
           "href": "https://github.com/rriyansh/MotionWeb/releases/tag/v1.0.1-rc.1"
+        },
+        {
+          "label": "Calcul des instants de rendu",
+          "href": "https://github.com/rriyansh/MotionWeb/blob/e7f1201e597c26bacfa1397ba6f4b1f5e2131bd9/src/timeline.mts"
         }
       ]
     },
     "hi-Latn": {
       "title": "MotionWeb",
-      "description": "MotionWeb mein HTML/CSS ya reference clip se editable motion scene kaise banta hai: browser preview, layout checks aur frame-by-frame video export.",
+      "description": "MotionWeb mein HTML/CSS ya reference clip se editable motion graphics scene kaise banta hai: browser preview, layout checks aur frame-by-frame video export.",
       "lead": "MotionWeb browser mein chalne wala motion graphics studio hai. Pehle preview ke baad bhi text, layout aur timing edit kar sakte hain.",
       "status": "Release candidate mein sample videos aur editable scene hai. Ek sample ka result har scene ki performance guarantee nahi karta.",
       "byline": "Reyansh Dixit",
@@ -131,11 +369,29 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
           ]
         },
         {
+          "id": "timeline",
+          "title": "Preview aur export ka ek hi clock",
+          "summary": "Browser busy ho to repaint skip ho sakta hai. MotionWeb har frame ka exact time pehle nikalta hai taaki playback ki rukawat final video mein na aaye.",
+          "points": [
+            "12 seconds aur 60 fps par 720 timestamps mile. Pehla frame 0 ms par aur aakhri 11,983.33 ms par hai. Loop ka pehla frame dobara capture nahi hota.",
+            "WebAssembly se schedule ki copy milti hai. Accelerator na mile to JavaScript timestamps calculate karta hai."
+          ]
+        },
+        {
           "id": "export",
           "title": "Render aur export check karein",
           "summary": "Playwright ke through Chromium frames capture karta hai. FFmpeg MP4, WebM aur GIF encode karta hai. Standalone HTML source ko editable rakhta hai.",
           "points": [
             "12-second MCP API Bridge demo mein landscape aur portrait MP4 ke saath editable scene bhi hai."
+          ]
+        },
+        {
+          "id": "verification",
+          "title": "Maine kya verify kiya",
+          "summary": "Maine MCP API Bridge ke liye frame scheduler chalaya. Release mein editable scene ke saath 1280 × 720 landscape aur 720 × 1280 portrait videos hain.",
+          "points": [
+            "Dono versions mein title aur tool labels compare karein. Landscape mein fit hone wala text portrait mein cut sakta hai, isliye final dimensions par layout check hota hai.",
+            "Local test mein timestamps verify hue. Video renders aur layout checks ka evidence linked release mein hai."
           ]
         }
       ],
@@ -147,11 +403,15 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         },
         {
           "label": "Standalone demo aur instructions",
-          "href": "https://github.com/rriyansh/MotionWeb/blob/main/public/try.html"
+          "href": "https://github.com/rriyansh/MotionWeb/blob/e7f1201e597c26bacfa1397ba6f4b1f5e2131bd9/public/try.html"
         },
         {
           "label": "Release candidate aur sample exports",
           "href": "https://github.com/rriyansh/MotionWeb/releases/tag/v1.0.1-rc.1"
+        },
+        {
+          "label": "Frame scheduling ka code",
+          "href": "https://github.com/rriyansh/MotionWeb/blob/e7f1201e597c26bacfa1397ba6f4b1f5e2131bd9/src/timeline.mts"
         }
       ]
     }

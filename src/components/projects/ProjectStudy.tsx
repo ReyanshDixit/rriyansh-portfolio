@@ -43,6 +43,7 @@ export function ProjectStudy({ slug, locale = "en", selector }: {
           <div className="model-study-main">
             {copy.sections.map(section => <section key={section.id} id={section.id}>
               <h2>{section.title}</h2><p>{section.summary}</p>
+              {section.command && <pre className="project-command" dir="ltr"><code>{section.command}</code></pre>}
               {section.points.length > 0 && <ul>{section.points.map((point, i) => <li key={i}>{point}</li>)}</ul>}
             </section>)}
             {sources.length > 0 && <section id="sources" className="project-editorial-sources">

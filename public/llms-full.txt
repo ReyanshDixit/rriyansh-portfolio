@@ -16,6 +16,8 @@ React, TypeScript, Tailwind CSS, Node.js, Python, Supabase, cloud deployment, RA
 
 - [Projects index](https://iamreyansh.online/projects)
 
+- [JUnit Triage](https://iamreyansh.online/projects/junit-triage) — compare JUnit XML reports and identify regressions in CI.
+- [MotionWeb](https://iamreyansh.online/projects/motionweb) — edit HTML/CSS motion on a timeline and export at fixed frame times.
 - [ResoAgent](https://github.com/rriyansh/RAG-Assistant)
 - [MCP API Bridge: OpenAPI to MCP generator](https://iamreyansh.online/projects/mcp-api-bridge) — work in progress; the visual preview is illustrative.
 - [LLM Cost Router](https://github.com/rriyansh/llm-cost-router)

@@ -1,48 +1,51 @@
-import React from "react";
+import React, { useState } from "react";
 import { modelStudyHome } from "../../seo/model-paths";
 
 const steps = [
-  { title: "Workflow architecture", detail: "Turn supplied invoice text into a schema-checked result. Send invalid output for review, not downstream.", nodes: ["Invoice text", "Base model", "JSON schema", "Valid record"], accent: "#a5f4e1", branch: "Needs review" },
-  { title: "Refining the basic structure", detail: "Define fields and edge cases. Test prompt-only extraction before changing model weights.", nodes: ["Field contract", "Prompt", "Baseline", "Error review"], accent: "#c4b2fa", branch: "Refine prompt" },
-  { title: "Prepare and split the data", detail: "Redact private details, check labels, and hold out entire vendor templates to avoid leakage.", nodes: ["Raw examples", "Clean + label", "Group split", "Held-out test"], accent: "#a6d1ff", branch: "Train + validation" },
-  { title: "Fine-tune and evaluate", detail: "Train a LoRA adapter on the pretrained base and compare field accuracy and failure rates with the baseline.", nodes: ["Llama base", "LoRA adapter", "Evaluation", "Compare"], accent: "#b0e8a7", branch: "Error slices" },
-  { title: "Package and plan rollout", detail: "Export GGUF, retest local Ollama inference, and set release, monitoring, and rollback gates.", nodes: ["Adapter", "GGUF", "Ollama", "Release gate"], accent: "#ffcfa3", branch: "Rollback plan" },
+  { title: "Validate the invoice", detail: "The extractor reads invoice text. Only records that match the field schema can move downstream.", nodes: ["Invoice text", "Base model", "JSON schema", "Valid record"], branch: "Review invalid fields" },
+  { title: "Establish a baseline", detail: "Define the fields and test a prompt before training. Keep examples of the errors the prompt cannot resolve.", nodes: ["Field contract", "Prompt", "Baseline", "Error review"], branch: "Revise the prompt" },
+  { title: "Separate the test data", detail: "Remove private details and check labels. Keep entire vendor templates out of training to test unfamiliar layouts.", nodes: ["Raw examples", "Clean + label", "Group split", "Held-out test"], branch: "Train and validate" },
+  { title: "Fine-tune with LoRA", detail: "Train a small adapter over the base model. Compare field accuracy and validation failures against the baseline.", nodes: ["Llama base", "LoRA adapter", "Evaluation", "Compare"], branch: "Inspect errors by field" },
+  { title: "Check the release", detail: "Export to GGUF, repeat the tests locally in Ollama and decide whether the candidate is ready to ship.", nodes: ["Adapter", "GGUF", "Ollama", "Release gate"], branch: "Keep a rollback path" },
 ];
 
-function FlowDiagram({ step, index }: { step: typeof steps[number]; index: number }) {
-  // Each diagram is SVG rather than a bitmap: labels stay sharp and machine-readable.
-  const id = `model-step-gradient-${index}`;
-  const boxes = [[12,20],[156,20],[156,100],[12,100]];
-  const edges = ["M128 39H154", "M215 59V97", "M156 119H130"];
-  return <svg className="model-step-figure" viewBox="0 0 285 179" role="img" aria-label={step.nodes.join(" → ") + "; " + step.branch}>
-    <defs>
-      <linearGradient id={id}><stop stopColor={step.accent} stopOpacity=".28" /><stop offset="1" stopColor={step.accent} stopOpacity=".06" /></linearGradient>
-    </defs>
-    <g fill="none" stroke={step.accent} strokeOpacity=".45" strokeWidth="1.4">
-      {edges.map(d => <path key={d} d={d} />)}
-      <path d="m148 35 5 4-5 4m63 49 4 5 4-5m-84 23-5 4 5 4" />
-      <path d="M215 139v16H157" strokeDasharray="3 3" />
+const boxes = [[5, 9], [181, 9], [181, 91], [5, 91]];
+const edges = ["M139 30H181", "M248 51V91", "M181 112H139", "M248 133V155Q248 163 240 163H173"];
+const timing = [0, 1.2, 2.4, 3.6];
+
+function FlowDiagram({ step }: { step: typeof steps[number] }) {
+  return <svg className="model-step-figure" viewBox="0 0 320 182" role="img"
+    aria-label={step.nodes.join(" → ") + ". " + step.nodes[2] + " → " + step.branch}>
+    <g fill="none" stroke="#717179" strokeWidth="1.4">
+      {edges.map((d, i) => <path key={d} d={d} strokeDasharray={i === 3 ? "3 3" : undefined} />)}
+      <path d="m174 26 5 4-5 4m70 50 4 5 4-5m-106 24-5 4 5 4m34 43-5 4 5 4" />
+      {edges.map((d, i) => <path key={d + "-flow"} d={d} pathLength="100"
+        className="model-step-flow" style={{ animationDelay: timing[i] + "s" }} />)}
     </g>
-    {edges.map((d,i) => <path d={d} key={d} pathLength="100" className="model-step-flow" style={{ animationDelay: `${i * .64}s` }} stroke={step.accent} />)}
     {step.nodes.map((node, i) => <g key={node} transform={`translate(${boxes[i][0]} ${boxes[i][1]})`}>
-      <rect width="116" height="38" rx="7" fill={`url(#${id})`} stroke={step.accent} strokeOpacity=".52" />
-      <text x="58" y="23" textAnchor="middle">{node}</text>
+      <rect className="model-step-node" style={{ animationDelay: timing[i] + "s" }} width="134" height="42" rx="9" />
+      <text x="67" y="26" textAnchor="middle">{node}</text>
     </g>)}
-    <text x="153" y="159" textAnchor="end" className="model-step-branch" fill={step.accent}>{step.branch}</text>
+    <text x="165" y="168" textAnchor="end" className="model-step-branch">{step.branch}</text>
   </svg>;
 }
 
 export function ModelStudyTeaser() {
+  const [paused, setPaused] = useState(false);
   return <section id="model-work" className="model-teaser" aria-labelledby="model-work-title">
     <header className="model-teaser-heading">
-      <h2 id="model-work-title">I'm working on fine-tuning model</h2>
-      <p className="model-teaser-lead">The goal is a small model that turns supplied invoice text into structured JSON. These diagrams show the path from the schema and baseline to tuning, evaluation, and release checks.</p>
+      <h2 id="model-work-title">Fine-tuning an invoice model</h2>
+      <p className="model-teaser-lead">I’m working on a small model that converts invoice text into structured JSON. Here’s how I plan to test it before release.</p>
+      <button type="button" className="model-motion-control" aria-controls="model-diagrams" onClick={() => setPaused(!paused)}>
+        {paused ? "Play diagrams" : "Pause diagrams"}
+      </button>
     </header>
-    <ol className="model-step-grid">{steps.map((step, index) => <li key={step.title} className="model-step-card" style={{"--step-accent": step.accent} as React.CSSProperties}>
-      <h3>Step {index + 1}: {step.title}</h3>
-      <FlowDiagram step={step} index={index} />
-      <p>{step.detail}</p>
-    </li>)}</ol>
+    <ol id="model-diagrams" className="model-step-grid" data-paused={paused}>{steps.map((step, index) =>
+      <li key={step.title} className="model-step-card">
+        <h3><span>{String(index + 1).padStart(2, "0")}</span> {step.title}</h3>
+        <FlowDiagram step={step} />
+        <p>{step.detail}</p>
+      </li>)}</ol>
     <a className="model-study-action" href={modelStudyHome} data-measure="case_study_open">Read the end-to-end fine-tuning case study</a>
   </section>;
 }
