@@ -1,5 +1,16 @@
 name: Accessibility CI
-on: [pull_request]
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/a11y.yml
+      - scripts/check-project-previews.mjs
+      - src/components/projects/**
+      - src/data/project*.ts
+      - src/seo/project-paths.ts
+      - src/index.css
+      - vite.config.ts
 
 permissions:
   contents: read
@@ -34,7 +45,9 @@ jobs:
           done
           curl --fail --silent --show-error --output /dev/null http://127.0.0.1:4173/
 
+          cp scripts/check-project-previews.mjs "$audit_dir/"
           cd "$audit_dir"
+          node check-project-previews.mjs
           node --input-type=module <<'JS'
           import { chromium } from 'playwright';
           import axe from 'axe-core';
