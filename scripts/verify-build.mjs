@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { posix, relative, resolve, sep } from "node:path";
+import { securityTxtExpiryError } from "./check-security-txt.mjs";
 
 const root = resolve("dist");
 const site = "https://iamreyansh.online";
@@ -121,6 +122,12 @@ for (const url of pages.keys()) if (!listed.has(url)) failures.push(`sitemap: mi
 for (const url of listed) if (!pages.has(url)) failures.push(`sitemap: noncanonical or missing page ${url}`);
 if (!existsSync(resolve(root, "image-sitemap.xml"))) failures.push("image sitemap is missing");
 if (!existsSync(resolve(root, "llms.txt"))) failures.push("llms.txt is missing");
+const securityTxt = resolve(root, ".well-known/security.txt");
+if (!existsSync(securityTxt)) failures.push(".well-known/security.txt is missing");
+else {
+  const expiryError = securityTxtExpiryError(readFileSync(securityTxt, "utf8"));
+  if (expiryError) failures.push(`.well-known/security.txt: ${expiryError}`);
+}
 for (const file of ["favicon.ico", "assets/reyansh-tab-r.png", "assets/portfolio-share-editorial.png"]) {
   if (!existsSync(resolve(root, file))) failures.push(`missing brand asset: ${file}`);
 }
