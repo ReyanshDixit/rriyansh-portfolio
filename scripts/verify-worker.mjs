@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import worker from "../worker/index.js";
 const assets = new Map([
+  ["/projects/junit-triage", ["JUnit Triage", "text/html", 200]],
+  ["/projects/motionweb", ["MotionWeb", "text/html", 200]],
+  ["/sitemap.xml", ["Sitemap", "application/xml", 200]],
   ["/", ["HTML", "text/html", 200]],
   ["/terms-of-service", ["Terms", "text/html", 200]],
   ["/fr/projects/invoice-model-fine-tuning", ["French article", "text/html", 200]],
@@ -45,6 +48,14 @@ for (const [input, target] of [
   assert.equal(response.status, 301);
   assert.equal(response.headers.get("location"), target);
 }
+for (const slug of ["junit-triage", "motionweb"]) {
+  const response = await run("/projects/" + slug);
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("Permissions-Policy"), /camera=\(\)/);
+  assert.equal(response.headers.get("X-Frame-Options"), "DENY");
+}
+assert.equal((await run("/sitemap.xml")).headers.get("Cache-Control"), "public, max-age=86400");
+assert.equal((await run("/cymatic")).headers.get("X-Frame-Options"), "SAMEORIGIN");
 const localized = await run("/fr/projects/invoice-model-fine-tuning");
 assert.equal(await localized.text(), "French article");
 assert.equal(localized.headers.get("X-Frame-Options"), "DENY");

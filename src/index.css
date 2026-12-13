@@ -1,6 +1,7 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source(none);
+@config "../tailwind.config.js";
+@source "./**/*.{ts,tsx}";
+@source "../index.html";
 
 /* Outfit by Rodrigo Fuenzalida, distributed under the SIL Open Font License. */
 @font-face {

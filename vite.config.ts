@@ -17,6 +17,7 @@ import { landingIntro } from './src/data/profile';
 import { projectNotes, workingProjectsTitle } from "./src/data/projectNotes";
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, URL } from 'node:url';
 import { skillCategories } from './src/lib/skills';
@@ -135,8 +136,8 @@ function routePages(env: Record<string, string | undefined>): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), routePages({ ...loadEnv(mode, process.cwd(), ''), ...process.env })],
-  build: { rollupOptions: { input: { portfolio: 'index.html', cymatic: 'cymatic.html' } } },
+  plugins: [react(), tailwindcss(), routePages({ ...loadEnv(mode, process.cwd(), ''), ...process.env })],
+  build: { rolldownOptions: { input: { portfolio: 'index.html', cymatic: 'cymatic.html' } } },
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   optimizeDeps: { exclude: ['lucide-react'] },
 }));

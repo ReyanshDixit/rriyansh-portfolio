@@ -6,6 +6,7 @@ const ALIASES = new Map([
   ["/terms", "/terms-of-service"], ["/tos", "/terms-of-service"], ["/privacy", "/privacy-policy"],
 ]);
 const BRAND_FILES = new Set(["/favicon.ico", "/assets/reyansh-tab-r.png", "/assets/portfolio-share-editorial.png"]);
+const DISCOVERY_FILES = new Set(["/robots.txt", "/sitemap.xml", "/image-sitemap.xml"]);
 const APIS = new Set(["/api/health", "/api/visit"]);
 const DOWNLOAD = /\.(?:pdf|zip|csv|xlsx?|docx?|pptx?)$/i;
 const IMMUTABLE = /^\/assets\/[^/]+-[A-Za-z0-9_-]{8,}\.(?:css|js|woff2|svg|webp|avif)$/;
@@ -19,19 +20,24 @@ const CSP_REPORT_ONLY = [
 
 function headersFor(response, url, path) {
   const headers = new Headers(response.headers);
+  headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   if (url.protocol === "https:" && url.hostname === HOST) {
     headers.set("Strict-Transport-Security", "max-age=31536000");
   }
   if (headers.get("content-type")?.includes("text/html")) {
-    headers.set("X-Frame-Options", "DENY");
-    headers.set("Content-Security-Policy", "frame-ancestors 'none'; object-src 'none'; base-uri 'self'");
+    const embed = path === "/cymatic" || path === "/cymatic.html";
+    headers.set("X-Frame-Options", embed ? "SAMEORIGIN" : "DENY");
+    headers.set("Content-Security-Policy", `frame-ancestors ${embed ? "'self'" : "'none'"}; object-src 'none'; base-uri 'self'`);
     headers.set("Content-Security-Policy-Report-Only", CSP_REPORT_ONLY);
   }
   if (response.status >= 400 || path.startsWith("/api/") || DOWNLOAD.test(path) ||
       ["/cymatic", "/cymatic.html", "/404", "/404.html"].includes(path)) {
     headers.set("X-Robots-Tag", "noindex, follow");
+  }
+  if (response.ok && DISCOVERY_FILES.has(path)) {
+    headers.set("Cache-Control", "public, max-age=86400");
   }
   if ([200, 206, 304].includes(response.status) && IMMUTABLE.test(path)) {
     headers.set("Cache-Control", "public, max-age=31536000, immutable");
