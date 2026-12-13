@@ -2,7 +2,7 @@ export const projectLocales = ["en", "fr", "hi-Latn"] as const;
 export type ProjectLocale = typeof projectLocales[number];
 export const projectSlugs = [
   "resoagent", "mcp-api-bridge", "llm-cost-router", "local-rag-pipeline-visualizer",
-  "hybrid-rag-with-reranking", "slm-invoice-json-extractor",
+  "hybrid-rag-with-reranking", "slm-invoice-json-extractor", "motionweb", "macagent",
 ] as const;
 
 export function projectStudyPath(slug: string, locale: ProjectLocale = "en") {
