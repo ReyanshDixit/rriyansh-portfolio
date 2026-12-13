@@ -9,7 +9,6 @@ import { caseStudies } from "../data/caseStudies";
 import { services } from "../data/services";
 import { insights } from "../data/insights";
 import { articleSchema, faqSchema, howToSchema, insightSchema, serviceSchema, speakableSchema } from "./contentSchema";
-import { faqMaster } from "../data/faqMaster";
 
 export const SITE_URL = "https://iamreyansh.online";
 
@@ -17,7 +16,7 @@ export interface SeoRoute {
   path: string;
   title: string;
   description: string;
-  type: "home" | "collection" | "article" | "profile" | "legal" | "tool";
+  type: "home" | "collection" | "article" | "profile" | "legal" | "tool" | "page";
   image?: string;
   locale?: StudyLocale;
   modified?: string;
@@ -50,7 +49,11 @@ const rawRoutes: SeoRoute[] = [
   })),
   ...caseStudies.filter((x) => x.publishPermission && x.slug).map((x): SeoRoute => ({ path: `/projects/${x.slug}`, title: `${(x.client || x.role).slice(0, 42)} | Case Study`, description: (x.problem || "Technical case study with architecture, constraints, measurement method, and evidence status.").slice(0, 155), type: "article" })),
   { path: "/services", title: "AI and Full-Stack Services | Reyansh Dixit", description: "Explore available AI engineering, RAG, automation, MCP and full-stack development services, deliverables, eligibility and pricing status.", type: "collection" },
-  ...services.filter((x) => x.slug && x.name).map((x): SeoRoute => ({ path: `/services/${x.slug}`, title: `${x.name.slice(0, 42)} | Reyansh Dixit`, description: x.shortDescription.slice(0, 155), type: "profile" })),
+  ...services.map((item): SeoRoute => ({ path: `/services/${item.slug}`, title: `${({
+    "ai-automation": "AI automation for small businesses",
+    "rag-pipelines": "RAG pipeline developer in Faridabad",
+    "full-stack": "Booking websites and web apps"
+  } as Record<string, string>)[item.slug] || item.name} | Reyansh Dixit`, description: item.shortDescription, type: "page" })),
   { path: "/certificates", title: "Certificates | Reyansh Dixit", description: "View published learning certificates in AI, RAG, machine learning operations, and Python programming.", type: "profile" },
   { path: "/contact", title: "Contact Reyansh Dixit | AI and Web Development", description: "Contact Reyansh Dixit about AI engineering, RAG, MCP, automation, and full-stack web development projects.", type: "profile" },
   { path: "/insights", title: "AI Engineering Insights | Reyansh Dixit", description: "Practical guides about local-first AI, RAG pipelines, Model Context Protocol, and workflow automation.", type: "collection" },
@@ -94,7 +97,11 @@ export function schemaForRoute(route: SeoRoute) {
   const language = route.locale ? modelLanguage(route.locale) : "en-IN";
   const modelLocale = modelLocaleForPath(route.path);
   const projectLocale = projectStudyForPath(route.path);
-  const breadcrumbItems = modelLocale || projectLocale ? [
+  const service = services.find((item) => route.path === `/services/${item.slug}`);
+  const breadcrumbItems = service ? [
+    { "@type": "ListItem", position: 2, name: "Services", item: canonicalUrl("/services") },
+    { "@type": "ListItem", position: 3, name: service.name, item: url },
+  ] : modelLocale || projectLocale ? [
     { "@type": "ListItem", position: 2, name: "Projects", item: canonicalUrl("/projects") },
     { "@type": "ListItem", position: 3, name: route.title, item: url },
   ] : route.path === "/" ? [] : route.path.split("/").filter(Boolean).map((part, index, parts) => ({
@@ -118,9 +125,8 @@ export function schemaForRoute(route: SeoRoute) {
   graph.push({ "@type": pageType, "@id": `${url}#page`, url, name: route.title, description: route.description, inLanguage: language, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#person` }, author: { "@id": `${SITE_URL}/#person` }, ...(route.modified ? { dateModified: route.modified } : {}), ...(modelLocale || projectLocale ? { mainEntity: { "@id": `${url}#article` } } : {}) });
   if (route.path !== "/") graph.push({ "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`, itemListElement: [{ "@type": "ListItem", position: 1, name: "Portfolio", item: `${SITE_URL}/` }, ...breadcrumbItems] });
   const project = caseStudies.find((item) => route.path === `/projects/${item.slug}`);
-  const service = services.find((item) => route.path === `/services/${item.slug}`);
   const insight = insights.find((item) => route.path === `/insights/${item.pillar}/${item.slug}`);
-  const nodes = [project ? articleSchema(project) : null, service ? serviceSchema(service) : null, service ? faqSchema(faqMaster.filter((item) => item.pageContext.includes(route.path))) : null, insight ? insightSchema(insight) : null, insight ? howToSchema(insight) : null, (project || service || insight) ? { "@type": "WebPageElement", "@id": `${url}#answer-first`, speakable: speakableSchema(url) } : null];
+  const nodes = [project ? articleSchema(project) : null, service ? serviceSchema(service) : null, service ? faqSchema(service.faq.map((item) => ({ ...item, category: service.kind, pageContext: [route.path] }))) : null, insight ? insightSchema(insight) : null, insight ? howToSchema(insight) : null, (project || service || insight) ? { "@type": "WebPageElement", "@id": `${url}#answer-first`, speakable: speakableSchema(url) } : null];
   for (const node of nodes) if (node) graph.push(node);
   if (route.path === "/tools/rag-chunk-estimator") graph.push({ "@type": "SoftwareApplication", "@id": `${url}#app`, name: "RAG Chunk-Count Estimator", applicationCategory: "DeveloperApplication", operatingSystem: "Web", isAccessibleForFree: true, url, author: { "@id": `${SITE_URL}/#person` } });
   if (projectLocale) {

@@ -14,6 +14,7 @@ import { InsightsPage } from "@/components/insights/InsightsPage";
 import { RagChunkEstimator } from "@/components/tools/RagChunkEstimator";
 import { AccessibilityPage } from "@/components/legal/AccessibilityPage";
 import { ContentRoutes } from "@/components/content/ContentRoutes";
+import { ServiceLinks } from "@/components/content/ServiceContent";
 import { insights } from "@/data/insights";
 import { insightBySlug } from "@/seo/content";
 
@@ -84,6 +85,7 @@ function Portfolio() {
             <WorkingProjects />
             <Workflow />
             <ModelStudyTeaser />
+            <ServiceLinks />
           </main>
 
           <Footer />
