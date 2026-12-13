@@ -1360,7 +1360,7 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "title": "MotionWeb",
       "description": "A local motion-graphics editor that turns a brief or imported reference clip into an editable scene. Released timeline work shares frame timing between preview and export using TypeScript and Rust/WebAssembly.",
       "lead": "A local motion-graphics editor that turns a brief or imported reference clip into an editable scene. Released timeline work shares frame timing between preview and export using TypeScript and Rust/WebAssembly.",
-      "status": "TypeScript and Rust/WebAssembly timing is merged and verified. The media tools, reference search, chat refresh and export gradient are not published.",
+      "status": "TypeScript and Rust/WebAssembly timing is merged and verified. The media tools, reference search, chat refresh and export gradient are not published. The v1.0.1-rc.1 prerelease includes cutoff recovery, configurable output limits, and the editable MCP API Bridge demo. The generator changes are still under review.",
       "byline": "Reyansh Dixit",
       "languageLabel": "Language",
       "tocLabel": "On this page",
@@ -1390,6 +1390,18 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
           "points": []
         },
         {
+          "id": "generation-reliability",
+          "title": "Generation reliability (in review)",
+          "summary": "The proposed generator retries an incomplete scene once, keeps the previous scene if recovery fails, and updates the editor only after the complete result is accepted. Model output limits can be set per execution mode; providers may cap them.",
+          "points": []
+        },
+        {
+          "id": "verified-motion-demo",
+          "title": "MCP API Bridge demo",
+          "summary": "The editable 12-second demo illustrates OpenAPI → MCP tool → example response. Both portrait and landscape exports were checked frame by frame at 60 fps. This is a standalone demo, not a template bundled in MotionWeb main.",
+          "points": []
+        },
+        {
           "id": "verification",
           "title": "What was verified",
           "summary": "The merged timeline is verified. Real online reference search, 4K photo import, editable CSS 3D shapes, plain-text chat progress and the fading export gradient are tested in a follow-up patch and are not available on the public default branch.",
@@ -1405,6 +1417,14 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         {
           "label": "Checks",
           "href": "https://github.com/rriyansh/MotionWeb/actions/runs/49050908478"
+        },
+        {
+          "label": "Generator pull request",
+          "href": "https://github.com/rriyansh/MotionWeb/pull/29"
+        },
+        {
+          "label": "Prerelease and demo downloads",
+          "href": "https://github.com/rriyansh/MotionWeb/releases/tag/v1.0.1-rc.1"
         }
       ]
     },
@@ -1412,7 +1432,7 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "title": "MotionWeb",
       "description": "Un éditeur local d’animations qui transforme un brief ou une vidéo de référence importée en scène modifiable. TypeScript et Rust/WebAssembly partagent le repérage des images entre aperçu et export.",
       "lead": "Un éditeur local d’animations qui transforme un brief ou une vidéo de référence importée en scène modifiable. TypeScript et Rust/WebAssembly partagent le repérage des images entre aperçu et export.",
-      "status": "Timeline intégrée et vérifiée. Les ajouts média et le dégradé ne sont pas publiés.",
+      "status": "Timeline intégrée et vérifiée. Les ajouts média et le dégradé ne sont pas publiés. La préversion v1.0.1-rc.1 inclut la récupération des scènes tronquées, des limites de sortie réglables et la démo MCP API Bridge modifiable. Les changements du générateur sont encore en révision.",
       "byline": "Reyansh Dixit",
       "languageLabel": "Langue",
       "tocLabel": "Sur cette page",
@@ -1442,6 +1462,18 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
           "points": []
         },
         {
+          "id": "generation-reliability",
+          "title": "Fiabilité de la génération (en révision)",
+          "summary": "Le générateur proposé réessaie une fois de réparer une scène tronquée. Si la réparation échoue, il garde la scène précédente. L’éditeur ne reçoit que le résultat complet après validation. Le budget de sortie est réglable selon le mode ; le fournisseur peut imposer une limite inférieure.",
+          "points": []
+        },
+        {
+          "id": "verified-motion-demo",
+          "title": "Démo MCP API Bridge",
+          "summary": "La démo modifiable de 12 secondes illustre le passage d’une API OpenAPI à un outil MCP et à une réponse d’exemple. Les exports portrait et paysage à 60 i/s ont été vérifiés image par image. La démo est autonome, pas un modèle inclus dans la branche principale.",
+          "points": []
+        },
+        {
           "id": "verification",
           "title": "Résultats et limites",
           "summary": "La timeline est intégrée. La recherche web de références, les photos 4K, les formes 3D CSS, le suivi en texte et le dégradé d’export sont testés dans un correctif non publié.",
@@ -1457,6 +1489,14 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         {
           "label": "Vérifications",
           "href": "https://github.com/rriyansh/MotionWeb/actions/runs/49050908478"
+        },
+        {
+          "label": "Pull request du générateur",
+          "href": "https://github.com/rriyansh/MotionWeb/pull/29"
+        },
+        {
+          "label": "Préversion et téléchargements de la démo",
+          "href": "https://github.com/rriyansh/MotionWeb/releases/tag/v1.0.1-rc.1"
         }
       ]
     },
@@ -1464,7 +1504,7 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "title": "MotionWeb",
       "description": "Local motion graphics editor jahan brief ya imported reference clip se editable scene banta hai. Released TypeScript aur Rust/WebAssembly timeline preview aur export ki frame timing share karti hai.",
       "lead": "Local motion graphics editor jahan brief ya imported reference clip se editable scene banta hai. Released TypeScript aur Rust/WebAssembly timeline preview aur export ki frame timing share karti hai.",
-      "status": "Timeline merge ho chuki hai. Media features aur gradient abhi public main par nahi hain.",
+      "status": "Timeline merge ho chuki hai. Media features aur gradient abhi public main par nahi hain. v1.0.1-rc.1 prerelease mein cutoff recovery, adjustable output limits aur editable MCP API Bridge demo milte hain. Generator changes abhi review mein hain.",
       "byline": "Reyansh Dixit",
       "languageLabel": "Bhasha",
       "tocLabel": "Is page par",
@@ -1494,6 +1534,18 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
           "points": []
         },
         {
+          "id": "generation-reliability",
+          "title": "Generation reliability (review mein)",
+          "summary": "Proposed generator incomplete scene ko ek baar repair karta hai. Repair fail ho toh purana scene rehta hai. Editor sirf poora result accept hone par update hota hai. Output budget mode ke hisaab se set hota hai; provider ki limit alag ho sakti hai.",
+          "points": []
+        },
+        {
+          "id": "verified-motion-demo",
+          "title": "MCP API Bridge demo",
+          "summary": "Editable 12-second demo dikhata hai ki OpenAPI se MCP tool aur example response kaise bante hain. Portrait aur landscape 60 fps exports frame-by-frame check hue. Demo standalone hai, MotionWeb main mein bundled template nahi.",
+          "points": []
+        },
+        {
           "id": "verification",
           "title": "Kya verify hua",
           "summary": "Timeline merge aur verify ho chuki hai. Web reference search, 4K photos, CSS 3D, plain-text progress aur fading export gradient tested patch mein hain, public main par nahi.",
@@ -1509,6 +1561,14 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         {
           "label": "Checks",
           "href": "https://github.com/rriyansh/MotionWeb/actions/runs/49050908478"
+        },
+        {
+          "label": "Generator pull request",
+          "href": "https://github.com/rriyansh/MotionWeb/pull/29"
+        },
+        {
+          "label": "Prerelease aur demo downloads",
+          "href": "https://github.com/rriyansh/MotionWeb/releases/tag/v1.0.1-rc.1"
         }
       ]
     }

@@ -17,10 +17,10 @@ export const projectNotes: ProjectNote[] = [
     "slug": "motionweb",
     "name": "MotionWeb",
     "repository": "https://github.com/rriyansh/MotionWeb",
-    "summary": "A local motion-graphics editor that turns a brief or imported reference clip into an editable scene. Released timeline work shares frame timing between preview and export using TypeScript and Rust/WebAssembly.",
+    "summary": "A local motion-graphics editor that turns a brief or imported reference clip into an editable scene. Released timeline work shares frame timing between preview and export using TypeScript and Rust/WebAssembly. The v1.0.1 release candidate adds generation recovery and an editable demo.",
     "problem": "A preview that looks good at normal speed still needs controllable frame stepping and deterministic exports.",
     "process": "Start from an offline preset, a locally analyzed clip or a brief, then edit the scene in the browser. The typed frame clock coordinates preview stepping and export timestamps. The Rust/WebAssembly kernel has a fallback. Chromium renders the frames and FFmpeg encodes media formats where required. The timeline upgrade does not prove faster video encoding.",
-    "result": "The merged timeline is verified. Real online reference search, 4K photo import, editable CSS 3D shapes, plain-text chat progress and the fading export gradient are tested in a follow-up patch and are not available on the public default branch.",
+    "result": "The v1.0.1-rc.1 prerelease adds cutoff recovery and adjustable model output limits, with an editable 12-second MCP API Bridge demo and portrait and landscape MP4s at 60 fps. The merged timeline is verified. Real online reference search, 4K photo import, editable CSS 3D shapes, plain-text chat progress and the fading export gradient are tested in a follow-up patch and are not available on the public default branch.",
     "flow": [
       {
         "label": "Build or edit a scene",
