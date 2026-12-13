@@ -6,316 +6,187 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
   "llm-cost-router": {
     "en": {
       "title": "LLM Cost Router",
-      "description": "How semantic caching and explainable model routing work in a Python cost-control prototype, with reproducible validation and limitations.",
-      "lead": "LLM Cost Router decides whether a prompt can reuse an earlier answer, run on a fast model, or warrant a reasoning model. The goal is to make that trade-off measurable and inspectable rather than assuming every prompt needs the most expensive model.",
-      "status": "Source and mocked tests reviewed. No live provider, deployment, or realized savings were verified.",
+      "description": "A Python service that routes prompts to fast or reasoning models and measures provider usage. The tested upgrade streams the route decision before generation and skips provider calls for eligible exact-cache hits.",
+      "lead": "A Python service that routes prompts to fast or reasoning models and measures provider usage. The tested upgrade streams the route decision before generation and skips provider calls for eligible exact-cache hits.",
+      "status": "PR #4 passed CI; not merged. The savings figures are from a deterministic fixture, not provider billing.",
       "byline": "Reyansh Dixit",
       "languageLabel": "Language",
       "tocLabel": "On this page",
       "sections": [
         {
           "id": "problem",
-          "title": "Why route requests at all?",
-          "summary": "A single premium model charges again for repeated prompts and may over-serve simple requests. A universal cheap model has the opposite problem: it can fail on tasks that need careful reasoning.",
-          "points": [
-            "Design for answer quality first; a lower estimated bill is not useful if answers become systematically worse.",
-            "Use repeated FAQ-style questions and troubleshooting requests as separate test classes, not as a single average."
-          ]
+          "title": "Why this exists",
+          "summary": "Repeated requests can incur repeated provider charges. Some prompts need a stronger reasoning model, while others can reuse a known answer or use a lower-cost route.",
+          "points": []
         },
         {
-          "id": "architecture",
-          "title": "How each request is handled",
-          "summary": "FastAPI validates the route request, then RouterService validates the prompt and checks the rate limit. The service embeds the prompt, optionally checks the semantic cache, then classifies or uses a manual route when needed.",
-          "points": [
-            "On a cache hit it returns cached text without a provider generation call. A manual simple or complex route is used only on a cache miss; use_cache=false bypasses reuse.",
-            "On a miss it calls the chosen model, captures model output and token counts, optionally stores the response, and updates statistics. Streamlit shows route reasons; FastAPI exposes a typed response and protected stats."
-          ]
+          "id": "step-1",
+          "title": "Check request and cache policy",
+          "summary": "Expired entries, forced routes and unsuitable prompts do not reuse cache; approximate matching is opt-in.",
+          "points": []
         },
         {
-          "id": "cache",
-          "title": "How semantic reuse works",
-          "summary": "SemanticCache uses a matrix of stored vectors and the new prompt embedding to find the best scoring response. It only returns one if the score meets a configurable threshold.",
-          "points": [
-            "A paraphrase can be a useful hit; similar wording can also hide a changed date, number, negation, or account. Verify those cases explicitly and bypass reuse for time-sensitive or user-specific requests.",
-            "The implementation persists prompt text and responses in local JSON and has size/expiration cleanup at insertion or loading. An in-process cache is not a tenant boundary or a cross-worker coordination strategy."
-          ]
+          "id": "step-2",
+          "title": "Choose and emit a route",
+          "summary": "FastAPI streams the selected route and reason before the provider answer. Embeddings are loaded lazily when Auto needs them.",
+          "points": []
         },
         {
-          "id": "routing",
-          "title": "What the routing score actually measures",
-          "summary": "The classifier combines prompt length, English keywords, code blocks, multiple questions and similarity to example prompts. A score threshold selects the fast or reasoning route, and the dashboard exposes the reasons.",
-          "points": [
-            "“Translate hello to Spanish” and “compare approaches and explain the trade-offs” illustrate different expected routes; the heuristic is not a quality or safety guarantee.",
-            "Benchmark non-English, terse but hard, and long but simple prompts. Sample false routings and consider a review or escalation rule before deploying."
-          ]
+          "id": "step-3",
+          "title": "Limit low-cost generation",
+          "summary": "The fast route has a configurable output cap. A truncated reply is flagged and not cached.",
+          "points": []
         },
         {
-          "id": "use-cases",
-          "title": "Where the router fits",
-          "summary": "Use it to experiment with repeated low-risk support questions, straightforward transformations, and expensive analysis prompts in one workload.",
-          "points": [
-            "Reuse stable generic replies only when inputs and policies match. Route simple transformations to a fast model; reserve the reasoning model for tasks with complexity signals.",
-            "Keep private, permissioned or rapidly changing answers outside a shared semantic cache. This review did not establish a production policy for those workloads."
-          ]
+          "id": "step-4",
+          "title": "Report usage separately",
+          "summary": "Provider-reported tokens, missing counts, cache hits and estimated costs stay distinguishable.",
+          "points": []
         },
         {
-          "id": "validation",
-          "title": "How to validate cost, quality and latency",
-          "summary": "For a fair benchmark, freeze a labelled prompt set, run a no-cache reference model, then run the same workloads with cold and warm caches and controlled prices.",
-          "points": [
-            "Record answer pass rate, route confusion, mistaken cache hits, p50/p95 latency, token usage, and estimated costs. Track cash charges from provider receipts separately and compare estimated savings against the defined reference, not against illustrative portfolio data.",
-            "The checked-in mocked tests cover a first provider call followed by a cache hit, missing or wrong API tokens, invalid route, 502 on provider failure, and the stats endpoint. Those tests were inspected, not run."
-          ]
-        },
-        {
-          "id": "limits",
-          "title": "What would block production?",
-          "summary": "The API can require a static token and translate known errors into HTTP status codes. Neither those controls nor sensitive-data detection constitute a complete production privacy boundary.",
-          "points": [
-            "Sensitive prompt detections prevent some cache writes; the miss path still sends the prompt to the configured provider, and the detector is not complete. Enforce a policy before provider calls and separate data by tenant.",
-            "Before shared deployment add retention controls, cache versioning across model/prompt changes, redacted observability, distributed rate limits where needed, and quality-based rollback gates. Dashboard figures are illustrative, not a verified savings claim."
-          ]
+          "id": "verification",
+          "title": "What was verified",
+          "summary": "With the same simulated workload, the tested branch used 2 instead of 9 provider attempts and 180 instead of 1,170 reported fixture tokens. That is repeatable test evidence, not a claim about real invoices, usage, or savings.",
+          "points": []
         }
       ],
       "sourcesLabel": "Sources and verification",
       "sources": [
         {
-          "label": "Reviewed source code",
-          "href": "https://github.com/rriyansh/llm-cost-router/tree/64dfdf27f5b1ea6401365d511b7f4f51c40571d0"
+          "label": "PR #4",
+          "href": "https://github.com/rriyansh/llm-cost-router/pull/4"
         },
         {
-          "label": "src/service.py",
-          "href": "https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/src/service.py"
+          "label": "Verified source",
+          "href": "https://github.com/rriyansh/llm-cost-router/tree/2481c672f40ccfee743089402f72533868c7306d"
         },
         {
-          "label": "src/router.py",
-          "href": "https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/src/router.py"
-        },
-        {
-          "label": "src/cache.py",
-          "href": "https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/src/cache.py"
-        },
-        {
-          "label": "api.py",
-          "href": "https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/api.py"
-        },
-        {
-          "label": "tests/test_api.py",
-          "href": "https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/tests/test_api.py"
-        },
-        {
-          "label": "src/llm_client.py",
-          "href": "https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/src/llm_client.py"
+          "label": "Checks",
+          "href": "https://github.com/rriyansh/llm-cost-router/actions/runs/49054625238"
         }
       ]
     },
     "fr": {
       "title": "LLM Cost Router",
-      "description": "Découvrez le cache sémantique, le routage explicable et les critères de vérification des coûts et de la qualité d’un prototype Python.",
-      "lead": "LLM Cost Router décide si une demande peut réutiliser une réponse, passer par un modèle rapide ou nécessiter un modèle de raisonnement. L’objectif est de rendre ce compromis mesurable et explicable, sans supposer que toutes les demandes exigent le modèle le plus cher.",
-      "status": "Code source et tests simulés examinés. Aucun fournisseur réel, déploiement ou gain effectif n’a été vérifié.",
+      "description": "Un service Python qui choisit un modèle rapide ou de raisonnement et suit l’usage réel du fournisseur. La mise à jour testée annonce la décision avant la réponse et évite l’appel fournisseur si le cache exact est applicable.",
+      "lead": "Un service Python qui choisit un modèle rapide ou de raisonnement et suit l’usage réel du fournisseur. La mise à jour testée annonce la décision avant la réponse et évite l’appel fournisseur si le cache exact est applicable.",
+      "status": "La PR nº 4 a passé la CI ; elle n’est pas intégrée. Aucun coût réel n’a été mesuré.",
       "byline": "Reyansh Dixit",
       "languageLabel": "Langue",
       "tocLabel": "Sur cette page",
       "sections": [
         {
           "id": "problem",
-          "title": "Pourquoi router les demandes ?",
-          "summary": "Un modèle coûteux facture de nouveau les requêtes répétées et peut être excessif pour les tâches simples. Un modèle économique unique risque de manquer les raisonnements difficiles.",
-          "points": [
-            "La qualité des réponses prime : réduire la facture estimée n’aide pas si la qualité baisse systématiquement.",
-            "Évaluer les FAQ répétitives et les tâches de dépannage séparément, pas seulement en moyenne."
-          ]
+          "title": "Le problème",
+          "summary": "Les requêtes répétées peuvent être facturées plusieurs fois, et toutes ne justifient pas un modèle coûteux.",
+          "points": []
         },
         {
-          "id": "architecture",
-          "title": "Comment une demande est traitée",
-          "summary": "FastAPI vérifie la requête. RouterService valide le texte, contrôle la fréquence, calcule le vecteur, consulte le cache si activé, puis classe la demande ou applique le choix manuel.",
-          "points": [
-            "En cas de succès du cache aucune génération fournisseur n’est lancée. Le choix manuel rapide ou complexe ne s’applique qu’en cas d’échec du cache ; use_cache=false désactive la réutilisation.",
-            "Sur un échec, le service appelle le modèle choisi, recueille texte et jetons, enregistre éventuellement la réponse et met à jour les statistiques. Streamlit affiche les raisons du choix ; FastAPI fournit une réponse typée et des statistiques protégées."
-          ]
+          "id": "step-1",
+          "title": "Appliquer la politique du cache",
+          "summary": "Les entrées expirées et les routes imposées contournent le cache. La recherche approximative est facultative.",
+          "points": []
         },
         {
-          "id": "cache",
-          "title": "Comment fonctionne le cache sémantique ?",
-          "summary": "Le cache compare le vecteur de la demande à une matrice de vecteurs déjà enregistrés. Il ne réutilise la réponse la mieux classée que si elle dépasse le seuil configuré.",
-          "points": [
-            "Une paraphrase peut être pertinente, mais un montant, une négation, une date ou un compte différent change la réponse. Tester ces cas et exclure les réponses personnelles ou dépendantes du temps.",
-            "Le texte et les réponses sont stockés dans un JSON local, avec limites et nettoyage à l’ajout ou au chargement. Ce cache n’isole pas les locataires et ne coordonne pas plusieurs processus."
-          ]
+          "id": "step-2",
+          "title": "Annoncer la décision",
+          "summary": "FastAPI transmet la route avant la réponse ; les embeddings sont chargés à la demande.",
+          "points": []
         },
         {
-          "id": "routing",
-          "title": "Que mesure le score de routage ?",
-          "summary": "La classification associe longueur, mots-clés anglais, blocs de code, questions multiples et similarité avec des exemples. Le score décide du modèle et le tableau de bord détaille la décision.",
-          "points": [
-            "Une traduction courte et une analyse comparant plusieurs compromis sont deux exemples de routes attendues. L’heuristique ne garantit ni qualité ni sûreté.",
-            "Tester les demandes non anglophones, brèves mais complexes, ou longues mais simples. Examiner les erreurs de routage et prévoir une révision ou une escalade."
-          ]
+          "id": "step-3",
+          "title": "Limiter la sortie rapide",
+          "summary": "Le modèle rapide a un plafond configurable ; une réponse tronquée n’entre pas en cache.",
+          "points": []
         },
         {
-          "id": "use-cases",
-          "title": "Quand ce routeur est-il utile ?",
-          "summary": "Il permet d’étudier dans un seul flux des questions d’assistance répétitives à faible risque, des transformations simples et des analyses coûteuses.",
-          "points": [
-            "Réutiliser uniquement les réponses stables lorsque les entrées et règles correspondent. Acheminer les tâches simples vers un modèle rapide et réserver le raisonnement aux demandes qui l’exigent.",
-            "Exclure d’un cache partagé les réponses privées, soumises à autorisation ou vite périmées. Aucune politique de production n’a été validée pour ces cas."
-          ]
+          "id": "step-4",
+          "title": "Distinguer les mesures",
+          "summary": "Les jetons déclarés, données manquantes et coûts estimés sont présentés séparément.",
+          "points": []
         },
         {
-          "id": "validation",
-          "title": "Comment vérifier coût, qualité et latence ?",
-          "summary": "Figer un corpus annoté, définir une référence sans cache puis répéter les mêmes demandes à cache froid et chaud avec un tarif constant.",
-          "points": [
-            "Mesurer la réussite des réponses, les erreurs de routage et de cache, les latences p50/p95, les jetons et les coûts estimés. Comparer aussi les factures réelles séparément ; les données du portfolio sont illustratives.",
-            "Les tests simulés couvrent un appel suivi d’un succès du cache, le jeton absent ou erroné, une route invalide, une erreur fournisseur 502 et les statistiques. Ils ont été lus, pas exécutés."
-          ]
-        },
-        {
-          "id": "limits",
-          "title": "Qu’est-ce qui empêche une mise en production ?",
-          "summary": "L’API peut exiger un jeton statique et traduire certains échecs en codes HTTP. Cela ne garantit pas l’isolation ni la confidentialité.",
-          "points": [
-            "Le détecteur écarte certains prompts de l’écriture dans le cache, mais la voie sans succès du cache peut toujours transmettre le texte au fournisseur. Appliquer des contrôles en amont et isoler les locataires.",
-            "Prévoir rétention, versionnement du cache, télémétrie expurgée, limitation distribuée si nécessaire et retour arrière fondé sur la qualité. Aucun gain réel n’est attesté."
-          ]
+          "id": "verification",
+          "title": "Résultats et limites",
+          "summary": "Le scénario contrôlé passe de 9 à 2 tentatives et de 1 170 à 180 jetons déclarés par le fournisseur simulé. Ce n’est pas une mesure de facturation réelle.",
+          "points": []
         }
       ],
       "sourcesLabel": "Sources et vérification",
       "sources": [
         {
-          "label": "Code source examiné",
-          "href": "https://github.com/rriyansh/llm-cost-router/tree/64dfdf27f5b1ea6401365d511b7f4f51c40571d0"
+          "label": "PR #4",
+          "href": "https://github.com/rriyansh/llm-cost-router/pull/4"
         },
         {
-          "label": "src/service.py",
-          "href": "https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/src/service.py"
+          "label": "Source vérifiée",
+          "href": "https://github.com/rriyansh/llm-cost-router/tree/2481c672f40ccfee743089402f72533868c7306d"
         },
         {
-          "label": "src/router.py",
-          "href": "https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/src/router.py"
-        },
-        {
-          "label": "src/cache.py",
-          "href": "https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/src/cache.py"
-        },
-        {
-          "label": "api.py",
-          "href": "https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/api.py"
-        },
-        {
-          "label": "tests/test_api.py",
-          "href": "https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/tests/test_api.py"
-        },
-        {
-          "label": "src/llm_client.py",
-          "href": "https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/src/llm_client.py"
+          "label": "Vérifications",
+          "href": "https://github.com/rriyansh/llm-cost-router/actions/runs/49054625238"
         }
       ]
     },
     "hi-Latn": {
       "title": "LLM Cost Router",
-      "description": "Python prototype ka semantic cache, explainable model routing aur quality, latency aur cost ko verify karne ke checks samjhein.",
-      "lead": "LLM Cost Router decide karta hai ki request par purana answer reuse ho, fast model chale, ya reasoning model chahiye. Goal yeh hai ki har prompt ko expensive model par bhejne ke bajay quality aur cost ka trade-off measure aur explain kiya ja sake.",
-      "status": "Source code aur mocked tests review hue. Live provider, deployment aur actual savings verify nahi hui.",
+      "description": "Python router prompt ko fast ya reasoning model tak bhejta hai aur provider usage track karta hai. Tested update mein route reply se pehle stream hota hai aur eligible exact-cache hit par provider call nahi hoti.",
+      "lead": "Python router prompt ko fast ya reasoning model tak bhejta hai aur provider usage track karta hai. Tested update mein route reply se pehle stream hota hai aur eligible exact-cache hit par provider call nahi hoti.",
+      "status": "PR #4 ka CI pass hai, abhi merge nahi hua. Real billing verify nahi hui.",
       "byline": "Reyansh Dixit",
-      "languageLabel": "Language",
+      "languageLabel": "Bhasha",
       "tocLabel": "Is page par",
       "sections": [
         {
           "id": "problem",
-          "title": "Requests route kyon karni hain?",
-          "summary": "Ek premium model repeated request ko dobara charge karta hai aur simple task ke liye zaroorat se zyada ho sakta hai. Har request ko cheap model dene se hard tasks fail ho sakte hain.",
-          "points": [
-            "Answer quality pehle. Agar quality consistently girti hai, estimated cost kam hone se fayda nahi.",
-            "Repeated FAQ aur difficult troubleshooting ko alag benchmark groups mein rakho."
-          ]
+          "title": "Ye kyun banaya",
+          "summary": "Repeated prompts har baar bill ho sakte hain. Simple requests ke liye premium reasoning model hamesha zaroori nahi hota.",
+          "points": []
         },
         {
-          "id": "architecture",
-          "title": "Ek request ka end-to-end flow",
-          "summary": "FastAPI request validate karta hai. RouterService prompt aur rate limit check karke embedding banata hai, optional cache dekhta hai, phir zaroorat par classify ya manual route apply karta hai.",
-          "points": [
-            "Cache hit par provider generation nahi hoti. Manual simple ya complex route cache miss par hi lagta hai; use_cache=false reuse off karta hai.",
-            "Miss par selected model call hota hai, answer aur token counts capture hote hain, eligible response store hota hai aur stats update hote hain. Streamlit routing reasons aur FastAPI typed response aur protected stats dikhate hain."
-          ]
+          "id": "step-1",
+          "title": "Cache policy check karo",
+          "summary": "Expired entries aur force ki gayi routes cache reuse nahi karti. Semantic matching opt-in hai.",
+          "points": []
         },
         {
-          "id": "cache",
-          "title": "Semantic cache kaise reuse karta hai?",
-          "summary": "Naye prompt ka vector stored vector matrix se compare hota hai. Best score threshold cross kare tabhi stored response reuse hota hai.",
-          "points": [
-            "Paraphrase reuse ho sakti hai, par ek alag date, number, negation ya account answer badal sakta hai. Aise cases test karo; time-sensitive aur private answers reuse mat karo.",
-            "Prompt aur response local JSON mein save hote hain. Size aur expiry cleanup insert ya load par hota hai. Yeh tenant isolation ya shared-worker coordination nahi hai."
-          ]
+          "id": "step-2",
+          "title": "Route pehle dikhao",
+          "summary": "FastAPI provider reply se pehle choice aur reason stream karta hai. Auto embeddings zaroorat par load karta hai.",
+          "points": []
         },
         {
-          "id": "routing",
-          "title": "Routing score kya measure karta hai?",
-          "summary": "Heuristic prompt length, English keywords, code blocks, multiple questions aur example similarity ko combine karta hai. Threshold fast ya reasoning route choose karta hai, aur reasons UI mein dikhte hain.",
-          "points": [
-            "Short translation aur detailed trade-off analysis alag expected routes ke examples hain. Score quality ya safety guarantee nahi.",
-            "Non-English, short-but-hard aur long-but-simple prompts test karo. Galat routes sample karke review ya escalation rule socho."
-          ]
+          "id": "step-3",
+          "title": "Fast output limit rakho",
+          "summary": "Fast route ka cap configurable hai; truncated answers cache nahi hote.",
+          "points": []
         },
         {
-          "id": "use-cases",
-          "title": "Yeh router kahan fit hota hai?",
-          "summary": "Repeated low-risk support questions, simple text transformations aur expensive analysis requests ka workload compare karne ke liye use karo.",
-          "points": [
-            "Stable generic replies tabhi reuse karo jab input aur policy match ho. Simple transformation fast model ko aur high-complexity task reasoning model ko do.",
-            "Private, permissioned ya rapidly changing answers ko shared semantic cache se bahar rakho. In workloads ke liye production policy verify nahi hui."
-          ]
+          "id": "step-4",
+          "title": "Usage alag report karo",
+          "summary": "Reported tokens, missing counts, cache hits aur cost estimates alag rakhte hain.",
+          "points": []
         },
         {
-          "id": "validation",
-          "title": "Cost, quality aur latency kaise verify karein?",
-          "summary": "Labelled test set freeze karo aur no-cache baseline define karo. Same workload, price list aur settings ke saath cold aur warm caches dono test karo.",
-          "points": [
-            "Answer pass rate, routing errors, false cache hits, p50/p95 latency, tokens aur estimated cost report karo. Actual provider bill alag dekho; demo numbers ko baseline mat banao.",
-            "Mocked tests first call then cache hit, missing/wrong token, invalid route, provider failure par 502 aur stats cover karte hain. Tests review hue, run nahi hue."
-          ]
-        },
-        {
-          "id": "limits",
-          "title": "Production se pehle kya missing hai?",
-          "summary": "API static token maang sakti hai aur known errors ko status codes mein map karti hai. Yeh poora production privacy boundary nahi.",
-          "points": [
-            "Sensitive prompt detector kuch cache writes rokta hai; miss par prompt provider ko ja sakta hai aur detection incomplete hai. Provider call se pehle policy aur tenant separation lagao.",
-            "Retention, prompt/model-based cache versioning, redacted logs, zaroorat par distributed rate limits aur quality-based rollback add karo. Dashboard samples actual savings nahi hain."
-          ]
+          "id": "verification",
+          "title": "Kya verify hua",
+          "summary": "Controlled fixture mein 9 ki jagah 2 provider attempts aur 1,170 ki jagah 180 tokens report hue. Ye real provider spending ka measurement nahi hai.",
+          "points": []
         }
       ],
       "sourcesLabel": "Sources aur verification",
       "sources": [
         {
-          "label": "Review kiya hua source code",
-          "href": "https://github.com/rriyansh/llm-cost-router/tree/64dfdf27f5b1ea6401365d511b7f4f51c40571d0"
+          "label": "PR #4",
+          "href": "https://github.com/rriyansh/llm-cost-router/pull/4"
         },
         {
-          "label": "src/service.py",
-          "href": "https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/src/service.py"
+          "label": "Verified source",
+          "href": "https://github.com/rriyansh/llm-cost-router/tree/2481c672f40ccfee743089402f72533868c7306d"
         },
         {
-          "label": "src/router.py",
-          "href": "https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/src/router.py"
-        },
-        {
-          "label": "src/cache.py",
-          "href": "https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/src/cache.py"
-        },
-        {
-          "label": "api.py",
-          "href": "https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/api.py"
-        },
-        {
-          "label": "tests/test_api.py",
-          "href": "https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/tests/test_api.py"
-        },
-        {
-          "label": "src/llm_client.py",
-          "href": "https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/src/llm_client.py"
+          "label": "Checks",
+          "href": "https://github.com/rriyansh/llm-cost-router/actions/runs/49054625238"
         }
       ]
     }
@@ -854,184 +725,187 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
   "slm-invoice-json-extractor": {
     "en": {
       "title": "SLM Invoice JSON Extractor",
-      "description": "A text-to-JSON invoice prototype with Ollama and Pydantic, plus an experimental LoRA training and GGUF export configuration.",
-      "lead": "The extractor accepts invoice text and asks a local Ollama model for structured output. Pydantic validates the returned fields before a record is reported as successful.",
-      "status": "Source reviewed. No hosted checks were listed; successful training, live inference quality and OCR were not established.",
+      "description": "An invoice-to-JSON prototype using local Ollama inference and a Pydantic schema. The tested OCR upgrade accepts scans and mixed PDFs, uses embedded page text where available and runs local OCR on scanned pages.",
+      "lead": "An invoice-to-JSON prototype using local Ollama inference and a Pydantic schema. The tested OCR upgrade accepts scans and mixed PDFs, uses embedded page text where available and runs local OCR on scanned pages.",
+      "status": "OCR PR #1 passed CI; not merged. Local model inference was mocked and extraction accuracy was not benchmarked.",
       "byline": "Reyansh Dixit",
       "languageLabel": "Language",
       "tocLabel": "On this page",
       "sections": [
         {
-          "id": "architecture",
-          "title": "How does text become a record?",
-          "summary": "Supplied text is sent to the configured Ollama model in JSON mode, decoded and checked against InvoiceSchema.",
-          "points": [
-            "Expected data includes invoice number, date, vendor, optional GSTIN and total.",
-            "Parsing or validation failure is returned as an error, not a successful extraction."
-          ]
+          "id": "problem",
+          "title": "Why this exists",
+          "summary": "Scanned invoices are difficult to inspect and often lack selectable text. Parsing also needs to distinguish missing or low-confidence fields from valid accounting data.",
+          "points": []
         },
         {
-          "id": "model",
-          "title": "What was fine-tuned?",
-          "summary": "The source configures LoRA on 4-bit pretrained Llama 3.2 3B Instruct and defines a Q4_K_M GGUF export. It does not show completed training or a new base model trained from scratch.",
-          "points": [
-            "The lone JSONL example describes the format, not extraction accuracy across vendors.",
-            "The inference script expects text, even though the portfolio preview illustrates a possible OCR front end."
-          ]
+          "id": "step-1",
+          "title": "Read the PDF text layer",
+          "summary": "Poppler extracts embedded text page by page where available.",
+          "points": []
         },
         {
-          "id": "validation",
-          "title": "What is required for real invoices?",
-          "summary": "Compare output against labeled records across vendors and layouts, validate date and financial formats, and send uncertain outputs for review.",
-          "points": [
-            "Measure field and complete-record accuracy, not only JSON validity.",
-            "If required, add an independent OCR stage and test it before relying on scanned files."
-          ]
+          "id": "step-2",
+          "title": "Use OCR only where needed",
+          "summary": "Tesseract handles scanned pages and supported images locally. The CLI supports language and OCR mode options.",
+          "points": []
+        },
+        {
+          "id": "step-3",
+          "title": "Review the extracted text",
+          "summary": "OCR-only mode reports page order, extraction method and available OCR confidence without calling a model.",
+          "points": []
+        },
+        {
+          "id": "step-4",
+          "title": "Validate structured output",
+          "summary": "The configured Ollama model receives extracted text, then Pydantic verifies field types before returning JSON.",
+          "points": []
+        },
+        {
+          "id": "verification",
+          "title": "What was verified",
+          "summary": "Real OCR tests recognized a synthetic scan and preserved page order in a mixed PDF. Mocked model tests check the JSON contract, not extraction accuracy, a trained artifact, or production readiness.",
+          "points": []
         }
       ],
       "sourcesLabel": "Sources and verification",
       "sources": [
         {
-          "label": "Reviewed source code",
-          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/tree/e21d189b271f5aa9fd30510438d2c06485b3f2fd"
+          "label": "PR #1",
+          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/pull/1"
         },
         {
-          "label": "src/train.py",
-          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/blob/e21d189b271f5aa9fd30510438d2c06485b3f2fd/src/train.py"
+          "label": "Verified source",
+          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/tree/3bf3780415cb152cf2c8c8c9efb369214611d00e"
         },
         {
-          "label": "src/inference.py",
-          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/blob/e21d189b271f5aa9fd30510438d2c06485b3f2fd/src/inference.py"
-        },
-        {
-          "label": "src/schema.py",
-          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/blob/e21d189b271f5aa9fd30510438d2c06485b3f2fd/src/schema.py"
-        },
-        {
-          "label": "Modelfile",
-          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/blob/e21d189b271f5aa9fd30510438d2c06485b3f2fd/Modelfile"
+          "label": "Checks",
+          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/actions/runs/49054667502"
         }
       ]
     },
     "fr": {
-      "title": "Extracteur de factures SLM vers JSON",
-      "description": "Prototype de conversion de texte de facture en JSON avec Ollama et Pydantic, et configuration expérimentale LoRA/GGUF.",
-      "lead": "L’extracteur transmet le texte de facture à un modèle Ollama local. Pydantic vérifie les champs renvoyés avant de considérer l’enregistrement comme valide.",
-      "status": "Code examiné. Aucun contrôle hébergé n’est listé ; ni entraînement réussi, ni qualité en conditions réelles, ni OCR ne sont établis.",
+      "title": "SLM Invoice JSON Extractor",
+      "description": "Un prototype qui transforme les factures en JSON avec Ollama et Pydantic. L’ajout OCR testé lit les images et PDF mixtes, privilégie le texte intégré et traite localement les pages numérisées.",
+      "lead": "Un prototype qui transforme les factures en JSON avec Ollama et Pydantic. L’ajout OCR testé lit les images et PDF mixtes, privilégie le texte intégré et traite localement les pages numérisées.",
+      "status": "La PR OCR nº 1 a passé la CI ; elle n’est pas intégrée. L’inférence Ollama a été simulée.",
       "byline": "Reyansh Dixit",
       "languageLabel": "Langue",
       "tocLabel": "Sur cette page",
       "sections": [
         {
-          "id": "architecture",
-          "title": "Comment le texte devient-il un enregistrement ?",
-          "summary": "Le texte fourni est envoyé au modèle Ollama en mode JSON. Le résultat est analysé puis contrôlé par InvoiceSchema.",
-          "points": [
-            "Les champs attendus incluent numéro, date, fournisseur, GSTIN facultatif et total.",
-            "Une erreur d’analyse ou de validation ne compte pas comme extraction réussie."
-          ]
+          "id": "problem",
+          "title": "Le problème",
+          "summary": "Les factures numérisées ne contiennent pas toujours de texte sélectionnable. Un contrôle du schéma ne garantit pas que les champs ont été correctement lus.",
+          "points": []
         },
         {
-          "id": "model",
-          "title": "Quel ajustement le code prévoit-il ?",
-          "summary": "Le code configure LoRA sur Llama 3.2 3B Instruct préentraîné en 4 bits et prévoit un export Q4_K_M GGUF. Il ne prouve pas qu’un entraînement s’est terminé.",
-          "points": [
-            "L’exemple JSONL unique explique le format sans prouver la qualité pour différents fournisseurs.",
-            "L’inférence prend du texte, même si l’aperçu montre une éventuelle interface OCR."
-          ]
+          "id": "step-1",
+          "title": "Lire le texte intégré",
+          "summary": "Poppler extrait le texte disponible page par page.",
+          "points": []
         },
         {
-          "id": "validation",
-          "title": "Que faut-il avant de traiter de vraies factures ?",
-          "summary": "Comparer aux valeurs annotées sur plusieurs fournisseurs et formats, vérifier dates et montants, et faire examiner les résultats incertains.",
-          "points": [
-            "Mesurer l’exactitude par champ et par facture, pas seulement la validité JSON.",
-            "Si nécessaire, ajouter un OCR séparé et le tester avant d’utiliser des documents numérisés."
-          ]
+          "id": "step-2",
+          "title": "Traiter les pages numérisées",
+          "summary": "Tesseract reconnaît le texte localement. Les options de langue et de mode sont configurables.",
+          "points": []
+        },
+        {
+          "id": "step-3",
+          "title": "Contrôler le résultat OCR",
+          "summary": "Le mode OCR seul fournit le texte, l’ordre des pages et une confiance indicative sans appeler le modèle.",
+          "points": []
+        },
+        {
+          "id": "step-4",
+          "title": "Valider le JSON",
+          "summary": "Ollama reçoit le texte. Pydantic vérifie les champs avant la sortie JSON.",
+          "points": []
+        },
+        {
+          "id": "verification",
+          "title": "Résultats et limites",
+          "summary": "Les tests OCR réels couvrent un scan synthétique et un PDF mixte. L’inférence a été simulée ; aucune précision ni mise en production n’a été vérifiée.",
+          "points": []
         }
       ],
       "sourcesLabel": "Sources et vérification",
       "sources": [
         {
-          "label": "Code source examiné",
-          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/tree/e21d189b271f5aa9fd30510438d2c06485b3f2fd"
+          "label": "PR #1",
+          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/pull/1"
         },
         {
-          "label": "src/train.py",
-          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/blob/e21d189b271f5aa9fd30510438d2c06485b3f2fd/src/train.py"
+          "label": "Source vérifiée",
+          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/tree/3bf3780415cb152cf2c8c8c9efb369214611d00e"
         },
         {
-          "label": "src/inference.py",
-          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/blob/e21d189b271f5aa9fd30510438d2c06485b3f2fd/src/inference.py"
-        },
-        {
-          "label": "src/schema.py",
-          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/blob/e21d189b271f5aa9fd30510438d2c06485b3f2fd/src/schema.py"
-        },
-        {
-          "label": "Modelfile",
-          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/blob/e21d189b271f5aa9fd30510438d2c06485b3f2fd/Modelfile"
+          "label": "Vérifications",
+          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/actions/runs/49054667502"
         }
       ]
     },
     "hi-Latn": {
       "title": "SLM Invoice JSON Extractor",
-      "description": "Ollama aur Pydantic se invoice text ko JSON mein badalne wala prototype, saath mein experimental LoRA aur GGUF export setup.",
-      "lead": "Extractor invoice text local Ollama model ko deta hai. Pydantic returned fields validate karta hai, tabhi record successful maana jata hai.",
-      "status": "Source review hua. Hosted checks listed nahi the; successful training, live accuracy aur OCR verify nahi hue.",
+      "description": "Local Ollama aur Pydantic se invoice ko JSON mein convert karne wala prototype. Tested OCR update scans aur mixed PDFs mein built-in text pehle read karta hai aur scanned pages par local OCR chalata hai.",
+      "lead": "Local Ollama aur Pydantic se invoice ko JSON mein convert karne wala prototype. Tested OCR update scans aur mixed PDFs mein built-in text pehle read karta hai aur scanned pages par local OCR chalata hai.",
+      "status": "OCR PR #1 ka CI pass hai, abhi merge nahi hua. Ollama inference fixture se test hui.",
       "byline": "Reyansh Dixit",
-      "languageLabel": "Language",
+      "languageLabel": "Bhasha",
       "tocLabel": "Is page par",
       "sections": [
         {
-          "id": "architecture",
-          "title": "Text se record kaise banta hai?",
-          "summary": "Supplied invoice text Ollama model ko JSON mode mein jata hai. Output parse hokar InvoiceSchema se check hota hai.",
-          "points": [
-            "Fields mein invoice number, date, vendor, optional GSTIN aur total shamil hain.",
-            "Parse ya validation failure success nahi, error hota hai."
-          ]
+          "id": "problem",
+          "title": "Ye kyun banaya",
+          "summary": "Scan mein selectable text nahi hota. Structure valid hone ka matlab ye nahi ki har field invoice se sahi copy hui.",
+          "points": []
         },
         {
-          "id": "model",
-          "title": "Code kya fine-tune karta hai?",
-          "summary": "Source 4-bit pretrained Llama 3.2 3B Instruct par LoRA aur Q4_K_M GGUF export configure karta hai. Completed training ya scratch pretraining ka proof nahi.",
-          "points": [
-            "Ek JSONL example format batata hai; alag vendors ki accuracy prove nahi karta.",
-            "Preview possible OCR front end dikhata hai, lekin inference script plain text leti hai."
-          ]
+          "id": "step-1",
+          "title": "PDF text layer read karo",
+          "summary": "Poppler available text ko page-wise nikalta hai.",
+          "points": []
         },
         {
-          "id": "validation",
-          "title": "Real invoices ke liye kya chahiye?",
-          "summary": "Different vendors aur layouts par labelled results se compare karo, date aur amount formats validate karo aur uncertain cases human review ko bhejo.",
-          "points": [
-            "Sirf valid JSON rate nahi, field aur complete record accuracy measure karo.",
-            "Scans ke liye alag OCR add aur independently test karo."
-          ]
+          "id": "step-2",
+          "title": "Scan par local OCR lagao",
+          "summary": "Tesseract image aur scanned pages read karta hai. Language aur OCR mode configurable hain.",
+          "points": []
+        },
+        {
+          "id": "step-3",
+          "title": "OCR results review karo",
+          "summary": "OCR-only mode model call ke bina page order, extraction method aur available confidence return karta hai.",
+          "points": []
+        },
+        {
+          "id": "step-4",
+          "title": "JSON validate karo",
+          "summary": "Configured Ollama model output deta hai. Pydantic field types check karta hai.",
+          "points": []
+        },
+        {
+          "id": "verification",
+          "title": "Kya verify hua",
+          "summary": "Real OCR tests ne synthetic invoice aur mixed PDF verify ki. LLM tests fixture-based the; model accuracy ya production use verify nahi hua.",
+          "points": []
         }
       ],
       "sourcesLabel": "Sources aur verification",
       "sources": [
         {
-          "label": "Review kiya hua source code",
-          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/tree/e21d189b271f5aa9fd30510438d2c06485b3f2fd"
+          "label": "PR #1",
+          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/pull/1"
         },
         {
-          "label": "src/train.py",
-          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/blob/e21d189b271f5aa9fd30510438d2c06485b3f2fd/src/train.py"
+          "label": "Verified source",
+          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/tree/3bf3780415cb152cf2c8c8c9efb369214611d00e"
         },
         {
-          "label": "src/inference.py",
-          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/blob/e21d189b271f5aa9fd30510438d2c06485b3f2fd/src/inference.py"
-        },
-        {
-          "label": "src/schema.py",
-          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/blob/e21d189b271f5aa9fd30510438d2c06485b3f2fd/src/schema.py"
-        },
-        {
-          "label": "Modelfile",
-          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/blob/e21d189b271f5aa9fd30510438d2c06485b3f2fd/Modelfile"
+          "label": "Checks",
+          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/actions/runs/49054667502"
         }
       ]
     }
@@ -1289,6 +1163,352 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         {
           "label": "Portfolio demo ka source",
           "href": "https://github.com/rriyansh/rriyansh-portfolio/blob/0bbe27a1295d58ce83b0c8b9aff86894a92fb6d7/src/components/projects/api-to-mcp-preview.html"
+        }
+      ]
+    }
+  },
+  "macagent": {
+    "en": {
+      "title": "Mac Agent",
+      "description": "A Mac-local assistant with a tested iPhone companion branch. Pair over private HTTPS to launch approved Mac apps, preview dedicated workspace text files and save edits only after approval.",
+      "lead": "A Mac-local assistant with a tested iPhone companion branch. Pair over private HTTPS to launch approved Mac apps, preview dedicated workspace text files and save edits only after approval.",
+      "status": "iPhone companion PR #1 passed CI; not merged. Browser smoke test only; no physical iPhone, native macOS app launch, or live models verified.",
+      "byline": "Reyansh Dixit",
+      "languageLabel": "Language",
+      "tocLabel": "On this page",
+      "sections": [
+        {
+          "id": "problem",
+          "title": "Why this exists",
+          "summary": "Remote access is useful only if the phone cannot inherit unrestricted desktop permissions or execute arbitrary commands.",
+          "points": []
+        },
+        {
+          "id": "step-1",
+          "title": "Pair a trusted phone",
+          "summary": "A separate companion listens on Mac loopback; expose only that port through a private HTTPS connection and use the pairing token.",
+          "points": []
+        },
+        {
+          "id": "step-2",
+          "title": "Launch registered apps",
+          "summary": "The phone can request exact Mac bundle IDs in the owner’s allowlist. There is no remote shell or in-app control.",
+          "points": []
+        },
+        {
+          "id": "step-3",
+          "title": "Approve a workspace edit",
+          "summary": "Preview small existing text files from a single dedicated folder, review the change and approve the save. Stale previews are rejected.",
+          "points": []
+        },
+        {
+          "id": "step-4",
+          "title": "Stream text replies",
+          "summary": "Ollama runs locally by default; NVIDIA is opt-in via server environment settings. Chat does not gain access to workspace files or Mac tools.",
+          "points": []
+        },
+        {
+          "id": "verification",
+          "title": "What was verified",
+          "summary": "The companion was verified in a mobile-size Chromium smoke test with a mocked provider. Native app launches, physical iPhone Safari and live Ollama or NVIDIA calls have not been verified.",
+          "points": []
+        }
+      ],
+      "sourcesLabel": "Sources and verification",
+      "sources": [
+        {
+          "label": "PR #1",
+          "href": "https://github.com/rriyansh/macagent/pull/1"
+        },
+        {
+          "label": "Verified source",
+          "href": "https://github.com/rriyansh/macagent/tree/803e91139b941e510d9068b721b9bd6092888078"
+        },
+        {
+          "label": "Checks",
+          "href": "https://github.com/rriyansh/macagent/actions/runs/49054661136"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Mac Agent",
+      "description": "Un assistant local pour Mac avec une branche compagnon iPhone testée. L’accès via HTTPS privé permet d’ouvrir des apps approuvées et de valider les modifications de fichiers d’un dossier dédié.",
+      "lead": "Un assistant local pour Mac avec une branche compagnon iPhone testée. L’accès via HTTPS privé permet d’ouvrir des apps approuvées et de valider les modifications de fichiers d’un dossier dédié.",
+      "status": "La PR compagnon nº 1 a passé la CI ; elle n’est pas intégrée. Tests Chromium sur format mobile uniquement.",
+      "byline": "Reyansh Dixit",
+      "languageLabel": "Langue",
+      "tocLabel": "Sur cette page",
+      "sections": [
+        {
+          "id": "problem",
+          "title": "Le problème",
+          "summary": "L’accès distant ne doit pas hériter des permissions du bureau ou donner accès à un shell.",
+          "points": []
+        },
+        {
+          "id": "step-1",
+          "title": "Appairer le téléphone",
+          "summary": "Un service distinct sur le Mac utilise un jeton via une connexion HTTPS privée.",
+          "points": []
+        },
+        {
+          "id": "step-2",
+          "title": "Ouvrir les apps autorisées",
+          "summary": "Seuls les identifiants d’apps approuvés sont accessibles. Aucun shell distant.",
+          "points": []
+        },
+        {
+          "id": "step-3",
+          "title": "Approuver une modification",
+          "summary": "Prévisualisez un fichier texte du dossier dédié et validez sa modification ; une version obsolète est refusée.",
+          "points": []
+        },
+        {
+          "id": "step-4",
+          "title": "Diffuser les réponses texte",
+          "summary": "Ollama reste local par défaut ; NVIDIA est facultatif. Le chat n’accède ni aux fichiers ni aux outils du Mac.",
+          "points": []
+        },
+        {
+          "id": "verification",
+          "title": "Résultats et limites",
+          "summary": "Le flux compagnon a été testé dans Chromium au format mobile avec un fournisseur simulé. Safari sur iPhone, l’ouverture native d’apps et les fournisseurs réels n’ont pas été vérifiés.",
+          "points": []
+        }
+      ],
+      "sourcesLabel": "Sources et vérification",
+      "sources": [
+        {
+          "label": "PR #1",
+          "href": "https://github.com/rriyansh/macagent/pull/1"
+        },
+        {
+          "label": "Source vérifiée",
+          "href": "https://github.com/rriyansh/macagent/tree/803e91139b941e510d9068b721b9bd6092888078"
+        },
+        {
+          "label": "Vérifications",
+          "href": "https://github.com/rriyansh/macagent/actions/runs/49054661136"
+        }
+      ]
+    },
+    "hi-Latn": {
+      "title": "Mac Agent",
+      "description": "Mac-local assistant ki tested iPhone companion branch. Private HTTPS pairing se approved Mac apps launch aur dedicated folder ki text files review ke baad edit kar sakte ho.",
+      "lead": "Mac-local assistant ki tested iPhone companion branch. Private HTTPS pairing se approved Mac apps launch aur dedicated folder ki text files review ke baad edit kar sakte ho.",
+      "status": "Companion PR #1 ka CI pass hai, abhi merge nahi hua. Mobile browser simulate kiya; actual iPhone verify nahi hua.",
+      "byline": "Reyansh Dixit",
+      "languageLabel": "Bhasha",
+      "tocLabel": "Is page par",
+      "sections": [
+        {
+          "id": "problem",
+          "title": "Ye kyun banaya",
+          "summary": "Phone access ko desktop agent ki full permissions ya shell nahi milna chahiye.",
+          "points": []
+        },
+        {
+          "id": "step-1",
+          "title": "Phone pair karo",
+          "summary": "Mac par alag loopback service ko sirf private HTTPS se expose karo aur pairing token use karo.",
+          "points": []
+        },
+        {
+          "id": "step-2",
+          "title": "Approved apps open karo",
+          "summary": "Sirf allowlist ke exact Mac bundle IDs launch ho sakte hain. Remote shell nahi hai.",
+          "points": []
+        },
+        {
+          "id": "step-3",
+          "title": "Edit approve karo",
+          "summary": "Dedicated folder ki existing text file preview karo aur save approve karo. Purani preview reject hoti hai.",
+          "points": []
+        },
+        {
+          "id": "step-4",
+          "title": "Chat stream karo",
+          "summary": "Default local Ollama hai, NVIDIA optional hai. Chat ko Mac tools ya files access nahi milta.",
+          "points": []
+        },
+        {
+          "id": "verification",
+          "title": "Kya verify hua",
+          "summary": "Companion mobile-size Chromium mein mocked provider ke saath test hua. Physical iPhone Safari, native app launch aur live models verify nahi hue.",
+          "points": []
+        }
+      ],
+      "sourcesLabel": "Sources aur verification",
+      "sources": [
+        {
+          "label": "PR #1",
+          "href": "https://github.com/rriyansh/macagent/pull/1"
+        },
+        {
+          "label": "Verified source",
+          "href": "https://github.com/rriyansh/macagent/tree/803e91139b941e510d9068b721b9bd6092888078"
+        },
+        {
+          "label": "Checks",
+          "href": "https://github.com/rriyansh/macagent/actions/runs/49054661136"
+        }
+      ]
+    }
+  },
+  "motionweb": {
+    "en": {
+      "title": "MotionWeb",
+      "description": "A local motion-graphics editor that turns a brief or imported reference clip into an editable scene. Released timeline work shares frame timing between preview and export using TypeScript and Rust/WebAssembly.",
+      "lead": "A local motion-graphics editor that turns a brief or imported reference clip into an editable scene. Released timeline work shares frame timing between preview and export using TypeScript and Rust/WebAssembly.",
+      "status": "TypeScript and Rust/WebAssembly timing is merged and verified. The media tools, reference search, chat refresh and export gradient are not published.",
+      "byline": "Reyansh Dixit",
+      "languageLabel": "Language",
+      "tocLabel": "On this page",
+      "sections": [
+        {
+          "id": "problem",
+          "title": "Why this exists",
+          "summary": "A preview that looks good at normal speed still needs controllable frame stepping and deterministic exports.",
+          "points": []
+        },
+        {
+          "id": "step-1",
+          "title": "Build or edit a scene",
+          "summary": "Start from an offline preset, a locally analyzed clip or a brief, then edit the scene in the browser.",
+          "points": []
+        },
+        {
+          "id": "step-2",
+          "title": "Inspect timeline timing",
+          "summary": "The typed frame clock coordinates preview stepping and export timestamps. The Rust/WebAssembly kernel has a fallback.",
+          "points": []
+        },
+        {
+          "id": "step-3",
+          "title": "Export frames into a deliverable",
+          "summary": "Chromium renders the frames and FFmpeg encodes media formats where required. The timeline upgrade does not prove faster video encoding.",
+          "points": []
+        },
+        {
+          "id": "verification",
+          "title": "What was verified",
+          "summary": "The merged timeline is verified. Real online reference search, 4K photo import, editable CSS 3D shapes, plain-text chat progress and the fading export gradient are tested in a follow-up patch and are not available on the public default branch.",
+          "points": []
+        }
+      ],
+      "sourcesLabel": "Sources and verification",
+      "sources": [
+        {
+          "label": "Verified source",
+          "href": "https://github.com/rriyansh/MotionWeb/tree/6acf29626bd7dc9ad158c37a60ec0abb89fd11b5"
+        },
+        {
+          "label": "Checks",
+          "href": "https://github.com/rriyansh/MotionWeb/actions/runs/49050908478"
+        }
+      ]
+    },
+    "fr": {
+      "title": "MotionWeb",
+      "description": "Un éditeur local d’animations qui transforme un brief ou une vidéo de référence importée en scène modifiable. TypeScript et Rust/WebAssembly partagent le repérage des images entre aperçu et export.",
+      "lead": "Un éditeur local d’animations qui transforme un brief ou une vidéo de référence importée en scène modifiable. TypeScript et Rust/WebAssembly partagent le repérage des images entre aperçu et export.",
+      "status": "Timeline intégrée et vérifiée. Les ajouts média et le dégradé ne sont pas publiés.",
+      "byline": "Reyansh Dixit",
+      "languageLabel": "Langue",
+      "tocLabel": "Sur cette page",
+      "sections": [
+        {
+          "id": "problem",
+          "title": "Le problème",
+          "summary": "Un bon aperçu doit aussi permettre l’inspection image par image et un export reproductible.",
+          "points": []
+        },
+        {
+          "id": "step-1",
+          "title": "Créer une scène",
+          "summary": "Partez d’un modèle local, d’une vidéo analysée sur l’appareil ou d’un brief.",
+          "points": []
+        },
+        {
+          "id": "step-2",
+          "title": "Inspecter la timeline",
+          "summary": "L’horloge TypeScript coordonne l’aperçu et l’export ; le noyau Rust/WebAssembly dispose d’un repli.",
+          "points": []
+        },
+        {
+          "id": "step-3",
+          "title": "Exporter la scène",
+          "summary": "Chromium rend les images ; FFmpeg encode les formats vidéo concernés. Aucun gain d’encodage n’est démontré.",
+          "points": []
+        },
+        {
+          "id": "verification",
+          "title": "Résultats et limites",
+          "summary": "La timeline est intégrée. La recherche web de références, les photos 4K, les formes 3D CSS, le suivi en texte et le dégradé d’export sont testés dans un correctif non publié.",
+          "points": []
+        }
+      ],
+      "sourcesLabel": "Sources et vérification",
+      "sources": [
+        {
+          "label": "Source vérifiée",
+          "href": "https://github.com/rriyansh/MotionWeb/tree/6acf29626bd7dc9ad158c37a60ec0abb89fd11b5"
+        },
+        {
+          "label": "Vérifications",
+          "href": "https://github.com/rriyansh/MotionWeb/actions/runs/49050908478"
+        }
+      ]
+    },
+    "hi-Latn": {
+      "title": "MotionWeb",
+      "description": "Local motion graphics editor jahan brief ya imported reference clip se editable scene banta hai. Released TypeScript aur Rust/WebAssembly timeline preview aur export ki frame timing share karti hai.",
+      "lead": "Local motion graphics editor jahan brief ya imported reference clip se editable scene banta hai. Released TypeScript aur Rust/WebAssembly timeline preview aur export ki frame timing share karti hai.",
+      "status": "Timeline merge ho chuki hai. Media features aur gradient abhi public main par nahi hain.",
+      "byline": "Reyansh Dixit",
+      "languageLabel": "Bhasha",
+      "tocLabel": "Is page par",
+      "sections": [
+        {
+          "id": "problem",
+          "title": "Ye kyun banaya",
+          "summary": "Normal playback achha ho tab bhi frame stepping aur predictable export chahiye.",
+          "points": []
+        },
+        {
+          "id": "step-1",
+          "title": "Scene build karo",
+          "summary": "Offline preset, locally analyzed clip ya brief se shuru karke browser mein edit karo.",
+          "points": []
+        },
+        {
+          "id": "step-2",
+          "title": "Frame timing inspect karo",
+          "summary": "Typed clock preview stepping aur export timestamps match karta hai. Rust/WebAssembly ka fallback hai.",
+          "points": []
+        },
+        {
+          "id": "step-3",
+          "title": "Export karo",
+          "summary": "Chromium frames render karta hai; FFmpeg zaroorat par encode karta hai. Encoding speedup prove nahi hua.",
+          "points": []
+        },
+        {
+          "id": "verification",
+          "title": "Kya verify hua",
+          "summary": "Timeline merge aur verify ho chuki hai. Web reference search, 4K photos, CSS 3D, plain-text progress aur fading export gradient tested patch mein hain, public main par nahi.",
+          "points": []
+        }
+      ],
+      "sourcesLabel": "Sources aur verification",
+      "sources": [
+        {
+          "label": "Verified source",
+          "href": "https://github.com/rriyansh/MotionWeb/tree/6acf29626bd7dc9ad158c37a60ec0abb89fd11b5"
+        },
+        {
+          "label": "Checks",
+          "href": "https://github.com/rriyansh/MotionWeb/actions/runs/49050908478"
         }
       ]
     }

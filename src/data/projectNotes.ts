@@ -14,6 +14,79 @@ export interface ProjectNote {
 
 export const projectNotes: ProjectNote[] = [
   {
+    "slug": "motionweb",
+    "name": "MotionWeb",
+    "repository": "https://github.com/rriyansh/MotionWeb",
+    "summary": "A local motion-graphics editor that turns a brief or imported reference clip into an editable scene. Released timeline work shares frame timing between preview and export using TypeScript and Rust/WebAssembly.",
+    "problem": "A preview that looks good at normal speed still needs controllable frame stepping and deterministic exports.",
+    "process": "Start from an offline preset, a locally analyzed clip or a brief, then edit the scene in the browser. The typed frame clock coordinates preview stepping and export timestamps. The Rust/WebAssembly kernel has a fallback. Chromium renders the frames and FFmpeg encodes media formats where required. The timeline upgrade does not prove faster video encoding.",
+    "result": "The merged timeline is verified. Real online reference search, 4K photo import, editable CSS 3D shapes, plain-text chat progress and the fading export gradient are tested in a follow-up patch and are not available on the public default branch.",
+    "flow": [
+      {
+        "label": "Build or edit a scene",
+        "detail": "Start from an offline preset, a locally analyzed clip or a brief, then edit the scene in the browser."
+      },
+      {
+        "label": "Inspect timeline timing",
+        "detail": "The typed frame clock coordinates preview stepping and export timestamps. The Rust/WebAssembly kernel has a fallback."
+      },
+      {
+        "label": "Export frames into a deliverable",
+        "detail": "Chromium renders the frames and FFmpeg encodes media formats where required. The timeline upgrade does not prove faster video encoding."
+      }
+    ],
+    "verification": "TypeScript and Rust/WebAssembly timing is merged and verified. The media tools, reference search, chat refresh and export gradient are not published.",
+    "source": {
+      "commit": "6acf29626bd7dc9ad158c37a60ec0abb89fd11b5",
+      "files": [
+        "src/timeline.mts",
+        "native/timeline/lib.rs",
+        "lib/exporter.mjs",
+        "public/index.html"
+      ],
+      "check": "https://github.com/rriyansh/MotionWeb/actions/runs/49050908478"
+    }
+  },
+  {
+    "slug": "macagent",
+    "name": "Mac Agent",
+    "repository": "https://github.com/rriyansh/macagent",
+    "summary": "A Mac-local assistant with a tested iPhone companion branch. Pair over private HTTPS to launch approved Mac apps, preview dedicated workspace text files and save edits only after approval.",
+    "problem": "Remote access is useful only if the phone cannot inherit unrestricted desktop permissions or execute arbitrary commands.",
+    "process": "A separate companion listens on Mac loopback; expose only that port through a private HTTPS connection and use the pairing token. The phone can request exact Mac bundle IDs in the owner’s allowlist. There is no remote shell or in-app control. Preview small existing text files from a single dedicated folder, review the change and approve the save. Stale previews are rejected. Ollama runs locally by default; NVIDIA is opt-in via server environment settings. Chat does not gain access to workspace files or Mac tools.",
+    "result": "The companion was verified in a mobile-size Chromium smoke test with a mocked provider. Native app launches, physical iPhone Safari and live Ollama or NVIDIA calls have not been verified.",
+    "flow": [
+      {
+        "label": "Pair a trusted phone",
+        "detail": "A separate companion listens on Mac loopback; expose only that port through a private HTTPS connection and use the pairing token."
+      },
+      {
+        "label": "Launch registered apps",
+        "detail": "The phone can request exact Mac bundle IDs in the owner’s allowlist. There is no remote shell or in-app control."
+      },
+      {
+        "label": "Approve a workspace edit",
+        "detail": "Preview small existing text files from a single dedicated folder, review the change and approve the save. Stale previews are rejected."
+      },
+      {
+        "label": "Stream text replies",
+        "detail": "Ollama runs locally by default; NVIDIA is opt-in via server environment settings. Chat does not gain access to workspace files or Mac tools."
+      }
+    ],
+    "verification": "iPhone companion PR #1 passed CI; not merged. Browser smoke test only; no physical iPhone, native macOS app launch, or live models verified.",
+    "source": {
+      "commit": "803e91139b941e510d9068b721b9bd6092888078",
+      "files": [
+        "app/phone.py",
+        "app/llm.py",
+        "run.sh",
+        "web/phone/index.html",
+        "tests/test_phone.py"
+      ],
+      "check": "https://github.com/rriyansh/macagent/actions/runs/49054661136"
+    }
+  },
+  {
     "slug": "resoagent",
     "name": "ResoAgent",
     "repository": "https://github.com/rriyansh/RAG-Assistant",
@@ -84,39 +157,40 @@ export const projectNotes: ProjectNote[] = [
     "slug": "llm-cost-router",
     "name": "LLM Cost Router",
     "repository": "https://github.com/rriyansh/llm-cost-router",
-    "summary": "A Python service that checks a semantic cache before choosing between a fast model and a reasoning model. Its dashboard shows why a route was selected and reports estimated spend and savings.",
-    "problem": "Repeated prompts can incur repeated model charges, and many straightforward prompts do not need an expensive reasoning model.",
-    "process": "The router validates and rate-limits inputs, embeds the prompt, and checks the local cache for a close match. A cache hit returns without a provider call. On a miss, the service uses its lightweight classifier or the user’s manual route, calls the selected model, and records the outcome. FastAPI provides an optional token-protected interface, while Streamlit exposes the workflow and statistics.",
-    "result": "The system makes model-selection tradeoffs visible. Savings depend on the actual prompt mix, model prices, and cache settings; portfolio dashboard figures are examples, not production measurements.",
+    "summary": "A Python service that routes prompts to fast or reasoning models and measures provider usage. The tested upgrade streams the route decision before generation and skips provider calls for eligible exact-cache hits.",
+    "problem": "Repeated requests can incur repeated provider charges. Some prompts need a stronger reasoning model, while others can reuse a known answer or use a lower-cost route.",
+    "process": "Expired entries, forced routes and unsuitable prompts do not reuse cache; approximate matching is opt-in. FastAPI streams the selected route and reason before the provider answer. Embeddings are loaded lazily when Auto needs them. The fast route has a configurable output cap. A truncated reply is flagged and not cached. Provider-reported tokens, missing counts, cache hits and estimated costs stay distinguishable.",
+    "result": "With the same simulated workload, the tested branch used 2 instead of 9 provider attempts and 180 instead of 1,170 reported fixture tokens. That is repeatable test evidence, not a claim about real invoices, usage, or savings.",
     "flow": [
       {
-        "label": "Validate and embed",
-        "detail": "Check input and rate limits before generating a query embedding."
+        "label": "Check request and cache policy",
+        "detail": "Expired entries, forced routes and unsuitable prompts do not reuse cache; approximate matching is opt-in."
       },
       {
-        "label": "Check the semantic cache",
-        "detail": "On a close match, return the cached answer without calling a model."
+        "label": "Choose and emit a route",
+        "detail": "FastAPI streams the selected route and reason before the provider answer. Embeddings are loaded lazily when Auto needs them."
       },
       {
-        "label": "Route cache misses",
-        "detail": "Use the classifier or explicit override to choose the fast or reasoning model."
+        "label": "Limit low-cost generation",
+        "detail": "The fast route has a configurable output cap. A truncated reply is flagged and not cached."
       },
       {
-        "label": "Return answer and route metrics",
-        "detail": "Report the selected route, timing and estimated cost; eligible responses enter the cache."
+        "label": "Report usage separately",
+        "detail": "Provider-reported tokens, missing counts, cache hits and estimated costs stay distinguishable."
       }
     ],
-    "verification": "Read the README, API and routing implementation. Test files exist; no hosted checks were listed for this revision, and this review did not call real providers or measure cost savings.",
+    "verification": "PR #4 passed CI; not merged. The savings figures are from a deterministic fixture, not provider billing.",
     "source": {
-      "commit": "64dfdf27f5b1ea6401365d511b7f4f51c40571d0",
+      "commit": "2481c672f40ccfee743089402f72533868c7306d",
       "files": [
-        "README.md",
-        "src/service.py",
-        "src/router.py",
-        "src/cache.py",
         "api.py",
+        "src/router.py",
+        "src/service.py",
+        "src/cache.py",
+        "src/llm_client.py",
         "tests/test_api.py"
-      ]
+      ],
+      "check": "https://github.com/rriyansh/llm-cost-router/actions/runs/49054625238"
     }
   },
   {
@@ -201,37 +275,39 @@ export const projectNotes: ProjectNote[] = [
     "slug": "slm-invoice-json-extractor",
     "name": "SLM Invoice JSON Extractor",
     "repository": "https://github.com/rriyansh/slm-invoice-json-extractor-lora",
-    "summary": "An experimental invoice-to-JSON pipeline. It sends supplied invoice text to an Ollama model and uses Pydantic to validate fields such as invoice number, vendor, date, and total.",
-    "problem": "Invoice text can be messy and layouts vary. Downstream code needs predictable field names and types rather than prose.",
-    "process": "The training script configures LoRA on a 4-bit Llama 3.2 3B base and defines a GGUF export. Inference is separate: raw text is sent to the configured Ollama model in JSON mode; its response is parsed and validated by InvoiceSchema. Invalid JSON or schema values return an error instead of being reported as successful extraction.",
-    "result": "The source shows a text-to-validated-record proof of concept. The preview illustrates a potential OCR front end, but the checked-in inference script accepts text and does not implement PDF or image OCR. A trained artifact and extraction accuracy were not verified.",
+    "summary": "An invoice-to-JSON prototype using local Ollama inference and a Pydantic schema. The tested OCR upgrade accepts scans and mixed PDFs, uses embedded page text where available and runs local OCR on scanned pages.",
+    "problem": "Scanned invoices are difficult to inspect and often lack selectable text. Parsing also needs to distinguish missing or low-confidence fields from valid accounting data.",
+    "process": "Poppler extracts embedded text page by page where available. Tesseract handles scanned pages and supported images locally. The CLI supports language and OCR mode options. OCR-only mode reports page order, extraction method and available OCR confidence without calling a model. The configured Ollama model receives extracted text, then Pydantic verifies field types before returning JSON.",
+    "result": "Real OCR tests recognized a synthetic scan and preserved page order in a mixed PDF. Mocked model tests check the JSON contract, not extraction accuracy, a trained artifact, or production readiness.",
     "flow": [
       {
-        "label": "Receive invoice text",
-        "detail": "Provide already-extracted text to inference."
+        "label": "Read the PDF text layer",
+        "detail": "Poppler extracts embedded text page by page where available."
       },
       {
-        "label": "Generate JSON with Ollama",
-        "detail": "Ask the configured local model for structured fields."
+        "label": "Use OCR only where needed",
+        "detail": "Tesseract handles scanned pages and supported images locally. The CLI supports language and OCR mode options."
       },
       {
-        "label": "Parse and validate",
-        "detail": "Check the JSON and field types with Pydantic."
+        "label": "Review the extracted text",
+        "detail": "OCR-only mode reports page order, extraction method and available OCR confidence without calling a model."
       },
       {
-        "label": "Return data or an error",
-        "detail": "Only parsed and validated records are returned as successful."
+        "label": "Validate structured output",
+        "detail": "The configured Ollama model receives extracted text, then Pydantic verifies field types before returning JSON."
       }
     ],
-    "verification": "Reviewed training, inference, schema and Modelfile. No hosted checks were listed for this commit; training, local model calls, and OCR were not run.",
+    "verification": "OCR PR #1 passed CI; not merged. Local model inference was mocked and extraction accuracy was not benchmarked.",
     "source": {
-      "commit": "e21d189b271f5aa9fd30510438d2c06485b3f2fd",
+      "commit": "3bf3780415cb152cf2c8c8c9efb369214611d00e",
       "files": [
-        "src/train.py",
+        "src/cli.py",
+        "src/documents.py",
         "src/inference.py",
         "src/schema.py",
-        "Modelfile"
-      ]
+        "tests/test_documents.py"
+      ],
+      "check": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/actions/runs/49054667502"
     }
   }
 ];
