@@ -1,3 +1,4 @@
+import { workPublished, workStudies, workStudyPath } from "../data/workStudies";
 import { projectStudyCopy } from "../data/projectStudyCopy";
 import { projectLocales, projectStudyForPath, projectStudyPath } from "./project-paths";
 import { routeDescriptions } from "./route-descriptions";
@@ -36,6 +37,8 @@ const modelTitles: Record<StudyLocale, string> = {
   hi: "LoRA से इनवॉइस मॉडल की फ़ाइन-ट्यूनिंग",
 };
 const rawRoutes: SeoRoute[] = [
+  { path: "/work", title: "Engineering Case Studies | Reyansh Dixit", description: "Read engineering case studies on browser video export, cited document answers, and API-to-MCP tooling, with measured results and links to source code.", type: "collection", modified: workPublished },
+  ...workStudies.map((study): SeoRoute => ({ path: workStudyPath(study.slug), title: `${study.project} Case Study | Reyansh Dixit`, description: study.description, type: "article", modified: workPublished })),
   { path: "/", title: "Reyansh Dixit | AI Engineer & Full-Stack Developer", description: "Portfolio of Reyansh Dixit, a Faridabad-based AI engineer and full-stack developer building RAG assistants, MCP tools, websites, and workflow automation.", type: "home", modified: "2026-12-13" },
   ...studyLocales.map((locale): SeoRoute => ({ path: modelStudyPath(locale), locale, title: modelTitles[locale], description: modelStudy[locale].description, type: "article", modified: "2026-12-12" })),
   { path: editorialPath, title: "Editorial Standards and Site Index | Reyansh Dixit", description: "Read how Reyansh Dixit reviews technical sources, verifies project claims and handles corrections. Browse the portfolio’s complete index of pages and guides.", type: "legal", modified: "2026-12-12" },
@@ -92,9 +95,13 @@ export function routeByPath(path: string) {
 export function schemaForRoute(route: SeoRoute) {
   const url = canonicalUrl(route.path);
   const language = route.locale ? modelLanguage(route.locale) : "en-IN";
+  const work = workStudies.find((study) => workStudyPath(study.slug) === route.path);
   const modelLocale = modelLocaleForPath(route.path);
   const projectLocale = projectStudyForPath(route.path);
-  const breadcrumbItems = modelLocale || projectLocale ? [
+  const breadcrumbItems = work ? [
+    { "@type": "ListItem", position: 2, name: "Selected Work", item: canonicalUrl("/work") },
+    { "@type": "ListItem", position: 3, name: work.project, item: url },
+  ] : modelLocale || projectLocale ? [
     { "@type": "ListItem", position: 2, name: "Projects", item: canonicalUrl("/projects") },
     { "@type": "ListItem", position: 3, name: route.title, item: url },
   ] : route.path === "/" ? [] : route.path.split("/").filter(Boolean).map((part, index, parts) => ({
@@ -117,6 +124,7 @@ export function schemaForRoute(route: SeoRoute) {
   const pageType = modelLocale || projectLocale ? "WebPage" : route.type === "article" ? "TechArticle" : route.type === "home" ? "ProfilePage" : route.type === "collection" ? "CollectionPage" : route.type === "tool" ? "WebApplication" : "WebPage";
   graph.push({ "@type": pageType, "@id": `${url}#page`, url, name: route.title, description: route.description, inLanguage: language, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#person` }, author: { "@id": `${SITE_URL}/#person` }, ...(route.modified ? { dateModified: route.modified } : {}), ...(modelLocale || projectLocale ? { mainEntity: { "@id": `${url}#article` } } : route.type === "home" ? { mainEntity: { "@id": `${SITE_URL}/#person` } } : {}) });
   if (route.path !== "/") graph.push({ "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`, itemListElement: [{ "@type": "ListItem", position: 1, name: "Portfolio", item: `${SITE_URL}/` }, ...breadcrumbItems] });
+  if (work) graph.push({ "@type": "Article", "@id": `${url}#article`, headline: work.title, description: work.description, datePublished: workPublished, dateModified: workPublished, mainEntityOfPage: { "@id": `${url}#page` }, author: { "@id": `${SITE_URL}/#person` }, citation: work.evidenceUrl, inLanguage: language });
   const project = caseStudies.find((item) => route.path === `/projects/${item.slug}`);
   const service = services.find((item) => route.path === `/services/${item.slug}`);
   const insight = insights.find((item) => route.path === `/insights/${item.pillar}/${item.slug}`);

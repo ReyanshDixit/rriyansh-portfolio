@@ -13,12 +13,14 @@ import { ConsentBanner } from "@/components/consent/ConsentBanner";
 import { InsightsPage } from "@/components/insights/InsightsPage";
 import { RagChunkEstimator } from "@/components/tools/RagChunkEstimator";
 import { AccessibilityPage } from "@/components/legal/AccessibilityPage";
+import { WorkPage } from "@/components/content/WorkPage";
 import { ContentRoutes } from "@/components/content/ContentRoutes";
 import { insights } from "@/data/insights";
 import { insightBySlug } from "@/seo/content";
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  if (path === "/work" || path.startsWith("/work/")) return <WorkPage path={path} />;
   const contentRoute = path === "/services" || path.startsWith("/services/") || path.startsWith("/projects/") || /^\/insights\/(local-first-ai|rag-pipelines|mcp|workflow-automation)(\/|$)/.test(path);
   // Published guides without a CMS entry still render their built-in content.
   const insightSlug = path.startsWith("/insights/") ? path.slice("/insights/".length) : "";

@@ -147,6 +147,19 @@ if (!readFileSync(resolve(root, "index.html"), "utf8").includes('id="text-projec
   failures.push("Incorrect working projects headline");
 }
 
+for (const slug of ["motionweb", "reso-agent", "mcp-api-bridge"]) {
+  const path = `/work/${slug}`;
+  const file = resolve(root, `work/${slug}/index.html`);
+  if (!existsSync(file)) { failures.push(`missing case study: ${path}`); continue; }
+  const body = readFileSync(file, "utf8");
+  for (const label of ["Problem", "Constraints", "Architecture", "Result", "Test evidence:"]) {
+    if (!body.includes(`>${label}<`)) failures.push(`${path}: missing ${label}`);
+  }
+  if (!body.includes('"@type":"Article"') || !body.includes('"@type":"BreadcrumbList"')) failures.push(`${path}: missing Article or BreadcrumbList`);
+  if (!readFileSync(resolve(root, "work/index.html"), "utf8").includes(`href="${path}"`)) failures.push(`/work: missing link to ${path}`);
+}
+if (!readFileSync(resolve(root, "index.html"), "utf8").includes('href="/work"')) failures.push("homepage: missing /work link");
+
 const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
 const locations = [...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].map(([, value]) => decode(value));
 const listed = new Set(locations);
