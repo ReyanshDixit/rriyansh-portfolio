@@ -94,6 +94,12 @@ for (const file of walk(root)) {
         const profile = graph.find(node => node["@type"] === "ProfilePage" && node.url === site + "/");
         const owner = graph.find(node => node["@type"] === "Person" && node["@id"] === profile?.mainEntity?.["@id"]);
         if (owner?.name !== "Reyansh Dixit") failures.push(`${label}: profile schema must identify Reyansh Dixit as the main entity`);
+        if (!/AI Engineer in Faridabad/i.test(title) ||
+            !/Faridabad, Haryana/i.test(description ?? "") ||
+            owner?.jobTitle !== "AI Engineer and Full-Stack Developer" ||
+            owner?.homeLocation?.name !== "Faridabad, Haryana, India") {
+          failures.push(`${label}: homepage search metadata and profile must identify the AI role and Faridabad location`);
+        }
       }
       if (/^(?:\/(?:fr|hi-latn))?\/projects\/mcp-api-bridge$/.test(path)) {
         const article = graph.find(node => Array.isArray(node["@type"]) && node["@type"].includes("TechArticle"));

@@ -40,7 +40,7 @@ const modelTitles: Record<StudyLocale, string> = {
 const rawRoutes: SeoRoute[] = [
   { path: "/work", title: "Engineering Case Studies | Reyansh Dixit", description: "Read engineering case studies on browser video export, cited document answers, and API-to-MCP tooling, with measured results and links to source code.", type: "collection", modified: workPublished },
   ...workStudies.map((study): SeoRoute => ({ path: workStudyPath(study.slug), title: `${study.project} Case Study | Reyansh Dixit`, description: study.description, type: "article", modified: workPublished })),
-  { path: "/", title: "Reyansh Dixit | Web & AI Developer in Faridabad", description: "Faridabad-based web developer Reyansh Dixit builds mobile-friendly websites, custom web apps, booking forms, and AI workflow tools. View projects or get in touch.", type: "home", modified: "2026-12-14" },
+  { path: "/", title: "Reyansh Dixit | AI Engineer in Faridabad", description: "Reyansh Dixit is an AI engineer and full-stack developer in Faridabad, Haryana. Explore Reso Agent, MCP API Bridge, and open-source AI engineering projects.", type: "home", modified: "2026-12-14" },
   ...studyLocales.map((locale): SeoRoute => ({ path: modelStudyPath(locale), locale, title: modelTitles[locale], description: modelStudy[locale].description, type: "article", modified: "2026-12-12" })),
   { path: editorialPath, title: "Editorial Standards and Site Index | Reyansh Dixit", description: "Read how Reyansh Dixit reviews technical sources, verifies project claims and handles corrections. Browse the portfolio’s complete index of pages and guides.", type: "legal", modified: "2026-12-12" },
   { path: "/skills", title: "Technical Skills | Reyansh Dixit", description: "Explore the frontend, backend, cloud, AI, and automation tools Reyansh Dixit uses to build practical software.", type: "collection" },
@@ -115,6 +115,7 @@ export function schemaForRoute(route: SeoRoute) {
     {
       "@type": "Person", "@id": `${SITE_URL}/#person`, name: "Reyansh Dixit", alternateName: "Reyansh", url: `${SITE_URL}/`,
       image: `${SITE_URL}${profile.portraitFile}`, jobTitle: "AI Engineer and Full-Stack Developer",
+      description: "AI engineer and full-stack developer in Faridabad, Haryana, building local-first AI and web tools.",
       homeLocation: { "@type": "Place", name: "Faridabad, Haryana, India" },
       knowsAbout: ["Local-first AI", "Retrieval-augmented generation", "Model Context Protocol", "Workflow automation", "Python", "React", "Full-stack web development"],
       sameAs: ["https://github.com/rriyansh", "https://www.linkedin.com/in/rriyansh", "https://leetcode.com/u/rriyansh/"],
