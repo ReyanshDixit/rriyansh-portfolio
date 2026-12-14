@@ -3,5 +3,5 @@ export const profile: Profile = { publicName:'Reyansh Dixit', alternateName:'Rey
 
 export const landingIntro = {
   lead: "I’m Reyansh Dixit, an AI engineer and full-stack developer in Faridabad, Haryana.",
-  bio: "I build websites, automation tools, and AI assistants for documents.",
+  bio: "I build mobile-friendly websites and custom web apps for businesses in Faridabad and beyond, including booking forms, customer inquiries, and workflow automation.",
 };

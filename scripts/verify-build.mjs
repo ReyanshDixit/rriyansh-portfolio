@@ -160,6 +160,18 @@ for (const slug of ["motionweb", "reso-agent", "mcp-api-bridge"]) {
 }
 if (!readFileSync(resolve(root, "index.html"), "utf8").includes('href="/work"')) failures.push("homepage: missing /work link");
 
+const homeHtml = readFileSync(resolve(root, "index.html"), "utf8");
+const portfolioNav = homeHtml.match(/<nav[^>]+aria-label="Portfolio pages"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
+for (const href of ["/projects", "/work", "/skills", "/contact"]) {
+  if (!portfolioNav.includes(`href="${href}"`)) failures.push(`homepage navigation is missing ${href}`);
+}
+if (!homeHtml.includes('src="/media/reyansh-portrait.webp"') ||
+    !homeHtml.includes('"image":"https://iamreyansh.online/media/reyansh-portrait.webp"')) {
+  failures.push("homepage portrait is missing from visible content or structured data");
+}
+const imageMap = readFileSync(resolve(root, "image-sitemap.xml"), "utf8");
+if (!imageMap.includes("https://iamreyansh.online/media/reyansh-portrait.webp")) failures.push("image sitemap: missing profile portrait");
+
 const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
 const locations = [...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].map(([, value]) => decode(value));
 const listed = new Set(locations);
