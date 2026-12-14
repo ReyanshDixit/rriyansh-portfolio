@@ -165,9 +165,15 @@ const portfolioNav = homeHtml.match(/<nav[^>]+aria-label="Portfolio pages"[^>]*>
 for (const href of ["/projects", "/work", "/skills", "/contact"]) {
   if (!portfolioNav.includes(`href="${href}"`)) failures.push(`homepage navigation is missing ${href}`);
 }
-if (!homeHtml.includes('src="/media/reyansh-portrait.webp"') ||
-    !homeHtml.includes('"image":"https://iamreyansh.online/media/reyansh-portrait.webp"')) {
-  failures.push("homepage portrait is missing from visible content or structured data");
+const landing = homeHtml.match(/<section id="home"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
+if (!landing.includes('<h1 id="intro-title">Introduction</h1>')) {
+  failures.push("homepage: missing the Introduction headline");
+}
+if (landing.includes('src="/media/reyansh-portrait.webp"')) {
+  failures.push("homepage: portrait must not appear in the landing intro");
+}
+if (!homeHtml.includes('"image":"https://iamreyansh.online/media/reyansh-portrait.webp"')) {
+  failures.push("homepage structured data: missing profile portrait");
 }
 const imageMap = readFileSync(resolve(root, "image-sitemap.xml"), "utf8");
 if (!imageMap.includes("https://iamreyansh.online/media/reyansh-portrait.webp")) failures.push("image sitemap: missing profile portrait");
