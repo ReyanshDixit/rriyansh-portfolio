@@ -1,7 +1,7 @@
 import { useEffect, useState, type KeyboardEvent } from "react";
 import { landingIntro } from "@/data/profile";
 import { PERSONAL } from "@/lib/constants";
-import { PortfolioNavigation, PortfolioPortrait } from "./PortfolioNavigation";
+import { PortfolioNavigation } from "./PortfolioNavigation";
 import "./landing.css";
 import "./scroll-intro.css";
 
@@ -50,8 +50,7 @@ export function Hero() {
   return (
     <section id="home" className="intro-editorial" aria-labelledby="intro-title">
       <div id="about" className="intro-editorial-column">
-        <PortfolioPortrait />
-        <h1 id="intro-title">Reyansh Dixit</h1>
+        <h1 id="intro-title">Introduction</h1>
         <p className="intro-editorial-lead">{landingIntro.lead}</p>
         <div className="intro-editorial-actions">
           <div className="intro-copy-control intro-profile-control"
