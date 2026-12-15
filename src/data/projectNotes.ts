@@ -85,7 +85,7 @@ export const projectNotes: ProjectNote[] = [
     "slug": "resoagent",
     "name": "ResoAgent",
     "repository": "https://github.com/rriyansh/RAG-Assistant",
-    "summary": "A document assistant that answers questions from indexed sources and lets readers inspect the evidence. Its separate company mode gives teams access to a shared document corpus through verified membership.",
+    "summary": "A document assistant that answers questions from indexed sources and lets readers inspect the evidence. Its separate company mode checks membership before opening a shared corpus. Desktop builds are available for macOS and Windows.",
     "problem": "A useful answer is not enough if the reader cannot tell which document supports it. A team deployment also needs a clear boundary around who can see that evidence.",
     "process": "The Next.js interface sends a question to the Python API. The personal workflow retrieves document passages and returns references with the answer. Company mode is a distinct deployment surface: the API validates the account, checks workspace membership, retrieves from that workspace, then passes selected context to its configured model.",
     "result": "ResoAgent demonstrates how to pair conversational answers with traceable evidence. The company flow deliberately keeps access at the workspace level; it is not per-document permissioning, and deployment still requires a configured identity provider, protected storage, and an approved model.",
