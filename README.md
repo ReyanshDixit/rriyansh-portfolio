@@ -172,29 +172,29 @@ flowchart TD
 
 ### Local RAG Pipeline Visualizer
 
-[Read the full case study](https://iamreyansh.online/projects/local-rag-pipeline-visualizer/) · [Reviewed commit `932dab1`](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/commit/932dab12c1ed127286262217bdfb6327f0b72ab7)
+[Read the full case study](https://iamreyansh.online/projects/local-rag-pipeline-visualizer/) · [Reviewed current commit `2125944`](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/commit/2125944700d82cf04a95aa6d564cb561405e3257)
 
-A visual walkthrough of document ingestion, chunking, embeddings, retrieval, and grounded answers. The TypeScript starter represents these stages as data so the pipeline is easier to explain or render.
+A local Streamlit workbench that shows how a FAQ becomes an answer: text cleaning, embeddings, retrieval and the final prompt. A separate TypeScript module describes those stages without running the pipeline.
 
-**Problem.** A final answer hides whether a document was cleaned, split, embedded, or retrieved correctly. A named pipeline makes the intended stages visible.
+**Problem.** A final answer alone does not show which passages were found or whether they were relevant. The trace makes those decisions visible.
 
-**Implementation.** The dependency-free TypeScript module returns five stage objects with labels, states and detail text. The portfolio animation renders a conceptual document-to-answer workflow. The repository also contains a proposed Streamlit/Ollama/Chroma path, but key Python files are stored with shell heredoc wrappers rather than plain Python.
+**Implementation.** The Streamlit app indexes a local FAQ with Ollama embeddings and Chroma, shows which passages pass the relevance cutoff, and passes qualifying passages to a local chat model. The TypeScript module and portfolio animation are separate illustrations.
 
 ```mermaid
 flowchart LR
-  A["Represent incoming documents"] --> B["Model the indexing stages"] --> C["Model retrieval"] --> D["Illustrate grounded output"]
+  A["Prepare FAQ entries"] --> B["Embed and index locally"] --> C["Apply the relevance cutoff"] --> D["Generate or return no context"]
 ```
 
-1. **Represent incoming documents.** Mark ingestion and chunking ready when the model receives a nonzero document count.
-2. **Model the indexing stages.** Show where chunk creation and embedding would occur.
-3. **Model retrieval.** Show where a local index would select relevant passages.
-4. **Illustrate grounded output.** Show where the retrieved passages support a cited answer.
+1. **Prepare the FAQ.** Separate FAQ entries and tokenize the text for inspection.
+2. **Index embeddings locally.** Use Ollama to embed the FAQ and store vectors in Chroma.
+3. **Inspect retrieval.** Compare retrieved passages and see which meet the relevance cutoff.
+4. **Inspect the answer path.** Only qualifying passages enter the generation prompt. With none, the app returns a no-context response.
 
-**Verification.** The README and TypeScript stage builder were reviewed. As committed, ingest.py and rag.py fail Python syntax checks; app.py also begins with a shell heredoc wrapper. The portfolio motion is an illustration, not a recorded run.
+**Verification.** The current Python checkout passes syntax checks and the local suite, including Streamlit smoke tests with mocked model services. Live Ollama inference was not verified. Shell wrappers prevented the earlier 932dab1 snapshot from running as plain Python. [Archived snapshot](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/commit/932dab12c1ed127286262217bdfb6327f0b72ab7).
 
-**Source files.** [`README.md`](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/932dab12c1ed127286262217bdfb6327f0b72ab7/README.md) · [`src/pipeline.ts`](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/932dab12c1ed127286262217bdfb6327f0b72ab7/src/pipeline.ts) · [`app.py`](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/932dab12c1ed127286262217bdfb6327f0b72ab7/app.py) · [`ingest.py`](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/932dab12c1ed127286262217bdfb6327f0b72ab7/ingest.py) · [`rag.py`](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/932dab12c1ed127286262217bdfb6327f0b72ab7/rag.py) · [`vector_store.py`](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/932dab12c1ed127286262217bdfb6327f0b72ab7/vector_store.py)
+**Source files.** [`README.md`](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/README.md) · [`src/pipeline.ts`](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/src/pipeline.ts) · [`app.py`](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/app.py) · [`ingest.py`](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/ingest.py) · [`rag.py`](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/rag.py) · [`vector_store.py`](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/vector_store.py)
 
-**Conclusion.** The TypeScript module and animation are useful for explaining RAG architecture. The Python app should not be described as runnable from this checkout until those files are corrected and the end-to-end path is tested.
+**Conclusion.** Use the local app to inspect a retrieval trace and compare how the relevance cutoff changes the passages supplied to the model. The portfolio animation is not a recording.
 
 ### Hybrid RAG with Reranking
 
