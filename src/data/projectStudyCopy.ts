@@ -488,10 +488,22 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
             "Sensitive prompt detections prevent some cache writes; the miss path still sends the prompt to the configured provider, and the detector is not complete. Enforce a policy before provider calls and separate data by tenant.",
             "Before shared deployment add retention controls, cache versioning across model/prompt changes, redacted observability, distributed rate limits where needed, and quality-based rollback gates. Dashboard figures are illustrative, not a verified savings claim."
           ]
+        },
+        {
+          "id": "proposed-snapshot-fallback",
+          "title": "Proposed: continue in memory if a snapshot cannot be saved",
+          "summary": "A pending change handles directory and temporary-file failures before an atomic snapshot replacement. The router can continue using the cache and statistics in memory.",
+          "points": [
+            "The branch passed 68 offline tests and its FastAPI health check returned ok. No provider call or charge was tested. The change is not released."
+          ]
         }
       ],
       "sourcesLabel": "Sources and verification",
       "sources": [
+        {
+          "label": "Proposed snapshot fallback and tests",
+          "href": "https://github.com/rriyansh/llm-cost-router/pull/22"
+        },
         {
           "label": "Reviewed source code",
           "href": "https://github.com/rriyansh/llm-cost-router/tree/64dfdf27f5b1ea6401365d511b7f4f51c40571d0"
@@ -593,10 +605,22 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
             "Le détecteur écarte certains prompts de l’écriture dans le cache, mais la voie sans succès du cache peut toujours transmettre le texte au fournisseur. Appliquer des contrôles en amont et isoler les locataires.",
             "Prévoir rétention, versionnement du cache, télémétrie expurgée, limitation distribuée si nécessaire et retour arrière fondé sur la qualité. Aucun gain réel n’est attesté."
           ]
+        },
+        {
+          "id": "proposed-snapshot-fallback",
+          "title": "Proposition : continuer en mémoire si la sauvegarde échoue",
+          "summary": "Une modification en attente gère les erreurs de répertoire et de fichier temporaire avant le remplacement atomique. Le routeur peut continuer à utiliser son cache et ses statistiques en mémoire.",
+          "points": [
+            "La branche a réussi 68 tests hors ligne et le contrôle FastAPI a renvoyé ok. Aucun appel ni coût fournisseur n’a été testé. Modification non publiée."
+          ]
         }
       ],
       "sourcesLabel": "Sources et vérification",
       "sources": [
+        {
+          "label": "Proposition de repli en mémoire et tests",
+          "href": "https://github.com/rriyansh/llm-cost-router/pull/22"
+        },
         {
           "label": "Code source examiné",
           "href": "https://github.com/rriyansh/llm-cost-router/tree/64dfdf27f5b1ea6401365d511b7f4f51c40571d0"
@@ -698,10 +722,22 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
             "Sensitive prompt detector kuch cache writes rokta hai; miss par prompt provider ko ja sakta hai aur detection incomplete hai. Provider call se pehle policy aur tenant separation lagao.",
             "Retention, prompt/model-based cache versioning, redacted logs, zaroorat par distributed rate limits aur quality-based rollback add karo. Dashboard samples actual savings nahi hain."
           ]
+        },
+        {
+          "id": "proposed-snapshot-fallback",
+          "title": "Proposed: snapshot fail ho to in-memory operation",
+          "summary": "Pending change atomic replacement se pehle directory aur temp-file errors handle karta hai. Router cache aur stats memory mein use kar sakta hai.",
+          "points": [
+            "Branch mein 68 offline tests pass hue aur FastAPI health check ne ok diya. Provider call ya charge test nahi hua. Change release nahi hua hai."
+          ]
         }
       ],
       "sourcesLabel": "Sources aur verification",
       "sources": [
+        {
+          "label": "Proposed snapshot fallback aur tests",
+          "href": "https://github.com/rriyansh/llm-cost-router/pull/22"
+        },
         {
           "label": "Review kiya hua source code",
           "href": "https://github.com/rriyansh/llm-cost-router/tree/64dfdf27f5b1ea6401365d511b7f4f51c40571d0"
