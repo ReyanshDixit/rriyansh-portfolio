@@ -917,6 +917,12 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "tocLabel": "On this page",
       "sections": [
         {
+          "id": "proposed-startup-check",
+          "title": "Proposed: check the same corpus the visualizer indexes",
+          "summary": "A pending startup diagnostic validates the configured DATA_FILE with the ingestion parser instead of checking the bundled FAQ. The branch passed 33 local tests with mocked services; no live Ollama was used. This is not released.",
+          "points": []
+        },
+        {
           "id": "architecture",
           "title": "What does the visualizer model?",
           "summary": "The TypeScript builder emits stages for intake, chunking, embeddings, retrieval and grounded output. The stage data represents readiness and explanatory labels.",
@@ -947,6 +953,10 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "sourcesLabel": "Sources and verification",
       "sources": [
         {
+          "label": "Proposed change and verification",
+          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/pull/13"
+        },
+        {
           "label": "Reviewed source code",
           "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/tree/932dab12c1ed127286262217bdfb6327f0b72ab7"
         },
@@ -973,6 +983,12 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "languageLabel": "Langue",
       "tocLabel": "Sur cette page",
       "sections": [
+        {
+          "id": "proposed-startup-check",
+          "title": "Proposition : vérifier le corpus réellement indexé",
+          "summary": "Le diagnostic de démarrage en attente valide DATA_FILE avec le parseur d’ingestion au lieu de vérifier la FAQ fournie. La branche a réussi 33 tests locaux avec des services simulés, sans instance Ollama réelle. Modification non publiée.",
+          "points": []
+        },
         {
           "id": "architecture",
           "title": "Que représente le visualiseur ?",
@@ -1004,6 +1020,10 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "sourcesLabel": "Sources et vérification",
       "sources": [
         {
+          "label": "Proposition et vérification",
+          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/pull/13"
+        },
+        {
           "label": "Code source examiné",
           "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/tree/932dab12c1ed127286262217bdfb6327f0b72ab7"
         },
@@ -1030,6 +1050,12 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "languageLabel": "Language",
       "tocLabel": "Is page par",
       "sections": [
+        {
+          "id": "proposed-startup-check",
+          "title": "Proposed: visualizer ka actual corpus check karna",
+          "summary": "Pending startup diagnostic bundled FAQ ki jagah configured DATA_FILE ko ingestion parser se check karta hai. Branch mein mocked services ke saath 33 local tests pass hue; live Ollama nahi use hua. Change release nahi hua hai.",
+          "points": []
+        },
         {
           "id": "architecture",
           "title": "Visualizer kya model karta hai?",
@@ -1060,6 +1086,10 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       ],
       "sourcesLabel": "Sources aur verification",
       "sources": [
+        {
+          "label": "Proposed change aur verification",
+          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/pull/13"
+        },
         {
           "label": "Review kiya hua source code",
           "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/tree/932dab12c1ed127286262217bdfb6327f0b72ab7"
