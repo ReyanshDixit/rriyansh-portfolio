@@ -1115,10 +1115,22 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
             "The failure is specific to the test fixture at this revision; the run does not prove passage quality or live provider behaviour.",
             "Recheck CI, OCR and retrieval quality on fixed fixtures before deploying."
           ]
+        },
+        {
+          "id": "proposed-stream-completion",
+          "title": "Proposed: distinguish interrupted and completed streams",
+          "summary": "A pending change requires the expected terminal marker before the workbench marks an upload or answer complete.",
+          "points": [
+            "Three offline Node tests cover complete and interrupted streams and server errors. This does not establish hosted reliability; the change is not released."
+          ]
         }
       ],
       "sourcesLabel": "Sources and verification",
       "sources": [
+        {
+          "label": "Proposed stream completion check and tests",
+          "href": "https://github.com/rriyansh/hybrid-rag-with-reranking/pull/19"
+        },
         {
           "label": "Reviewed source code",
           "href": "https://github.com/rriyansh/hybrid-rag-with-reranking/tree/fe6cfb31c88ee809cd041583969070e6ab9529f4"
@@ -1176,10 +1188,22 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
             "Cet échec concerne la fixture ; il ne démontre ni la qualité du classement ni le bon fonctionnement d’un fournisseur.",
             "Relancer la CI et tester OCR et recherche sur des exemples contrôlés avant déploiement."
           ]
+        },
+        {
+          "id": "proposed-stream-completion",
+          "title": "Proposition : distinguer les flux terminés et interrompus",
+          "summary": "Une modification en attente exige le marqueur final attendu avant de signaler la fin d’un téléversement ou d’une réponse.",
+          "points": [
+            "Trois tests Node hors ligne couvrent les flux complets ou interrompus ainsi que les erreurs du serveur. Modification non publiée ; la fiabilité en production n’est pas démontrée."
+          ]
         }
       ],
       "sourcesLabel": "Sources et vérification",
       "sources": [
+        {
+          "label": "Proposition de contrôle de fin de flux et tests",
+          "href": "https://github.com/rriyansh/hybrid-rag-with-reranking/pull/19"
+        },
         {
           "label": "Code source examiné",
           "href": "https://github.com/rriyansh/hybrid-rag-with-reranking/tree/fe6cfb31c88ee809cd041583969070e6ab9529f4"
@@ -1237,10 +1261,22 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
             "Yeh us revision ke test fixture ka issue hai; run retrieval quality ya live model behaviour prove nahi karta.",
             "Deploy se pehle CI, OCR aur retrieval ko known test inputs par dobara check karo."
           ]
+        },
+        {
+          "id": "proposed-stream-completion",
+          "title": "Proposed: interrupted aur complete stream alag",
+          "summary": "Pending change mein upload ya answer complete tab maana jaata hai jab expected terminal marker milta hai.",
+          "points": [
+            "Teen offline Node tests complete aur interrupted streams aur server errors cover karte hain. Hosted reliability verify nahi hui; change release nahi hua hai."
+          ]
         }
       ],
       "sourcesLabel": "Sources aur verification",
       "sources": [
+        {
+          "label": "Proposed stream completion check aur tests",
+          "href": "https://github.com/rriyansh/hybrid-rag-with-reranking/pull/19"
+        },
         {
           "label": "Review kiya hua source code",
           "href": "https://github.com/rriyansh/hybrid-rag-with-reranking/tree/fe6cfb31c88ee809cd041583969070e6ab9529f4"
