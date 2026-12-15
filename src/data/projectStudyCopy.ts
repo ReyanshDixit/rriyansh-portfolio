@@ -14,9 +14,9 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "tocLabel": "On this page",
       "sections": [
         {
-          "id": "proposed-manifest-validation",
-          "title": "Proposed: distinguish invalid manifest entries from missing tests",
-          "summary": "A pending CLI check rejects a whitespace-only suite segment as invalid input (exit 2), rather than reporting a missing test (exit 1). An empty suite scope remains valid. The branch passed 152 tests; this change is not released.",
+          "id": "manifest-validation",
+          "title": "Distinguish invalid manifest entries from missing tests",
+          "summary": "The CLI check merged to main treats a whitespace-only suite segment as invalid input (exit 2) instead of a missing test (exit 1). A deliberately empty suite scope remains valid. The change passed 152 tests.",
           "points": []
         },
         {
@@ -57,7 +57,7 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "sourcesLabel": "Sources and verification",
       "sources": [
         {
-          "label": "Proposed change and verification",
+          "label": "Merged change and verification",
           "href": "https://github.com/rriyansh/junit-triage/pull/25"
         },
         {
@@ -88,9 +88,9 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "tocLabel": "Sur cette page",
       "sections": [
         {
-          "id": "proposed-manifest-validation",
-          "title": "Proposition : distinguer une entrée invalide d’un test manquant",
-          "summary": "Une vérification en attente rejette un segment de suite composé d’espaces (code 2) au lieu de signaler un test manquant (code 1). Une portée vide reste valide. La branche a réussi 152 tests ; modification non publiée.",
+          "id": "manifest-validation",
+          "title": "Distinguer une entrée invalide d’un test manquant",
+          "summary": "La vérification intégrée à main rejette un segment de suite composé d’espaces (code 2) au lieu de signaler un test manquant (code 1). Une portée volontairement vide reste valide. La modification a passé 152 tests.",
           "points": []
         },
         {
@@ -131,7 +131,7 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "sourcesLabel": "Sources et vérification",
       "sources": [
         {
-          "label": "Proposition et vérification",
+          "label": "Modification intégrée et vérification",
           "href": "https://github.com/rriyansh/junit-triage/pull/25"
         },
         {
@@ -162,9 +162,9 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "tocLabel": "Is page par",
       "sections": [
         {
-          "id": "proposed-manifest-validation",
-          "title": "Proposed: invalid manifest entry aur missing test alag",
-          "summary": "Pending CLI check spaces-only suite segment ko invalid input (exit 2) maanta hai, missing test (exit 1) nahi. Empty suite scope valid rahega. Branch mein 152 tests pass hue; change release nahi hua hai.",
+          "id": "manifest-validation",
+          "title": "Invalid manifest entry aur missing test alag",
+          "summary": "Main mein merged CLI check spaces-only suite segment ko invalid input (exit 2) maanta hai, missing test (exit 1) nahi. Jaan-boojhkar empty suite scope valid rehta hai. Change ke 152 tests pass hue.",
           "points": []
         },
         {
@@ -205,7 +205,7 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "sourcesLabel": "Sources aur verification",
       "sources": [
         {
-          "label": "Proposed change aur verification",
+          "label": "Merged change aur verification",
           "href": "https://github.com/rriyansh/junit-triage/pull/25"
         },
         {
@@ -940,8 +940,8 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
     "en": {
       "title": "Local RAG Pipeline Visualizer",
       "description": "A TypeScript walkthrough of document ingestion, chunking, embeddings, retrieval and grounded output, with an honest runtime audit.",
-      "lead": "This project makes RAG stages visible rather than presenting only a final answer. The dependency-free TypeScript module describes a five-stage flow, and the portfolio motion illustrates how it could work.",
-      "status": "The TypeScript stage builder was reviewed. The checked-in Python pipeline is not runnable as plain Python from this revision.",
+      "lead": "The Streamlit workbench makes the steps between a local FAQ and an answer visible. It shows how a question is cleaned, which passages clear the relevance cutoff, and what goes into the answer prompt.",
+      "status": "The reviewed Python checkout runs as plain Python and passes local Streamlit smoke tests with mocked model services. No live Ollama inference was verified.",
       "byline": "Reyansh Dixit",
       "languageLabel": "Language",
       "tocLabel": "On this page",
@@ -957,20 +957,20 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         },
         {
           "id": "use-cases",
-          "title": "When is the visual representation useful?",
-          "summary": "Use it for teaching, wireframes or explaining why retrieval quality can affect a final answer.",
+          "title": "What can you inspect in the live trace?",
+          "summary": "The local workbench shows retrieved passages, their similarity scores and whether they qualified for the generation prompt.",
           "points": [
-            "Show the selected text and source when real retrieval is added; do not imply a cited answer unless it exists.",
-            "The proposed Python route mentions Streamlit, Ollama and Chroma; that is separate from the working TypeScript stage representation."
+            "Lower the distance cutoff to be stricter and compare which passages qualify before comparing answers.",
+            "When no passage qualifies, the app reports a no-context result without generating an answer."
           ]
         },
         {
           "id": "validation",
-          "title": "What must change before running the Python path?",
-          "summary": "The reviewed ingest.py and rag.py failed Python syntax checks because shell heredoc wrappers are committed; app.py also starts with a wrapper.",
+          "title": "What was verified on the current revision?",
+          "summary": "The source at 2125944 passes Python syntax and local tests, including Streamlit checks with mocked model services. This is not a live model run.",
           "points": [
-            "Restore plain Python files and verify imports first.",
-            "Then use a known local fixture to verify ingestion, retrieval, citations and behaviour without matching evidence."
+            "The archived revision 932dab1 contained shell wrappers in app.py, ingest.py and rag.py; that finding describes the archive, not the current checkout.",
+            "The TypeScript stage model stays separate from the Python runtime, and the portfolio animation is conceptual."
           ]
         }
       ],
@@ -981,24 +981,32 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
           "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/tree/932dab12c1ed127286262217bdfb6327f0b72ab7"
         },
         {
+          "label": "Current reviewed source (2125944)",
+          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/tree/2125944700d82cf04a95aa6d564cb561405e3257"
+        },
+        {
+          "label": "app.py",
+          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/app.py"
+        },
+        {
           "label": "src/pipeline.ts",
-          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/932dab12c1ed127286262217bdfb6327f0b72ab7/src/pipeline.ts"
+          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/src/pipeline.ts"
         },
         {
           "label": "ingest.py",
-          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/932dab12c1ed127286262217bdfb6327f0b72ab7/ingest.py"
+          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/ingest.py"
         },
         {
           "label": "rag.py",
-          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/932dab12c1ed127286262217bdfb6327f0b72ab7/rag.py"
+          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/rag.py"
         }
       ]
     },
     "fr": {
       "title": "Visualiseur de pipeline RAG local",
       "description": "Un parcours TypeScript de l’ingestion à la réponse sourcée, accompagné d’un audit transparent de la partie Python.",
-      "lead": "Ce projet rend visibles les étapes RAG plutôt que d’afficher seulement une réponse finale. Un module TypeScript sans dépendance décrit cinq étapes et l’animation du portfolio en illustre le déroulement.",
-      "status": "Le module TypeScript a été examiné. Le pipeline Python de cette révision ne peut pas s’exécuter tel quel comme du Python standard.",
+      "lead": "L’application Streamlit montre les étapes entre une FAQ locale et la réponse. On peut voir comment la question est nettoyée, quels passages franchissent le seuil de pertinence et ce qui est transmis au modèle.",
+      "status": "La révision Python examinée s’exécute en Python standard. Les tests locaux de Streamlit passent avec des services de modèle simulés. Aucune inférence réelle avec Ollama n’a été vérifiée.",
       "byline": "Reyansh Dixit",
       "languageLabel": "Langue",
       "tocLabel": "Sur cette page",
@@ -1014,20 +1022,20 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         },
         {
           "id": "use-cases",
-          "title": "Quand cette visualisation est-elle utile ?",
-          "summary": "Elle aide à enseigner, concevoir une interface ou expliquer l’effet de la recherche sur la réponse finale.",
+          "title": "Que peut-on examiner dans la trace ?",
+          "summary": "L’application affiche les passages retrouvés, leurs scores de similarité et ceux qui sont retenus pour le modèle.",
           "points": [
-            "Lorsqu’une vraie recherche est ajoutée, afficher le passage et la source sélectionnés ; ne pas annoncer de citation inexistante.",
-            "La piste Python proposée avec Streamlit, Ollama et Chroma est distincte de la représentation TypeScript."
+            "Abaissez le seuil de distance pour rendre la sélection plus stricte, puis comparez les passages retenus avant de comparer les réponses.",
+            "Si aucun passage ne convient, l’application indique qu’il manque du contexte, sans générer de réponse."
           ]
         },
         {
           "id": "validation",
-          "title": "Que modifier avant de lancer Python ?",
-          "summary": "ingest.py et rag.py échouent à la vérification syntaxique car ils contiennent des blocs de shell ; app.py commence aussi par un tel bloc.",
+          "title": "Qu’a-t-on vérifié sur la révision actuelle ?",
+          "summary": "Le code de 2125944 passe les vérifications de syntaxe Python et les tests locaux, dont les tests Streamlit avec des services de modèle simulés. Ce n’est pas une inférence réelle.",
           "points": [
-            "Rétablir les fichiers Python purs et vérifier leurs imports.",
-            "Puis utiliser des données de test connues pour vérifier ingestion, recherche, références et comportement sans preuve."
+            "La révision archivée 932dab1 contenait des blocs shell dans app.py, ingest.py et rag.py. Cette limite concerne l’archive, pas la révision actuelle.",
+            "Le modèle d’étapes TypeScript est indépendant de l’application Python, et l’animation du portfolio reste une illustration."
           ]
         }
       ],
@@ -1038,24 +1046,32 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
           "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/tree/932dab12c1ed127286262217bdfb6327f0b72ab7"
         },
         {
+          "label": "Code source actuel examiné (2125944)",
+          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/tree/2125944700d82cf04a95aa6d564cb561405e3257"
+        },
+        {
+          "label": "app.py",
+          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/app.py"
+        },
+        {
           "label": "src/pipeline.ts",
-          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/932dab12c1ed127286262217bdfb6327f0b72ab7/src/pipeline.ts"
+          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/src/pipeline.ts"
         },
         {
           "label": "ingest.py",
-          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/932dab12c1ed127286262217bdfb6327f0b72ab7/ingest.py"
+          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/ingest.py"
         },
         {
           "label": "rag.py",
-          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/932dab12c1ed127286262217bdfb6327f0b72ab7/rag.py"
+          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/rag.py"
         }
       ]
     },
     "hi-Latn": {
       "title": "Local RAG Pipeline Visualizer",
       "description": "Document ingestion se grounded answer tak RAG stages ka TypeScript walkthrough, aur Python runtime ki verification limits.",
-      "lead": "Yeh project sirf final answer nahi dikhata; RAG ke beech ke stages samjhata hai. Dependency-free TypeScript module paanch stages represent karta hai aur portfolio animation unka conceptual flow dikhata hai.",
-      "status": "TypeScript stage builder review hua. Is revision ka Python checkout plain Python ke roop mein runnable nahi hai.",
+      "lead": "Streamlit workbench local FAQ se answer tak ke steps dikhata hai: sawaal kaise clean hota hai, kaun se passages relevance cutoff pass karte hain, aur model ko kya bheja jata hai.",
+      "status": "Reviewed checkout plain Python mein chalta hai. Mocked model services ke saath local Streamlit tests pass hue; live Ollama inference verify nahi kiya.",
       "byline": "Reyansh Dixit",
       "languageLabel": "Language",
       "tocLabel": "Is page par",
@@ -1071,20 +1087,20 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         },
         {
           "id": "use-cases",
-          "title": "Yeh visualization kahan useful hai?",
-          "summary": "Teaching, UI wireframes aur retrieval quality answer ko kaise affect karti hai samjhane ke liye.",
+          "title": "Pipeline trace mein kya dekh sakte hain?",
+          "summary": "Workbench retrieved passages, unke similarity scores aur generation prompt ke liye select hue passages dikhata hai.",
           "points": [
-            "Real retrieval add ho to selected text aur source dikhao; bina evidence citation claim mat karo.",
-            "Proposed Streamlit, Ollama aur Chroma Python path TypeScript stage model se alag hai."
+            "Selection strict karne ke liye distance cutoff kam karo. Answers compare karne se pehle dekho kaun se passages qualify hue.",
+            "Koi passage qualify na kare to app no-context result dikhata hai aur answer generate nahi karta."
           ]
         },
         {
           "id": "validation",
-          "title": "Python path chalane se pehle kya badalna hai?",
-          "summary": "Reviewed ingest.py aur rag.py shell heredoc wrappers ki wajah se Python syntax checks fail karte hain. app.py bhi wrapper se shuru hota hai.",
+          "title": "Current revision mein kya verify hua?",
+          "summary": "2125944 par Python syntax aur local tests pass hue, including mocked model services ke saath Streamlit checks. Live model run verify nahi kiya.",
           "points": [
-            "Files ko plain Python mein restore karke imports verify karo.",
-            "Known local test documents se ingestion, retrieval, citations aur no-evidence behaviour check karo."
+            "Archived 932dab1 revision ke app.py, ingest.py aur rag.py mein shell wrappers the. Yeh limitation archive ki thi, current checkout ki nahi.",
+            "TypeScript stage model Python runtime se alag hai, aur portfolio animation sirf flow samjhati hai."
           ]
         }
       ],
@@ -1095,16 +1111,24 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
           "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/tree/932dab12c1ed127286262217bdfb6327f0b72ab7"
         },
         {
+          "label": "Review kiya hua current source (2125944)",
+          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/tree/2125944700d82cf04a95aa6d564cb561405e3257"
+        },
+        {
+          "label": "app.py",
+          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/app.py"
+        },
+        {
           "label": "src/pipeline.ts",
-          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/932dab12c1ed127286262217bdfb6327f0b72ab7/src/pipeline.ts"
+          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/src/pipeline.ts"
         },
         {
           "label": "ingest.py",
-          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/932dab12c1ed127286262217bdfb6327f0b72ab7/ingest.py"
+          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/ingest.py"
         },
         {
           "label": "rag.py",
-          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/932dab12c1ed127286262217bdfb6327f0b72ab7/rag.py"
+          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/rag.py"
         }
       ]
     }
