@@ -249,10 +249,22 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
             "Compare the title and tool labels in both frames. A scene that fits in landscape can clip in portrait, which is why the layout check runs on the target dimensions.",
             "The local check verified the timestamps. The linked release documents the video renders and layout checks."
           ]
+        },
+        {
+          "id": "proposed-scene-recovery",
+          "title": "Proposed: keep damaged scenes out of the picker",
+          "summary": "A pending change uses the same validation for listing and opening scenes, and prefers a readable scene without deleting damaged data.",
+          "points": [
+            "The branch’s HTTP check returned 200, listed only the usable fixture and preserved the damaged bytes. The suite reported 87 passes and 16 skips. This change is not released."
+          ]
         }
       ],
       "sourcesLabel": "Sources and verification",
       "sources": [
+        {
+          "label": "Proposed scene picker change and test evidence",
+          "href": "https://github.com/rriyansh/MotionWeb/pull/41"
+        },
         {
           "label": "MotionWeb source on GitHub",
           "href": "https://github.com/rriyansh/MotionWeb"
@@ -321,10 +333,22 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
             "Comparer le titre dans les deux formats permet de repérer un texte tronqué en portrait. La validation porte sur les dimensions de sortie.",
             "Le test local vérifie les instants. La publication documente le rendu vidéo et les contrôles de mise en page."
           ]
+        },
+        {
+          "id": "proposed-scene-recovery",
+          "title": "Proposition : retirer les scènes endommagées du sélecteur",
+          "summary": "Une modification en attente utilise la même validation pour lister et ouvrir une scène, et privilégie une scène lisible sans supprimer les données endommagées.",
+          "points": [
+            "Le test HTTP de la branche a renvoyé 200, retenu la scène lisible et conservé les données endommagées. La suite compte 87 réussites et 16 tests ignorés. Modification non publiée."
+          ]
         }
       ],
       "sourcesLabel": "Sources et vérification",
       "sources": [
+        {
+          "label": "Proposition pour le sélecteur et résultats des tests",
+          "href": "https://github.com/rriyansh/MotionWeb/pull/41"
+        },
         {
           "label": "Code source de MotionWeb",
           "href": "https://github.com/rriyansh/MotionWeb"
@@ -393,10 +417,22 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
             "Dono versions mein title aur tool labels compare karein. Landscape mein fit hone wala text portrait mein cut sakta hai, isliye final dimensions par layout check hota hai.",
             "Local test mein timestamps verify hue. Video renders aur layout checks ka evidence linked release mein hai."
           ]
+        },
+        {
+          "id": "proposed-scene-recovery",
+          "title": "Proposed: damaged scenes picker se bahar",
+          "summary": "Pending change list aur open ke liye same validation use karta hai aur damaged data delete kiye bina readable scene prefer karta hai.",
+          "points": [
+            "Branch ke HTTP check mein 200 mila, usable fixture listed thi aur damaged bytes unchanged rahe. Suite mein 87 pass aur 16 skip the. Change release nahi hua hai."
+          ]
         }
       ],
       "sourcesLabel": "Sources aur verification",
       "sources": [
+        {
+          "label": "Proposed scene picker change aur test evidence",
+          "href": "https://github.com/rriyansh/MotionWeb/pull/41"
+        },
         {
           "label": "GitHub par MotionWeb source",
           "href": "https://github.com/rriyansh/MotionWeb"
