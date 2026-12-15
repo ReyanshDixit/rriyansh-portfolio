@@ -744,6 +744,12 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "tocLabel": "On this page",
       "sections": [
         {
+          "id": "proposed-stream-citations",
+          "title": "Proposed: keep source details in streamed answers",
+          "summary": "A pending change sends the filename, page, chunk ID, score and excerpt as JSON fields rather than one string. Six HTTP tests used mocked retrieval and model output. This is not released.",
+          "points": []
+        },
+        {
           "id": "architecture",
           "title": "How is an answer assembled?",
           "summary": "The Next.js interface sends a question to the Python API. Indexed passages are selected and returned with source references alongside the answer.",
@@ -788,6 +794,10 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         {
           "label": "GitHub verification",
           "href": "https://github.com/rriyansh/RAG-Assistant/actions/runs/47683489002/job/146189698154"
+        },
+        {
+          "label": "Proposed change and verification",
+          "href": "https://github.com/rriyansh/RAG-Assistant/pull/47"
         }
       ]
     },
@@ -800,6 +810,12 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "languageLabel": "Langue",
       "tocLabel": "Sur cette page",
       "sections": [
+        {
+          "id": "proposed-stream-citations",
+          "title": "Proposition : conserver les détails des sources dans le flux",
+          "summary": "La modification en attente transmet le nom du fichier, la page, l’identifiant du passage, le score et l’extrait en JSON. Six tests HTTP ont simulé la recherche et le modèle. Modification non publiée.",
+          "points": []
+        },
         {
           "id": "architecture",
           "title": "Comment la réponse est-elle construite ?",
@@ -845,6 +861,10 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         {
           "label": "Vérification GitHub",
           "href": "https://github.com/rriyansh/RAG-Assistant/actions/runs/47683489002/job/146189698154"
+        },
+        {
+          "label": "Proposition et vérification",
+          "href": "https://github.com/rriyansh/RAG-Assistant/pull/47"
         }
       ]
     },
@@ -857,6 +877,12 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "languageLabel": "Language",
       "tocLabel": "Is page par",
       "sections": [
+        {
+          "id": "proposed-stream-citations",
+          "title": "Proposed: streamed answers mein source details",
+          "summary": "Pending change filename, page, chunk ID, score aur excerpt ko JSON fields mein rakhta hai. Chhe HTTP tests ne mocked retrieval aur model output use kiya. Change release nahi hua hai.",
+          "points": []
+        },
         {
           "id": "architecture",
           "title": "Answer kaise banta hai?",
@@ -902,6 +928,10 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         {
           "label": "GitHub verification check",
           "href": "https://github.com/rriyansh/RAG-Assistant/actions/runs/47683489002/job/146189698154"
+        },
+        {
+          "label": "Proposed change aur verification",
+          "href": "https://github.com/rriyansh/RAG-Assistant/pull/47"
         }
       ]
     }
