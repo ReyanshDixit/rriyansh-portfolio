@@ -769,10 +769,22 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
             "Use a synthetic corpus to check the retrieved passages and references together.",
             "Check configuration and runtime model behaviour independently of CI before inviting real teams."
           ]
+        },
+        {
+          "id": "desktop-release",
+          "title": "What does the desktop release include?",
+          "summary": "Reso Agent v2.1.0 bundles the web workspace, Python runtime and local FastAPI service. The release provides eight macOS and Windows packages and a SHA256SUMS file.",
+          "points": [
+            "Configure a model provider separately. The published packages are not notarized or publisher-signed; the release lists its platform and checksum requirements."
+          ]
         }
       ],
       "sourcesLabel": "Sources and verification",
       "sources": [
+        {
+          "label": "Desktop release v2.1.0 and SHA256SUMS",
+          "href": "https://github.com/rriyansh/RAG-Assistant/releases/tag/v2.1.0"
+        },
         {
           "label": "Reviewed source code",
           "href": "https://github.com/rriyansh/RAG-Assistant/tree/5d61d0df4e4333fdf46a76e1e4be7542d33b2800"
@@ -826,10 +838,22 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
             "Utiliser un corpus synthétique et contrôler ensemble passages et références.",
             "Vérifier configuration et comportement du modèle indépendamment des tests CI avant un déploiement réel."
           ]
+        },
+        {
+          "id": "desktop-release",
+          "title": "Que contient la version pour ordinateur ?",
+          "summary": "Reso Agent v2.1.0 regroupe l’espace web, l’environnement Python et le service FastAPI local. La version fournit huit paquets macOS et Windows ainsi qu’un fichier SHA256SUMS.",
+          "points": [
+            "Il faut configurer le fournisseur de modèle séparément. Les paquets ne sont ni notariés ni signés par un éditeur ; la page de la version indique les prérequis et les sommes de contrôle."
+          ]
         }
       ],
       "sourcesLabel": "Sources et vérification",
       "sources": [
+        {
+          "label": "Version v2.1.0 pour ordinateur et SHA256SUMS",
+          "href": "https://github.com/rriyansh/RAG-Assistant/releases/tag/v2.1.0"
+        },
         {
           "label": "Code source examiné",
           "href": "https://github.com/rriyansh/RAG-Assistant/tree/5d61d0df4e4333fdf46a76e1e4be7542d33b2800"
@@ -883,10 +907,22 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
             "Synthetic corpus se passages aur references dono check karo.",
             "Real teams ko onboard karne se pehle CI ke alawa runtime model aur configuration verify karo."
           ]
+        },
+        {
+          "id": "desktop-release",
+          "title": "Desktop release mein kya milta hai?",
+          "summary": "Reso Agent v2.1.0 web workspace, Python runtime aur local FastAPI service ko bundle karta hai. Release mein macOS aur Windows ke aath packages aur SHA256SUMS file hain.",
+          "points": [
+            "Model provider alag configure karna hai. Packages notarized ya publisher-signed nahi hain; release page par platform requirements aur checksums hain."
+          ]
         }
       ],
       "sourcesLabel": "Sources aur verification",
       "sources": [
+        {
+          "label": "Desktop release v2.1.0 aur SHA256SUMS",
+          "href": "https://github.com/rriyansh/RAG-Assistant/releases/tag/v2.1.0"
+        },
         {
           "label": "Review kiya hua source code",
           "href": "https://github.com/rriyansh/RAG-Assistant/tree/5d61d0df4e4333fdf46a76e1e4be7542d33b2800"
