@@ -71,6 +71,16 @@ Open http://127.0.0.1:8787/; the same process serves `/api/health` and the built
 
 Before shipping a visual change, open and close the preview at phone and desktop widths, confirm focus returns, and check the case-study links.
 
+### Which check should I run?
+
+| Change | Local verification |
+| --- | --- |
+| Homepage copy, title, or structured data | `npm run build && npm run verify:build && npm run check:schema`. Check the rendered HTML in `dist/index.html`; the title in the browser tab and the page heading are separate. |
+| Redirect, response header, or health endpoint | `npm run verify:worker`. This uses a mock asset binding, so it does not deploy or change Cloudflare settings. |
+| Case-study links or a localized slug | `npm run build && npm run check:links`. Open the affected path directly and check that any source link goes to the revision discussed. |
+
+Run `npm run verify` before review if the change spans both the frontend and the Worker. Neither the full verification command nor the commands above publish the site.
+
 ## Repository map
 
 | Path | Responsibility |
