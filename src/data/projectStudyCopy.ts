@@ -1275,6 +1275,12 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "tocLabel": "On this page",
       "sections": [
         {
+          "id": "proposed-required-invoice-fields",
+          "title": "Proposed: reject required fields that are blank",
+          "summary": "A pending validation change rejects blank invoice number, date or vendor values. Thirteen local tests covered synthetic scan and mixed-PDF fixtures as well as mocked responses. No live model or production invoices were used; this change is not released.",
+          "points": []
+        },
+        {
           "id": "architecture",
           "title": "How does text become a record?",
           "summary": "Supplied text is sent to the configured Ollama model in JSON mode, decoded and checked against InvoiceSchema.",
@@ -1304,6 +1310,10 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       ],
       "sourcesLabel": "Sources and verification",
       "sources": [
+        {
+          "label": "Proposed change and verification",
+          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/pull/12"
+        },
         {
           "label": "Reviewed source code",
           "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/tree/e21d189b271f5aa9fd30510438d2c06485b3f2fd"
@@ -1336,6 +1346,12 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "tocLabel": "Sur cette page",
       "sections": [
         {
+          "id": "proposed-required-invoice-fields",
+          "title": "Proposition : rejeter les champs obligatoires vides",
+          "summary": "La modification en attente rejette les numéros, dates ou noms de fournisseur vides. Treize tests locaux utilisent des numérisations, des PDF mixtes et des réponses simulées. Aucune facture de production ni aucun modèle réel ; modification non publiée.",
+          "points": []
+        },
+        {
           "id": "architecture",
           "title": "Comment le texte devient-il un enregistrement ?",
           "summary": "Le texte fourni est envoyé au modèle Ollama en mode JSON. Le résultat est analysé puis contrôlé par InvoiceSchema.",
@@ -1365,6 +1381,10 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       ],
       "sourcesLabel": "Sources et vérification",
       "sources": [
+        {
+          "label": "Proposition et vérification",
+          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/pull/12"
+        },
         {
           "label": "Code source examiné",
           "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/tree/e21d189b271f5aa9fd30510438d2c06485b3f2fd"
@@ -1397,6 +1417,12 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "tocLabel": "Is page par",
       "sections": [
         {
+          "id": "proposed-required-invoice-fields",
+          "title": "Proposed: blank required fields reject karna",
+          "summary": "Pending validation blank invoice number, date ya vendor ko reject karti hai. Terah local tests mein synthetic scans, mixed PDFs aur mocked responses use hue. Live model ya production invoices nahi the; change release nahi hua hai.",
+          "points": []
+        },
+        {
           "id": "architecture",
           "title": "Text se record kaise banta hai?",
           "summary": "Supplied invoice text Ollama model ko JSON mode mein jata hai. Output parse hokar InvoiceSchema se check hota hai.",
@@ -1426,6 +1452,10 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       ],
       "sourcesLabel": "Sources aur verification",
       "sources": [
+        {
+          "label": "Proposed change aur verification",
+          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/pull/12"
+        },
         {
           "label": "Review kiya hua source code",
           "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/tree/e21d189b271f5aa9fd30510438d2c06485b3f2fd"
