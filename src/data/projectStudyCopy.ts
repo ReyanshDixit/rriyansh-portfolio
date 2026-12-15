@@ -14,6 +14,12 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "tocLabel": "On this page",
       "sections": [
         {
+          "id": "proposed-manifest-validation",
+          "title": "Proposed: distinguish invalid manifest entries from missing tests",
+          "summary": "A pending CLI check rejects a whitespace-only suite segment as invalid input (exit 2), rather than reporting a missing test (exit 1). An empty suite scope remains valid. The branch passed 152 tests; this change is not released.",
+          "points": []
+        },
+        {
           "id": "problem",
           "title": "Why a failure count missed the bug",
           "summary": "I wanted a reviewer to see what changed without reading two full build logs. Comparing totals loses the link between a test and its outcome.",
@@ -51,6 +57,10 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "sourcesLabel": "Sources and verification",
       "sources": [
         {
+          "label": "Proposed change and verification",
+          "href": "https://github.com/rriyansh/junit-triage/pull/25"
+        },
+        {
           "label": "Source and installation",
           "href": "https://github.com/rriyansh/junit-triage/tree/841ea0f00079eb4187891de437e5b18e64da8dc6"
         },
@@ -77,6 +87,12 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "languageLabel": "Langue",
       "tocLabel": "Sur cette page",
       "sections": [
+        {
+          "id": "proposed-manifest-validation",
+          "title": "Proposition : distinguer une entrée invalide d’un test manquant",
+          "summary": "Une vérification en attente rejette un segment de suite composé d’espaces (code 2) au lieu de signaler un test manquant (code 1). Une portée vide reste valide. La branche a réussi 152 tests ; modification non publiée.",
+          "points": []
+        },
         {
           "id": "problem",
           "title": "Ce que le total ne dit pas",
@@ -115,6 +131,10 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "sourcesLabel": "Sources et vérification",
       "sources": [
         {
+          "label": "Proposition et vérification",
+          "href": "https://github.com/rriyansh/junit-triage/pull/25"
+        },
+        {
           "label": "Code et installation",
           "href": "https://github.com/rriyansh/junit-triage/tree/841ea0f00079eb4187891de437e5b18e64da8dc6"
         },
@@ -141,6 +161,12 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "languageLabel": "Language",
       "tocLabel": "Is page par",
       "sections": [
+        {
+          "id": "proposed-manifest-validation",
+          "title": "Proposed: invalid manifest entry aur missing test alag",
+          "summary": "Pending CLI check spaces-only suite segment ko invalid input (exit 2) maanta hai, missing test (exit 1) nahi. Empty suite scope valid rahega. Branch mein 152 tests pass hue; change release nahi hua hai.",
+          "points": []
+        },
         {
           "id": "problem",
           "title": "Failure count se kya chhoot gaya",
@@ -178,6 +204,10 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       ],
       "sourcesLabel": "Sources aur verification",
       "sources": [
+        {
+          "label": "Proposed change aur verification",
+          "href": "https://github.com/rriyansh/junit-triage/pull/25"
+        },
         {
           "label": "Source aur installation",
           "href": "https://github.com/rriyansh/junit-triage/tree/841ea0f00079eb4187891de437e5b18e64da8dc6"
