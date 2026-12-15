@@ -191,31 +191,31 @@ export const projectNotes: ProjectNote[] = [
     "slug": "local-rag-pipeline-visualizer",
     "name": "Local RAG Pipeline Visualizer",
     "repository": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer",
-    "summary": "A visual walkthrough of document ingestion, chunking, embeddings, retrieval, and grounded answers. The TypeScript starter represents these stages as data so the pipeline is easier to explain or render.",
-    "problem": "A final answer hides whether a document was cleaned, split, embedded, or retrieved correctly. A named pipeline makes the intended stages visible.",
-    "process": "The dependency-free TypeScript module returns five stage objects with labels, states and detail text. The portfolio animation renders a conceptual document-to-answer workflow. The repository also contains a proposed Streamlit/Ollama/Chroma path, but key Python files are stored with shell heredoc wrappers rather than plain Python.",
-    "result": "The TypeScript module and animation are useful for explaining RAG architecture. The Python app should not be described as runnable from this checkout until those files are corrected and the end-to-end path is tested.",
+    "summary": "A local Streamlit workbench that shows how a FAQ becomes an answer: text cleaning, embeddings, retrieval and the final prompt. A separate TypeScript module describes those stages without running the pipeline.",
+    "problem": "A final answer alone does not show which passages were found or whether they were relevant. The trace makes those decisions visible.",
+    "process": "The Streamlit app indexes a local FAQ with Ollama embeddings and Chroma, shows which passages pass the relevance cutoff, and passes qualifying passages to a local chat model. The TypeScript module and portfolio animation are separate illustrations.",
+    "result": "Use the local app to inspect a retrieval trace and compare how the relevance cutoff changes the passages supplied to the model. The portfolio animation is not a recording.",
     "flow": [
       {
-        "label": "Represent incoming documents",
-        "detail": "Mark ingestion and chunking ready when the model receives a nonzero document count."
+        "label": "Prepare the FAQ",
+        "detail": "Separate FAQ entries and tokenize the text for inspection."
       },
       {
-        "label": "Model the indexing stages",
-        "detail": "Show where chunk creation and embedding would occur."
+        "label": "Index embeddings locally",
+        "detail": "Use Ollama to embed the FAQ and store vectors in Chroma."
       },
       {
-        "label": "Model retrieval",
-        "detail": "Show where a local index would select relevant passages."
+        "label": "Inspect retrieval",
+        "detail": "Compare retrieved passages and see which meet the relevance cutoff."
       },
       {
-        "label": "Illustrate grounded output",
-        "detail": "Show where the retrieved passages support a cited answer."
+        "label": "Inspect the answer path",
+        "detail": "Only qualifying passages enter the generation prompt. With none, the app returns a no-context response."
       }
     ],
-    "verification": "The README and TypeScript stage builder were reviewed. As committed, ingest.py and rag.py fail Python syntax checks; app.py also begins with a shell heredoc wrapper. The portfolio motion is an illustration, not a recorded run.",
+    "verification": "The current Python checkout passes syntax checks and the local suite, including Streamlit smoke tests with mocked model services. Live Ollama inference was not verified. Shell wrappers prevented the earlier 932dab1 snapshot from running as plain Python.",
     "source": {
-      "commit": "932dab12c1ed127286262217bdfb6327f0b72ab7",
+      "commit": "2125944700d82cf04a95aa6d564cb561405e3257",
       "files": [
         "README.md",
         "src/pipeline.ts",
