@@ -780,6 +780,12 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "tocLabel": "On this page",
       "sections": [
         {
+          "id": "stream-citations",
+          "title": "Keep source details in streamed answers",
+          "summary": "The citation fix merged to main sends the filename, page, chunk ID, score and excerpt as structured JSON rather than one string. Six HTTP tests used mocked retrieval and model output.",
+          "points": []
+        },
+        {
           "id": "architecture",
           "title": "How is an answer assembled?",
           "summary": "The Next.js interface sends a question to the Python API. Indexed passages are selected and returned with source references alongside the answer.",
@@ -836,6 +842,10 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         {
           "label": "GitHub verification",
           "href": "https://github.com/rriyansh/RAG-Assistant/actions/runs/47683489002/job/146189698154"
+        },
+        {
+          "label": "Merged change and verification",
+          "href": "https://github.com/rriyansh/RAG-Assistant/pull/47"
         }
       ]
     },
@@ -848,6 +858,12 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "languageLabel": "Langue",
       "tocLabel": "Sur cette page",
       "sections": [
+        {
+          "id": "stream-citations",
+          "title": "Conserver les détails des sources dans le flux",
+          "summary": "Le correctif intégré à main envoie le nom du fichier, la page, l’identifiant du passage, le score et l’extrait dans des champs JSON distincts. Six tests HTTP ont utilisé une recherche et des réponses de modèle simulées.",
+          "points": []
+        },
         {
           "id": "architecture",
           "title": "Comment la réponse est-elle construite ?",
@@ -905,6 +921,10 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         {
           "label": "Vérification GitHub",
           "href": "https://github.com/rriyansh/RAG-Assistant/actions/runs/47683489002/job/146189698154"
+        },
+        {
+          "label": "Modification intégrée et vérification",
+          "href": "https://github.com/rriyansh/RAG-Assistant/pull/47"
         }
       ]
     },
@@ -917,6 +937,12 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "languageLabel": "Language",
       "tocLabel": "Is page par",
       "sections": [
+        {
+          "id": "stream-citations",
+          "title": "Streamed answers mein source details",
+          "summary": "Main mein merged citation fix filename, page, chunk ID, score aur excerpt ko ek string ki jagah structured JSON fields mein bhejta hai. Chhe HTTP tests mein mocked retrieval aur model output use hua.",
+          "points": []
+        },
         {
           "id": "architecture",
           "title": "Answer kaise banta hai?",
@@ -974,6 +1000,10 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
         {
           "label": "GitHub verification check",
           "href": "https://github.com/rriyansh/RAG-Assistant/actions/runs/47683489002/job/146189698154"
+        },
+        {
+          "label": "Merged change aur verification",
+          "href": "https://github.com/rriyansh/RAG-Assistant/pull/47"
         }
       ]
     }
