@@ -1652,6 +1652,12 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "tocLabel": "On this page",
       "sections": [
         {
+          "id": "catalog-expectations",
+          "title": "Separate catalog drift from invalid policy",
+          "summary": "Merged to main: the CLI rejects duplicate --expect-tool values as invalid input (exit 2) and reports actual catalog drift separately (exit 1). The source PR passed 73 tests and an installed-wheel demo against a local fixture.",
+          "points": []
+        },
+        {
           "id": "problem",
           "title": "Why an HTTP endpoint is not yet a model tool",
           "summary": "An OpenAPI operation describes the details of an HTTP request. A tool also needs a meaningful name, a brief decision-oriented description, well-defined arguments and predictable results.",
@@ -1716,6 +1722,10 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "sourcesLabel": "Sources and verification",
       "sources": [
         {
+          "label": "Merged CLI change and verification",
+          "href": "https://github.com/rriyansh/mcp-api-bridge/pull/16"
+        },
+        {
           "label": "MCP API Bridge: tested source revision",
           "href": "https://github.com/rriyansh/mcp-api-bridge/tree/a6eb7e18599aeeae279170cd87117c8c707aff2f"
         },
@@ -1734,6 +1744,12 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "languageLabel": "Langue",
       "tocLabel": "Sur cette page",
       "sections": [
+        {
+          "id": "catalog-expectations",
+          "title": "Distinguer un écart de catalogue d’une règle invalide",
+          "summary": "Intégré à la branche main : la CLI rejette les valeurs --expect-tool répétées comme des entrées invalides (code 2) et signale séparément les écarts réels de catalogue (code 1). La PR source a passé 73 tests et une démonstration du paquet installé sur des données de test locales.",
+          "points": []
+        },
         {
           "id": "problem",
           "title": "Pourquoi un point d’accès n’est-il pas encore un outil ?",
@@ -1799,6 +1815,10 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "sourcesLabel": "Sources et vérification",
       "sources": [
         {
+          "label": "Modification CLI intégrée et vérification",
+          "href": "https://github.com/rriyansh/mcp-api-bridge/pull/16"
+        },
+        {
           "label": "Révision testée de MCP API Bridge",
           "href": "https://github.com/rriyansh/mcp-api-bridge/tree/a6eb7e18599aeeae279170cd87117c8c707aff2f"
         },
@@ -1817,6 +1837,12 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "languageLabel": "Language",
       "tocLabel": "Is page par",
       "sections": [
+        {
+          "id": "catalog-expectations",
+          "title": "Invalid policy aur catalog drift alag",
+          "summary": "Change main branch mein merge hai: CLI duplicate --expect-tool ko invalid input (exit 2) maanta hai aur actual catalog drift alag report karta hai (exit 1). Source PR mein 73 tests pass hue aur installed wheel ka demo local fixture par verify hua.",
+          "points": []
+        },
         {
           "id": "problem",
           "title": "HTTP endpoint abhi model tool kyon nahi hai?",
@@ -1881,6 +1907,10 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       ],
       "sourcesLabel": "Sources aur verification",
       "sources": [
+        {
+          "label": "Merged CLI change aur verification",
+          "href": "https://github.com/rriyansh/mcp-api-bridge/pull/16"
+        },
         {
           "label": "MCP API Bridge ka tested source revision",
           "href": "https://github.com/rriyansh/mcp-api-bridge/tree/a6eb7e18599aeeae279170cd87117c8c707aff2f"
