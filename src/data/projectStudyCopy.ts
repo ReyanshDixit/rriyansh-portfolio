@@ -1211,10 +1211,22 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
             "The failure is specific to the test fixture at this revision; the run does not prove passage quality or live provider behaviour.",
             "Recheck CI, OCR and retrieval quality on fixed fixtures before deploying."
           ]
+        },
+        {
+          "id": "stream-completion",
+          "title": "Distinguishing interrupted and completed streams",
+          "summary": "On the Hybrid RAG main branch, the workbench waits for DONE on uploads or FINAL_ANSWER on answers before marking the stream complete.",
+          "points": [
+            "Three offline Node tests in the linked PR cover split frames, truncated streams and server errors. They do not establish hosted reliability."
+          ]
         }
       ],
       "sourcesLabel": "Sources and verification",
       "sources": [
+        {
+          "label": "Stream completion check merged to main and tests",
+          "href": "https://github.com/rriyansh/hybrid-rag-with-reranking/pull/19"
+        },
         {
           "label": "Reviewed source code",
           "href": "https://github.com/rriyansh/hybrid-rag-with-reranking/tree/fe6cfb31c88ee809cd041583969070e6ab9529f4"
@@ -1272,10 +1284,22 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
             "Cet échec concerne la fixture ; il ne démontre ni la qualité du classement ni le bon fonctionnement d’un fournisseur.",
             "Relancer la CI et tester OCR et recherche sur des exemples contrôlés avant déploiement."
           ]
+        },
+        {
+          "id": "stream-completion",
+          "title": "Distinguer les flux terminés et interrompus",
+          "summary": "Sur la branche main de Hybrid RAG, l’interface attend DONE pour un téléversement ou FINAL_ANSWER pour une réponse avant de signaler la fin du flux.",
+          "points": [
+            "Trois tests Node hors ligne de la PR couvrent les trames fractionnées, les flux tronqués et les erreurs du serveur. Ils ne démontrent pas la fiabilité en production."
+          ]
         }
       ],
       "sourcesLabel": "Sources et vérification",
       "sources": [
+        {
+          "label": "Contrôle de fin de flux fusionné dans main et tests",
+          "href": "https://github.com/rriyansh/hybrid-rag-with-reranking/pull/19"
+        },
         {
           "label": "Code source examiné",
           "href": "https://github.com/rriyansh/hybrid-rag-with-reranking/tree/fe6cfb31c88ee809cd041583969070e6ab9529f4"
@@ -1333,10 +1357,22 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
             "Yeh us revision ke test fixture ka issue hai; run retrieval quality ya live model behaviour prove nahi karta.",
             "Deploy se pehle CI, OCR aur retrieval ko known test inputs par dobara check karo."
           ]
+        },
+        {
+          "id": "stream-completion",
+          "title": "Interrupted aur complete streams alag",
+          "summary": "Hybrid RAG ki main branch mein interface uploads ke liye DONE aur answers ke liye FINAL_ANSWER ka wait karta hai, tabhi stream complete maani jaati hai.",
+          "points": [
+            "Linked PR ke teen offline Node tests split frames, truncated streams aur server errors cover karte hain. Hosted reliability verify nahi hui."
+          ]
         }
       ],
       "sourcesLabel": "Sources aur verification",
       "sources": [
+        {
+          "label": "Main mein merged stream completion check aur tests",
+          "href": "https://github.com/rriyansh/hybrid-rag-with-reranking/pull/19"
+        },
         {
           "label": "Review kiya hua source code",
           "href": "https://github.com/rriyansh/hybrid-rag-with-reranking/tree/fe6cfb31c88ee809cd041583969070e6ab9529f4"
