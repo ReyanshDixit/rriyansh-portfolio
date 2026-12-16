@@ -15,6 +15,7 @@ These are local Chromium captures at 1,440 px and 393 px. Open the [live portfol
 ## Contents
 
 - [How the portfolio works](#how-the-portfolio-works)
+- [Technology stack](#technology-stack)
 - [Quickstart & Run Commands](#quickstart--run-commands)
 - [Repository map](#repository-map)
 - [Project walkthroughs](#project-walkthroughs)
@@ -52,7 +53,16 @@ flowchart TD
 
 The project notes drive both project listings. Seven editorial case studies have English, French, and Hinglish editions with direct URLs and a no-reload language switcher. A GitHub mark links to reviewed source where available. The MCP API Bridge browser preview is illustrative; its separate repository now ships a working local CLI and stdio server. The site builds prerendered HTML for each published route so core content and case-study links are available without relying on the preview scripts. React adds the interactive preview dialog; the iframe is mounted only when requested and removed again on close.
 
-**Stack:** React, TypeScript, Vite, HTML/CSS and Cloudflare Workers. The projects featured below may use different stacks; those dependencies are not required to run the portfolio.
+The projects featured below run separately; their dependencies are not needed for the portfolio.
+
+## Technology stack
+
+| Layer | Technology and role |
+| --- | --- |
+| Browser | React, TypeScript, HTML and CSS render the portfolio and mount interactive previews on demand. |
+| Build | [Vite](vite.config.ts) and React’s static renderer produce direct route HTML for the portfolio and its case studies. |
+| Serving | [Cloudflare Workers](worker/index.js) handles requests and health checks; [Wrangler](wrangler.jsonc) binds the built assets from `dist/`. |
+| Verification | [npm scripts](package.json) cover type checking, routes, links, structured data and Worker behavior without deploying. |
 
 ## Quickstart & Run Commands
 
