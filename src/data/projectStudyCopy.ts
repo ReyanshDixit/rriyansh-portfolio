@@ -554,10 +554,22 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
             "Sensitive prompt detections prevent some cache writes; the miss path still sends the prompt to the configured provider, and the detector is not complete. Enforce a policy before provider calls and separate data by tenant.",
             "Before shared deployment add retention controls, cache versioning across model/prompt changes, redacted observability, distributed rate limits where needed, and quality-based rollback gates. Dashboard figures are illustrative, not a verified savings claim."
           ]
+        },
+        {
+          "id": "snapshot-fallback",
+          "title": "Continuing in memory when a snapshot cannot be saved",
+          "summary": "The router’s main branch handles directory and temporary-file errors during snapshot writes. If the snapshot cannot be replaced, the prior snapshot is preserved and the router can keep using its in-memory cache and statistics.",
+          "points": [
+            "The linked PR passed 68 offline tests, and its local FastAPI health check returned ok. No provider calls or charges were tested."
+          ]
         }
       ],
       "sourcesLabel": "Sources and verification",
       "sources": [
+        {
+          "label": "Snapshot fallback merged to main and tests",
+          "href": "https://github.com/rriyansh/llm-cost-router/pull/22"
+        },
         {
           "label": "Reviewed source code",
           "href": "https://github.com/rriyansh/llm-cost-router/tree/64dfdf27f5b1ea6401365d511b7f4f51c40571d0"
@@ -659,10 +671,22 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
             "Le détecteur écarte certains prompts de l’écriture dans le cache, mais la voie sans succès du cache peut toujours transmettre le texte au fournisseur. Appliquer des contrôles en amont et isoler les locataires.",
             "Prévoir rétention, versionnement du cache, télémétrie expurgée, limitation distribuée si nécessaire et retour arrière fondé sur la qualité. Aucun gain réel n’est attesté."
           ]
+        },
+        {
+          "id": "snapshot-fallback",
+          "title": "Continuer en mémoire si la sauvegarde échoue",
+          "summary": "Sur la branche main, le routeur gère les erreurs de répertoire et de fichier temporaire lors de l’écriture. Si le remplacement échoue, l’instantané précédent reste intact et le routeur peut continuer à utiliser son cache et ses statistiques en mémoire.",
+          "points": [
+            "La PR a réussi 68 tests hors ligne et le contrôle FastAPI local a renvoyé ok. Aucun appel ni coût fournisseur n’a été testé."
+          ]
         }
       ],
       "sourcesLabel": "Sources et vérification",
       "sources": [
+        {
+          "label": "Repli en mémoire fusionné dans main et tests",
+          "href": "https://github.com/rriyansh/llm-cost-router/pull/22"
+        },
         {
           "label": "Code source examiné",
           "href": "https://github.com/rriyansh/llm-cost-router/tree/64dfdf27f5b1ea6401365d511b7f4f51c40571d0"
@@ -764,10 +788,22 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
             "Sensitive prompt detector kuch cache writes rokta hai; miss par prompt provider ko ja sakta hai aur detection incomplete hai. Provider call se pehle policy aur tenant separation lagao.",
             "Retention, prompt/model-based cache versioning, redacted logs, zaroorat par distributed rate limits aur quality-based rollback add karo. Dashboard samples actual savings nahi hain."
           ]
+        },
+        {
+          "id": "snapshot-fallback",
+          "title": "Snapshot fail ho to in-memory operation",
+          "summary": "Main branch mein router snapshot likhte waqt directory aur temp-file errors handle karta hai. Replace fail ho to purana snapshot bachta hai aur router cache aur stats memory mein use kar sakta hai.",
+          "points": [
+            "Linked PR mein 68 offline tests pass hue aur local FastAPI health check ne ok diya. Provider calls ya charges test nahi hue."
+          ]
         }
       ],
       "sourcesLabel": "Sources aur verification",
       "sources": [
+        {
+          "label": "Main mein merged snapshot fallback aur tests",
+          "href": "https://github.com/rriyansh/llm-cost-router/pull/22"
+        },
         {
           "label": "Review kiya hua source code",
           "href": "https://github.com/rriyansh/llm-cost-router/tree/64dfdf27f5b1ea6401365d511b7f4f51c40571d0"
