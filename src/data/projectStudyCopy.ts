@@ -1407,6 +1407,12 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "tocLabel": "On this page",
       "sections": [
         {
+          "id": "required-invoice-fields",
+          "title": "Reject blank required invoice fields",
+          "summary": "The validation merged to main rejects a blank invoice number, date or vendor. Thirteen local tests covered synthetic scans, mixed PDFs and mocked responses. No live model or production invoices were used.",
+          "points": []
+        },
+        {
           "id": "architecture",
           "title": "How does text become a record?",
           "summary": "Supplied text is sent to the configured Ollama model in JSON mode, decoded and checked against InvoiceSchema.",
@@ -1436,6 +1442,10 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       ],
       "sourcesLabel": "Sources and verification",
       "sources": [
+        {
+          "label": "Merged change and verification",
+          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/pull/12"
+        },
         {
           "label": "Reviewed source code",
           "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/tree/e21d189b271f5aa9fd30510438d2c06485b3f2fd"
@@ -1468,6 +1478,12 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "tocLabel": "Sur cette page",
       "sections": [
         {
+          "id": "required-invoice-fields",
+          "title": "Rejeter les champs obligatoires vides",
+          "summary": "La validation intégrée à main rejette un numéro de facture, une date ou un fournisseur vide. Treize tests locaux ont couvert des numérisations synthétiques, des PDF mixtes et des réponses simulées, sans modèle réel ni facture de production.",
+          "points": []
+        },
+        {
           "id": "architecture",
           "title": "Comment le texte devient-il un enregistrement ?",
           "summary": "Le texte fourni est envoyé au modèle Ollama en mode JSON. Le résultat est analysé puis contrôlé par InvoiceSchema.",
@@ -1497,6 +1513,10 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       ],
       "sourcesLabel": "Sources et vérification",
       "sources": [
+        {
+          "label": "Modification intégrée et vérification",
+          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/pull/12"
+        },
         {
           "label": "Code source examiné",
           "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/tree/e21d189b271f5aa9fd30510438d2c06485b3f2fd"
@@ -1529,6 +1549,12 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       "tocLabel": "Is page par",
       "sections": [
         {
+          "id": "required-invoice-fields",
+          "title": "Blank required invoice fields reject karna",
+          "summary": "Main mein merged validation blank invoice number, date ya vendor ko reject karti hai. Terah local tests mein synthetic scans, mixed PDFs aur mocked responses use hue. Live model ya production invoices use nahi hue.",
+          "points": []
+        },
+        {
           "id": "architecture",
           "title": "Text se record kaise banta hai?",
           "summary": "Supplied invoice text Ollama model ko JSON mode mein jata hai. Output parse hokar InvoiceSchema se check hota hai.",
@@ -1558,6 +1584,10 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
       ],
       "sourcesLabel": "Sources aur verification",
       "sources": [
+        {
+          "label": "Merged change aur verification",
+          "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/pull/12"
+        },
         {
           "label": "Review kiya hua source code",
           "href": "https://github.com/rriyansh/slm-invoice-json-extractor-lora/tree/e21d189b271f5aa9fd30510438d2c06485b3f2fd"
