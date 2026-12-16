@@ -1074,10 +1074,20 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
             "The archived revision 932dab1 contained shell wrappers in app.py, ingest.py and rag.py; that finding describes the archive, not the current checkout.",
             "The TypeScript stage model stays separate from the Python runtime, and the portfolio animation is conceptual."
           ]
+        },
+        {
+          "id": "startup-check",
+          "title": "Check the corpus the visualizer indexes",
+          "summary": "The startup diagnostic merged to main validates the configured DATA_FILE with the same parser used at ingestion, rather than checking the bundled FAQ. The change passed 33 local tests with mocked services; no live Ollama was used.",
+          "points": []
         }
       ],
       "sourcesLabel": "Sources and verification",
       "sources": [
+        {
+          "label": "Merged change and verification",
+          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/pull/13"
+        },
         {
           "label": "Reviewed source code",
           "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/tree/932dab12c1ed127286262217bdfb6327f0b72ab7"
@@ -1139,10 +1149,20 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
             "La révision archivée 932dab1 contenait des blocs shell dans app.py, ingest.py et rag.py. Cette limite concerne l’archive, pas la révision actuelle.",
             "Le modèle d’étapes TypeScript est indépendant de l’application Python, et l’animation du portfolio reste une illustration."
           ]
+        },
+        {
+          "id": "startup-check",
+          "title": "Vérifier le corpus réellement indexé",
+          "summary": "Le diagnostic de démarrage intégré à main valide DATA_FILE avec le même parseur que l’ingestion, au lieu de vérifier la FAQ fournie. Les 33 tests locaux ont utilisé des services simulés, sans instance Ollama réelle.",
+          "points": []
         }
       ],
       "sourcesLabel": "Sources et vérification",
       "sources": [
+        {
+          "label": "Modification intégrée et vérification",
+          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/pull/13"
+        },
         {
           "label": "Code source examiné",
           "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/tree/932dab12c1ed127286262217bdfb6327f0b72ab7"
@@ -1204,10 +1224,20 @@ export const projectStudyCopy: Record<string, Record<ProjectStudyLocale, Project
             "Archived 932dab1 revision ke app.py, ingest.py aur rag.py mein shell wrappers the. Yeh limitation archive ki thi, current checkout ki nahi.",
             "TypeScript stage model Python runtime se alag hai, aur portfolio animation sirf flow samjhati hai."
           ]
+        },
+        {
+          "id": "startup-check",
+          "title": "Visualizer ka actual corpus check karna",
+          "summary": "Main mein merged startup diagnostic configured DATA_FILE ko ingestion waale parser se check karta hai, bundled FAQ ko nahi. Mocked services ke saath 33 local tests pass hue; live Ollama use nahi hua.",
+          "points": []
         }
       ],
       "sourcesLabel": "Sources aur verification",
       "sources": [
+        {
+          "label": "Merged change aur verification",
+          "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/pull/13"
+        },
         {
           "label": "Review kiya hua source code",
           "href": "https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/tree/932dab12c1ed127286262217bdfb6327f0b72ab7"
