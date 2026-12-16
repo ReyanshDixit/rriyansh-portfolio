@@ -53,7 +53,7 @@ export const projectNotes: ProjectNote[] = [
     "slug": "motionweb",
     "name": "MotionWeb",
     "repository": "https://github.com/rriyansh/MotionWeb",
-    "summary": "Edit an HTML/CSS animation on a timeline, preview the motion and export a video. MotionWeb keeps the scene editable so a change to the copy or timing never requires rebuilding the clip.",
+    "summary": "Edit an HTML/CSS animation on a timeline, preview the motion and export a video. MotionWeb keeps the scene editable so a change to the copy or timing never requires rebuilding the clip. On the main branch, the scene picker leaves out damaged scenes and keeps their files for manual recovery.",
     "problem": "Short animations are harder to revise when the output is only a video. The motion, timing and layout should stay editable.",
     "process": "MotionWeb keeps scene source and playback together in the browser. It can analyze a reference clip locally, then render approved frames with Chromium and encode supported video formats with FFmpeg.",
     "result": "A published example includes landscape and portrait exports and the editable scene, so viewers can compare the finished render with its source.",
