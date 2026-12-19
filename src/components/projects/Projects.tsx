@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { hasProjectPreview } from "./preview-index";
 import { ProjectSourceLink } from "./ProjectSourceLink";
+import { ProjectPreviewIcon, ProjectCaseStudyIcon } from "./ProjectActionIcons";
 import { projectNotes, workingProjectsTitle, type ProjectNote } from "@/data/projectNotes";
 
 type PreviewState =
@@ -45,7 +46,7 @@ function ProjectPreviewDialog({
           <button type="button" aria-label="Close preview" onClick={() => dialog.current?.close()}>×</button>
         </div>
         <ProjectPreviewBody preview={preview} slug={project.slug} />
-        <div className="text-project-actions preview-actions"><a className="project-study-link" href={`/projects/${project.slug}`}>View Case Study</a><ProjectSourceLink project={project} /></div>
+        <div className="text-project-actions preview-actions"><a className="project-study-link" href={`/projects/${project.slug}`}><ProjectCaseStudyIcon />View Case Study</a><ProjectSourceLink project={project} /></div>
       </div>
     </dialog>
   );
@@ -67,11 +68,11 @@ export function Projects({ title = "Projects" }: { title?: string }) {
                 <button type="button" className="text-project-button" aria-haspopup="dialog"
                   aria-label={`View Preview: ${project.name}`}
                   onClick={(event) => { trigger.current = event.currentTarget; setActive(project); }}>
-                  View Preview
+                  <ProjectPreviewIcon />View Preview
                 </button>
               )}
               <a className="project-study-link" href={`/projects/${project.slug}`}
-                aria-label={`View Case Study: ${project.name}`}>View Case Study</a>
+                aria-label={`View Case Study: ${project.name}`}><ProjectCaseStudyIcon />View Case Study</a>
               <ProjectSourceLink project={project} />
             </div>
           </li>
