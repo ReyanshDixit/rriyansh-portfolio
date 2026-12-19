@@ -39,7 +39,7 @@
   border-bottom: 1px solid #ffffff19;
   overflow-wrap: anywhere;
 }
-.demo-line:not(.demo-labels) span:first-child { font: 400 .92em/1.4 ui-monospace, monospace; }
+.demo-line:not(.demo-labels) span:first-child { font: 400 .92em/1.4 var(--font-body); }
 .demo-line[data-match=pending] { color: #c1c2c8; }
 .demo-line[data-match=ready]:nth-child(3) span:last-child { color: #ffbba8; }
 .demo-note { margin-top: 2cqi; }
@@ -70,7 +70,7 @@
   border-radius: 27%;
   background: linear-gradient(142deg,#33465b,#162436 66%);
   box-shadow: inset 0 1px 1px #ffffff30, 0 1cqi 2.5cqi #0005;
-  font: 500 4.6cqi/1 ui-monospace,monospace;
+  font: 500 4.6cqi/1 var(--font-body);
 }
 .demo-object:last-child span { color: #17283c; background: linear-gradient(145deg,#fff,#a4bedb); font-size: 6cqi; }
 .demo-render { position: absolute; inset: auto 0 0; height: 3px; background: #d1e4fa; transform-origin: left; }

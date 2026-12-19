@@ -107,7 +107,7 @@ body:has(.model-study)::before { display:none; }
   background:#1d1d20;
   border:1px solid #38383a;
   color:#f4f4f5;
-  font:400 .9rem/1.55 ui-monospace,monospace;
+  font:400 .9rem/1.55 var(--font-body);
   white-space:pre-wrap;
   overflow-wrap:anywhere;
 }

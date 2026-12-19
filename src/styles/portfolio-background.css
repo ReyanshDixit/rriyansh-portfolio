@@ -1,15 +1,4 @@
-@font-face {
-  font-family: "DM Sans";
-  src: url("/fonts/dm-sans.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 100 1000;
-  font-display: swap;
-}
-
 :root {
-  --font-body: "DM Sans", "Google Sans", sans-serif;
-  --font-display: "Google Sans", "DM Sans", sans-serif;
-  --font-ui: var(--font-body);
   --ink-bright: #f5f8ff;
   --ink-deep: #05080f;
   /* RGB channels for Tailwind opacity modifiers. */

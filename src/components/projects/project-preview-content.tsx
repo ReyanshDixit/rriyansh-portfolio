@@ -14,7 +14,7 @@ function withPreviewFonts(document: string) {
 }
 
 const previewDocuments = {
-  costRouter: costRouterPreview,
+  costRouter: withPreviewFonts(costRouterPreview),
   reso: withPreviewFonts(resoPreview),
   hybrid: withPreviewFonts(hybridPreview),
   local: withPreviewFonts(localPreview),
