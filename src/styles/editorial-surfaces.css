@@ -33,37 +33,6 @@ body:has(#root :is(.intro-editorial, .text-projects, .project-editorial))::befor
   color: var(--editorial-copy);
 }
 
-#root #home .intro-copy-control {
-  border: 1px solid var(--editorial-control-edge);
-  border-radius: .65rem;
-  background: var(--editorial-panel);
-}
-
-#root #home .intro-copy-more { border-inline-start-color: var(--editorial-control-edge); }
-#root #home.intro-editorial .intro-profile-primary { border-start-start-radius: .6rem; border-end-start-radius: .6rem; }
-#root #home .intro-doc-menu summary.intro-copy-more { border-start-end-radius: .6rem; border-end-end-radius: .6rem; }
-
-#root #home .intro-doc-popover {
-  border-color: var(--editorial-edge);
-  background: var(--editorial-panel);
-}
-
-#root #home :is(.intro-copy-more, .intro-editorial-action):hover,
-#root #home .intro-doc-popover :is(a, button):hover {
-  background: var(--editorial-panel-hover);
-}
-
-#root #home .intro-page-links a {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 44px;
-  color: var(--editorial-ink);
-  text-decoration-color: var(--editorial-control-edge);
-  text-underline-offset: .24em;
-}
-
-#root #home .intro-page-links a:hover { text-decoration-color: currentColor; }
-
 #root .text-projects-list {
   gap: .85rem;
 }
@@ -89,13 +58,18 @@ body:has(#root :is(.intro-editorial, .text-projects, .project-editorial))::befor
 }
 
 #root :is(.text-projects, .working-preview) :is(.text-project-button, .project-study-link) {
-  border-color: var(--editorial-control-edge);
-  background: var(--editorial-panel);
+  border: 0;
+  background: transparent;
   color: var(--editorial-ink);
+  padding-inline: .24rem;
+  text-decoration: underline;
+  text-decoration-color: var(--editorial-control-edge);
+  text-underline-offset: .22em;
 }
 
 #root :is(.text-projects, .working-preview) :is(.text-project-button, .project-study-link):hover {
-  background: var(--editorial-panel-hover);
+  background: transparent;
+  text-decoration-color: currentColor;
 }
 
 #root :is(.text-projects, .working-preview) .project-github-icon { color: var(--editorial-copy); }
