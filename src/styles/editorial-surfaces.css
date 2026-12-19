@@ -58,18 +58,36 @@ body:has(#root :is(.intro-editorial, .text-projects, .project-editorial))::befor
 }
 
 #root :is(.text-projects, .working-preview) :is(.text-project-button, .project-study-link) {
-  border: 0;
-  background: transparent;
+  border: 1px solid var(--editorial-control-edge);
+  border-radius: .6rem;
+  background: #29292e;
   color: var(--editorial-ink);
-  padding-inline: .24rem;
-  text-decoration: underline;
-  text-decoration-color: var(--editorial-control-edge);
-  text-underline-offset: .22em;
+  padding-inline: .65rem;
+  text-decoration: none;
+}
+#root :is(.text-projects, .working-preview) :is(.text-project-button, .project-study-link):hover {
+  background: #34343a;
 }
 
-#root :is(.text-projects, .working-preview) :is(.text-project-button, .project-study-link):hover {
-  background: transparent;
-  text-decoration-color: currentColor;
+@supports (backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px)) {
+    #root #home.intro-editorial .intro-rotating-contact,
+    #root :is(.text-projects, .working-preview) :is(.text-project-button, .project-study-link) {
+      background: linear-gradient(135deg, rgb(255 255 255 / .12), rgb(255 255 255 / .055));
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+    #root #home.intro-editorial .intro-rotating-contact:hover,
+    #root :is(.text-projects, .working-preview) :is(.text-project-button, .project-study-link):hover {
+      background: rgb(255 255 255 / .15);
+    }
+}
+@media (prefers-reduced-transparency: reduce) {
+  #root #home.intro-editorial .intro-rotating-contact,
+  #root :is(.text-projects, .working-preview) :is(.text-project-button, .project-study-link) {
+    background: #29292e;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 #root :is(.text-projects, .working-preview) .project-github-icon { color: var(--editorial-copy); }

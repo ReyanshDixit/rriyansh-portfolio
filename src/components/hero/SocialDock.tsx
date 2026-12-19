@@ -1,6 +1,6 @@
 import React from "react";
 import { BrandLogo } from "../ui/BrandLogo";
-import { PERSONAL } from "../../lib/constants";
+import { contactActions } from "./IntroContactLinks";
 
 type Network = "github" | "linkedin" | "whatsapp" | "gmail";
 
@@ -16,10 +16,10 @@ export function SocialDock() {
   return (
     <header className="social-dock">
       <nav className="social-dock-inner" aria-label="Social links">
-        <SocialLink brand="github" label="GitHub" href={PERSONAL.github} />
-        <SocialLink brand="linkedin" label="LinkedIn" href={PERSONAL.linkedin} />
-        <SocialLink brand="whatsapp" label="WhatsApp" href={PERSONAL.whatsapp} />
-        <SocialLink brand="gmail" label="Email" href={`mailto:${PERSONAL.email}`} />
+        <SocialLink brand="github" label="GitHub" href={contactActions.github.href} />
+        <SocialLink brand="linkedin" label="LinkedIn" href={contactActions.linkedin.href} />
+        <SocialLink brand="whatsapp" label="WhatsApp" href={contactActions.whatsapp.href} />
+        <SocialLink brand="gmail" label="Email" href={contactActions.gmail.href} />
       </nav>
     </header>
   );

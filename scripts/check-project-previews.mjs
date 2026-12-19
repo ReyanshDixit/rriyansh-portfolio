@@ -15,6 +15,18 @@ try {
     await page.getByRole("heading", { name: "Working on this project", exact: true }).waitFor();
     await page.getByRole("button", { name: "View Preview: JUnit Triage" }).waitFor();
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    const contact = page.locator("#home .intro-rotating-contact");
+    assert.equal(await contact.count(), 1);
+    const destination = new URL(await contact.getAttribute("href"));
+    assert.ok(["github.com", "www.linkedin.com", "wa.me", "mail.google.com"].includes(destination.hostname));
+    const footer = page.locator("footer.paper-footer");
+    assert.equal(await footer.innerText(), "© All Rights Reserved");
+    assert.equal(await footer.getByRole("link").count(), 0);
+    const study = page.getByRole("link", { name: "View Case Study: JUnit Triage", exact: true });
+    assert.deepEqual(await study.evaluate(link => {
+      const style = getComputedStyle(link);
+      return [style.borderTopStyle, style.textDecorationLine];
+    }), ["solid", "none"]);
     const title = page.locator("#text-projects-title");
     assert.equal(await title.innerText(), "Working on this project");
     assert.equal(await page.locator("#model-diagrams svg").count(), 5);

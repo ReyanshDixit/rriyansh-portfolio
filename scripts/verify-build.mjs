@@ -164,12 +164,18 @@ for (const slug of ["motionweb", "reso-agent", "mcp-api-bridge"]) {
   if (!body.includes('"@type":"Article"') || !body.includes('"@type":"BreadcrumbList"')) failures.push(`${path}: missing Article or BreadcrumbList`);
   if (!readFileSync(resolve(root, "work/index.html"), "utf8").includes(`href="${path}"`)) failures.push(`/work: missing link to ${path}`);
 }
-if (!readFileSync(resolve(root, "index.html"), "utf8").includes('href="/work"')) failures.push("homepage: missing /work link");
 
 const homeHtml = readFileSync(resolve(root, "index.html"), "utf8");
-const portfolioNav = homeHtml.match(/<nav[^>]+aria-label="Portfolio pages"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
-for (const href of ["/projects", "/work", "/skills", "/contact"]) {
-  if (!portfolioNav.includes(`href="${href}"`)) failures.push(`homepage navigation is missing ${href}`);
+for (const route of ["/projects", "/work", "/skills", "/contact", "/terms-of-service", "/privacy-policy"]) {
+  if (!pages.has(site + route)) failures.push(`missing standalone route ${route}`);
+}
+const contactDock = homeHtml.match(/<nav[^>]+aria-label="Social links"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
+for (const origin of ["https://github.com/", "https://www.linkedin.com/", "https://wa.me/", "https://mail.google.com/"]) {
+  if (!contactDock.includes(`href="${origin}`)) failures.push(`homepage contact dock is missing ${origin}`);
+}
+const homeFooter = homeHtml.match(/<footer[^>]+class="paper-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0] ?? "";
+if (!homeFooter.includes("All Rights Reserved") || /<a\b/.test(homeFooter)) {
+  failures.push("homepage footer should contain only the copyright notice");
 }
 const landing = homeHtml.match(/<section id="home"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
 if (!landing.includes('<h1 id="intro-title">Introduction</h1>')) {
