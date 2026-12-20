@@ -1,11 +1,11 @@
 /* Match the page-owned safe areas and the existing header without moving its links. */
 html:has(#root .intro-editorial) {
   --intro-font: var(--font-body);
-  --intro-canvas: #100e12;
-  --intro-surface: #18181b;
-  --intro-border: #2e2e32;
-  background: var(--intro-canvas);
-  color-scheme: dark;
+  --intro-canvas: #ffffff;
+  --intro-surface: #ffffff;
+  --intro-border: #e6e6e6;
+  background: #ffffff;
+  color-scheme: light;
 }
 html:has(#root .intro-editorial) body { background: var(--intro-canvas); }
 body:has(#root .intro-editorial)::before { display: none; }
@@ -71,16 +71,16 @@ body:has(#root .intro-editorial)::before { display: none; }
 .intro-editorial-column { padding-block-start:clamp(1.5rem,5.8vw,2.6rem); scroll-margin-top:100px; }
 #root #home.intro-editorial h1 {
   margin:0;
-  color:#e9e5eb;
-  font:var(--portfolio-title-weight) var(--portfolio-title-size)/var(--portfolio-type-leading) var(--intro-font);
-  letter-spacing:var(--portfolio-heading-tracking);
+  color:#050505;
+  font:700 22px/1.2 var(--intro-font);
+  letter-spacing:-0.01em;
   overflow-wrap:anywhere;
 }
 #root #home.intro-editorial .intro-editorial-lead {
   margin:2rem 0 0;
-  color:#aca7b0;
-  font:var(--portfolio-copy-weight) var(--portfolio-lead-size)/var(--portfolio-type-leading) var(--intro-font);
-  letter-spacing:var(--portfolio-tracking);
+  color:#4F4F4F;
+  font:300 16px/1.45 var(--intro-font);
+  letter-spacing:0;
   text-wrap:pretty;
 }
 .intro-editorial-actions {
@@ -97,15 +97,15 @@ body:has(#root .intro-editorial)::before { display: none; }
   inline-size:10.25rem;
   min-block-size:44px;
   padding:0 .75rem;
-  border:1px solid #73737b;
+  border:1px solid #d4d4d4;
   border-radius:.65rem;
-  background:#29292e;
-  color:#f0eef2;
+  background:#ffffff;
+  color:#050505;
   font:var(--portfolio-copy-weight) var(--portfolio-nav-size)/var(--portfolio-type-leading) var(--intro-font);
   text-decoration:none;
   white-space:nowrap;
 }
-#root #home.intro-editorial .intro-editorial-action:hover { background:#34343a; }
+#root #home.intro-editorial .intro-editorial-action:hover { background:#f6f6f6; }
 @media (prefers-reduced-motion:no-preference) {
   .intro-rotating-label { animation:intro-contact-in .18s ease-out both; }
 }
@@ -120,7 +120,7 @@ body:has(#root .intro-editorial)::before { display: none; }
 .intro-editorial-body { display:grid; gap:1.3rem; margin-top:clamp(1.95rem,7.5vw,2.6rem); }
 #root #home.intro-editorial .intro-editorial-body p {
   margin:0;
-  color:#b6b1bb;
-  font:var(--portfolio-copy-weight) var(--portfolio-body-size)/var(--portfolio-type-leading) var(--intro-font);
+  color:#4F4F4F;
+  font:300 16px/1.45 var(--intro-font);
   text-wrap:pretty;
 }

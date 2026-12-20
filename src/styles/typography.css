@@ -1,22 +1,46 @@
-/* Plus Jakarta Sans typography system.
-   Headlines: 60px / weight 329 on desktop, 28px / weight 329 on mobile.
-   Body text: 20px / weight 200 on desktop, 14px / weight 400 on mobile. */
+/* Montserrat typography.
+   Headlines: 22px / 700 / #050505 / -0.01em / 1.2.
+   Body: 16px / 300 / #4F4F4F / 0 / 1.45. */
 
-@font-face {
-  font-family: "Plus Jakarta Sans";
-  src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 200 800;
-  font-display: swap;
-}
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap");
 
 :root {
-  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Montserrat", sans-serif;
   --font-inter: var(--font-body);
   --font-display: var(--font-body);
   --font-ui: var(--font-display);
   --font-editorial: var(--font-body);
   --font-sans: var(--font-body);
+  --portfolio-body-size: 16px;
+  --portfolio-title-size: 22px;
+  --portfolio-title-weight: 700;
+  --portfolio-copy-weight: 300;
+  --portfolio-lead-size: 16px;
+  --portfolio-card-title-size: 22px;
+  --portfolio-heading-tracking: -0.01em;
+  --portfolio-tracking: 0;
+  --theme-canvas: #ffffff;
+  --editorial-canvas: #ffffff;
+  --editorial-ink: #050505;
+  --editorial-copy: #4f4f4f;
+  --intro-canvas: #ffffff;
+}
+
+/* Pure white page canvas. Hides the charcoal texture and grain overlay. */
+html:has(#root),
+body:has(#root),
+#root {
+  background: #ffffff !important;
+  background-image: none !important;
+  color-scheme: light;
+}
+
+body:has(#root)::before,
+body:has(#root)::after,
+#root .site-atmosphere {
+  display: none !important;
+  background: none !important;
+  content: none !important;
 }
 
 /* Headlines */
@@ -26,14 +50,20 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-body) !important;
-  font-size: 60px !important;
-  font-weight: 329 !important;
+  font-family: "Montserrat", sans-serif !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  color: #050505 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.2 !important;
 }
 
 /* Links nested inside headlines inherit the headline typography. */
 :is(h1, h2, h3, h4, h5, h6) a {
   font: inherit !important;
+  color: inherit !important;
+  letter-spacing: inherit !important;
 }
 
 /* Body copy (kickers, captions, metadata and UI controls keep their own scale). */
@@ -53,38 +83,69 @@ blockquote,
 .model-study-main li,
 main.model-study > article > :is(ol, ul) > li,
 .flagship-points li {
-  font-family: var(--font-body) !important;
-  font-size: 20px !important;
-  font-weight: 200 !important;
+  font-family: "Montserrat", sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 300 !important;
+  font-style: normal !important;
+  color: #4f4f4f !important;
+  letter-spacing: 0 !important;
+  line-height: 1.45 !important;
 }
 
-@media (max-width: 767px) {
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-size: 28px !important;
-  }
+/* Light surfaces so the near-black type stays readable on cards, dialogs and articles. */
+#root :is(
+  .work-process-card,
+  .model-step-card,
+  .model-study-contents,
+  .project-command,
+  .working-preview,
+  .text-project,
+  .legal-doc,
+  .legal-sheet,
+  .content-page,
+  .project-editorial,
+  .model-study,
+  .model-teaser
+) {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #4f4f4f !important;
+  border-color: #e6e6e6 !important;
+}
 
-  body,
-  p:not(.editorial-caption):not(.editorial-kicker):not(.content-kicker):not(.type-caption):not(.type-meta):not(.model-study-meta):not(.model-study-status):not(.editorial-index):not(.editorial-badge),
-  dd:not(.project-metadata dd),
-  blockquote,
-  .text-body,
-  .project-description,
-  .editorial-feature-copy,
-  .editorial-subhead,
-  .type-support,
-  .answer-first,
-  .particle-caption,
-  .project-stack-desc,
-  .content-page li:not(.breadcrumbs li):not([aria-label="Tech stack"] li),
-  .model-study-main li,
-  main.model-study > article > :is(ol, ul) > li,
-  .flagship-points li {
-    font-size: 14px !important;
-    font-weight: 400 !important;
-  }
+#root .work-process-card::after,
+#root .work-process-card.work-release::before,
+#root .work-process-card.work-release::after {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.86), rgb(255 255 255 / 0.94)) !important;
+}
+
+#root :is(
+  .text-project-button,
+  .project-study-link,
+  .intro-editorial-action,
+  .model-study-action,
+  .portfolio-policy .consent-manager button
+) {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #050505 !important;
+  border-color: #d4d4d4 !important;
+}
+
+#root .working-preview-heading button {
+  color: #050505 !important;
+  background: #f3f3f3 !important;
+}
+
+#root .project-github-icon,
+#root .project-github-icon:hover {
+  color: #050505 !important;
+}
+
+#root :is(.project-editorial, .portfolio-policy, .content-page, .legal-sheet, .legal-doc) a {
+  color: #050505 !important;
+}
+
+#root .paper-footer small {
+  color: #4f4f4f !important;
 }

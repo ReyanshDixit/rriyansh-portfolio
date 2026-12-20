@@ -114,7 +114,7 @@
 .paper-projects[data-pinned="true"] .paper-swap span:last-child { opacity:var(--name-opacity,0); }
 .paper-footer { width:min(100% - 2 * var(--paper-gutter),54rem); margin-inline:auto; padding-block:3rem; }
 .paper-footer { border:0; padding-bottom:max(1rem,env(safe-area-inset-bottom)); }
-.paper-footer small { display:block; text-align:center; color:#b6b1bb; }
+.paper-footer small { display:block; text-align:center; color:#4F4F4F; }
 @media print {
   .paper-projects[data-pinned] {height:auto}
   .paper-projects[data-pinned] .paper-pin {position:static;height:auto;display:block}
@@ -253,32 +253,32 @@ body:has(.paper-projects) { overflow-x:clip; }
 }
 
 #root .portfolio-policy :is(a, .policy-related a) {
-  color:#ddd7e0;
-  text-decoration-color:#747078;
+  color:#050505;
+  text-decoration-color:#8a8a8a;
   text-underline-offset:.22em;
 }
-#root .portfolio-policy a:hover { color:#fff; }
+#root .portfolio-policy a:hover { color:#050505; }
 #root .portfolio-policy {
   font-family: var(--font-body);
 }
 html:has(#root .portfolio-policy),
-body:has(#root .portfolio-policy) { background:#100e12; }
+body:has(#root .portfolio-policy) { background:#ffffff; }
 body:has(#root .portfolio-policy)::before { display:none; }
-#root .portfolio-policy .policy-updated { color:#b9b1be; }
-#root .portfolio-policy article p { color:#c6becb; }
+#root .portfolio-policy .policy-updated { color:#6b6b6b; }
+#root .portfolio-policy article p { color:#4F4F4F; }
 #root .portfolio-policy .consent-manager {
   padding:1rem;
   margin-block:1rem 1.6rem;
-  border:1px solid #37313c;
+  border:1px solid #e6e6e6;
   border-radius:.65rem;
-  background:#1c191e;
+  background:#ffffff;
 }
 #root .portfolio-policy .consent-manager h2 { margin:0 0 .35rem; }
 #root .portfolio-policy .consent-manager button {
   min-block-size:44px;
-  border:1px solid #49404f;
+  border:1px solid #d4d4d4;
   border-radius:7px;
-  background:#211c25;
-  color:#e9e5eb;
+  background:#ffffff;
+  color:#050505;
 }
-#root .portfolio-policy .consent-manager button:hover { background:#302835; }
+#root .portfolio-policy .consent-manager button:hover { background:#f4f4f4; }

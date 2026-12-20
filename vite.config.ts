@@ -104,8 +104,6 @@ function routePages(env: Record<string, string | undefined>): Plugin {
         ).join('\n    ');
         const localeTag = route.locale ? modelOgLocale[route.locale] : 'en_IN';
         const source = path === '/' || path === '/privacy-policy' || path === '/terms-of-service' || route.locale || path === editorialPath ? home : home
-          .replace('name="theme-color" content="#100e12"', 'name="theme-color" content="#191919"')
-          .replace('background-color: #100e12;', 'background-color: #191919;')
           .replace('/fonts/inter-latin.woff2', '/fonts/google-sans-latin.woff2');
         const html = source
           .replace('<html lang="en-IN">', `<html lang="${language}"${route.locale === "ar" ? ' dir="rtl"' : ""}>`)

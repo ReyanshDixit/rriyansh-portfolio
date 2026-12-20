@@ -24,20 +24,20 @@
 
 /* One black-and-blue canvas behind every portfolio route and safe area. */
 html:has(#root) {
-  --theme-canvas: #191919;
-  --theme-deep: #173b89;
-  --theme-electric: #224eb0;
-  --theme-white: #f5f8ff;
-  --theme-panel: #0d1526;
-  --theme-surface: #12223e;
-  --theme-strong: #f5f8ff;
-  --theme-copy: #cfdcf2;
-  --theme-muted: #a7bbdc;
-  --theme-accent: #8cbfff;
-  --theme-border: #263c60;
-  --theme-control-border: #537caf;
-  --theme-focus: #82c2ff;
-  background: var(--theme-canvas);
+  --theme-canvas: #ffffff;
+  --theme-deep: #050505;
+  --theme-electric: #2a2a2a;
+  --theme-white: #ffffff;
+  --theme-panel: #ffffff;
+  --theme-surface: #f7f7f7;
+  --theme-strong: #050505;
+  --theme-copy: #4f4f4f;
+  --theme-muted: #6b6b6b;
+  --theme-accent: #050505;
+  --theme-border: #e6e6e6;
+  --theme-control-border: #d4d4d4;
+  --theme-focus: #050505;
+  background: #ffffff;
 }
 
 
@@ -54,7 +54,7 @@ body:has(#root)::before {
   z-index:-1;
   pointer-events:none;
   opacity:1;
-  background:url("/media/portfolio-charcoal.webp") center / cover no-repeat;
+  background: none;
 }
 #root .site-atmosphere { display: none; }
 
@@ -118,7 +118,7 @@ body:has(#root)::before {
 #root ::selection { background: #224f9e; color: var(--theme-white); }
 
 html:has(#root), body:has(#root), #root {
-  min-height:100%; color:var(--theme-strong); color-scheme:dark;
+  min-height:100%; color:var(--theme-strong); color-scheme:light;
 }
 html:has(#root) { background:var(--theme-canvas); }
 body:has(#root) { background:var(--theme-canvas); }

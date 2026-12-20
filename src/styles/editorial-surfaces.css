@@ -1,17 +1,17 @@
 /* Keep the portfolio canvas quiet; reserves stronger edges for controls and focus. */
 html:has(#root :is(.intro-editorial, .text-projects, .project-editorial)) {
-  --editorial-canvas: #121214;
-  --editorial-panel: #1b1b1e;
-  --editorial-panel-hover: #29292e;
-  --editorial-edge: #38383d;
-  --editorial-control-edge: #6d6d76;
-  --editorial-ink: #f2f2f4;
-  --editorial-copy: #c4c4cb;
-  --editorial-focus: #e4e4ed;
-  --intro-canvas: var(--editorial-canvas);
-  --theme-canvas: var(--editorial-canvas);
-  --theme-focus: var(--editorial-focus);
-  background: var(--editorial-canvas);
+  --editorial-canvas: #ffffff;
+  --editorial-panel: #ffffff;
+  --editorial-panel-hover: #f6f6f6;
+  --editorial-edge: #e6e6e6;
+  --editorial-control-edge: #d0d0d0;
+  --editorial-ink: #050505;
+  --editorial-copy: #4f4f4f;
+  --editorial-focus: #050505;
+  --intro-canvas: #ffffff;
+  --theme-canvas: #ffffff;
+  --theme-focus: #050505;
+  background: #ffffff;
 }
 
 body:has(#root :is(.intro-editorial, .text-projects, .project-editorial)),
@@ -24,9 +24,9 @@ body:has(#root :is(.intro-editorial, .text-projects, .project-editorial))::befor
 }
 
 #root #home.intro-editorial h1 {
-  color: var(--editorial-ink);
-  font-weight: 450;
-  letter-spacing: -.025em;
+  color: #050505;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 #root #home.intro-editorial :is(.intro-editorial-lead, .intro-editorial-body p) {
@@ -60,13 +60,13 @@ body:has(#root :is(.intro-editorial, .text-projects, .project-editorial))::befor
 #root :is(.text-projects, .working-preview) :is(.text-project-button, .project-study-link) {
   border: 1px solid var(--editorial-control-edge);
   border-radius: .6rem;
-  background: #29292e;
-  color: var(--editorial-ink);
+  background: #ffffff;
+  color: #050505;
   padding-inline: .65rem;
   text-decoration: none;
 }
 #root :is(.text-projects, .working-preview) :is(.text-project-button, .project-study-link):hover {
-  background: #34343a;
+  background: #f4f4f4;
 }
 
 @supports (backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px)) {
@@ -84,7 +84,7 @@ body:has(#root :is(.intro-editorial, .text-projects, .project-editorial))::befor
 @media (prefers-reduced-transparency: reduce) {
   #root #home.intro-editorial .intro-rotating-contact,
   #root :is(.text-projects, .working-preview) :is(.text-project-button, .project-study-link) {
-    background: #29292e;
+    background: #ffffff;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -108,9 +108,9 @@ body:has(#root :is(.intro-editorial, .text-projects, .project-editorial))::befor
 /* The dialog is the only large frosted surface: no persistent blur while scrolling. */
 @supports (backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px)) {
   #root .working-preview[open] {
-    background: rgb(27 27 30 / .96);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    background: #ffffff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 @media (prefers-reduced-transparency: reduce) {
