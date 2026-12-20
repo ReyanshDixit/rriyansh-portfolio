@@ -1,0 +1,90 @@
+/* Plus Jakarta Sans typography system.
+   Headlines: 60px / weight 329 on desktop, 28px / weight 329 on mobile.
+   Body text: 20px / weight 200 on desktop, 14px / weight 400 on mobile. */
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-inter: var(--font-body);
+  --font-display: var(--font-body);
+  --font-ui: var(--font-display);
+  --font-editorial: var(--font-body);
+  --font-sans: var(--font-body);
+}
+
+/* Headlines */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-body) !important;
+  font-size: 60px !important;
+  font-weight: 329 !important;
+}
+
+/* Links nested inside headlines inherit the headline typography. */
+:is(h1, h2, h3, h4, h5, h6) a {
+  font: inherit !important;
+}
+
+/* Body copy (kickers, captions, metadata and UI controls keep their own scale). */
+body,
+p:not(.editorial-caption):not(.editorial-kicker):not(.content-kicker):not(.type-caption):not(.type-meta):not(.model-study-meta):not(.model-study-status):not(.editorial-index):not(.editorial-badge),
+dd:not(.project-metadata dd),
+blockquote,
+.text-body,
+.project-description,
+.editorial-feature-copy,
+.editorial-subhead,
+.type-support,
+.answer-first,
+.particle-caption,
+.project-stack-desc,
+.content-page li:not(.breadcrumbs li):not([aria-label="Tech stack"] li),
+.model-study-main li,
+main.model-study > article > :is(ol, ul) > li,
+.flagship-points li {
+  font-family: var(--font-body) !important;
+  font-size: 20px !important;
+  font-weight: 200 !important;
+}
+
+@media (max-width: 767px) {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-size: 28px !important;
+  }
+
+  body,
+  p:not(.editorial-caption):not(.editorial-kicker):not(.content-kicker):not(.type-caption):not(.type-meta):not(.model-study-meta):not(.model-study-status):not(.editorial-index):not(.editorial-badge),
+  dd:not(.project-metadata dd),
+  blockquote,
+  .text-body,
+  .project-description,
+  .editorial-feature-copy,
+  .editorial-subhead,
+  .type-support,
+  .answer-first,
+  .particle-caption,
+  .project-stack-desc,
+  .content-page li:not(.breadcrumbs li):not([aria-label="Tech stack"] li),
+  .model-study-main li,
+  main.model-study > article > :is(ol, ul) > li,
+  .flagship-points li {
+    font-size: 14px !important;
+    font-weight: 400 !important;
+  }
+}

@@ -15,6 +15,7 @@ import './styles/intro-editorial.css';
 import './components/projects/model-study.css';
 import './styles/stacked-logo.css';
 import './styles/editorial-surfaces.css';
+import './styles/typography.css';
 import { BrandHome } from './components/ui/StackedLogo';
 
 initializeAnalytics();
