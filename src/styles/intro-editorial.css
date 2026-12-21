@@ -44,19 +44,19 @@ body:has(#root .intro-editorial)::before { display: none; }
 
 /* Match the existing first-visit bottom panel without changing its behavior. */
 #root:has(.intro-editorial) .consent-banner {
-  background: rgb(28 28 31 / .94);
+  background: rgb(255 255 255 / .96);
   border-color: var(--intro-border);
-  color: #e4e4e7;
+  color: #050505;
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
-#root:has(.intro-editorial) .consent-banner p { color: #b4b4bc; }
+#root:has(.intro-editorial) .consent-banner p { color: #4f4f4f; }
 #root:has(.intro-editorial) .consent-actions :is(a, button) {
-  background: var(--intro-surface);
-  border: 1px solid var(--intro-border);
-  color: #e4e4e7;
+  background: #ffffff;
+  border: 1px solid #767676;
+  color: #050505;
 }
-#root:has(.intro-editorial) .consent-actions :is(a, button):hover { background: #232327; }
+#root:has(.intro-editorial) .consent-actions :is(a, button):hover { background: #f4f4f4; }
 
 /* Match the reference's narrow, text-first documentation hierarchy. */
 #root .intro-editorial {
