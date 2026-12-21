@@ -1,10 +1,8 @@
 import { useEffect } from "react";
-import { ModelStudyTeaser } from "@/components/projects/ModelStudyTeaser";
 import { Workflow } from "@/components/hero/Workflow";
 import { Hero } from "@/components/hero/Hero";
 import { SocialDock } from "@/components/hero/SocialDock";
 import { Certificates } from "@/components/certificates/Certificates";
-import { Projects, WorkingProjects } from "@/components/projects/Projects";
 import { Contact } from "@/components/contact/Contact";
 import { Footer } from "@/components/footer/Footer";
 import { LegalPage } from "@/components/legal/LegalPage";
@@ -13,15 +11,16 @@ import { ConsentBanner } from "@/components/consent/ConsentBanner";
 import { InsightsPage } from "@/components/insights/InsightsPage";
 import { RagChunkEstimator } from "@/components/tools/RagChunkEstimator";
 import { AccessibilityPage } from "@/components/legal/AccessibilityPage";
-import { WorkPage } from "@/components/content/WorkPage";
 import { ContentRoutes } from "@/components/content/ContentRoutes";
 import { insights } from "@/data/insights";
 import { insightBySlug } from "@/seo/content";
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
-  if (path === "/work" || path.startsWith("/work/")) return <WorkPage path={path} />;
-  const contentRoute = path === "/services" || path.startsWith("/services/") || path.startsWith("/projects/") || /^\/insights\/(local-first-ai|rag-pipelines|mcp|workflow-automation)(\/|$)/.test(path);
+  if (/^\/(?:[a-z]{2}(?:-[a-z]+)?\/)?projects(?:\/|$)/.test(path) || path === "/work" || path.startsWith("/work/")) {
+    return <main className="content-page"><h1>Page not found</h1><p><a href="/">Return to the portfolio</a>.</p></main>;
+  }
+  const contentRoute = path === "/services" || path.startsWith("/services/") || /^\/insights\/(local-first-ai|rag-pipelines|mcp|workflow-automation)(\/|$)/.test(path);
   // Published guides without a CMS entry still render their built-in content.
   const insightSlug = path.startsWith("/insights/") ? path.slice("/insights/".length) : "";
   if (insightBySlug.has(insightSlug) && !insights.some(item => `${item.pillar}/${item.slug}` === insightSlug)) {
@@ -76,16 +75,12 @@ function Portfolio() {
         <main><Certificates standalone /><a className="portfolio-back block underline" href="/">Back to portfolio</a></main>
       ) : path === "/contact" ? (
         <main><Contact standalone /><a className="portfolio-back block underline" href="/">Back to portfolio</a></main>
-      ) : path === "/projects" ? (
-        <main><h1 className="sr-only">Projects</h1><Projects /><a className="portfolio-back block underline" href="/">Back to portfolio</a></main>
       ) : (
         <>
           <SocialDock />
           <main>
             <Hero />
-            <WorkingProjects />
             <Workflow />
-            <ModelStudyTeaser />
           </main>
 
           <Footer />

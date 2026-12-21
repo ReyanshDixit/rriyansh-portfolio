@@ -1,8 +1,6 @@
 import { profile } from "../../data/profile";
 
 const links = [
-  { label: "Projects", href: "/projects" },
-  { label: "Case Studies", href: "/work" },
   { label: "Skills", href: "/skills" },
   { label: "Contact", href: "/contact" },
 ] as const;

@@ -1,22 +1,35 @@
-/* Montserrat typography.
-   Headlines: 22px / 700 / #050505 / -0.01em / 1.2.
-   Body: 16px / 300 / #4F4F4F / 0 / 1.45. */
+/* Portfolio typography: DM Sans 14px body; Figtree 25px headlines. */
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans-variable.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
 
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap");
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/figtree-variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
-  --font-body: "Montserrat", sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
   --font-inter: var(--font-body);
-  --font-display: var(--font-body);
-  --font-ui: var(--font-display);
+  --font-display: "Figtree", system-ui, sans-serif;
+  --font-ui: var(--font-body);
   --font-editorial: var(--font-body);
   --font-sans: var(--font-body);
-  --portfolio-body-size: 16px;
-  --portfolio-title-size: 22px;
-  --portfolio-title-weight: 700;
-  --portfolio-copy-weight: 300;
-  --portfolio-lead-size: 16px;
-  --portfolio-card-title-size: 22px;
+  --portfolio-body-size: 14px;
+  --portfolio-title-size: 25px;
+  --portfolio-title-weight: 400;
+  --portfolio-copy-weight: 400;
+  --portfolio-lead-size: var(--portfolio-body-size);
+  --portfolio-card-title-size: var(--portfolio-title-size);
+  --portfolio-eyebrow-size: var(--portfolio-body-size);
+  --portfolio-nav-size: var(--portfolio-body-size);
   --portfolio-heading-tracking: -0.01em;
   --portfolio-tracking: 0;
   --theme-canvas: #ffffff;
@@ -43,53 +56,36 @@ body:has(#root)::after,
   content: none !important;
 }
 
-/* Headlines */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: "Montserrat", sans-serif !important;
-  font-size: 22px !important;
-  font-weight: 700 !important;
-  font-style: normal !important;
-  color: #050505 !important;
-  letter-spacing: -0.01em !important;
-  line-height: 1.2 !important;
-}
-
-/* Links nested inside headlines inherit the headline typography. */
-:is(h1, h2, h3, h4, h5, h6) a {
-  font: inherit !important;
-  color: inherit !important;
-  letter-spacing: inherit !important;
-}
-
-/* Body copy (kickers, captions, metadata and UI controls keep their own scale). */
+/* Apply after legacy component styles; the site chrome keeps a single body scale.
+   SVG art and icon paths are not part of the text system. */
 body,
-p:not(.editorial-caption):not(.editorial-kicker):not(.content-kicker):not(.type-caption):not(.type-meta):not(.model-study-meta):not(.model-study-status):not(.editorial-index):not(.editorial-badge),
-dd:not(.project-metadata dd),
-blockquote,
-.text-body,
-.project-description,
-.editorial-feature-copy,
-.editorial-subhead,
-.type-support,
-.answer-first,
-.particle-caption,
-.project-stack-desc,
-.content-page li:not(.breadcrumbs li):not([aria-label="Tech stack"] li),
-.model-study-main li,
-main.model-study > article > :is(ol, ul) > li,
-.flagship-points li {
-  font-family: "Montserrat", sans-serif !important;
-  font-size: 16px !important;
-  font-weight: 300 !important;
+#root,
+#root :where(:not(svg, svg *)) {
+  font-family: var(--font-body) !important;
+  font-size: var(--portfolio-body-size) !important;
+  font-weight: var(--portfolio-copy-weight) !important;
   font-style: normal !important;
-  color: #4f4f4f !important;
-  letter-spacing: 0 !important;
-  line-height: 1.45 !important;
+  font-optical-sizing: auto !important;
+  font-variation-settings: normal !important;
+}
+
+#root :is(h1, h2, h3, h4, h5, h6, [role="heading"]),
+#root :is(h1, h2, h3, h4, h5, h6, [role="heading"]) :where(:not(svg, svg *)) {
+  font-family: var(--font-display) !important;
+  font-size: var(--portfolio-title-size) !important;
+  font-weight: var(--portfolio-title-weight) !important;
+  line-height: 1.2 !important;
+  letter-spacing: var(--portfolio-heading-tracking) !important;
+}
+
+#root :is(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+  color: #050505 !important;
+}
+
+#root :is(h1, h2, h3, h4, h5, h6, [role="heading"]) a { color: inherit !important; }
+
+#root :is(p, blockquote, .text-body, .editorial-subhead, .editorial-feature-copy) {
+  line-height: 1.45;
 }
 
 /* Light surfaces so the near-black type stays readable on cards, dialogs and articles. */

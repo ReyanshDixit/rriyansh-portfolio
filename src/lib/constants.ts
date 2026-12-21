@@ -10,7 +10,7 @@ export const PERSONAL = {
   whatsapp: "https://wa.me/14472623207?text=Hi%20Reyansh%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.",
   linkedin:
     "https://www.linkedin.com/in/rriyansh?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
-  github: "https://github.com/rriyansh",
+  github: "https://github.com/ReyanshDixit",
   githubUsername: "rriyansh",
   githubAvatar: "https://avatars.githubusercontent.com/u/209389376?v=4",
   leetcode: "https://leetcode.com/u/rriyansh/",

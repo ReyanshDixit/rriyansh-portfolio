@@ -1,8 +1,5 @@
 const HOST = "iamreyansh.online";
 const ALIASES = new Map([
-  ["/projects/api-to-mcp-generator", "/projects/mcp-api-bridge"],
-  ["/fr/projects/api-to-mcp-generator", "/fr/projects/mcp-api-bridge"],
-  ["/hi-latn/projects/api-to-mcp-generator", "/hi-latn/projects/mcp-api-bridge"],
   ["/terms", "/terms-of-service"], ["/tos", "/terms-of-service"], ["/privacy", "/privacy-policy"],
 ]);
 const BRAND_FILES = new Set(["/favicon.ico", "/assets/reyansh-tab-r.png", "/assets/portfolio-share-editorial.png"]);

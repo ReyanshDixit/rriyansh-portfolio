@@ -10,28 +10,27 @@
     <title>404 - Page Not Found | Reyansh Dixit Portfolio</title>
     <meta name="description" content="The page you are looking for does not exist. Return to Reyansh Dixit's AI/ML & Full-Stack Developer portfolio." />
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/reyansh-tab-r.png" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <style>
-@font-face {
-  font-family: "OpenMono";
-  src: url("/fonts/openmono-regular.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "OpenMono";
-  src: url("/fonts/openmono-semibold.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-}
+      @font-face {
+        font-family: "DM Sans";
+        src: url("/fonts/dm-sans-variable.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 100 1000;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Figtree";
+        src: url("/fonts/figtree-variable.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 300 900;
+        font-display: swap;
+      }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       body {
-        font-family: "OpenMono", ui-monospace, monospace;
+        font-family: "DM Sans", system-ui, sans-serif;
         font-optical-sizing: auto;
         font-weight: 400;
-        font-size: 18px;
+        font-size: 14px;
         background: linear-gradient(150deg, #e7d8ff, #fff 78%);
         color: #22103f;
         min-height: 100vh;
@@ -45,8 +44,8 @@
       a { color: #22103f; text-decoration: none; }
       a:hover { text-decoration: underline; }
       .container { max-width: 600px; padding: 2rem; }
-      h1 { font-weight: 400; font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 0.95; margin-bottom: 1rem; letter-spacing: 0.012em; }
-      p { font-size: 13px; font-weight: 400; color: #22103f; margin-bottom: 2rem; }
+      h1 { font-family: "Figtree", system-ui, sans-serif; font-weight: 400; font-size: 25px; line-height: 1.2; margin-bottom: 1rem; letter-spacing: 0.012em; }
+      p { color: #22103f; margin-bottom: 2rem; }
       .btn {
         display: inline-flex;
         align-items: center;
@@ -56,8 +55,8 @@
         background: linear-gradient(135deg, #4d12be, #321078);
         color: #fff;
         border-radius: 8px;
-        font-weight: 600;
-        font-size: 0.9375rem;
+        font-weight: 400;
+        font-size: inherit;
         transition: background 0.18s ease;
       }
       .btn:hover { background: #321078; }

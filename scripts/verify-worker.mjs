@@ -1,12 +1,9 @@
 import assert from "node:assert/strict";
 import worker from "../worker/index.js";
 const assets = new Map([
-  ["/projects/junit-triage", ["JUnit Triage", "text/html", 200]],
-  ["/projects/motionweb", ["MotionWeb", "text/html", 200]],
   ["/sitemap.xml", ["Sitemap", "application/xml", 200]],
   ["/", ["HTML", "text/html", 200]],
   ["/terms-of-service", ["Terms", "text/html", 200]],
-  ["/fr/projects/invoice-model-fine-tuning", ["French article", "text/html", 200]],
   ["/assets/portfolio-CFzjvtap.css", ["CSS", "text/css", 200]],
   ["/downloads/example.pdf", ["PDF", "application/pdf", 200]],
   ["/favicon.ico", ["Icon", "image/x-icon", 200]],
@@ -38,32 +35,29 @@ assert.equal(assetCalls, 0);
 
 for (const [input, target] of [
   ["http://www.iamreyansh.online/terms/?utm_source=qa", "https://iamreyansh.online/terms-of-service?utm_source=qa"],
-  ["/fr/projects/invoice-model-fine-tuning/", "https://iamreyansh.online/fr/projects/invoice-model-fine-tuning"],
-  ["/projects/api-to-mcp-generator/?ref=demo", "https://iamreyansh.online/projects/mcp-api-bridge?ref=demo"],
-  ["/fr/projects/api-to-mcp-generator", "https://iamreyansh.online/fr/projects/mcp-api-bridge"],
-  ["/hi-latn/projects/api-to-mcp-generator", "https://iamreyansh.online/hi-latn/projects/mcp-api-bridge"],
   ["/privacy/", "https://iamreyansh.online/privacy-policy"],
 ]) {
   const response = await run(input);
   assert.equal(response.status, 301);
   assert.equal(response.headers.get("location"), target);
 }
-for (const slug of ["junit-triage", "motionweb"]) {
-  const response = await run("/projects/" + slug);
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get("Permissions-Policy"), /camera=\(\)/);
-  assert.equal(response.headers.get("X-Frame-Options"), "DENY");
-}
+const terms = await run("/terms-of-service");
+assert.equal(terms.status, 200);
+assert.match(terms.headers.get("Permissions-Policy"), /camera=\(\)/);
+assert.equal(terms.headers.get("X-Frame-Options"), "DENY");
+assert.match(terms.headers.get("Content-Security-Policy"), /frame-ancestors 'none'/);
+assert.match(terms.headers.get("Strict-Transport-Security"), /max-age=31536000/);
+assert.equal(terms.headers.get("X-Robots-Tag"), null);
 assert.equal((await run("/sitemap.xml")).headers.get("Cache-Control"), "public, max-age=86400");
 assert.equal((await run("/cymatic")).headers.get("X-Frame-Options"), "SAMEORIGIN");
-const localized = await run("/fr/projects/invoice-model-fine-tuning");
-assert.equal(await localized.text(), "French article");
-assert.equal(localized.headers.get("X-Frame-Options"), "DENY");
-assert.match(localized.headers.get("Content-Security-Policy"), /frame-ancestors 'none'/);
-assert.match(localized.headers.get("Strict-Transport-Security"), /max-age=31536000/);
-assert.equal(localized.headers.get("X-Robots-Tag"), null);
-assert.equal((await run("/projects/does-not-exist")).status, 404);
-assert.equal((await run("/fr/projects/does-not-exist", {method: "HEAD"})).status, 404);
+for (const retired of ["/projects", "/projects/junit-triage", "/projects/motionweb", "/projects/api-to-mcp-generator", "/fr/projects/invoice-model-fine-tuning", "/hi-latn/projects/mcp-api-bridge", "/work", "/work/motionweb"]) {
+  for (const method of ["GET", "HEAD"]) {
+    const response = await run(retired, { method });
+    assert.equal(response.status, 404, `${method} ${retired}`);
+    assert.equal(response.headers.get("X-Robots-Tag"), "noindex, follow");
+    assert.equal(response.headers.get("X-Frame-Options"), "DENY");
+  }
+}
 assert.equal((await run("/not-found.png")).status, 404);
 assert.equal((await run("/downloads/example.pdf")).headers.get("X-Robots-Tag"), "noindex, follow");
 assert.equal((await run("/cymatic")).headers.get("X-Robots-Tag"), "noindex, follow");
@@ -79,4 +73,4 @@ for (const path of ["/favicon.ico", "/assets/reyansh-tab-r.png", "/assets/portfo
   assert.equal(asset.status, 200);
   assert.match(asset.headers.get("Cache-Control"), /max-age=3600/);
 }
-console.log("Verified API contracts, canonical redirects, localized assets, real 404s, and response headers.");
+console.log("Verified API contracts, canonical redirects, retired routes, real 404s, and response headers.");

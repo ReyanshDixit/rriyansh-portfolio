@@ -4,11 +4,11 @@ import puppeteer, { KnownDevices } from 'puppeteer-core';
 
 const url = 'http://127.0.0.1:4173/';
 const budget = 200;
-const menu = 'details.intro-doc-menu';
-const trigger = menu + ' > summary[aria-label="More profile actions"]';
+const trigger = '.consent-banner .consent-actions button[aria-expanded]';
+const preferences = '.consent-banner .consent-preferences';
 
 // A navigation-only Lighthouse run cannot measure INP. Wait for the build's
-// private preview, then record a real input to its hydrated profile menu.
+// private preview, then record a real input on its hydrated privacy preferences.
 const deadline = Date.now() + 15_000;
 for (;;) {
   const response = await fetch(url, { signal: AbortSignal.timeout(1_000) }).catch(() => null);
@@ -29,7 +29,7 @@ try {
   page.setDefaultTimeout(10_000);
   await page.emulate(KnownDevices['Pixel 5']);
   await page.evaluateOnNewDocument((selector) => {
-    localStorage.setItem('portfolio-consent', 'rejected');
+    localStorage.removeItem('portfolio-consent');
     const probe = window.__portfolioInpProbe = { longTasks: [], events: [], click: null };
     const isTrigger = (element) => element instanceof Element && Boolean(element.closest(selector));
     new PerformanceObserver((list) => {
@@ -42,7 +42,7 @@ try {
         if (!entry.interactionId) continue;
         probe.events.push({
           type: entry.name,
-          profileTrigger: isTrigger(entry.target),
+          preferencesTrigger: isTrigger(entry.target),
           duration: entry.duration,
           inputDelay: entry.processingStart - entry.startTime,
           processing: entry.processingEnd - entry.processingStart,
@@ -63,13 +63,13 @@ try {
   });
   await page.goto(url, { waitUntil: 'load' });
   await page.waitForSelector(trigger, { visible: true });
-  if (await page.$(menu + '[open]')) throw new Error('Profile menu should start closed');
+  if (await page.$(preferences)) throw new Error('Privacy preferences should start closed');
 
   // Model CPU load in the browser, since simulated network throttling does not
   // model the measured interaction itself.
   const session = await page.createCDPSession();
   await session.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-  // Exercise the menu in its loaded state. Fail rather than wait indefinitely
+  // Exercise the preferences button in its loaded state. Fail rather than wait indefinitely
   // for a page that never settles, and don't disable its ordinary animations.
   await page.waitForFunction(() => document.fonts.status === 'loaded', { timeout: 5_000 });
   const waitForQuietMainThread = async () => {
@@ -89,26 +89,29 @@ try {
       throttlingMethod: 'provided',
     } },
   });
-  await flow.startTimespan({ name: 'Open profile actions' });
+  await flow.startTimespan({ name: 'Open privacy preferences' });
   await waitForQuietMainThread();
   await page.tap(trigger);
-  await page.waitForSelector(menu + '[open]');
-  // Keep recording through the frame presenting the updated menu.
+  await page.waitForSelector(preferences, { visible: true });
+  if (await page.$eval(trigger, button => button.getAttribute('aria-expanded')) !== 'true') {
+    throw new Error('Privacy preferences trigger did not expand');
+  }
+  // Keep recording through the frame presenting the expanded preferences.
   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   await flow.endTimespan();
 
   const { click, events, longTasks } = await page.evaluate(() => window.__portfolioInpProbe);
-  if (click === null) throw new Error('No trusted click reached the profile menu trigger');
+  if (click === null) throw new Error('No trusted click reached the privacy preferences trigger');
   const nearbyLongTasks = longTasks
     .filter(({ start, duration }) => start + duration >= click - 100 && start <= click + 1_000)
     .map(({ start, duration }) => ({ offsetMs: Math.round(start - click), durationMs: Math.round(duration) }));
-  console.log('Profile menu timing:', JSON.stringify({ events, nearbyLongTasks }));
+  console.log('Privacy preferences timing:', JSON.stringify({ events, nearbyLongTasks }));
 
   const { steps } = await flow.createFlowResult();
   const inp = steps[0]?.lhr.audits['interaction-to-next-paint']?.numericValue;
   if (!Number.isFinite(inp) || inp <= 0) throw new Error('Lighthouse did not measure interaction latency');
-  if (inp > budget) throw new Error(`Profile menu INP ${inp} ms exceeds the ${budget} ms budget`);
-  console.log(`Profile menu INP: ${inp} ms (budget: ${budget} ms)`);
+  if (inp > budget) throw new Error(`Privacy preferences INP ${inp} ms exceeds the ${budget} ms budget`);
+  console.log(`Privacy preferences INP: ${inp} ms (budget: ${budget} ms)`);
 } finally {
   await browser.close();
 }
