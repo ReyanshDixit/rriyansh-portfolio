@@ -175,7 +175,6 @@ export function Workflow() {
       <h2 id="work-process-title">How I Work</h2>
       <div className="work-process-grid">
         <article className="work-process-card">
-          <Photo name="architecture" />
           <div className="work-process-content">
             <h3>{workCopy.architecture.title}</h3>
             <div className="work-process-architecture">
