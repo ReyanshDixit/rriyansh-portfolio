@@ -101,13 +101,6 @@ for (const file of walk(root)) {
           failures.push(`${label}: homepage search metadata and profile must identify the AI role and Faridabad location`);
         }
       }
-      if (/^(?:\/(?:fr|hi-latn))?\/projects\/mcp-api-bridge$/.test(path)) {
-        const article = graph.find(node => Array.isArray(node["@type"]) && node["@type"].includes("TechArticle"));
-        if (!article?.citation?.some(href => /^https:\/\/github\.com\/rriyansh\/mcp-api-bridge\/tree\/[a-f0-9]{40}$/.test(href) &&
-          body.includes(`href="${href}"`))) failures.push(`${label}: missing crawlable link and citation to a tested public source revision`);
-        if (!body.includes("mcp-api-bridge demo")) failures.push(`${label}: missing tested local demo command`);
-        if (/work.in.progress|scaffold|non.{0,8}vérifié/i.test(description ?? "")) failures.push(`${label}: stale MCP project description`);
-      }
     } catch {
       failures.push(`${label}: invalid JSON-LD`);
     }
@@ -138,35 +131,19 @@ for (const [url, page] of pages) {
   }
 }
 
-for (const slug of ["junit-triage", "motionweb", "mcp-api-bridge"]) {
-  const projectPath = "/projects/" + slug;
-  for (const prefix of ["", "/fr", "/hi-latn"]) {
-    if (!pages.has(site + prefix + projectPath)) failures.push(`missing study: ${prefix}${projectPath}`);
-  }
-  for (const file of ["index.html", "projects/index.html"]) {
-    if (!readFileSync(resolve(root, file), "utf8").includes(`href="${projectPath}"`)) {
-      failures.push(`${file}: missing link to ${projectPath}`);
-    }
-  }
-}
-if (!readFileSync(resolve(root, "index.html"), "utf8").includes('id="text-projects-title">Working on this project</h2>')) {
-  failures.push("Incorrect working projects headline");
-}
-
-for (const slug of ["motionweb", "reso-agent", "mcp-api-bridge"]) {
-  const path = `/work/${slug}`;
-  const file = resolve(root, `work/${slug}/index.html`);
-  if (!existsSync(file)) { failures.push(`missing case study: ${path}`); continue; }
-  const body = readFileSync(file, "utf8");
-  for (const label of ["Problem", "Constraints", "Architecture", "Result", "Test evidence:"]) {
-    if (!body.includes(`>${label}<`)) failures.push(`${path}: missing ${label}`);
-  }
-  if (!body.includes('"@type":"Article"') || !body.includes('"@type":"BreadcrumbList"')) failures.push(`${path}: missing Article or BreadcrumbList`);
-  if (!readFileSync(resolve(root, "work/index.html"), "utf8").includes(`href="${path}"`)) failures.push(`/work: missing link to ${path}`);
-}
-
 const homeHtml = readFileSync(resolve(root, "index.html"), "utf8");
-for (const route of ["/projects", "/work", "/skills", "/contact", "/terms-of-service", "/privacy-policy"]) {
+const retiredPath = /^(?:\/(?:[a-z]{2}(?:-[a-z]+)?))?\/(?:projects|work)(?:\/|$)/i;
+for (const [url, page] of pages) {
+  if (retiredPath.test(new URL(url).pathname)) failures.push(`${page.label}: retired project route should not be published`);
+  const pageHtml = readFileSync(resolve(root, page.label), "utf8");
+  if (/href="(?:https:\/\/iamreyansh\.online)?(?:\/[a-z]{2}(?:-[a-z]+)?)?\/(?:projects|work)(?:[\/"?#]|$)/i.test(pageHtml)) {
+    failures.push(`${page.label}: contains a link to a retired project route`);
+  }
+}
+if (/id="(?:projects|text-projects-title|model-work)"/.test(homeHtml)) {
+  failures.push("homepage: still contains a project showcase");
+}
+for (const route of ["/skills", "/contact", "/terms-of-service", "/privacy-policy"]) {
   if (!pages.has(site + route)) failures.push(`missing standalone route ${route}`);
 }
 const contactDock = homeHtml.match(/<nav[^>]+aria-label="Social links"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";

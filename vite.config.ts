@@ -1,23 +1,15 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { IntroContactLinks } from './src/components/hero/IntroContactLinks';
-import { WorkPage } from './src/components/content/WorkPage';
-import { ProjectStudy } from './src/components/projects/ProjectStudy';
-import { ProjectSourceLink } from './src/components/projects/ProjectSourceLink';
-import { ProjectCaseStudyIcon } from './src/components/projects/ProjectActionIcons';
-import { projectStudyForPath } from './src/seo/project-paths';
-import { ModelStudyArticle } from './src/components/projects/ModelStudyArticle';
 import { BrandHome } from './src/components/ui/StackedLogo';
 import { SocialDock } from './src/components/hero/SocialDock';
 import { Footer } from './src/components/footer/Footer';
-import { ModelStudyTeaser } from './src/components/projects/ModelStudyTeaser';
 import { EditorialStandards } from './src/components/projects/EditorialStandards';
-import { editorialPath, modelLanguage, modelLocaleForPath, modelOgLocale, modelStudyHome } from './src/seo/model-paths';
+import { editorialPath } from './src/seo/model-paths';
 import { workCopy } from './src/data/workflow';
 import { legalCopy, policyUpdated } from './src/data/legalCopy';
 import { PERSONAL } from './src/lib/constants';
 import { landingIntro, profile } from './src/data/profile';
-import { projectNotes, workingProjectsTitle } from "./src/data/projectNotes";
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -27,34 +19,24 @@ import { skillCategories } from './src/lib/skills';
 import { insightBySlug, pillarPages, relatedInsights } from './src/seo/content';
 import { canonicalUrl, routeAlternates, schemaForRoute, seoRoutes, SITE_URL } from './src/seo/routes';
 import { services } from './src/data/services';
-import { caseStudies } from './src/data/caseStudies';
 import { insights } from './src/data/insights';
 
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]!);
 const escapeXml = (value: string) => escapeHtml(value);
 
 function staticBody(path: string) {
-  if (path === '/work' || path.startsWith('/work/')) return renderToStaticMarkup(createElement(WorkPage, { path }));
-  const locale = modelLocaleForPath(path);
-  if (locale) return renderToStaticMarkup(createElement(ModelStudyArticle, { locale }));
   if (path === editorialPath) return renderToStaticMarkup(createElement(EditorialStandards));
   const homeLink = '<nav aria-label="Breadcrumb"><a href="/">Portfolio</a></nav>';
-  const projectStudy = projectStudyForPath(path);
-  if (projectStudy) return renderToStaticMarkup(createElement(ProjectStudy, projectStudy));
-  const projectList = projectNotes.map(item => `<li class="text-project"><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.summary)}</p><div class="text-project-actions"><a class="project-study-link" href="/projects/${item.slug}">${renderToStaticMarkup(createElement(ProjectCaseStudyIcon))}View Case Study</a>${renderToStaticMarkup(createElement(ProjectSourceLink, { project: item }))}</div></li>`).join("");
-  const caseStudy = caseStudies.find((item) => path === `/projects/${item.slug}` && item.publishPermission);
-  if (caseStudy) return `<main>${homeLink}<article><h1>${escapeHtml(caseStudy.client || caseStudy.role)}</h1><section class="answer-first"><p>${escapeHtml([caseStudy.problem, caseStudy.architecture, caseStudy.outcome].filter(Boolean).join(' ').split(/\s+/).slice(0,60).join(' '))}</p></section><h2>Problem</h2><p>${escapeHtml(caseStudy.problem)}</p><h2>Architecture</h2><p>${escapeHtml(caseStudy.architecture)}</p><h2>Measurable Outcome</h2><p>${caseStudy.outcome && caseStudy.evidenceUrl ? escapeHtml(caseStudy.outcome) : 'Awaiting evidence'}</p></article></main>`;
   if (path === '/services') return `<main>${homeLink}<h1>Services</h1>${services.length ? `<ul>${services.map((item)=>`<li><a href="/services/${item.slug}">${escapeHtml(item.name)}</a></li>`).join('')}</ul>` : '<p>Service details are awaiting approved content.</p>'}</main>`;
   const service = services.find((item)=>path===`/services/${item.slug}`);
   if (service) return `<main>${homeLink}<article><h1>${escapeHtml(service.name)}</h1><section class="answer-first"><p>${escapeHtml(service.shortDescription)}</p></section><p>${service.priceFrom === null ? 'Contact for quote' : `From ${service.priceFrom}`}</p><h2>Deliverables</h2><ul>${service.deliverables.map((item)=>`<li>${escapeHtml(item)}</li>`).join('')}</ul></article></main>`;
   const dataInsight = insights.find((item)=>path===`/insights/${item.pillar}/${item.slug}`);
   if (dataInsight) return `<main>${homeLink}<article><h1>${escapeHtml(dataInsight.title)}</h1><p>By ${escapeHtml(dataInsight.author)} · Published ${escapeHtml(dataInsight.publishedAt)} · Updated ${escapeHtml(dataInsight.updatedAt)}</p><section class="answer-first"><p>${escapeHtml(dataInsight.summary)}</p></section><p>${escapeHtml(dataInsight.body)}</p></article><p><a href="/insights/${dataInsight.pillar}">Parent pillar</a></p></main>`;
   const workflow = `<section id="how-i-work" aria-labelledby="work-process-title"><h2 id="work-process-title">How I Work</h2><article><h3>${escapeHtml(workCopy.architecture.title)}</h3><p>${escapeHtml(workCopy.architecture.heading)}: ${escapeHtml(workCopy.architecture.detail)}</p></article><article><h3>${escapeHtml(workCopy.build.title)}</h3><p>${workCopy.build.steps.map(({ title, detail }) => `${escapeHtml(title)}: ${escapeHtml(detail)}`).join(" ")}</p></article><article><h3>${escapeHtml(workCopy.resilience.title)}</h3><dl>${workCopy.resilience.modes.map(({title, detail}) => `<dt>${escapeHtml(title)}</dt><dd>${escapeHtml(detail)}</dd>`).join('')}</dl></article></section>`;
-  if (path === '/') return `${renderToStaticMarkup(createElement(SocialDock))}<main><section id="home" class="intro-editorial" aria-labelledby="intro-title"><div id="about" class="intro-editorial-column"><h1 id="intro-title">Introduction</h1><p class="intro-editorial-lead">${escapeHtml(landingIntro.lead)}</p>${renderToStaticMarkup(createElement(IntroContactLinks))}<div class="intro-editorial-body"><p>${escapeHtml(landingIntro.bio)}</p></div></div></section><section id="projects" class="text-projects" aria-labelledby="text-projects-title"><h2 id="text-projects-title">${escapeHtml(workingProjectsTitle)}</h2><ul class="text-projects-list">${projectList}</ul></section>${workflow}${renderToStaticMarkup(createElement(ModelStudyTeaser))}</main>${renderToStaticMarkup(createElement(Footer))}`;
+  if (path === '/') return `${renderToStaticMarkup(createElement(SocialDock))}<main><section id="home" class="intro-editorial" aria-labelledby="intro-title"><div id="about" class="intro-editorial-column"><h1 id="intro-title">Introduction</h1><p class="intro-editorial-lead">${escapeHtml(landingIntro.lead)}</p>${renderToStaticMarkup(createElement(IntroContactLinks))}<div class="intro-editorial-body"><p>${escapeHtml(landingIntro.bio)}</p></div></div></section>${workflow}</main>${renderToStaticMarkup(createElement(Footer))}`;
   if (path === '/skills') return `<main>${homeLink}<h1>Technical skills</h1><p>Tools used to build websites, AI agents, retrieval systems, and automation.</p>${skillCategories.map((group) => `<section><h2>${escapeHtml(group.title)}</h2><ul>${group.skills.map((skill) => `<li><strong>${escapeHtml(skill.name)}</strong> — ${escapeHtml(skill.description)}</li>`).join('')}</ul></section>`).join('')}</main>`;
-  if (path === '/projects') return `<main>${homeLink}<h1>Projects</h1><section class="text-projects" aria-labelledby="text-projects-title"><h2 id="text-projects-title">Project directory</h2><ul class="text-projects-list">${projectList}</ul></section></main>`;
   if (path === '/certificates') return `<main>${homeLink}<h1>Certificates</h1><ul><li>Introduction of LLMs — Google</li><li>RAG and Agentic AI — IBM</li><li>Machine Learning Operations — Duke University</li><li>Python Programming — Udemy</li><li>Claude with the Anthropic API — Anthropic</li></ul></main>`;
-  if (path === '/contact') return `<main>${homeLink}<h1>Contact Reyansh Dixit</h1><p>Discuss AI engineering, RAG, MCP, automation, or full-stack development.</p><ul><li><a href="mailto:riyanshs@proton.me">Email Reyansh</a></li><li><a href="https://wa.me/14472623207?text=Hi%20Reyansh%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.">WhatsApp Business: +1 (447) 262-3207</a></li><li><a href="https://github.com/rriyansh">GitHub</a></li><li><a href="https://www.linkedin.com/in/rriyansh">LinkedIn</a></li></ul></main>`;
+  if (path === '/contact') return `<main>${homeLink}<h1>Contact Reyansh Dixit</h1><p>Discuss AI engineering, RAG, MCP, automation, or full-stack development.</p><ul><li><a href="mailto:riyanshs@proton.me">Email Reyansh</a></li><li><a href="https://wa.me/14472623207?text=Hi%20Reyansh%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.">WhatsApp Business: +1 (447) 262-3207</a></li><li><a href="https://github.com/ReyanshDixit">GitHub</a></li><li><a href="https://www.linkedin.com/in/rriyansh">LinkedIn</a></li></ul></main>`;
   if (path === '/insights') return `<main>${homeLink}<h1>AI engineering and automation guides</h1><p>Practical guides about local-first AI, RAG pipelines, Model Context Protocol, and workflow automation.</p>${pillarPages.map((page) => `<article><h2><a href="/insights/${page.slug}">${escapeHtml(page.title)}</a></h2><p>${escapeHtml(page.description)}</p></article>`).join('')}</main>`;
   if (path.startsWith('/insights/')) {
     const page = insightBySlug.get(path.slice('/insights/'.length));
@@ -98,16 +80,10 @@ function routePages(env: Record<string, string | undefined>): Plugin {
         const { path, title: name, description } = route;
         const url = canonicalUrl(path);
         const jsonLd = JSON.stringify(schemaForRoute(route)).replace(/</g, '\\u003c');
-        const language = route.locale ? modelLanguage(route.locale) : 'en-IN';
         const alternates = routeAlternates(route).map(item =>
           `<link rel="alternate" hreflang="${item.language}" href="${canonicalUrl(item.path)}" />`
         ).join('\n    ');
-        const localeTag = route.locale ? modelOgLocale[route.locale] : 'en_IN';
-        const source = path === '/' || path === '/privacy-policy' || path === '/terms-of-service' || route.locale || path === editorialPath ? home : home
-          .replace('/fonts/inter-latin.woff2', '/fonts/google-sans-latin.woff2');
-        const html = source
-          .replace('<html lang="en-IN">', `<html lang="${language}"${route.locale === "ar" ? ' dir="rtl"' : ""}>`)
-          .replace(/(<meta property="og:locale" content=")[^"]*/g, (_, prefix) => prefix + localeTag)
+        const html = home
           .replace(/(<meta property="og:type" content=")[^"]*/g, (_, prefix) => prefix + (route.type === 'article' ? 'article' : 'website'))
           .replace(/<title>.*?<\/title>/, () => `<title>${escapeHtml(name)}</title>`)
           .replace(/((?:name|property)="(?:og:title|twitter:title)" content=")[^"]*/g, (_, prefix) => prefix + escapeHtml(name))
@@ -115,21 +91,17 @@ function routePages(env: Record<string, string | undefined>): Plugin {
           .replace(/(rel="canonical" href="|property="og:url" content=")[^"]+/g, '$1' + url)
           .replace(/<link rel="alternate" hreflang="en-IN"[^>]*>\s*<link rel="alternate" hreflang="x-default"[^>]*>/, () => alternates)
           .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">${jsonLd}</script>`)
-          .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, () => `<div id="root">${path === '/' ? '' : innerBrandHead}${path === '/' || route.locale || path === editorialPath ? staticBody(path) : staticBody(path).replace('<main>', path === '/privacy-policy' || path === '/terms-of-service' ? '<main class="content-page portfolio-policy">' : '<main class="prerender-grid">')}${path === '/' ? '' : innerBrandFoot}</div>`);
+          .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, () => `<div id="root">${path === '/' ? '' : innerBrandHead}${path === '/' || path === editorialPath ? staticBody(path) : staticBody(path).replace('<main>', path === '/privacy-policy' || path === '/terms-of-service' ? '<main class="content-page portfolio-policy">' : '<main class="prerender-grid">')}${path === '/' ? '' : innerBrandFoot}</div>`);
         if (path === '/') writeFileSync('dist/index.html', html);
         else {
           mkdirSync(`dist${path}`, { recursive: true });
           writeFileSync(`dist${path}/index.html`, html);
         }
       }
-      const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${seoRoutes.map((route) => `  <url><loc>${escapeXml(canonicalUrl(route.path))}</loc>${route.modified ? `<lastmod>${route.modified}</lastmod>` : ""}${route.locale ? routeAlternates(route).map(item => `<xhtml:link rel="alternate" hreflang="${item.language}" href="${canonicalUrl(item.path)}"/>`).join("") : ""}</url>`).join('\n')}\n</urlset>\n`;
+      const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${seoRoutes.map((route) => `  <url><loc>${escapeXml(canonicalUrl(route.path))}</loc>${route.modified ? `<lastmod>${route.modified}</lastmod>` : ""}</url>`).join('\n')}\n</urlset>\n`;
       const imageEntries = [
         { loc: canonicalUrl('/'), image: `${SITE_URL}${profile.portraitFile}`, caption: 'Portrait of Reyansh Dixit' },
         { loc: `${canonicalUrl('/')}#home`, image: `${SITE_URL}/assets/portfolio-share-editorial.png`, caption: 'Reyansh Dixit AI engineering and full-stack development portfolio' },
-        { loc: canonicalUrl('/projects'), image: `${SITE_URL}/logos/reso.svg`, caption: 'ResoAgent project identity' },
-        { loc: canonicalUrl('/projects'), image: `${SITE_URL}/logos/api-to-mcp.svg`, caption: 'MCP API Bridge project identity' },
-        { loc: canonicalUrl('/projects'), image: `${SITE_URL}/logos/llm-router.svg`, caption: 'LLM Cost Router project identity' },
-        { loc: canonicalUrl('/projects'), image: `${SITE_URL}/logos/rag-visualizer.svg`, caption: 'Local RAG Pipeline Visualizer project identity' },
       ];
       const imageSitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${imageEntries.map((entry) => `  <url><loc>${escapeXml(entry.loc.replace('#home', ''))}</loc><image:image><image:loc>${escapeXml(entry.image)}</image:loc><image:caption>${escapeXml(entry.caption)}</image:caption></image:image></url>`).join('\n')}\n</urlset>\n`;
       writeFileSync('dist/sitemap.xml', sitemap);

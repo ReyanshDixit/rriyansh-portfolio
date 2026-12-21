@@ -12,32 +12,9 @@ Contact Reyansh Dixit about full-stack websites, RAG assistants, MCP tools, and 
 
 React, TypeScript, Tailwind CSS, Node.js, Python, Supabase, cloud deployment, RAG, and Model Context Protocol.
 
-## Selected projects
+## Editorial standards
 
-- [Projects index](https://iamreyansh.online/projects)
-
-- [JUnit Triage](https://iamreyansh.online/projects/junit-triage) — compare JUnit XML reports and identify regressions in CI.
-- [MotionWeb](https://iamreyansh.online/projects/motionweb) — edit HTML/CSS motion on a timeline and export at fixed frame times.
-- [ResoAgent](https://github.com/rriyansh/RAG-Assistant)
-- [MCP API Bridge: OpenAPI to MCP generator](https://iamreyansh.online/projects/mcp-api-bridge) — inspect and serve selected OpenAPI or Swagger endpoints as local MCP tools. A tested stdio demo uses a synthetic loopback API; the visual invoice preview is illustrative.
-- [LLM Cost Router](https://github.com/rriyansh/llm-cost-router)
-- [Local RAG Pipeline Visualizer](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer)
-
-## Invoice model fine-tuning
-
-- [English: invoice model fine-tuning case study](https://iamreyansh.online/projects/invoice-model-fine-tuning)
-- [Français: étude de cas](https://iamreyansh.online/fr/projects/invoice-model-fine-tuning)
-- [Español: caso práctico](https://iamreyansh.online/es/projects/invoice-model-fine-tuning)
-- [Hinglish: fine-tuning case study](https://iamreyansh.online/hi-latn/projects/invoice-model-fine-tuning)
-- [Deutsch](https://iamreyansh.online/de/projects/invoice-model-fine-tuning)
-- [Português](https://iamreyansh.online/pt/projects/invoice-model-fine-tuning)
-- [日本語](https://iamreyansh.online/ja/projects/invoice-model-fine-tuning)
-- [العربية](https://iamreyansh.online/ar/projects/invoice-model-fine-tuning)
-- [简体中文](https://iamreyansh.online/zh-hans/projects/invoice-model-fine-tuning)
-- [हिन्दी](https://iamreyansh.online/hi/projects/invoice-model-fine-tuning)
 - [Editorial standards and site index](https://iamreyansh.online/editorial-standards)
-
-The case study covers adapting pretrained Llama 3.2 with LoRA for invoice text-to-JSON, not training a base model from scratch. It distinguishes the checked-in training and inference code from unverified model quality or production readiness.
 
 ## Technical guides
 
@@ -51,8 +28,7 @@ The case study covers adapting pretrained Llama 3.2 with LoRA for invoice text-t
 ## Portfolio and contact
 
 - [Skills](https://iamreyansh.online/skills)
-- [Projects](https://iamreyansh.online/projects)
 - [Contact](https://iamreyansh.online/contact)
 - [Email](mailto:riyanshs@proton.me)
-- [GitHub](https://github.com/rriyansh)
+- [GitHub](https://github.com/ReyanshDixit)
 - [LinkedIn](https://www.linkedin.com/in/rriyansh)
