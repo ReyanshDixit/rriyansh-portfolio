@@ -5,6 +5,9 @@ import { BrandHome } from './src/components/ui/StackedLogo';
 import { SocialDock } from './src/components/hero/SocialDock';
 import { Footer } from './src/components/footer/Footer';
 import { EditorialStandards } from './src/components/projects/EditorialStandards';
+import { PortfolioProjects } from './src/components/projects/PortfolioProjects';
+import { CaseStudyPage } from './src/components/projects/CaseStudyPage';
+import { caseStudyByPath } from './src/data/projectCaseStudies';
 import { editorialPath } from './src/seo/model-paths';
 import { workCopy } from './src/data/workflow';
 import { legalCopy, policyUpdated } from './src/data/legalCopy';
@@ -26,6 +29,8 @@ const escapeXml = (value: string) => escapeHtml(value);
 
 function staticBody(path: string) {
   if (path === editorialPath) return renderToStaticMarkup(createElement(EditorialStandards));
+  const caseStudy = caseStudyByPath(path);
+  if (caseStudy) return renderToStaticMarkup(createElement(CaseStudyPage, { study: caseStudy }));
   const homeLink = '<nav aria-label="Breadcrumb"><a href="/">Portfolio</a></nav>';
   if (path === '/services') return `<main>${homeLink}<h1>Services</h1>${services.length ? `<ul>${services.map((item)=>`<li><a href="/services/${item.slug}">${escapeHtml(item.name)}</a></li>`).join('')}</ul>` : '<p>Service details are awaiting approved content.</p>'}</main>`;
   const service = services.find((item)=>path===`/services/${item.slug}`);
@@ -33,7 +38,7 @@ function staticBody(path: string) {
   const dataInsight = insights.find((item)=>path===`/insights/${item.pillar}/${item.slug}`);
   if (dataInsight) return `<main>${homeLink}<article><h1>${escapeHtml(dataInsight.title)}</h1><p>By ${escapeHtml(dataInsight.author)} · Published ${escapeHtml(dataInsight.publishedAt)} · Updated ${escapeHtml(dataInsight.updatedAt)}</p><section class="answer-first"><p>${escapeHtml(dataInsight.summary)}</p></section><p>${escapeHtml(dataInsight.body)}</p></article><p><a href="/insights/${dataInsight.pillar}">Parent pillar</a></p></main>`;
   const workflow = `<section id="how-i-work" aria-labelledby="work-process-title"><h2 id="work-process-title">How I Work</h2><article><h3>${escapeHtml(workCopy.architecture.title)}</h3><p>${escapeHtml(workCopy.architecture.heading)}: ${escapeHtml(workCopy.architecture.detail)}</p></article><article><h3>${escapeHtml(workCopy.build.title)}</h3><p>${workCopy.build.steps.map(({ title, detail }) => `${escapeHtml(title)}: ${escapeHtml(detail)}`).join(" ")}</p></article><article><h3>${escapeHtml(workCopy.resilience.title)}</h3><dl>${workCopy.resilience.modes.map(({title, detail}) => `<dt>${escapeHtml(title)}</dt><dd>${escapeHtml(detail)}</dd>`).join('')}</dl></article></section>`;
-  if (path === '/') return `${renderToStaticMarkup(createElement(SocialDock))}<main><section id="home" class="intro-editorial" aria-labelledby="intro-title"><div id="about" class="intro-editorial-column"><h1 id="intro-title">Introduction</h1><p class="intro-editorial-lead">${escapeHtml(landingIntro.lead)}</p>${renderToStaticMarkup(createElement(IntroContactLinks))}<div class="intro-editorial-body"><p>${escapeHtml(landingIntro.bio)}</p></div></div></section>${workflow}</main>${renderToStaticMarkup(createElement(Footer))}`;
+  if (path === '/') return `${renderToStaticMarkup(createElement(SocialDock))}<main><section id="home" class="intro-editorial" aria-labelledby="intro-title"><div id="about" class="intro-editorial-column"><h1 id="intro-title">Introduction</h1><p class="intro-editorial-lead">${escapeHtml(landingIntro.lead)}</p>${renderToStaticMarkup(createElement(IntroContactLinks))}<div class="intro-editorial-body"><p>${escapeHtml(landingIntro.bio)}</p></div></div></section>${renderToStaticMarkup(createElement(PortfolioProjects))}${workflow}</main>${renderToStaticMarkup(createElement(Footer))}`;
   if (path === '/skills') return `<main>${homeLink}<h1>Technical skills</h1><p>Tools used to build websites, AI agents, retrieval systems, and automation.</p>${skillCategories.map((group) => `<section><h2>${escapeHtml(group.title)}</h2><ul>${group.skills.map((skill) => `<li><strong>${escapeHtml(skill.name)}</strong> — ${escapeHtml(skill.description)}</li>`).join('')}</ul></section>`).join('')}</main>`;
   if (path === '/certificates') return `<main>${homeLink}<h1>Certificates</h1><ul><li>Introduction of LLMs — Google</li><li>RAG and Agentic AI — IBM</li><li>Machine Learning Operations — Duke University</li><li>Python Programming — Udemy</li><li>Claude with the Anthropic API — Anthropic</li></ul></main>`;
   if (path === '/contact') return `<main>${homeLink}<h1>Contact Reyansh Dixit</h1><p>Discuss AI engineering, RAG, MCP, automation, or full-stack development.</p><ul><li><a href="mailto:riyanshs@proton.me">Email Reyansh</a></li><li><a href="https://wa.me/14472623207?text=Hi%20Reyansh%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.">WhatsApp Business: +1 (447) 262-3207</a></li><li><a href="https://github.com/ReyanshDixit">GitHub</a></li><li><a href="https://www.linkedin.com/in/rriyansh">LinkedIn</a></li></ul></main>`;
@@ -91,7 +96,7 @@ function routePages(env: Record<string, string | undefined>): Plugin {
           .replace(/(rel="canonical" href="|property="og:url" content=")[^"]+/g, '$1' + url)
           .replace(/<link rel="alternate" hreflang="en-IN"[^>]*>\s*<link rel="alternate" hreflang="x-default"[^>]*>/, () => alternates)
           .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">${jsonLd}</script>`)
-          .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, () => `<div id="root">${path === '/' ? '' : innerBrandHead}${path === '/' || path === editorialPath ? staticBody(path) : staticBody(path).replace('<main>', path === '/privacy-policy' || path === '/terms-of-service' ? '<main class="content-page portfolio-policy">' : '<main class="prerender-grid">')}${path === '/' ? '' : innerBrandFoot}</div>`);
+          .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, () => `<div id="root">${path === '/' ? '' : innerBrandHead}${path === '/' || path === editorialPath || caseStudyByPath(path) ? staticBody(path) : staticBody(path).replace('<main>', path === '/privacy-policy' || path === '/terms-of-service' ? '<main class="content-page portfolio-policy">' : '<main class="prerender-grid">')}${path === '/' ? '' : innerBrandFoot}</div>`);
         if (path === '/') writeFileSync('dist/index.html', html);
         else {
           mkdirSync(`dist${path}`, { recursive: true });

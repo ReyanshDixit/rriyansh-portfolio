@@ -12,11 +12,16 @@ import { InsightsPage } from "@/components/insights/InsightsPage";
 import { RagChunkEstimator } from "@/components/tools/RagChunkEstimator";
 import { AccessibilityPage } from "@/components/legal/AccessibilityPage";
 import { ContentRoutes } from "@/components/content/ContentRoutes";
+import { PortfolioProjects } from "@/components/projects/PortfolioProjects";
+import { CaseStudyPage } from "@/components/projects/CaseStudyPage";
+import { caseStudyByPath } from "@/data/projectCaseStudies";
 import { insights } from "@/data/insights";
 import { insightBySlug } from "@/seo/content";
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  const caseStudy = caseStudyByPath(path);
+  if (caseStudy) return <CaseStudyPage study={caseStudy} />;
   if (/^\/(?:[a-z]{2}(?:-[a-z]+)?\/)?projects(?:\/|$)/.test(path) || path === "/work" || path.startsWith("/work/")) {
     return <main className="content-page"><h1>Page not found</h1><p><a href="/">Return to the portfolio</a>.</p></main>;
   }
@@ -80,6 +85,7 @@ function Portfolio() {
           <SocialDock />
           <main>
             <Hero />
+            <PortfolioProjects />
             <Workflow />
           </main>
 

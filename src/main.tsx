@@ -11,6 +11,7 @@ import './styles/paper-portfolio.css';
 import './styles/intro-editorial.css';
 
 import './components/projects/model-study.css';
+import './components/projects/portfolio-projects.css';
 import './styles/stacked-logo.css';
 import './styles/editorial-surfaces.css';
 import './styles/typography.css';

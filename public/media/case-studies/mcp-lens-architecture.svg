@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" role="img" aria-labelledby="ml-arch-title ml-arch-desc">
+  <title id="ml-arch-title">MCP Lens Gateway Architecture</title>
+  <desc id="ml-arch-desc">Streamable HTTP MCP requests enter through an Axum listener, route per server via rmcp session managers to stdio or HTTP downstreams, and emit correlated OpenTelemetry spans, SQLite cost events, Prometheus metrics, and a server-rendered dashboard.</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .frame { fill: #fafafa; stroke: #e6e6e6; stroke-width: 1; }
+      .box { fill: #ffffff; stroke: #d4d4d4; stroke-width: 1.25; }
+      .box-strong { fill: #050505; stroke: #050505; stroke-width: 1.25; }
+      .box-dashed { fill: #ffffff; stroke: #a3a3a3; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .t-title { font: 500 18px "Figtree", system-ui, -apple-system, sans-serif; fill: #050505; letter-spacing: -0.01em; }
+      .t-sub { font: 400 12px "DM Sans", system-ui, -apple-system, sans-serif; fill: #4f4f4f; }
+      .t-stage { font: 500 11px "DM Sans", system-ui, -apple-system, sans-serif; fill: #6b6b6b; letter-spacing: 0.04em; text-transform: uppercase; }
+      .t-head { font: 500 12.5px "Figtree", system-ui, -apple-system, sans-serif; fill: #050505; }
+      .t-head-inv { font: 500 12.5px "Figtree", system-ui, -apple-system, sans-serif; fill: #ffffff; }
+      .t-body { font: 400 10.5px "DM Sans", system-ui, -apple-system, sans-serif; fill: #4f4f4f; }
+      .t-body-inv { font: 400 10.5px "DM Sans", system-ui, -apple-system, sans-serif; fill: #d4d4d4; }
+      .t-mono { font: 400 9.75px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #525252; }
+      .edge { fill: none; stroke: #525252; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+      .edge-dashed { fill: none; stroke: #8a8a8a; stroke-width: 1.2; stroke-dasharray: 4 4; stroke-linecap: round; stroke-linejoin: round; }
+      .arrow { fill: #525252; }
+      .arrow-muted { fill: #8a8a8a; }
+    </style>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" class="arrow"/>
+    </marker>
+    <marker id="arr2-m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" class="arrow-muted"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="560" rx="18" class="bg"/>
+  <rect x="0.5" y="0.5" width="919" height="559" rx="17.5" fill="none" stroke="#e6e6e6"/>
+
+  <!-- Header -->
+  <text x="36" y="42" class="t-title">MCP Lens Gateway Architecture</text>
+  <text x="36" y="62" class="t-sub">Single-binary Rust gateway · 4-crate workspace · Zero external control plane required</text>
+
+  <!-- Main Gateway Frame -->
+  <rect x="266" y="88" width="388" height="330" rx="14" class="frame"/>
+  <text x="284" y="112" class="t-stage">mcp-lens-gateway (single binary)</text>
+
+  <!-- Left: Clients -->
+  <rect x="36" y="148" width="184" height="78" rx="10" class="box-strong"/>
+  <text x="52" y="176" class="t-head-inv">Agent / MCP Client</text>
+  <text x="52" y="196" class="t-body-inv">Streamable HTTP</text>
+  <text x="52" y="211" class="t-body-inv">W3C traceparent + _meta</text>
+
+  <rect x="36" y="256" width="184" height="70" rx="10" class="box-dashed"/>
+  <text x="52" y="282" class="t-head">TLS Reverse Proxy</text>
+  <text x="52" y="301" class="t-body">Operator-managed auth</text>
+  <text x="52" y="316" class="t-body">&amp; connection limits</text>
+
+  <rect x="36" y="352" width="184" height="66" rx="10" class="box"/>
+  <text x="52" y="376" class="t-head">Operator Browser</text>
+  <text x="52" y="394" class="t-mono">/, /calls, /calls/{id}</text>
+  <text x="52" y="408" class="t-mono">/servers, /cost</text>
+
+  <!-- Center: Inside Gateway -->
+  <rect x="286" y="128" width="348" height="64" rx="10" class="box"/>
+  <text x="302" y="153" class="t-head">Axum Listener + Host Validation</text>
+  <text x="302" y="173" class="t-mono">/healthz · /readyz · /metrics · Maud SSR UI</text>
+
+  <rect x="286" y="218" width="348" height="74" rx="10" class="box"/>
+  <text x="302" y="243" class="t-head">Per-Server Routing &amp; rmcp Broker</text>
+  <text x="302" y="262" class="t-body">/mcp/{server_name} · isolated session manager</text>
+  <text x="302" y="278" class="t-mono">unknown → 404 · unavailable → 503</text>
+
+  <rect x="286" y="318" width="166" height="80" rx="10" class="box"/>
+  <text x="300" y="343" class="t-head">Tracing Layer</text>
+  <text x="300" y="362" class="t-body">Child span + UUID</text>
+  <text x="300" y="378" class="t-body">W3C header inject</text>
+  <text x="300" y="392" class="t-mono">mcp.tool.call.id</text>
+
+  <rect x="468" y="318" width="166" height="80" rx="10" class="box"/>
+  <text x="482" y="343" class="t-head">Cost Engine</text>
+  <text x="482" y="362" class="t-body">Checked i128 math</text>
+  <text x="482" y="378" class="t-body">Token / Fixed / Dur.</text>
+  <text x="482" y="392" class="t-mono">1 USD = 10⁸ µ¢</text>
+
+  <!-- Right: Downstreams -->
+  <rect x="700" y="168" width="184" height="72" rx="10" class="box"/>
+  <text x="716" y="194" class="t-head">stdio MCP Child</text>
+  <text x="716" y="213" class="t-body">Managed subprocess</text>
+  <text x="716" y="228" class="t-body">JSON-RPC over stdio</text>
+
+  <rect x="700" y="264" width="184" height="72" rx="10" class="box"/>
+  <text x="716" y="290" class="t-head">HTTP MCP Server</text>
+  <text x="716" y="309" class="t-body">Streamable HTTP</text>
+  <text x="716" y="324" class="t-body">Propagated trace headers</text>
+
+  <!-- Bottom: Observability & Storage Sinks -->
+  <rect x="266" y="446" width="194" height="78" rx="10" class="box"/>
+  <text x="282" y="472" class="t-head">OTLP Collector</text>
+  <text x="282" y="491" class="t-body">Sampled OpenTelemetry</text>
+  <text x="282" y="507" class="t-body">tool-call spans</text>
+
+  <rect x="480" y="446" width="206" height="78" rx="10" class="box-strong"/>
+  <text x="496" y="472" class="t-head-inv">SQLite Storage</text>
+  <text x="496" y="491" class="t-body-inv">Embedded migrations</text>
+  <text x="496" y="507" class="t-body-inv">spans + cost_events</text>
+
+  <rect x="706" y="446" width="178" height="78" rx="10" class="box"/>
+  <text x="722" y="472" class="t-head">Prometheus</text>
+  <text x="722" y="491" class="t-body">Call totals, latency,</text>
+  <text x="722" y="507" class="t-body">cost &amp; inflight gauges</text>
+
+  <!-- Left caption box -->
+  <rect x="36" y="446" width="210" height="78" rx="10" class="frame"/>
+  <text x="52" y="470" class="t-stage">Workspace crates</text>
+  <text x="52" y="489" class="t-mono">core · gateway</text>
+  <text x="52" y="506" class="t-mono">storage-sqlite · ui</text>
+
+  <!-- Connectors -->
+  <path d="M 128 226 L 128 256" class="edge" marker-end="url(#arr2)"/>
+  <path d="M 220 291 L 244 291 L 244 160 L 286 160" class="edge" marker-end="url(#arr2)"/>
+  <path d="M 220 387 L 254 387 L 254 176 L 286 176" class="edge-dashed" marker-end="url(#arr2-m)"/>
+
+  <!-- Inside Gateway -->
+  <path d="M 460 192 L 460 218" class="edge" marker-end="url(#arr2)"/>
+  <path d="M 369 292 L 369 318" class="edge" marker-end="url(#arr2)"/>
+  <path d="M 551 292 L 551 318" class="edge" marker-end="url(#arr2)"/>
+
+  <!-- To Downstreams -->
+  <path d="M 634 244 L 668 244 L 668 204 L 700 204" class="edge" marker-end="url(#arr2)"/>
+  <path d="M 634 264 L 668 264 L 668 300 L 700 300" class="edge" marker-end="url(#arr2)"/>
+
+  <!-- To Sinks -->
+  <path d="M 340 398 L 340 446" class="edge" marker-end="url(#arr2)"/>
+  <path d="M 412 398 L 412 428 L 535 428 L 535 446" class="edge" marker-end="url(#arr2)"/>
+  <path d="M 583 398 L 583 446" class="edge" marker-end="url(#arr2)"/>
+  <path d="M 618 398 L 618 424 L 795 424 L 795 446" class="edge-dashed" marker-end="url(#arr2-m)"/>
+</svg>

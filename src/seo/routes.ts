@@ -4,6 +4,7 @@ import { editorialPath } from "./model-paths";
 import { insightPages } from "./content";
 import { services } from "../data/services";
 import { insights } from "../data/insights";
+import { projectCaseStudies } from "../data/projectCaseStudies";
 import { faqSchema, howToSchema, insightSchema, serviceSchema, speakableSchema } from "./contentSchema";
 import { faqMaster } from "../data/faqMaster";
 
@@ -19,7 +20,14 @@ export interface SeoRoute {
 }
 
 const rawRoutes: SeoRoute[] = [
-  { path: "/", title: "Reyansh Dixit | AI Engineer in Faridabad", description: "Reyansh Dixit is an AI engineer and full-stack developer in Faridabad, Haryana. Read practical guides, explore technical skills, and get in touch about AI engineering or web development.", type: "home", modified: "2026-12-14" },
+  { path: "/", title: "Reyansh Dixit | AI Engineer in Faridabad", description: "Reyansh Dixit is an AI engineer and full-stack developer in Faridabad, Haryana. Read practical guides, explore technical skills, and get in touch about AI engineering or web development.", type: "home", modified: "2026-12-24" },
+  ...projectCaseStudies.map((study): SeoRoute => ({
+    path: study.path,
+    title: study.seoTitle,
+    description: study.seoDescription,
+    type: "article",
+    modified: study.modified,
+  })),
   { path: editorialPath, title: "Editorial Standards and Site Index | Reyansh Dixit", description: "Read how Reyansh Dixit reviews technical sources, verifies project claims and handles corrections. Browse the portfolio’s complete index of pages and guides.", type: "legal", modified: "2026-12-12" },
   { path: "/skills", title: "Technical Skills | Reyansh Dixit", description: "Explore the frontend, backend, cloud, AI, and automation tools Reyansh Dixit uses to build practical software.", type: "collection" },
   { path: "/services", title: "AI and Full-Stack Services | Reyansh Dixit", description: "Explore available AI engineering, RAG, automation, MCP and full-stack development services, deliverables, eligibility and pricing status.", type: "collection" },

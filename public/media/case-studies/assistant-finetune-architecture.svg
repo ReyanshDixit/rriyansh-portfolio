@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" role="img" aria-labelledby="aft-arch-title aft-arch-desc">
+  <title id="aft-arch-title">Assistant Fine-Tune System Architecture</title>
+  <desc id="aft-arch-desc">Data preparation, assistant-only loss masking, LoRA and QLoRA fine-tuning, independent evaluation against a frozen holdout, and loopback local inference with opt-in retrieval.</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .frame { fill: #fafafa; stroke: #e6e6e6; stroke-width: 1; }
+      .box { fill: #ffffff; stroke: #d4d4d4; stroke-width: 1.25; }
+      .box-strong { fill: #050505; stroke: #050505; stroke-width: 1.25; }
+      .box-dashed { fill: #ffffff; stroke: #a3a3a3; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .t-title { font: 500 18px "Figtree", system-ui, -apple-system, sans-serif; fill: #050505; letter-spacing: -0.01em; }
+      .t-sub { font: 400 12px "DM Sans", system-ui, -apple-system, sans-serif; fill: #4f4f4f; }
+      .t-stage { font: 500 11px "DM Sans", system-ui, -apple-system, sans-serif; fill: #6b6b6b; letter-spacing: 0.04em; text-transform: uppercase; }
+      .t-head { font: 500 12.5px "Figtree", system-ui, -apple-system, sans-serif; fill: #050505; }
+      .t-head-inv { font: 500 12.5px "Figtree", system-ui, -apple-system, sans-serif; fill: #ffffff; }
+      .t-body { font: 400 10.5px "DM Sans", system-ui, -apple-system, sans-serif; fill: #4f4f4f; }
+      .t-body-inv { font: 400 10.5px "DM Sans", system-ui, -apple-system, sans-serif; fill: #d4d4d4; }
+      .edge { fill: none; stroke: #525252; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+      .edge-dashed { fill: none; stroke: #8a8a8a; stroke-width: 1.2; stroke-dasharray: 4 4; stroke-linecap: round; stroke-linejoin: round; }
+      .arrow { fill: #525252; }
+      .arrow-muted { fill: #8a8a8a; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" class="arrow"/>
+    </marker>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" class="arrow-muted"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="560" rx="18" class="bg"/>
+  <rect x="0.5" y="0.5" width="919" height="559" rx="17.5" fill="none" stroke="#e6e6e6"/>
+
+  <!-- Header -->
+  <text x="36" y="42" class="t-title">Assistant Fine-Tune Pipeline</text>
+  <text x="36" y="62" class="t-sub">Offline LoRA / QLoRA training, frozen holdout evaluation, and isolated loopback inference</text>
+
+  <!-- Stage bands -->
+  <rect x="36" y="84" width="268" height="440" rx="14" class="frame"/>
+  <rect x="326" y="84" width="268" height="440" rx="14" class="frame"/>
+  <rect x="616" y="84" width="268" height="440" rx="14" class="frame"/>
+
+  <text x="54" y="109" class="t-stage">01 · Data &amp; Preparation</text>
+  <text x="344" y="109" class="t-stage">02 · Training &amp; Artifacts</text>
+  <text x="634" y="109" class="t-stage">03 · Evaluation &amp; Serving</text>
+
+  <!-- Column 1: Data & Preparation -->
+  <rect x="54" y="128" width="232" height="72" rx="10" class="box"/>
+  <text x="70" y="153" class="t-head">Licensed &amp; Authored Sources</text>
+  <text x="70" y="172" class="t-body">Aya, OASST1, OASST2, 35 eng. docs,</text>
+  <text x="70" y="187" class="t-body">CC BY arXiv papers, authored QA</text>
+
+  <rect x="54" y="226" width="232" height="72" rx="10" class="box"/>
+  <text x="70" y="251" class="t-head">Clean, Screen &amp; Deduplicate</text>
+  <text x="70" y="270" class="t-body">Privacy screening &amp; SHA-256 hashes</text>
+  <text x="70" y="285" class="t-body">Exact &amp; near-duplicate removal</text>
+
+  <rect x="54" y="324" width="232" height="72" rx="10" class="box"/>
+  <text x="70" y="349" class="t-head">Versioned Train / Val Splits</text>
+  <text x="70" y="368" class="t-body">25,267 train · 764 validation</text>
+  <text x="70" y="383" class="t-body">71 language labels · ≤ 2,048 tokens</text>
+
+  <rect x="54" y="422" width="232" height="72" rx="10" class="box-dashed"/>
+  <text x="70" y="447" class="t-head">Frozen Holdout Set</text>
+  <text x="70" y="466" class="t-body">756 isolated evaluation records</text>
+  <text x="70" y="481" class="t-body">Isolated from training prep</text>
+
+  <!-- Column 2: Training & Artifacts -->
+  <rect x="344" y="128" width="232" height="72" rx="10" class="box"/>
+  <text x="360" y="153" class="t-head">Pinned Base Checkpoint</text>
+  <text x="360" y="172" class="t-body">SmolLM2-135M · Qwen2.5-Coder</text>
+  <text x="360" y="187" class="t-body">Qwen3-4B-Instruct (hash-verified)</text>
+
+  <rect x="344" y="226" width="232" height="72" rx="10" class="box"/>
+  <text x="360" y="251" class="t-head">Prompt &amp; Loss Masking</text>
+  <text x="360" y="270" class="t-body">Canonical system prompt injected</text>
+  <text x="360" y="285" class="t-body">Loss on assistant tokens only</text>
+
+  <rect x="344" y="324" width="232" height="76" rx="10" class="box-strong"/>
+  <text x="360" y="349" class="t-head-inv">LoRA / QLoRA Adaptation</text>
+  <text x="360" y="368" class="t-body-inv">CPU Docker LoRA (non-root, offline)</text>
+  <text x="360" y="384" class="t-body-inv">CUDA NF4 QLoRA (Qwen3-4B)</text>
+
+  <rect x="344" y="426" width="232" height="68" rx="10" class="box"/>
+  <text x="360" y="451" class="t-head">Adapter &amp; Training Report</text>
+  <text x="360" y="470" class="t-body">Safetensors weights &amp; manifest</text>
+  <text x="360" y="485" class="t-body">No automatic default promotion</text>
+
+  <!-- Column 3: Evaluation & Serving -->
+  <rect x="634" y="128" width="232" height="76" rx="10" class="box"/>
+  <text x="650" y="153" class="t-head">Base vs. Tuned Evaluation</text>
+  <text x="650" y="172" class="t-body">Cross-entropy, coding checks,</text>
+  <text x="650" y="187" class="t-body">latency &amp; documented failures</text>
+
+  <rect x="634" y="230" width="232" height="72" rx="10" class="box"/>
+  <text x="650" y="255" class="t-head">Release Gates</text>
+  <text x="650" y="274" class="t-body">Quality, safety &amp; latency checks</text>
+  <text x="650" y="289" class="t-body">Enforced by src/release_gate.py</text>
+
+  <rect x="634" y="328" width="232" height="76" rx="10" class="box-strong"/>
+  <text x="650" y="353" class="t-head-inv">Local Inference Runtime</text>
+  <text x="650" y="372" class="t-body-inv">Bearer-auth loopback HTTP API</text>
+  <text x="650" y="388" class="t-body-inv">Terminal CLI · Ollama · Rey beta</text>
+
+  <rect x="634" y="430" width="232" height="64" rx="10" class="box-dashed"/>
+  <text x="650" y="455" class="t-head">Opt-in Public Retrieval</text>
+  <text x="650" y="474" class="t-body">Disabled by default · untrusted</text>
+  <text x="650" y="489" class="t-body">excerpt boundary + source links</text>
+
+  <!-- Vertical connectors Column 1 -->
+  <path d="M 170 200 L 170 226" class="edge" marker-end="url(#arr)"/>
+  <path d="M 170 298 L 170 324" class="edge" marker-end="url(#arr)"/>
+  <path d="M 286 262 L 296 262 Q 300 262 300 266 L 300 454 Q 300 458 296 458 L 286 458" class="edge-dashed" marker-end="url(#arr-m)"/>
+
+  <!-- Vertical connectors Column 2 -->
+  <path d="M 460 200 L 460 226" class="edge" marker-end="url(#arr)"/>
+  <path d="M 460 298 L 460 324" class="edge" marker-end="url(#arr)"/>
+  <path d="M 460 400 L 460 426" class="edge" marker-end="url(#arr)"/>
+
+  <!-- Vertical connectors Column 3 -->
+  <path d="M 750 204 L 750 230" class="edge" marker-end="url(#arr)"/>
+  <path d="M 750 302 L 750 328" class="edge" marker-end="url(#arr)"/>
+  <path d="M 750 430 L 750 404" class="edge-dashed" marker-end="url(#arr-m)"/>
+
+  <!-- Cross-column connectors -->
+  <!-- Train/Val -> Prompt & Loss Masking -->
+  <path d="M 286 360 L 315 360 L 315 262 L 344 262" class="edge" marker-end="url(#arr)"/>
+
+  <!-- Pinned Base -> Base vs Tuned Evaluation -->
+  <path d="M 576 164 L 634 164" class="edge" marker-end="url(#arr)"/>
+
+  <!-- Adapter -> Base vs Tuned Evaluation -->
+  <path d="M 576 460 L 605 460 L 605 182 L 634 182" class="edge" marker-end="url(#arr)"/>
+
+  <!-- Frozen Holdout -> Base vs Tuned Evaluation (subtle bottom route) -->
+  <path d="M 170 494 L 170 512 L 605 512 L 605 190 L 634 190" class="edge-dashed" marker-end="url(#arr-m)"/>
+</svg>

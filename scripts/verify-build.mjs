@@ -140,10 +140,10 @@ for (const [url, page] of pages) {
     failures.push(`${page.label}: contains a link to a retired project route`);
   }
 }
-if (/id="(?:projects|text-projects-title|model-work)"/.test(homeHtml)) {
-  failures.push("homepage: still contains a project showcase");
+if (/id="(?:text-projects-title|model-work)"/.test(homeHtml)) {
+  failures.push("homepage: still contains a retired project showcase");
 }
-for (const route of ["/skills", "/contact", "/terms-of-service", "/privacy-policy"]) {
+for (const route of ["/skills", "/contact", "/terms-of-service", "/privacy-policy", "/case-studies/assistant-finetune", "/case-studies/mcp-lens"]) {
   if (!pages.has(site + route)) failures.push(`missing standalone route ${route}`);
 }
 const contactDock = homeHtml.match(/<nav[^>]+aria-label="Social links"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
