@@ -1,274 +1,234 @@
-# Reyansh Dixit | Engineering Portfolio
+<div align="center">
 
-[Open the portfolio](https://iamreyansh.online/) · [Browse projects](https://iamreyansh.online/projects)
+<img src="docs/banner.svg" alt="Animated banner for the Reyansh Dixit engineering portfolio" width="100%" />
 
-A portfolio for my work on retrieval, AI tools and model routing. The main list is deliberately text-only: read what a project does, open an animated preview when you want the visual walkthrough, or go straight to the case study for the implementation, source revision and limitations.
+# Reyansh Dixit Engineering Portfolio
 
-The animations are local HTML presentations, not embedded live dashboards. Example outputs and metrics are illustrative unless a case study says otherwise. Separate project repositories own their own code and deployment instructions.
+Source for [iamreyansh.online](https://iamreyansh.online/): a React and TypeScript portfolio that prerenders crawlable routes with Vite and serves them from a Cloudflare Worker.
 
-## Browser preview
+[![React](https://img.shields.io/badge/React-18.3.1-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.6.3-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8.4.2-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-4.173.1-F38020?style=for-the-badge&logo=cloudflareworkers&logoColor=white)](https://developers.cloudflare.com/workers/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3.5-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Node.js](https://img.shields.io/badge/Node.js-22-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 
-[![Portfolio introduction at desktop and mobile widths](docs/media/portfolio-preview.webp)](https://iamreyansh.online/)
+[Overview](#overview) · [Architecture](#architecture) · [Local Development](#local-development) · [Deployment](#deployment) · [Structure](#structure)
 
-These are local Chromium captures at 1,440 px and 393 px. Open the [live portfolio](https://iamreyansh.online/) or the [project directory](https://iamreyansh.online/projects).
+[Open the live site](https://iamreyansh.online/) · [Assistant Fine-Tune](https://iamreyansh.online/case-studies/assistant-finetune) · [MCP Lens](https://iamreyansh.online/case-studies/mcp-lens)
 
-## Contents
+</div>
 
-- [How the portfolio works](#how-the-portfolio-works)
-- [Quickstart & Run Commands](#quickstart--run-commands)
-- [Repository map](#repository-map)
-- [Project walkthroughs](#project-walkthroughs)
-- [Conclusion](#conclusion)
+## Overview
 
-## Invoice model fine-tuning
+This repository is the private source for Reyansh Dixit's public portfolio. The homepage introduces the author, lists two published case studies, and describes the working process. Supporting routes cover skills, certificates, contact, insights, a RAG chunk estimator, legal pages, and editorial standards.
 
-[Read the complete case study](https://iamreyansh.online/projects/invoice-model-fine-tuning) in English, French, Spanish, Hinglish, German, Portuguese, Japanese, Arabic, Simplified Chinese, or Hindi. It follows the invoice extraction project from schema and dataset design through LoRA training configuration, baseline comparison, GGUF export, local Ollama inference, and release gates. The project uses a pretrained Llama base; no production deployment or benchmark is claimed without evidence.
+Published case studies:
 
-The case study has ten crawlable static URLs. The on-page selector changes language without reloading or adding a history entry, while direct links remain available without JavaScript. Route metadata, reciprocal language alternates, JSON-LD, the sitemap, and the public AI-content directories point to the same canonical pages.
+| Case study | Path | Source repository |
+| --- | --- | --- |
+| Assistant Fine-Tune | [`/case-studies/assistant-finetune`](https://iamreyansh.online/case-studies/assistant-finetune) | [ReyanshDixit/assistant-finetune](https://github.com/ReyanshDixit/assistant-finetune) |
+| MCP Lens | [`/case-studies/mcp-lens`](https://iamreyansh.online/case-studies/mcp-lens) | [ReyanshDixit/mcp-lens](https://github.com/ReyanshDixit/mcp-lens) |
 
-- [Editorial standards and site index](https://iamreyansh.online/editorial-standards)
-- [SEO implementation ledger](docs/seo-checklist.md)
-- [GitHub discovery terms and About metadata](docs/github-discovery.md)
-- [Search Console, analytics, tagging and Cloudflare setup](docs/search-analytics-setup.md)
-- [Crawler-oriented site guide](https://iamreyansh.online/llms.txt)
+Assistant Fine-Tune is documented as a local framework for LoRA and QLoRA adaptation, holdout evaluation, and local inference. MCP Lens is documented as a self-hosted Rust gateway for Model Context Protocol tracing, SQLite cost tracking, and Prometheus metrics. Each featured project owns its own code and deployment instructions.
 
-## How the portfolio works
+Older `/projects` and `/work` URLs are retired. The Worker returns HTTP 404 for those paths, and the production build check fails if a published page still links to them.
 
-![Build, request handling and browser interactions in the portfolio](docs/media/portfolio-architecture.svg)
+### Browser preview
 
+[![Stored portfolio preview at desktop and mobile widths](docs/media/portfolio-preview.webp)](https://iamreyansh.online/)
+
+`docs/media/portfolio-preview.webp` is a stored local Chromium capture at 1,440 px and 393 px. The live homepage currently lists Assistant Fine-Tune and MCP Lens; use [iamreyansh.online](https://iamreyansh.online/) for the published page.
+
+## Architecture
+
+The build writes static HTML for every published route. The Worker then serves those assets, applies canonical redirects and security headers, and exposes a small health API.
+
+![Existing portfolio architecture illustration](docs/media/portfolio-architecture.svg)
 
 ```mermaid
 flowchart TD
-  A["Visitor opens the project list"] --> B["Names and descriptions from projectNotes.ts"]
-  B --> C{"Choose an action"}
-  C -->|View Preview| D["Open a native dialog"]
-  D --> E["Mount the project's sandboxed HTML animation"]
-  E -->|Close| F["Unmount preview and return focus"]
-  C -->|View Case Study| G["Open the project detail route"]
-  G --> H["Workflow, conclusion and pinned source evidence"]
-  I["Vite build and route metadata"] --> J["Static HTML and sitemaps"]
-  J --> K["Cloudflare Workers serves the portfolio"]
+  A["Route data in src/seo and src/data"] --> B["Vite build with routePages plugin"]
+  B --> C["Prerendered HTML, sitemap.xml, image-sitemap.xml"]
+  C --> D["Cloudflare Worker and ASSETS binding"]
+  E["Visitor request"] --> D
+  D --> F{"Path type"}
+  F -->|Canonical host or alias| G["301 or 308 redirect"]
+  F -->|GET /api/health| H["JSON status and BUILD_SHA"]
+  F -->|POST /api/visit| I["204 empty response"]
+  F -->|Published asset or route| J["Static HTML or file from dist"]
+  J --> K["React hydrates interactive pages"]
+  K --> L["Homepage, case study, insights, or tool"]
 ```
 
-The project notes drive both project listings. Seven editorial case studies have English, French, and Hinglish editions with direct URLs and a no-reload language switcher. A GitHub mark links to reviewed source where available. The MCP API Bridge browser preview is illustrative; its separate repository now ships a working local CLI and stdio server. The site builds prerendered HTML for each published route so core content and case-study links are available without relying on the preview scripts. React adds the interactive preview dialog; the iframe is mounted only when requested and removed again on close.
+Build-time behavior lives in `vite.config.ts`. After Vite emits `dist/`, the `routePages` plugin rewrites titles, descriptions, canonical URLs, hreflang tags, and JSON-LD for each entry in `seoRoutes`. It also writes `dist/sitemap.xml` and `dist/image-sitemap.xml`.
 
-**Stack:** React, TypeScript, Vite, HTML/CSS and Cloudflare Workers. The projects featured below may use different stacks; those dependencies are not required to run the portfolio.
+Request handling lives in `worker/index.js`:
 
-## Quickstart & Run Commands
+- Canonical host is `iamreyansh.online`. HTTP and `www` requests on that host redirect to HTTPS.
+- `/terms`, `/tos`, and `/privacy` redirect to the published legal paths.
+- `/api/health` returns `{ status, buildSha, timestamp }`. `BUILD_SHA` defaults to `unknown`.
+- `/api/visit` accepts `POST` and returns `204`. Other methods on the registered APIs return `405`.
+- Unknown `/api/*` paths return `404`.
+- HTML responses set frame, CSP, and referrer headers. Hashed `/assets/` files receive a long-lived immutable cache header.
 
-Node.js 22.13+ or 24 and npm; GitHub access to the private repository.
+`wrangler.jsonc` binds `./dist` as `ASSETS`, runs the Worker first, and uses `404-page` handling so missing URLs keep a real 404 status.
 
-None for local use. Optional `.env.example` names: `INDEXNOW_KEY`, `VITE_GA4_ID`, `BUILD_SHA`, `SENTRY_DSN`. Keep placeholder/example credentials out of version control. `BUILD_SHA` is optional Worker metadata; analytics, IndexNow and monitoring are not needed for local viewing.
+## Local Development
+
+Use Node.js that satisfies Vite 8 (`^20.19.0 || ^22.13.0 || >=23.5.0`). GitHub Actions in this repository runs Node 22. The repository is private, so clone access requires GitHub permission.
 
 ```bash
-git clone --branch main https://github.com/rriyansh/rriyansh-portfolio.git &&
-cd rriyansh-portfolio &&
-npm ci &&
+git clone --branch main https://github.com/ReyanshDixit/rriyansh-portfolio.git
+cd rriyansh-portfolio
+npm ci
 npm run dev:worker
 ```
 
-Open http://127.0.0.1:8787/; the same process serves `/api/health` and the built portfolio. No Cloudflare sign-in is needed in local mode. For Vite hot reload without the Worker, use `npm run dev`. For static routes, schema, links, and Worker contract validation, use `npm run verify`. Re-run the Worker command after changing a bundled frontend source file.
+`npm run dev:worker` builds the site and starts Wrangler on `http://127.0.0.1:8787/`. That process serves the built portfolio and `/api/health`. Local Wrangler mode does not require a Cloudflare login. Use `npm run dev` for Vite hot reload without the Worker. After changing bundled frontend source, rebuild before checking Worker behavior.
 
-Before shipping a visual change, open and close the preview at phone and desktop widths, confirm focus returns, and check the case-study links.
+<details>
+<summary>npm scripts</summary>
+
+| Script | Command | Purpose |
+| --- | --- | --- |
+| `dev` | `vite` | Vite development server with hot reload |
+| `dev:worker` | `npm run build && wrangler dev --config wrangler.jsonc --ip 127.0.0.1 --port 8787` | Production-like local serve through the Worker |
+| `build` | `BROWSERSLIST_IGNORE_OLD_DATA=true vite build` | Production build and route prerender |
+| `preview` | `vite preview` | Serve the Vite build without the Worker |
+| `lint` | `eslint .` | ESLint |
+| `typecheck` | `tsc --noEmit -p tsconfig.app.json` | TypeScript check for `src/` |
+| `verify:build` | `node scripts/verify-build.mjs` | Static HTML, metadata, and retired-route checks |
+| `verify:worker` | `node scripts/verify-worker.mjs` | Worker redirects, headers, APIs, and 404 contracts |
+| `check:links` | `node scripts/check-links.mjs` | Internal links in built HTML |
+| `check:schema` | `node scripts/check-schema.mjs` | One JSON-LD graph per built page |
+| `verify` | typecheck, build, verify:build, check:links, check:schema, verify:worker | Full local gate used by CI |
+| `deploy` | `npm run build && npx wrangler deploy && node scripts/ping-indexnow.mjs` | Build, publish, then notify IndexNow |
+
+</details>
+
+<details>
+<summary>Environment setup</summary>
+
+Local viewing does not require environment variables. Copy values only when you are configuring a real integration, and keep secrets out of version control.
+
+| Name | Where it is read | Role |
+| --- | --- | --- |
+| `INDEXNOW_KEY` | `scripts/ping-indexnow.mjs` during `npm run deploy` | Optional IndexNow key. The script also has a checked-in fallback that matches `public/d0a1b9da4958af817dc0b83bb25a0294.txt`. |
+| `VITE_GA4_ID` | `src/lib/analytics.ts` | Optional GA4 measurement ID for the consent-gated analytics helper |
+| `BUILD_SHA` | Worker `/api/health` | Optional build identifier returned by the health endpoint |
+| `SENTRY_DSN` | Listed in `.env.example` | Present in the example file. Application source does not currently read this name. |
+| `GSC_VERIFICATION_TOKEN` | `vite.config.ts` build plugin | Optional Search Console HTML verification token |
+| `PORTFOLIO_GOOGLE_TAG` | `vite.config.ts` build plugin | Optional GA4 `G-` ID or Tag Manager `GTM-` ID |
+| `PORTFOLIO_TAG_SERVER_URL` | `vite.config.ts` build plugin | Optional direct GA4 server URL; only `https://metrics.iamreyansh.online` is accepted |
+| `PORTFOLIO_EDGE_LOGS` | `worker/index.js` | Set to `1` to enable sampled Worker error logs |
+
+`.env.example` lists `INDEXNOW_KEY`, `VITE_GA4_ID`, `BUILD_SHA`, and `SENTRY_DSN`. Search Console, tagging, and edge-log setup is documented in [`docs/search-analytics-setup.md`](docs/search-analytics-setup.md).
+
+</details>
 
 ### Which check should I run?
 
 | Change | Local verification |
 | --- | --- |
-| Homepage copy, title, or structured data | `npm run build && npm run verify:build && npm run check:schema`. Check the rendered HTML in `dist/index.html`; the title in the browser tab and the page heading are separate. |
-| Redirect, response header, or health endpoint | `npm run verify:worker`. This uses a mock asset binding, so it does not deploy or change Cloudflare settings. |
-| Case-study links or a localized slug | `npm run build && npm run check:links`. Open the affected path directly and check that any source link goes to the revision discussed. |
+| Homepage copy, title, or structured data | `npm run build && npm run verify:build && npm run check:schema` |
+| Redirect, response header, or health endpoint | `npm run verify:worker` |
+| Internal case-study or insight links | `npm run build && npm run check:links` |
+| Frontend and Worker together | `npm run verify` |
 
-Run `npm run verify` before review if the change spans both the frontend and the Worker. Neither the full verification command nor the commands above publish the site.
+`npm run verify` is the same gate used by [`.github/workflows/seo.yml`](.github/workflows/seo.yml). None of these commands publish the site.
 
-## Repository map
+## Deployment
+
+Production publish is the `deploy` script: Vite build, `wrangler deploy`, then IndexNow ping. Wrangler uses [`wrangler.jsonc`](wrangler.jsonc):
+
+- Worker name: `rriyansh-portfolio`
+- Entry: `worker/index.js`
+- Compatibility date: `2026-10-28`
+- Assets directory: `./dist`
+- `run_worker_first`: `true`
+- HTML handling: `drop-trailing-slash`
+
+[`vercel.json`](vercel.json) remains in the repository with header and rewrite rules. The checked-in deploy script publishes through Wrangler, not Vercel.
+
+After deploy, [`.github/workflows/seo-watch.yml`](.github/workflows/seo-watch.yml) can check the live homepage, crawl files, `/api/health`, sitemaps, and a missing-page 404. The [Broken links](.github/workflows/links.yml) workflow runs on `main`, weekly, and by manual dispatch.
+
+## Structure
+
+<details>
+<summary>Directory layout</summary>
 
 | Path | Responsibility |
 | --- | --- |
-| `src/main.tsx`, `src/App.tsx` | Route selection, shared branding and page composition |
-| `src/components/hero/` | Introduction, profile actions and linked brand marks |
-| `src/components/projects/Projects.tsx` | Text project directory and on-demand sandboxed previews |
-| `src/components/projects/ProjectStudy.tsx` | Project explanations, workflows and evidence links |
-| `src/components/projects/*-preview.html` | Self-contained visual walkthroughs for selected projects |
-| `src/data/projectNotes.ts` | Shared project descriptions, workflow steps and audit notes |
-| `src/seo/`, `vite.config.ts` | Static routes, metadata, structured data and sitemaps |
-| `worker/index.js`, `wrangler.jsonc` | Cloudflare asset serving, redirects and Worker configuration |
-| `scripts/`, `.github/workflows/` | Build, route, SEO and deployment checks |
+| `src/main.tsx`, `src/App.tsx` | Client entry, route selection, and page composition |
+| `src/components/hero/` | Introduction, contact actions, social dock, and How I Work |
+| `src/components/projects/PortfolioProjects.tsx` | Homepage project list from `projectCaseStudies` |
+| `src/components/projects/CaseStudyPage.tsx` | Published case-study layout |
+| `src/data/projectCaseStudies.ts` | Assistant Fine-Tune and MCP Lens case-study content |
+| `src/seo/`, `vite.config.ts` | Route inventory, metadata, JSON-LD, and sitemaps |
+| `src/seo/content.ts` | Insight pillar and article copy |
+| `worker/index.js`, `wrangler.jsonc` | Edge request handling and Worker configuration |
+| `scripts/` | Build, link, schema, Worker, and IndexNow checks |
+| `public/` | Static assets, `robots.txt`, `llms.txt`, and `security.txt` |
+| `docs/` | SEO, analytics, discovery notes, and README media |
+| `.github/workflows/` | Verify, schema, links, Lighthouse, accessibility, CodeQL, and production watch |
 
-## Project walkthroughs
+</details>
 
-### JUnit Triage
+<details>
+<summary>Published routes and SEO</summary>
 
-[Read the JUnit Triage case study](https://iamreyansh.online/projects/junit-triage) · [Source and quickstart](https://github.com/rriyansh/junit-triage)
+`src/seo/routes.ts` is the published route inventory. Current route families:
 
-The preview follows the checkout XML fixtures. Both runs have two failures, but only one is new. The case study explains retry handling, missing tests and the difference between writing a report and blocking CI.
+- `/` homepage
+- `/case-studies/assistant-finetune` and `/case-studies/mcp-lens`
+- `/editorial-standards`
+- `/skills`, `/certificates`, `/contact`
+- `/services` (the services list in `src/data/services.ts` is currently empty)
+- `/insights` plus the local-first AI, RAG, MCP, and workflow automation guides in `src/seo/content.ts`
+- `/tools/rag-chunk-estimator`
+- `/privacy-policy`, `/terms-of-service`, `/accessibility`
 
-### MotionWeb
+Each generated page receives a canonical URL, `en-IN` and `x-default` hreflang tags, and one JSON-LD graph. `public/robots.txt` points crawlers at both sitemaps. `public/llms.txt` is a crawler-oriented site guide.
 
-[Read the MotionWeb case study](https://iamreyansh.online/projects/motionweb) · [Source and quickstart](https://github.com/rriyansh/MotionWeb)
+Locale helpers in `src/seo/model-paths.ts` and `src/seo/project-paths.ts` still describe earlier multilingual project studies. Those `/projects` URLs are not in `seoRoutes` and are treated as retired by the Worker and build checks.
 
-MotionWeb pairs an editable HTML/CSS scene with a timeline and frame-by-frame rendering. The case study covers local reference analysis, layout diagnostics, and video or standalone source export. The [release candidate](https://github.com/rriyansh/MotionWeb/releases/tag/v1.0.1-rc.1) includes the landscape and portrait demo exports and their editable scene.
+Related documentation:
 
-The audit started from portfolio commit [`00be817`](https://github.com/rriyansh/rriyansh-portfolio/commit/00be817e660c73107d09fea2222ddfe8ea8f0e70). Upstream revisions below are the default-branch heads observed during the audit, not a claim that those repositories still point at the same commit. A source review is not an end-to-end runtime test.
+- [Editorial standards on the live site](https://iamreyansh.online/editorial-standards)
+- [SEO implementation ledger](docs/seo-checklist.md)
+- [GitHub discovery notes](docs/github-discovery.md)
+- [Search Console, analytics, and Cloudflare setup](docs/search-analytics-setup.md)
+- [Crawler-oriented site guide](https://iamreyansh.online/llms.txt)
 
-### ResoAgent
+</details>
 
-[Read the full case study](https://iamreyansh.online/projects/resoagent/) · [Reviewed commit `5d61d0d`](https://github.com/rriyansh/RAG-Assistant/commit/5d61d0df4e4333fdf46a76e1e4be7542d33b2800)
+## Case studies
 
-A document assistant that answers questions from indexed sources and lets readers inspect the evidence. Its separate company mode gives teams access to a shared document corpus through verified membership.
+### Assistant Fine-Tune
 
-**Problem.** A useful answer is not enough if the reader cannot tell which document supports it. A team deployment also needs a clear boundary around who can see that evidence.
+[Read the case study](https://iamreyansh.online/case-studies/assistant-finetune) · [Source](https://github.com/ReyanshDixit/assistant-finetune)
 
-**Implementation.** The Next.js interface sends a question to the Python API. The personal workflow retrieves document passages and returns references with the answer. Company mode is a distinct deployment surface: the API validates the account, checks workspace membership, retrieves from that workspace, then passes selected context to its configured model.
+The published page describes a local Python framework for multilingual assistant adaptation. It covers licensed data preparation, frozen holdout separation, LoRA and QLoRA training paths, base-versus-tuned evaluation, and loopback inference. The case study records completed CPU experiments for SmolLM2-135M-Instruct and Qwen2.5-Coder-0.5B-Instruct, and it states that Qwen3-4B GPU fine-tuning remains pending.
 
-```mermaid
-flowchart LR
-  A["Upload documents"] --> B["Ask a question"] --> C["Retrieve supporting text"] --> D["Answer with references"]
-```
+### MCP Lens
 
-1. **Upload documents.** Extract and index content for the selected workspace.
-2. **Ask a question.** Personal and company interfaces use their own API paths. Company mode checks membership.
-3. **Retrieve supporting text.** Select passages from the appropriate corpus.
-4. **Answer with references.** Return the answer with supporting source information for review.
+[Read the case study](https://iamreyansh.online/case-studies/mcp-lens) · [Source](https://github.com/ReyanshDixit/mcp-lens)
 
-**Verification.** GitHub’s backend, frontend and Docker jobs passed for this source revision. This review did not test a live provider, the public demo, or a company deployment. [View the hosted check.](https://github.com/rriyansh/RAG-Assistant/actions/runs/47683489002/job/146189698154)
+The published page describes a four-crate Rust workspace that accepts Streamable HTTP MCP sessions, routes them to stdio or HTTP downstreams, and records traces, integer micro-cent costs, and Prometheus metrics. The dashboard is documented as server-rendered HTML with inline SVG charts and no JavaScript.
 
-**Source files.** [`src/api/main.py`](https://github.com/rriyansh/RAG-Assistant/blob/5d61d0df4e4333fdf46a76e1e4be7542d33b2800/src/api/main.py) · [`src/api/company_store.py`](https://github.com/rriyansh/RAG-Assistant/blob/5d61d0df4e4333fdf46a76e1e4be7542d33b2800/src/api/company_store.py) · [`frontend/app/company/page.tsx`](https://github.com/rriyansh/RAG-Assistant/blob/5d61d0df4e4333fdf46a76e1e4be7542d33b2800/frontend/app/company/page.tsx) · [`docs/company-mode.md`](https://github.com/rriyansh/RAG-Assistant/blob/5d61d0df4e4333fdf46a76e1e4be7542d33b2800/docs/company-mode.md)
+## Continuous integration
 
-**Conclusion.** ResoAgent demonstrates how to pair conversational answers with traceable evidence. The company flow deliberately keeps access at the workspace level; it is not per-document permissioning, and deployment still requires a configured identity provider, protected storage, and an approved model.
+| Workflow | Trigger | What it checks |
+| --- | --- | --- |
+| [SEO and accessibility gates](.github/workflows/seo.yml) | Pull request and `main` | `npm run verify` on Node 22 |
+| [Schema validation](.github/workflows/schema.yml) | Pull request and `main` | Built JSON-LD graphs |
+| [Broken links](.github/workflows/links.yml) | `main`, weekly, manual | Built internal links |
+| [Lighthouse CI](.github/workflows/lighthouse.yml) | Pull request | LCP and CLS assertions from `lighthouserc.json` |
+| [Accessibility CI](.github/workflows/a11y.yml) | Pull request and selected `main` paths | axe on the production preview |
+| [CodeQL](.github/workflows/codeql.yml) | Pull request, `main`, weekly | JavaScript and TypeScript analysis when `CODEQL_ENABLED` is `true` |
+| [Production watch](.github/workflows/seo-watch.yml) | Daily and manual | Live homepage, crawl files, health endpoint, and a real 404 |
 
-### MCP API Bridge: OpenAPI to MCP Generator
+## Security
 
-[Read the case study](https://iamreyansh.online/projects/mcp-api-bridge) · [MCP API Bridge v0.1.1](https://github.com/rriyansh/mcp-api-bridge/releases/tag/v0.1.1)
-
-The bridge turns local OpenAPI, Swagger, Postman, REST, and GraphQL definitions into Model Context Protocol tools. `inspect` prints a reviewable catalog; `serve` exposes it to a client over stdio. Compilation does not need an LLM API key. A configured upstream service may still require its own credentials.
-
-**Preview.** The browser animation shows an example invoice endpoint and a simulated response. It does not connect to live services.
-
-**Verification.** [Release CI](https://github.com/rriyansh/mcp-api-bridge/actions/runs/48995689407) passed on v0.1.1, including local stdio fixtures.
-
-### LLM Cost Router
-
-[Read the full case study](https://iamreyansh.online/projects/llm-cost-router/) · [Reviewed commit `64dfdf2`](https://github.com/rriyansh/llm-cost-router/commit/64dfdf27f5b1ea6401365d511b7f4f51c40571d0)
-
-A Python service that checks a semantic cache before choosing between a fast model and a reasoning model. Its dashboard shows why a route was selected and reports estimated spend and savings.
-
-**Problem.** Repeated prompts can incur repeated model charges, and many straightforward prompts do not need an expensive reasoning model.
-
-**Implementation.** The router validates and rate-limits inputs, embeds the prompt, and checks the local cache for a close match. A cache hit returns without a provider call. On a miss, the service uses its lightweight classifier or the user’s manual route, calls the selected model, and records the outcome. FastAPI provides an optional token-protected interface, while Streamlit exposes the workflow and statistics.
-
-```mermaid
-flowchart TD
-  A["Prompt"] --> B["Validate, rate-limit and embed"]
-  B --> C{"Usable cache hit?"}
-  C -->|Yes| D["Reuse cached answer"]
-  C -->|No| E["Classify complexity or apply manual route"]
-  E --> F["Call fast or reasoning model"]
-  F --> G["Cache eligible result"]
-  D --> H["Return answer and estimated metrics"]
-  G --> H
-```
-
-1. **Validate and embed.** Check input and rate limits before generating a query embedding.
-2. **Check the semantic cache.** On a close match, return the cached answer without calling a model.
-3. **Route cache misses.** Use the classifier or explicit override to choose the fast or reasoning model.
-4. **Return answer and route metrics.** Report the selected route, timing and estimated cost; eligible responses enter the cache.
-
-**Verification.** Read the README, API and routing implementation. Test files exist; no hosted checks were listed for this revision, and this review did not call real providers or measure cost savings.
-
-**Source files.** [`README.md`](https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/README.md) · [`src/service.py`](https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/src/service.py) · [`src/router.py`](https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/src/router.py) · [`src/cache.py`](https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/src/cache.py) · [`api.py`](https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/api.py) · [`tests/test_api.py`](https://github.com/rriyansh/llm-cost-router/blob/64dfdf27f5b1ea6401365d511b7f4f51c40571d0/tests/test_api.py)
-
-**Conclusion.** The system makes model-selection tradeoffs visible. Savings depend on the actual prompt mix, model prices, and cache settings; portfolio dashboard figures are examples, not production measurements.
-
-### Local RAG Pipeline Visualizer
-
-[Read the full case study](https://iamreyansh.online/projects/local-rag-pipeline-visualizer/) · [Reviewed current commit `2125944`](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/commit/2125944700d82cf04a95aa6d564cb561405e3257)
-
-A local Streamlit workbench that shows how a FAQ becomes an answer: text cleaning, embeddings, retrieval and the final prompt. A separate TypeScript module describes those stages without running the pipeline.
-
-**Problem.** A final answer alone does not show which passages were found or whether they were relevant. The trace makes those decisions visible.
-
-**Implementation.** The Streamlit app indexes a local FAQ with Ollama embeddings and Chroma, shows which passages pass the relevance cutoff, and passes qualifying passages to a local chat model. The TypeScript module and portfolio animation are separate illustrations.
-
-```mermaid
-flowchart LR
-  A["Prepare FAQ entries"] --> B["Embed and index locally"] --> C["Apply the relevance cutoff"] --> D["Generate or return no context"]
-```
-
-1. **Prepare the FAQ.** Separate FAQ entries and tokenize the text for inspection.
-2. **Index embeddings locally.** Use Ollama to embed the FAQ and store vectors in Chroma.
-3. **Inspect retrieval.** Compare retrieved passages and see which meet the relevance cutoff.
-4. **Inspect the answer path.** Only qualifying passages enter the generation prompt. With none, the app returns a no-context response.
-
-**Verification.** The current Python checkout passes syntax checks and the local suite, including Streamlit smoke tests with mocked model services. Live Ollama inference was not verified. Shell wrappers prevented the earlier 932dab1 snapshot from running as plain Python. [Archived snapshot](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/commit/932dab12c1ed127286262217bdfb6327f0b72ab7).
-
-**Source files.** [`README.md`](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/README.md) · [`src/pipeline.ts`](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/src/pipeline.ts) · [`app.py`](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/app.py) · [`ingest.py`](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/ingest.py) · [`rag.py`](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/rag.py) · [`vector_store.py`](https://github.com/rriyansh/Local-Rag-Pipeline-Visualizer/blob/2125944700d82cf04a95aa6d564cb561405e3257/vector_store.py)
-
-**Conclusion.** Use the local app to inspect a retrieval trace and compare how the relevance cutoff changes the passages supplied to the model. The portfolio animation is not a recording.
-
-### Hybrid RAG with Reranking
-
-[Read the full case study](https://iamreyansh.online/projects/hybrid-rag-with-reranking/) · [Reviewed commit `fe6cfb3`](https://github.com/rriyansh/hybrid-rag-with-reranking/commit/fe6cfb31c88ee809cd041583969070e6ab9529f4)
-
-A FastAPI workbench that combines Qdrant semantic retrieval with BM25 keyword matching, then reranks passages for a cited answer. It accepts PDFs and includes an optional local OCR path for images.
-
-**Problem.** Meaning-based search can miss exact identifiers, while keyword search can miss paraphrases. Returning citations also requires keeping source metadata through indexing and ranking.
-
-**Implementation.** The upload path stages files, checks content hashes, and extracts PDF pages or image text through optional local OCR. The engine stores chunks, vectors and source metadata. A question generates semantic and keyword candidates, merges and reranks them, and passes selected passages to the answer path. With no supporting candidates, the engine returns an explicit no-evidence response instead.
-
-```mermaid
-flowchart TD
-  A["PDF text or optional image OCR"] --> B["Chunks and source metadata"]
-  B --> C["Qdrant vectors"]
-  B --> D["BM25 keywords"]
-  Q["Question"] --> C
-  Q --> D
-  C --> E["Merge candidates"]
-  D --> E
-  E --> F{"Evidence available?"}
-  F -->|Yes| G["Rerank and answer with citations"]
-  F -->|No| H["Return no-evidence response"]
-```
-
-1. **Stage PDF or image.** Validate, hash and extract page text or OCR text.
-2. **Index chunks and metadata.** Build the vector and keyword views while retaining document and page information.
-3. **Merge and rerank matches.** Combine semantic and keyword candidates; skip generation on the no-evidence path.
-4. **Answer with source references.** Use selected evidence and retain honest PDF page or image source labels.
-
-**Verification.** Hosted verification failed at this revision in two workspace API tests: the /status fixture omitted the source_records list. Real OCR and live model-provider calls were not verified in this audit. [View the hosted check.](https://github.com/rriyansh/hybrid-rag-with-reranking/actions/runs/48812892519/job/150080724971)
-
-**Source files.** [`backend/api.py`](https://github.com/rriyansh/hybrid-rag-with-reranking/blob/fe6cfb31c88ee809cd041583969070e6ab9529f4/backend/api.py) · [`backend/core/rag_engine.py`](https://github.com/rriyansh/hybrid-rag-with-reranking/blob/fe6cfb31c88ee809cd041583969070e6ab9529f4/backend/core/rag_engine.py) · [`backend/core/ocr.py`](https://github.com/rriyansh/hybrid-rag-with-reranking/blob/fe6cfb31c88ee809cd041583969070e6ab9529f4/backend/core/ocr.py) · [`frontend/index.html`](https://github.com/rriyansh/hybrid-rag-with-reranking/blob/fe6cfb31c88ee809cd041583969070e6ab9529f4/frontend/index.html) · [`tests/test_workspace_api.py`](https://github.com/rriyansh/hybrid-rag-with-reranking/blob/fe6cfb31c88ee809cd041583969070e6ab9529f4/tests/test_workspace_api.py)
-
-**Conclusion.** The workbench makes hybrid retrieval and citations inspectable. Image handling means OCR text extraction, not general vision; the latest hosted CI failure and the lack of a real OCR smoke test limit what this review can claim.
-
-### SLM Invoice JSON Extractor
-
-[Read the full case study](https://iamreyansh.online/projects/slm-invoice-json-extractor/) · [Reviewed commit `e21d189`](https://github.com/rriyansh/slm-invoice-json-extractor-lora/commit/e21d189b271f5aa9fd30510438d2c06485b3f2fd)
-
-An experimental invoice-to-JSON pipeline. It sends supplied invoice text to an Ollama model and uses Pydantic to validate fields such as invoice number, vendor, date, and total.
-
-**Problem.** Invoice text can be messy and layouts vary. Downstream code needs predictable field names and types rather than prose.
-
-**Implementation.** The training script configures LoRA on a 4-bit Llama 3.2 3B base and defines a GGUF export. Inference is separate: raw text is sent to the configured Ollama model in JSON mode; its response is parsed and validated by InvoiceSchema. Invalid JSON or schema values return an error instead of being reported as successful extraction.
-
-```mermaid
-flowchart LR
-  A["Receive invoice text"] --> B["Generate JSON with Ollama"] --> C["Parse and validate"] --> D["Return data or an error"]
-```
-
-1. **Receive invoice text.** Provide already-extracted text to inference.
-2. **Generate JSON with Ollama.** Ask the configured local model for structured fields.
-3. **Parse and validate.** Check the JSON and field types with Pydantic.
-4. **Return data or an error.** Only parsed and validated records are returned as successful.
-
-**Verification.** Reviewed training, inference, schema and Modelfile. No hosted checks were listed for this commit; training, local model calls, and OCR were not run.
-
-**Source files.** [`src/train.py`](https://github.com/rriyansh/slm-invoice-json-extractor-lora/blob/e21d189b271f5aa9fd30510438d2c06485b3f2fd/src/train.py) · [`src/inference.py`](https://github.com/rriyansh/slm-invoice-json-extractor-lora/blob/e21d189b271f5aa9fd30510438d2c06485b3f2fd/src/inference.py) · [`src/schema.py`](https://github.com/rriyansh/slm-invoice-json-extractor-lora/blob/e21d189b271f5aa9fd30510438d2c06485b3f2fd/src/schema.py) · [`Modelfile`](https://github.com/rriyansh/slm-invoice-json-extractor-lora/blob/e21d189b271f5aa9fd30510438d2c06485b3f2fd/Modelfile)
-
-**Conclusion.** The source shows a text-to-validated-record proof of concept. The preview illustrates a potential OCR front end, but the checked-in inference script accepts text and does not implement PDF or image OCR. A trained artifact and extraction accuracy were not verified.
-
-## Conclusion
-
-The projects share a practical goal: make it clear what happens between input and output. Citations help a reader check an answer, routing explanations make cost decisions legible, and typed validation gives downstream code a predictable boundary. The portfolio keeps the visual demos separate from source evidence so you can distinguish a design concept, checked-in implementation and verified runtime behavior.
-
-The **Broken links** workflow runs weekly and can also be started manually from GitHub Actions.
+Report vulnerabilities privately as described in [`SECURITY.md`](SECURITY.md). The published contact is also listed in [`public/.well-known/security.txt`](public/.well-known/security.txt). Do not open public issues for undisclosed vulnerabilities.
