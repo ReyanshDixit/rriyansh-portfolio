@@ -42,19 +42,18 @@ try {
       };
     });
     assert.deepEqual(typography.body, {
-      family: "Anthropic Serif", size: "16px", weight: "400", style: "normal", opticalSize: "auto",
+      family: "Inter", size: "16px", weight: "400", style: "normal", opticalSize: "auto",
     });
     assert.deepEqual(typography.headline, {
       family: "Figtree", size: "25px", weight: "400", style: "normal", opticalSize: "auto",
     });
     for (const [family, ...metrics] of typography.paragraphs) {
-      assert.match(family, /^"Anthropic Serif".*"Source Serif 4"/);
+      assert.equal(family.split(",")[0].replaceAll('"', ""), "Inter");
       assert.deepEqual(metrics, ["16px", "400", "27.2px", "normal"]);
     }
     assert.equal(typography.button.family, "Inter");
     assert.equal(typography.contact.family, "Inter");
-    assert.ok(typography.loaded.includes("Source Serif 4"), "The bundled serif should load in CI");
-    assert.ok(typography.loaded.includes("Inter"), "The bundled UI font should load");
+    assert.ok(typography.loaded.includes("Inter"), "The bundled Inter font should load");
     assert.ok(typography.loaded.includes("Figtree"), "Figtree should be loaded");
 
     const contact = page.locator("#home .intro-rotating-contact");
@@ -98,7 +97,7 @@ try {
         };
       });
       assert.deepEqual(result, {
-        prose: ["Anthropic Serif", "Anthropic Serif"],
+        prose: ["Inter", "Inter"],
         ui: ["Figtree", "Figtree", "Inter", "Inter", "Inter"],
         gap: 12, image: true, fits: true,
       });
