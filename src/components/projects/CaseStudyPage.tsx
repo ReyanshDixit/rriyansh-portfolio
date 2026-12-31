@@ -91,6 +91,17 @@ export function CaseStudyPage({ study }: { study: ProjectCaseStudy }) {
           </section>
         ))}
 
+        {study.evidence && (
+          <section className="case-study-section" aria-labelledby="evidence-heading">
+            <h2 id="evidence-heading">Source evidence</h2>
+            <ul className="case-study-evidence">
+              {study.evidence.map(({ label, href }) => (
+                <li key={href}><a href={href}>{label}</a></li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {study.gallery && study.gallery.length > 0 ? (
           <section className="case-study-section" aria-labelledby="visuals-heading">
             <h2 id="visuals-heading">

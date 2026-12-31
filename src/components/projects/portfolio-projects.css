@@ -1,5 +1,5 @@
 /* Portfolio Projects section and Case Study pages.
-   Uses the existing DM Sans body and Figtree headline tokens on the pure white canvas. */
+   The shared typography sheet sets the final prose and heading styles. */
 
 #root .portfolio-projects {
   --pp-gutter: max(24px, env(safe-area-inset-left), env(safe-area-inset-right));
@@ -218,6 +218,24 @@
 
 #root .case-study-section p:last-child {
   margin-block-end: 0;
+}
+
+.case-study-evidence {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.case-study-evidence a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+#root .case-study-footer-nav .portfolio-case-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: center;
 }
 
 .case-study-list {
