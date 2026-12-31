@@ -16,7 +16,7 @@ export interface CaseStudyFigure {
 }
 
 export interface ProjectCaseStudy {
-  slug: "assistant-finetune" | "mcp-lens";
+  slug: "assistant-finetune" | "mcp-lens" | "stationpulse" | "shopgrade";
   path: string;
   name: string;
   summary: string;
@@ -34,17 +34,17 @@ export const projectCaseStudies: readonly ProjectCaseStudy[] = [
   {
     slug: "assistant-finetune",
     path: "/case-studies/assistant-finetune",
-    name: "Assistant Fine-Tune",
+    name: "Keye — Assistant Fine-Tuning",
     summary:
       "A local framework for fine-tuning, evaluating, and running multilingual AI assistants with LoRA and QLoRA.",
     repoUrl: "https://github.com/ReyanshDixit/assistant-finetune",
-    seoTitle: "Assistant Fine-Tune Case Study | Reyansh Dixit",
+    seoTitle: "Keye Fine-Tuning Case Study | Reyansh Dixit",
     seoDescription:
-      "Architecture and evaluation notes for Assistant Fine-Tune, a local Python framework for LoRA and QLoRA fine-tuning, holdout testing, and local inference.",
+      "Architecture and evaluation notes for Keye, a local Python framework for LoRA and QLoRA fine-tuning, holdout testing, and local inference.",
     lead:
       "A reproducible, local-first framework for building and evaluating small multilingual AI assistants using supervised LoRA and QLoRA adaptation, strict data provenance, and isolated loopback inference.",
     architectureImage: {
-      src: "/media/case-studies/assistant-finetune-architecture.svg",
+      src: "/media/case-studies/keye-architecture.svg",
       alt: "Assistant Fine-Tune system architecture showing data cleaning and frozen holdout separation, assistant-only loss masking, LoRA and QLoRA adaptation, base-versus-tuned evaluation, and loopback inference with opt-in retrieval.",
       caption:
         "End-to-end pipeline separating licensed data preparation, LoRA/QLoRA adaptation, frozen holdout evaluation, and local inference.",
@@ -62,7 +62,7 @@ export const projectCaseStudies: readonly ProjectCaseStudy[] = [
         id: "what-it-is",
         heading: "What it is",
         paragraphs: [
-          "Assistant Fine-Tune brings together curated multilingual instruction data, reproducible LoRA and QLoRA training pipelines, held-out evaluation, and local serving in a single Python and Docker workspace. It adapts existing pretrained open-weight models rather than training a foundation model from scratch.",
+          "Keye brings together curated multilingual instruction data, reproducible LoRA and QLoRA training pipelines, held-out evaluation, and local serving in a single Python and Docker workspace. It adapts existing pretrained open-weight models rather than training a foundation model from scratch.",
           "The repository also hosts Rey, an experimental assistant interface with explicit skill guidance for chat, coding, learning, writing, planning, and research. Skills adjust response instructions without granting tool or network access.",
         ],
       },
@@ -206,6 +206,108 @@ export const projectCaseStudies: readonly ProjectCaseStudy[] = [
       },
     ],
     modified: "2026-12-23",
+  },
+  {
+    slug: "stationpulse",
+    path: "/case-studies/stationpulse",
+    name: "StationPulse",
+    summary: "Simulation-only EV battery allocation, custody, and station-fault recovery software with audited, bounded agent actions.",
+    repoUrl: "https://github.com/ReyanshDixit/StationPulse",
+    seoTitle: "StationPulse Case Study | Reyansh Dixit",
+    seoDescription: "Case study of StationPulse, a simulation-only EV battery allocation and custody system with bounded recovery actions, HMAC provenance, and 339 offline tests.",
+    lead: "A local, simulation-only prototype for EV battery allocation and custody at charging stations, where every recovery action is bounded, audited, and verified before it can take effect. It does not control real equipment.",
+    architectureImage: {
+      src: "/media/case-studies/stationpulse-architecture.svg",
+      alt: "StationPulse architecture showing simulated station telemetry, battery allocation and custody, a bounded recovery agent, and an HMAC-signed audit trail.",
+      caption: "Simulated station state flows through allocation and custody checks, bounded recovery actions, and keyed audit provenance.",
+    },
+    sections: [
+      {
+        id: "what-it-is",
+        heading: "What it is",
+        paragraphs: [
+          "StationPulse models how an EV battery-swap station allocates charged batteries, tracks custody of each unit, and recovers from station faults. It is deliberately simulation-only: no real chargers, batteries, or station hardware are connected or controlled.",
+          "The interesting engineering problem is trust. Automated recovery is only useful if every action is bounded by policy, recorded in an audit trail, and provable after the fact.",
+        ],
+      },
+      {
+        id: "how-it-works",
+        heading: "How it works",
+        paragraphs: ["Fault-injection presets and forced verification actions are gated behind an explicit demo mode that is off by default, enforced at both the handler and database-trigger level, with audited rejections."],
+        items: [
+          "Keyed HMAC-SHA256 provenance signs custody records, with an external anchor hook so tampering is detectable outside the database.",
+          "OIDC authorization-code flow with PKCE (S256), zero-dependency implementation, session rotation, and Secure cookies; tenant registry validated at startup.",
+          "Read-only equipment adapter with no actuation method, plus a hardware-in-the-loop simulator, keeping the simulation boundary explicit in code.",
+          "Structured adapter-failure events and a metrics endpoint for observability; deployed mode requires a recorded, host-bound approval and loopback-only binding behind a same-host TLS proxy.",
+        ],
+      },
+      {
+        id: "verification",
+        heading: "Verification",
+        paragraphs: ["The full offline suite passes 339 of 339 tests, including mock hosted-provider and mock IdP harnesses, an axe-core accessibility scan with zero violations, and disaster-recovery chaos tests. Live hosted inference, physical equipment certification, and production deployment remain explicitly unverified and are tracked in an audit gate document rather than claimed."],
+        table: {
+          headers: ["Area", "Evidence", "Status"],
+          rows: [
+            ["Offline test suite", "339/339 tests", "Passing"],
+            ["Accessibility", "axe-core scan, 0 violations", "Verified locally"],
+            ["Equipment control", "Read-only adapter, HIL simulator", "Simulation only"],
+            ["Public deployment", "Approval contract, loopback bind", "Blocked on host/approver"],
+          ],
+        },
+      },
+    ],
+    modified: "2026-12-31",
+  },
+  {
+    slug: "shopgrade",
+    path: "/case-studies/shopgrade",
+    name: "ShopGrade",
+    summary: "Full-stack e-commerce storefront with a 7,200-product catalog, hybrid search, and Grade, a tool-using AI concierge.",
+    repoUrl: "https://github.com/ReyanshDixit/shopGrade",
+    seoTitle: "ShopGrade Case Study | Reyansh Dixit",
+    seoDescription: "Case study of ShopGrade: Next.js and Prisma storefront, 7,200 products, hybrid tsvector and pgvector search, and the Grade AI concierge with order tools.",
+    lead: "A production-shaped e-commerce platform where a 7,200-product catalog, hybrid lexical-plus-vector search, and a strict-scope AI concierge named Grade work over the same Postgres data, so answers, prices, and orders never drift apart.",
+    architectureImage: {
+      src: "/media/case-studies/shopgrade-architecture.svg",
+      alt: "ShopGrade architecture showing the Next.js storefront, a 7,200-product catalog, hybrid tsvector and pgvector search, and the Grade agent with order tools.",
+      caption: "Storefront, catalog, hybrid search, and the Grade concierge share one Postgres source of truth.",
+    },
+    sections: [
+      {
+        id: "what-it-is",
+        heading: "What it is",
+        paragraphs: [
+          "ShopGrade is a Next.js 15 and React 19 storefront backed by PostgreSQL with pgvector, Prisma, Redis/BullMQ workers, and Meilisearch. The catalog holds 7,200 products across Fashion, Electronics, Furniture, and Home, each with variants for color, size, or storage and type-matched product imagery.",
+          "Grade, the ShopGrade Concierge, is a tool-using agent with a strict shopping scope: it searches the catalog, reads product details, estimates shipping, places orders, and reports order status, and it refuses off-topic requests such as writing code or general trivia.",
+        ],
+      },
+      {
+        id: "how-it-works",
+        heading: "How it works",
+        paragraphs: ["Search combines Postgres full-text ranking with pgvector cosine similarity, fused with reciprocal rank fusion, so exact model names and natural-language queries both land on the right category."],
+        items: [
+          "Provider abstraction runs Grade on Ollama locally or OpenRouter/NVIDIA NIM in hosted mode, selected by environment, with deterministic tool-call fallback when no model is configured.",
+          "Orders are real database rows with a status machine from placed to delivered, streamed to the account page over server-sent events with a live tracking timeline.",
+          "Auth.js Google sign-in plus email/password with Argon2id, role-based access control, and order queries scoped strictly by session user.",
+          "A 50-query search evaluation harness measures Recall@10, MRR, and NDCG against category expectations, currently at 1.000 on offline category routing.",
+        ],
+      },
+      {
+        id: "verification",
+        heading: "Verification",
+        paragraphs: ["The Vitest suite passes 237 of 237 tests across agent tools, provider fallback, RBAC, catalog validation, and search. Live seeding on a local Docker stack synced all 7,200 products into Postgres and Meilisearch with health checks green."],
+        table: {
+          headers: ["Area", "Evidence", "Status"],
+          rows: [
+            ["Catalog", "7,200 products, 36 categories", "Seeded and indexed"],
+            ["Search eval", "Recall@10 / MRR / NDCG 1.000 offline", "Category routing"],
+            ["Agent", "6 tools, strict scope protocol", "Mocked + deterministic tests"],
+            ["Test suite", "237/237 Vitest", "Passing"],
+          ],
+        },
+      },
+    ],
+    modified: "2026-12-31",
   },
 ];
 

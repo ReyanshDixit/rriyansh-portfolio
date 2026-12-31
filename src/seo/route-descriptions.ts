@@ -1,8 +1,10 @@
 // Authored descriptions for published routes. Locale-specific case copy lives in modelStudy.ts.
 export const routeDescriptions: Record<string, string> = {
   "/accessibility": "Find accessibility support for Reyansh Dixit’s portfolio, including keyboard navigation, reduced motion, responsive layouts, and a contact for reporting issues.",
-  "/case-studies/assistant-finetune": "Architecture and evaluation notes for Assistant Fine-Tune, a local Python framework for LoRA and QLoRA fine-tuning, holdout testing, and local inference.",
+  "/case-studies/assistant-finetune": "Architecture and evaluation notes for Keye, a local Python framework for LoRA and QLoRA fine-tuning, holdout testing, and local inference.",
   "/case-studies/mcp-lens": "Architecture and observability design for MCP Lens, a self-hosted Rust gateway for Model Context Protocol tracing, SQLite cost tracking, and live metrics.",
+  "/case-studies/shopgrade": "Case study of ShopGrade: Next.js and Prisma storefront, 7,200 products, hybrid tsvector and pgvector search, and the Grade AI concierge with order tools.",
+  "/case-studies/stationpulse": "Case study of StationPulse, a simulation-only EV battery allocation and custody system with bounded recovery actions, HMAC provenance, and 339 offline tests.",
   "/certificates": "Browse Reyansh Dixit’s published learning certificates in AI, retrieval-augmented generation, machine learning operations, Python, and the Anthropic API.",
   "/contact": "Contact Reyansh Dixit about AI engineering, RAG assistants, MCP integrations, workflow automation, and full-stack web development. Find email and WhatsApp.",
   "/insights": "Read Reyansh Dixit’s field guides for local-first AI, RAG pipelines, Model Context Protocol, and retry-safe automation, with links to focused walkthroughs.",
