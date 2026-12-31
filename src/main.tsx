@@ -15,6 +15,7 @@ import './components/projects/portfolio-projects.css';
 import './styles/stacked-logo.css';
 import './styles/editorial-surfaces.css';
 import './styles/typography.css';
+import App from './App';
 import { BrandHome } from './components/ui/StackedLogo';
 
 initializeAnalytics();
@@ -33,6 +34,5 @@ if (window.location.pathname.replace(/\/+$/, '') === editorialPath) {
   void import('./components/projects/EditorialStandards').then(({ EditorialStandards }) =>
     createRoot(element).render(<StrictMode><BrandedPage><EditorialStandards /></BrandedPage></StrictMode>));
 } else {
-  void import('./App').then(({ default: App }) =>
-    createRoot(element).render(<StrictMode><BrandedPage><App /></BrandedPage></StrictMode>));
+  createRoot(element).render(<StrictMode><BrandedPage><App /></BrandedPage></StrictMode>);
 }
