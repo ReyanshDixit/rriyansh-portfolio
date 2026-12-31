@@ -54,6 +54,7 @@ try {
     assert.equal(typography.button.family, "Inter");
     assert.equal(typography.contact.family, "Inter");
     assert.ok(typography.loaded.includes("Source Serif 4"), "The bundled serif should load in CI");
+    assert.ok(typography.loaded.includes("Inter"), "The bundled UI font should load");
     assert.ok(typography.loaded.includes("Figtree"), "Figtree should be loaded");
 
     const contact = page.locator("#home .intro-rotating-contact");

@@ -1,4 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+/* Serve the existing regular UI face without a render-blocking external stylesheet. */
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Claude's serif response face is local-only. Ship Adobe's OFL fallback. */
 @font-face {
   font-family: "Source Serif 4";
@@ -101,7 +109,7 @@ body,
 #root main :is(
   .intro-editorial-lead, .intro-editorial-body p, .portfolio-project-item p,
   .case-study-lead, .case-study-section p, .case-study-list li,
-  .work-process p, #how-i-work article > p, #how-i-work dd, .skills-catalog-lead, .editorial-feature-copy,
+  #how-i-work p, #how-i-work dd, .skills-catalog-lead, .editorial-feature-copy,
   .model-study-lead, .model-study article p, .model-study ol li,
   .article-body, blockquote
 ),
