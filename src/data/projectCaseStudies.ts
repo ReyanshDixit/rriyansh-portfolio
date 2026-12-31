@@ -25,6 +25,7 @@ export interface ProjectCaseStudy {
   seoDescription: string;
   lead: string;
   architectureImage: CaseStudyFigure;
+  evidence?: readonly { label: string; href: string }[];
   gallery?: readonly CaseStudyFigure[];
   sections: readonly CaseStudySection[];
   modified: string;
@@ -34,82 +35,61 @@ export const projectCaseStudies: readonly ProjectCaseStudy[] = [
   {
     slug: "assistant-finetune",
     path: "/case-studies/assistant-finetune",
-    name: "Keye — Assistant Fine-Tuning",
-    summary:
-      "A local framework for fine-tuning, evaluating, and running multilingual AI assistants with LoRA and QLoRA.",
-    repoUrl: "https://github.com/ReyanshDixit/assistant-finetune",
-    seoTitle: "Keye Fine-Tuning Case Study | Reyansh Dixit",
-    seoDescription:
-      "Architecture and evaluation notes for Keye, a local Python framework for LoRA and QLoRA fine-tuning, holdout testing, and local inference.",
-    lead:
-      "A reproducible, local-first framework for building and evaluating small multilingual AI assistants using supervised LoRA and QLoRA adaptation, strict data provenance, and isolated loopback inference.",
+    name: "KeyE 0.1 — Fine-tuning Gemma",
+    summary: "I trained a multilingual coding assistant for a 16 GB Mac. Its loss fell by 56%, but it still missed the same three prompts.",
+    repoUrl: "https://github.com/ReyanshDixit/Finetune-KEYE",
+    seoTitle: "KeyE 0.1 | Fine-tuning Gemma 4 E2B | Reyansh Dixit",
+    seoDescription: "How I fine-tuned Gemma 4 E2B on 2,070 examples for a local coding assistant and tested whether lower validation loss translated into better generated answers.",
+    lead: "Could a small model explain code in several languages on my Intel Mac? I trained KeyE on a free GPU and tested two things separately. How well did it predict the reference answers, and could it solve the tasks on its own?",
     architectureImage: {
       src: "/media/case-studies/keye-architecture.svg",
-      alt: "Assistant Fine-Tune system architecture showing data cleaning and frozen holdout separation, assistant-only loss masking, LoRA and QLoRA adaptation, base-versus-tuned evaluation, and loopback inference with opt-in retrieval.",
-      caption:
-        "End-to-end pipeline separating licensed data preparation, LoRA/QLoRA adaptation, frozen holdout evaluation, and local inference.",
+      alt: "A rank-8 LoRA adapter trains on 2,070 examples. The base and tuned models then face the same 20 held-out examples and five generation prompts.",
+      caption: "Both comparisons use the same inputs before and after training. Only the generation test asks the model to write a complete answer.",
     },
-    gallery: [
-      {
-        src: "/media/case-studies/assistant-finetune-results.svg",
-        alt: "Measured CPU LoRA experiment results comparing base and LoRA-tuned SmolLM2-135M-Instruct and Qwen2.5-Coder-0.5B-Instruct across validation cross-entropy and heuristic checks.",
-        caption:
-          "Measured CPU Docker comparisons from the repository README. Small test sets highlight formatting and loss gains without claiming general production readiness.",
-      },
+    evidence: [
+      { label: "Training and evaluation report", href: "https://github.com/ReyanshDixit/Finetune-KEYE/blob/cc0f290a929f9721b9cda2ab8621ea644d4fe2ad/REPORT.md" },
+      { label: "Local runtime and model files", href: "https://github.com/ReyanshDixit/Finetune-KEYE/blob/cc0f290a929f9721b9cda2ab8621ea644d4fe2ad/README.md" },
     ],
     sections: [
       {
         id: "what-it-is",
-        heading: "What it is",
+        heading: "A training run that fit on one T4",
         paragraphs: [
-          "Keye brings together curated multilingual instruction data, reproducible LoRA and QLoRA training pipelines, held-out evaluation, and local serving in a single Python and Docker workspace. It adapts existing pretrained open-weight models rather than training a foundation model from scratch.",
-          "The repository also hosts Rey, an experimental assistant interface with explicit skill guidance for chat, coding, learning, writing, planning, and research. Skills adjust response instructions without granting tool or network access.",
+          "I wanted to run the assistant locally without paying for each reply. The Mac had 16 GB of memory and six CPU cores, so I split the work between a Tesla T4 for training and the Mac for inference.",
+          "I kept the 4-bit Gemma 4 E2B base fixed and trained a small set of extra weights with LoRA. The rank-8 adapter took 259 optimizer steps over 2,070 reviewed examples. Peak GPU memory use was 11.23 GiB.",
         ],
       },
       {
         id: "how-it-works",
-        heading: "How it works",
+        heading: "Two ways to test the same model",
         paragraphs: [
-          "Every stage is separated by explicit artifacts and checksum manifests so training runs never overwrite the runtime default or leak holdout data into preprocessing.",
-        ],
-        items: [
-          "Data preparation ingests licensed sources (Aya, OpenAssistant OASST1 and OASST2, 35 engineering docs, and reusable CC BY arXiv papers) alongside authored QA pairs, then runs privacy screening and exact/near-duplicate removal.",
-          "Versioned splits isolate 25,267 training records and 764 validation records across 71 language labels (all fitting a 2,048-token context) from a 756-record frozen holdout that is never tokenized during preparation.",
-          "Canonical system prompts are injected consistently, and supervised loss masks keep system and user tokens out of the gradient so only assistant answers and closing tokens contribute to loss.",
-          "CPU LoRA runs execute inside non-root, memory-limited Docker containers with network disabled after hash-verified checkpoint downloads. A separate CUDA NF4 QLoRA path prepares Qwen3-4B-Instruct-2507.",
-          "Base and tuned checkpoints are evaluated side by side with cross-entropy, functional Python checks, heuristic pass suites, and latency measurements before any adapter can be considered by release gates.",
-        ],
-      },
-      {
-        id: "models-and-status",
-        heading: "Models and measured status",
-        paragraphs: [
-          "Both small-model CPU experiments have completed offline evaluation. The larger Qwen3-4B multilingual candidate has passed schema, tokenizer, and real PyTorch CPU collator batch checks ([1, 260] input shape, 25 supervised tokens, zero schema errors), while GPU fine-tuning and independent quality evaluation remain pending.",
+          "For 20 examples I had kept out of training, I gave the model each reference answer one token at a time and scored its predictions for the next token. A lower loss means the expected words became more likely.",
+          "Then I gave both versions the same five prompts without showing them the answers. Both handled the identity and Python tasks. Both missed the arithmetic question and the required labels for a poll and a flowchart.",
         ],
         table: {
-          headers: ["Model", "Adaptation", "Role", "Status"],
+          headers: ["Test", "Base model", "With LoRA"],
           rows: [
-            ["SmolLM2-135M-Instruct", "CPU LoRA", "General assistant", "Completed (val CE 3.56 → 2.86)"],
-            ["Qwen2.5-Coder-0.5B-Instruct", "CPU LoRA", "Coding & repair", "Completed (format 3/8 → 8/8)"],
-            ["Qwen3-4B-Instruct-2507", "CUDA QLoRA", "Multilingual multi-turn", "Preflight passed; GPU run pending"],
+            ["Assistant-token loss on 20 examples", "6.96589", "3.05519"],
+            ["Generated answers that passed", "2 of 5", "2 of 5"],
           ],
         },
       },
       {
-        id: "inference-and-security",
-        heading: "Local inference and security boundaries",
+        id: "models-and-status",
+        heading: "Why KeyE stayed a prototype",
         paragraphs: [
-          "Inference runs through an interactive terminal, VS Code tasks, Ollama for local Qwen3-4B baselines, or a bounded loopback HTTP API (/healthz and /v1/chat/completions) authenticated with a bearer token. Payloads, prompts, and output lengths are strictly capped with a single active generation at a time.",
-          "Public web and Wikipedia retrieval (36 selectable editions) is disabled by default. When explicitly enabled, retrieved excerpts are treated as untrusted evidence with clear source attribution.",
+          "Loss fell by 56.1%. The five generated answers gave me no evidence that more tasks passed. That sample was too small to estimate general accuracy, so I kept generation quality as a separate release requirement.",
         ],
-        items: [
-          "Pinned Hugging Face revisions, safetensors weights, SHA-256 verification, and disabled remote code execution.",
-          "Non-root containers with no elevated privileges and network disabled during training and evaluation.",
-          "No automatic adapter promotion; src/release_gate.py blocks promotion until semantic, safety, coding, and latency gates pass.",
+      },
+      {
+        id: "inference-and-security",
+        heading: "What ran on the Mac",
+        paragraphs: [
+          "I loaded a Q4 model and a separate per-layer embedding file in llama.cpp with a 2,048-token context. The original export manifest was lost when the free session expired. I could verify the recovered files by hash, but I could not trace every export step back to the checkpoint.",
         ],
       },
     ],
-    modified: "2026-12-24",
+    modified: "2026-12-31",
   },
   {
     slug: "mcp-lens",
@@ -211,49 +191,59 @@ export const projectCaseStudies: readonly ProjectCaseStudy[] = [
     slug: "stationpulse",
     path: "/case-studies/stationpulse",
     name: "StationPulse",
-    summary: "Simulation-only EV battery allocation, custody, and station-fault recovery software with audited, bounded agent actions.",
+    summary: "An EV battery-swap simulator that keeps a bay offline until a reviewer confirms the latest repair. I tested what happens when the same request arrives 256 times.",
     repoUrl: "https://github.com/ReyanshDixit/StationPulse",
-    seoTitle: "StationPulse Case Study | Reyansh Dixit",
-    seoDescription: "Case study of StationPulse, a simulation-only EV battery allocation and custody system with bounded recovery actions, HMAC provenance, and 339 offline tests.",
-    lead: "A local, simulation-only prototype for EV battery allocation and custody at charging stations, where every recovery action is bounded, audited, and verified before it can take effect. It does not control real equipment.",
+    seoTitle: "StationPulse | EV swap station recovery | Reyansh Dixit",
+    seoDescription: "How StationPulse verifies EV battery-swap repairs, rejects stale checks and handles repeated requests in a local simulator with a human reviewer and audit log.",
+    lead: "A technician repairs a swap bay twice. The dashboard still shows a passing check from the first repair. Should Operations reopen it? In StationPulse, the second repair needs its own evidence.",
     architectureImage: {
       src: "/media/case-studies/stationpulse-architecture.svg",
-      alt: "StationPulse architecture showing simulated station telemetry, battery allocation and custody, a bounded recovery agent, and an HMAC-signed audit trail.",
-      caption: "Simulated station state flows through allocation and custody checks, bounded recovery actions, and keyed audit provenance.",
+      alt: "A fresh check for the current repair goes to a human reviewer and then to Operations. A stale check keeps the simulated bay locked.",
+      caption: "A new repair invalidates the previous check. The reviewer must confirm the exact result that Operations uses to close the incident.",
     },
+    evidence: [
+      { label: "Recovery workflow and simulation limits", href: "https://github.com/ReyanshDixit/StationPulse/blob/f017f7cb8a7b75985cbe305c6cd1391e737ab2f3/README.md" },
+      { label: "Closure checks", href: "https://github.com/ReyanshDixit/StationPulse/blob/f017f7cb8a7b75985cbe305c6cd1391e737ab2f3/src/domain/closure-gate.js" },
+      { label: "Local HTTP test results", href: "https://github.com/ReyanshDixit/StationPulse/blob/f017f7cb8a7b75985cbe305c6cd1391e737ab2f3/docs/capacity-evidence.json" },
+    ],
     sections: [
       {
         id: "what-it-is",
-        heading: "What it is",
+        heading: "What counts as a verified repair?",
         paragraphs: [
-          "StationPulse models how an EV battery-swap station allocates charged batteries, tracks custody of each unit, and recovers from station faults. It is deliberately simulation-only: no real chargers, batteries, or station hardware are connected or controlled.",
-          "The interesting engineering problem is trust. Automated recovery is only useful if every action is bounded by policy, recorded in an audit trail, and provable after the fact.",
+          "I built a local simulator for operators and technicians to rehearse fault recovery without connecting to physical equipment. An advisory model can suggest a cause. The application decides which actions are available by checking the incident state and the operator’s role.",
+          "The assigned technician records the repair and requests a new check. An authorized reviewer confirms that specific result. If another repair arrives before closure, the earlier confirmation no longer qualifies.",
         ],
       },
       {
         id: "how-it-works",
-        heading: "How it works",
-        paragraphs: ["Fault-injection presets and forced verification actions are gated behind an explicit demo mode that is off by default, enforced at both the handler and database-trigger level, with audited rejections."],
-        items: [
-          "Keyed HMAC-SHA256 provenance signs custody records, with an external anchor hook so tampering is detectable outside the database.",
-          "OIDC authorization-code flow with PKCE (S256), zero-dependency implementation, session rotation, and Secure cookies; tenant registry validated at startup.",
-          "Read-only equipment adapter with no actuation method, plus a hardware-in-the-loop simulator, keeping the simulation boundary explicit in code.",
-          "Structured adapter-failure events and a metrics endpoint for observability; deployed mode requires a recorded, host-bound approval and loopback-only binding behind a same-host TLS proxy.",
+        heading: "Closing an incident once",
+        paragraphs: [
+          "Operations can close the incident only after all seven conditions pass. SQLite records the closure and restores bay availability in one transaction. If the write fails, neither change takes effect.",
+          "A lost response creates another problem. An operator might click again even though the first request succeeded. A retry with the same request key can return the saved result without writing a second event.",
         ],
       },
       {
         id: "verification",
-        heading: "Verification",
-        paragraphs: ["The full offline suite passes 339 of 339 tests, including mock hosted-provider and mock IdP harnesses, an axe-core accessibility scan with zero violations, and disaster-recovery chaos tests. Live hosted inference, physical equipment certification, and production deployment remain explicitly unverified and are tracked in an audit gate document rather than claimed."],
+        heading: "One change from 256 requests",
+        paragraphs: [
+          "I sent a burst of 256 local HTTP requests with up to 24 in flight. Of the 30 successful responses, only one represented a new change. The audit log gained exactly one event and passed its integrity check.",
+        ],
         table: {
-          headers: ["Area", "Evidence", "Status"],
+          headers: ["Outcome", "Requests", "Effect"],
           rows: [
-            ["Offline test suite", "339/339 tests", "Passing"],
-            ["Accessibility", "axe-core scan, 0 violations", "Verified locally"],
-            ["Equipment control", "Read-only adapter, HIL simulator", "Simulation only"],
-            ["Public deployment", "Approval contract, loopback bind", "Blocked on host/approver"],
+            ["First write", "1", "One change committed"],
+            ["Replay", "29", "Returned the saved result"],
+            ["Rate limited", "226", "HTTP 429, no write"],
           ],
         },
+      },
+      {
+        id: "limits",
+        heading: "What the test establishes",
+        paragraphs: [
+          "This run tested duplicate handling on one machine. It did not measure a fleet of stations under load. StationPulse has no control path to a physical charger or battery, and the simulation cannot certify a repair.",
+        ],
       },
     ],
     modified: "2026-12-31",

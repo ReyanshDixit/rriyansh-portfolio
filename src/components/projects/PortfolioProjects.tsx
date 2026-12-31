@@ -13,7 +13,7 @@ export function PortfolioProjects() {
           <li className="portfolio-project-item" key={project.slug}>
             <h3>{project.name}</h3>
             <p>{project.summary}</p>
-            <a className="portfolio-case-btn" href={project.path}>
+            <a className="portfolio-case-btn" href={project.path} aria-label={`Case study: ${project.name}`}>
               Case study
             </a>
           </li>
