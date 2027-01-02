@@ -45,7 +45,7 @@ try {
       family: "Inter", size: "16px", weight: "400", style: "normal", opticalSize: "auto",
     });
     assert.deepEqual(typography.headline, {
-      family: "Figtree", size: "25px", weight: "400", style: "normal", opticalSize: "auto",
+      family: "Inter", size: "25px", weight: "400", style: "normal", opticalSize: "auto",
     });
     for (const [family, ...metrics] of typography.paragraphs) {
       assert.equal(family.split(",")[0].replaceAll('"', ""), "Inter");
@@ -54,7 +54,6 @@ try {
     assert.equal(typography.button.family, "Inter");
     assert.equal(typography.contact.family, "Inter");
     assert.ok(typography.loaded.includes("Inter"), "The bundled Inter font should load");
-    assert.ok(typography.loaded.includes("Figtree"), "Figtree should be loaded");
 
     const contact = page.locator("#home .intro-rotating-contact");
     assert.equal(await contact.count(), 1);
@@ -98,7 +97,7 @@ try {
       });
       assert.deepEqual(result, {
         prose: ["Inter", "Inter"],
-        ui: ["Figtree", "Figtree", "Inter", "Inter", "Inter"],
+        ui: ["Inter", "Inter", "Inter", "Inter", "Inter"],
         gap: 12, image: true, fits: true,
       });
     }
