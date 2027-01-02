@@ -97,6 +97,12 @@
   font: 500 .63rem/1.2 var(--font-ui);
   white-space: nowrap;
 }
+#root .work-process-logos li,
+#root .work-process-logos li span:not(.work-process-brand) {
+  font-size: .63rem !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+}
 .work-process-brand {
   display: block;
   inline-size: 25px;

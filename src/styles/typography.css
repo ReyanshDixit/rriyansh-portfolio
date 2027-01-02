@@ -26,7 +26,7 @@
 :root {
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-inter: var(--font-body);
-  --font-display: "Figtree", system-ui, sans-serif;
+  --font-display: var(--font-body);
   --font-ui: var(--font-body);
   --font-editorial: var(--font-body);
   --font-sans: var(--font-body);
